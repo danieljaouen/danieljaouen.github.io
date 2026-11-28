@@ -151,6 +151,7 @@ beep 440 500        # a 440 Hz tone for half a second</code></pre>
 * 1  USB Headset                  volume: Lepton Playback Volume
 (* plays sound: the card added last)</code></pre>
 <p>Sound plays on the card added last, so a USB headset takes over when you plug it in and hands back when you unplug it, and so do <a href="bluetooth.html">Bluetooth headphones</a> when they connect (listed as <code>bt</code>). <code>sound use 0</code> keeps sound on card 0 instead, <code>sound use bluetooth</code> on the headphones; <code>sound use auto</code> goes back to the one added last.</p>
+<p>Everything plays at once, mixed: the Radio, the Media Player, <code>play</code>, <code>beep</code>, games and Firefox's tabs all go through ALSA's mixer (dmix) on the card that plays.</p>
 <p>The volume works in software: each card gets a volume control of Lepton's (<code>Lepton Playback Volume</code>), and Lepton's sounds and Firefox's are made quieter, or silent when muted, before they reach the card. The card's own volume and mute are kept at full and on, because a virtual machine's sound card may not apply them: UTM's passes them on to UTM, which doesn't use them.</p>
 <p><strong>Drivers</strong>: Intel HD Audio (UTM's and QEMU's usual sound device), virtio-sound, and USB audio (headsets, speakers, sound cards, docks). They load when the device appears. Bluetooth headphones and speakers play through bluez-alsa; see <a href="bluetooth.html">Bluetooth</a>.</p>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
@@ -158,7 +159,6 @@ beep 440 500        # a 440 Hz tone for half a second</code></pre>
 <h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Recording: microphones and line-in.</li>
-<li>Mixing Lepton's own sounds with Firefox's: Firefox's tabs and windows play together, mixed, but while Firefox plays, <code>beep</code> and <code>play</code> may say the device is in use.</li>
 <li>Files other than WAV for <code>play</code> (Firefox plays the web's formats).</li>
 <li>Bluetooth headset microphones (headphones play; see <a href="bluetooth.html">Bluetooth</a>).</li>
 </ul>
@@ -173,7 +173,7 @@ beep 440 500        # a 440 Hz tone for half a second</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fba7043. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ec85020. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
