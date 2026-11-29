@@ -166,6 +166,19 @@ sudo etc reset hosts    # back to the release's</code></pre>
 <li>if Lepton itself stops, its crash dump goes to <code>/var/log/erl_crash.dump</code>.</li>
 </ul>
 <p>When the log reaches 4 MiB, it moves to <code>messages.0</code> (replacing the one there) and a new one starts.</p>
+<p><code>logrotate</code> keeps the logs from growing: once a week (or at 2 MiB, for <code>messages</code>) it moves each to a dated, compressed copy (<code>messages-20261129.gz</code>) and keeps the last four. It runs hourly and at boot (<code>/etc/crontab</code>, from <a href="cron.html">cron</a>) and decides what's due itself, from when each log was last rotated, so a machine that's often off still rotates. Its settings are Linux's: <code>/etc/logrotate.conf</code>, and a file for each set of logs in <code>/etc/logrotate.d/</code> (Lepton's own are in <code>/etc/logrotate.d/lepton</code>). For your own logs, add a file there:</p>
+<pre><code class="language-text">/home/me/app/*.log {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+    postrotate
+        svc restart myapp
+    endscript
+}</code></pre>
+<pre><code class="language-sh">sudo logrotate -d /etc/logrotate.conf   # what it would do, changing nothing
+sudo logrotate -f /etc/logrotate.conf   # rotate everything now</code></pre>
 <h2 id="power">Power<a class="anchor" href="#power" aria-label="Link to this section">#</a></h2>
 <p><code>poweroff</code> (also <code>halt</code>, <code>shutdown</code>) and <code>reboot</code> stop services, flush the data partition and remount it read-only first. They need root: <code>sudo poweroff</code>. UTM's <strong>Request power down</strong> does the same through the virtual power button.</p>
 <h2 id="terminals">Terminals<a class="anchor" href="#terminals" aria-label="Link to this section">#</a></h2>
@@ -230,7 +243,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2d40901. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4734bb7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

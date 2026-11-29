@@ -171,6 +171,13 @@ Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /med
 <p><code>cron</code> is on by default: it starts at boot and reads every crontab each minute, so a change takes effect at the next minute. To turn it off:</p>
 <pre><code class="language-sh">sudo svc disable --now cron</code></pre>
 <p>Crontabs are kept in <code>/var/lib/lepton/cron</code>, so on an installed system they survive restarts. Root manages anyone's with <code>crontab -u USER</code>.</p>
+<h2 id="the-systems-jobs">The system's jobs<a class="anchor" href="#the-systems-jobs" aria-label="Link to this section">#</a></h2>
+<p><code>/etc/crontab</code> holds the system's own jobs, and its lines name the user each runs as, after the schedule:</p>
+<pre><code class="language-text">17 * * * * root logrotate /etc/logrotate.conf
+@reboot root logrotate /etc/logrotate.conf</code></pre>
+<p>Lepton's runs <a href="system.html#logs">logrotate</a> hourly and at boot. Add your own lines there (<code>sudo le /etc/crontab</code>; on an installed system your changes to <code>/etc</code> are kept), or use your crontab.</p>
+<p>To keep a job from running twice at once (one that may take longer than its interval), run it under <code>flock</code>:</p>
+<pre><code class="language-text">*/5 * * * * flock -n /tmp/sync.lock rsync -a ~/notes/ backup:/notes/</code></pre>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -180,7 +187,7 @@ Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /med
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2d40901. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4734bb7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -188,6 +195,7 @@ Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /med
           <li><a href="#the-format">The format</a></li>
           <li><a href="#the-log">The log</a></li>
           <li><a href="#the-service">The service</a></li>
+          <li><a href="#the-systems-jobs">The system's jobs</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
