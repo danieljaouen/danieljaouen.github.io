@@ -133,7 +133,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 200 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 201 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -309,6 +309,7 @@
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><span class="anchor-target" id="cmd-bluetooth"></span><a href="man-bluetooth.html"><code>bluetooth</code></a></td><td>Bluetooth: keyboards, mice and headphones: scan, pair, connect</td><td><code>bluetooth [status] | on | off | scan [SECONDS] | devices | pair DEVICE | connect DEVICE | disconnect DEVICE | forget DEVICE</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-chroot"></span><a href="man-chroot.html"><code>chroot</code></a></td><td>run a program with another folder as its / (a Linux root file system; --alpine makes one) (needs <a href="users.html">sudo</a>)</td><td><code>chroot [-m] [--alpine] NEWROOT [COMMAND [ARG...]]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-credits"></span><a href="man-credits.html"><code>credits</code></a></td><td>who made Lepton</td><td><code>credits</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-lepton-install"></span><a href="man-lepton-install.html"><code>lepton-install</code></a></td><td>install Lepton from the ISO onto a disk, or upgrade it there (keeping your files) (needs <a href="users.html">sudo</a>)</td><td><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [/dev/DISK | /dev/PARTITION]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-lepton-tutorial"></span><a href="man-lepton-tutorial.html"><code>lepton-tutorial</code></a> · also <code>tutorial</code></td><td>an interactive tour of Lepton</td><td><code>lepton-tutorial</code></td></tr>
@@ -393,7 +394,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@4734bb7.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@23ae450.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

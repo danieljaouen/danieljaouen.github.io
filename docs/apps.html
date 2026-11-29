@@ -175,7 +175,7 @@ htop                             # its commands work at the prompt
 echo '{&quot;a&quot;: 1}' | jq .a          # in pipes too
 sudo app update htop             # newer packages, as for any app
 sudo app remove htop</code></pre>
-<p><code>app list</code> shows the packages installed this way and their commands. A package installs into its own folder (<code>/var/lib/lepton/apps/NAME</code>) with everything it needs, including a terminal helper (util-linux's <code>script</code>, about 1 MB), so nothing else changes and <code>app remove</code> takes it all away. Programs run as you, with the package's libraries; on a terminal they get one of their own (full-screen programs such as <code>htop</code>, <code>vim</code> or <code>mc</code> work), in a pipe they read and write like other commands.</p>
+<p><code>app list</code> shows the packages installed this way and their commands. A package installs into its own folder (<code>/var/lib/lepton/apps/NAME</code>) with everything it needs (a terminal for its programs comes with Lepton: util-linux's <code>script</code>), so nothing else changes and <code>app remove</code> takes it all away. Programs run as you, with the package's libraries; on a terminal they get one of their own (full-screen programs such as <code>htop</code>, <code>vim</code> or <code>mc</code> work), in a pipe they read and write like other commands.</p>
 <p>A command with the name of one of Lepton's own (<code>ls</code>, <code>grep</code>, <code>ssh</code>...) doesn't replace it: <code>app run PACKAGE COMMAND</code> runs the package's.</p>
 <p>A package's settings files (its <code>/etc</code>, such as <code>/etc/nginx/nginx.conf</code>) are put in <code>/etc</code> when it's installed, where its programs look for them, unless a file is already there; on an installed system your edits to them are kept (see <a href="system.html#storage-and-persistence">Storage and persistence</a>).</p>
 <p>What doesn't come along is what a package's install scripts would do on Alpine: users and groups it creates, files they would generate, and its service (OpenRC). Command-line programs (<code>htop</code>, <code>jq</code>, <code>nmap</code>, <code>ripgrep</code>, <code>python3</code>, <code>nodejs</code>, <code>vim</code>...) mostly just work; a daemon has to be started by hand, and graphical programs vary (GTK ones are the likeliest to run on the desktop). The index is downloaded once a day and kept, so searching is quick and works offline from the last copy.</p>
@@ -211,7 +211,7 @@ sudo app remove htop</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4734bb7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@23ae450. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
