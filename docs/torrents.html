@@ -137,7 +137,7 @@
 torrent add ubuntu.iso.torrent
 torrent</code></pre>
 <p>Quote a magnet link: it holds <code>&amp;</code>, which the shell would take as &quot;run in the background&quot;. Files go into <code>~/Downloads</code> (<code>-d DIR</code> chooses another folder).</p>
-<p><code>torrent</code> alone, in a terminal, shows your torrents, updated each second: how far each has got, its speeds, its peers, the time left. It's the desktop's Torrents (on the Start menu). <code>a</code> adds one there (paste a magnet link, or type a file or address), Space stops or starts the one chosen, <code>d</code> removes it (<code>D</code>: and deletes its files, after a <code>y</code>), <code>q</code> quits.</p>
+<p><code>torrent</code> alone, in a terminal, shows your torrents, updated each second: how far each has got, its speeds, its peers, the time left. It's the desktop's Torrents (on the Start menu). <code>a</code> adds one there (paste a magnet link, or type a file or address), Space stops or starts the one chosen, <code>d</code> removes it (<code>D</code>: and deletes its files, after a <code>y</code>), <code>q</code> quits. Click a torrent to choose it (a double click shows its folder) and scroll with the wheel. <code>/</code> finds one by typing parts of its name, and in <code>a</code>'s prompt C-t picks a <code>.torrent</code> file from your home folder the same way (see <a href="fzf.html">fzf</a>).</p>
 <p>Downloads run in Lepton itself, not in the command: they go on after <code>torrent</code> ends, and after you log out. One that was running when Lepton restarted starts again the next time you use <code>torrent</code>, checking what's on disk first; nothing is downloaded twice.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -170,7 +170,7 @@ torrent info file.torrent</code></pre>
 <p>Each torrent is recorded in <code>~/.local/state/lepton/torrents/</code>.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ec85020. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/torrents.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@9285db3. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/torrents.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
