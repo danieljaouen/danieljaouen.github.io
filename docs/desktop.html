@@ -201,12 +201,28 @@ screenshot -s shot.png      # pick a region (or click a window), save it as shot
 screenshot -d 5             # wait five seconds first (to open a menu, say)
 screenshot -g 0,0,800x600   # a rectangle: X,Y,WIDTHxHEIGHT
 screenshot -D 2             # the second display</code></pre>
-<p>Screenshots are PNG files, and are yours (not root's), like any file you make. The pointer and the screenshot notice are left out.</p>
+<p>Screenshots are PNG files, and are yours (not root's), like any file you make. The pointer and the notifications are left out.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-screenshot"><code>screenshot</code></a></td><td>save a screenshot of the desktop, a window or a region as a PNG (default: in ~/Pictures)</td><td><code>screenshot [-w | -s | -g X,Y,WxH | -D N] [-d SECONDS] [FILE.png]</code></td></tr>
+</tbody></table></div>
+<h2 id="notifications">Notifications<a class="anchor" href="#notifications" aria-label="Link to this section">#</a></h2>
+<p>Notifications come up at the top right: a title in bold, text under it (up to three lines), and the app they're from. They stack, newest on top, five at most, and each goes after a few seconds (longer for more text). <strong>Click one</strong> to dismiss it. A critical one (a red edge on its left) stays until clicked.</p>
+<p>They come from Lepton (a USB drive mounted, repaired or not mountable, a screenshot saved, a torrent added), from apps (Firefox's download and website notifications: Lepton serves the desktop notification service, <code>org.freedesktop.Notifications</code>, on each app's D-Bus session bus), and from you, with <code>notify-send</code>:</p>
+<pre><code class="language-sh">notify-send &quot;Backup done&quot; &quot;3 files copied&quot;     # a title and text
+long-job &amp;&amp; notify-send &quot;Done&quot; || notify-send -u critical &quot;Failed&quot;
+notify-send -t 0 &quot;Stays until clicked&quot;
+id=$(notify-send -p &quot;Copying&quot; &quot;10%&quot;); notify-send -r $id &quot;Copying&quot; &quot;90%&quot;   # update it
+notifications                                  # the ones shown lately</code></pre>
+<p><code>notifications</code> lists the last 100, with when they came; <code>notifications clear</code> forgets them.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-notify-send"><code>notify-send</code></a></td><td>show a notification on the desktop (a title, and text under it)</td><td><code>notify-send [-u low|normal|critical] [-t MS] [-a APP] [-r ID] [-p] [-w] TITLE [TEXT]</code></td></tr>
+<tr><td><a href="commands.html#cmd-notifications"><code>notifications</code></a></td><td>the desktop notifications shown lately (clear: forget them)</td><td><code>notifications [-n N] | clear</code></td></tr>
 </tbody></table></div>
 <h2 id="the-classic-desktop">The classic desktop<a class="anchor" href="#the-classic-desktop" aria-label="Link to this section">#</a></h2>
 <p>For something more familiar, type <code>classic</code> instead of <code>photon</code>. It's Photon with a different window manager, styled after Windows 95:</p>
@@ -257,7 +273,7 @@ screenshot -D 2             # the second display</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@0ca5d1f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@3d5a0ad. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -268,6 +284,8 @@ screenshot -D 2             # the second display</code></pre>
           <li><a href="#the-clipboard">The clipboard</a></li>
           <li><a href="#drag-and-drop">Drag and drop</a></li>
           <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#notifications">Notifications</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#the-classic-desktop">The classic desktop</a></li>
           <li><a href="#more-than-one-display">More than one display</a></li>

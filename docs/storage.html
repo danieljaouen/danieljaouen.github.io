@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>USB drives and SD cards - Lepton OS docs</title>
-  <meta name="description" content="Plug in a USB drive, stick or SD card and it's mounted under /media; eject it before you unplug it.">
+  <meta name="description" content="Plug in a USB drive, stick or SD card and it's mounted under /media (repaired first if it wasn't ejected); eject it before you unplug it.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -148,6 +148,17 @@ eject /media/BACKUP   # by folder (or any folder inside it)
 eject sdb             # by device: every partition of the drive</code></pre>
 <p><code>eject</code> fails while a program has a file on the drive open; close it first. A drive pulled out without ejecting is unmounted anyway, and its folder disappears.</p>
 <p><code>poweroff</code> and <code>reboot</code> unmount the drives (and sshfs mounts) themselves, after writing everything out, so you can switch off with a drive still plugged in. One a program still has open is made read-only instead.</p>
+<h2 id="repairs">Repairs<a class="anchor" href="#repairs" aria-label="Link to this section">#</a></h2>
+<p>A drive pulled out without ejecting, or one in a computer that lost power, is left marked &quot;not put away cleanly&quot;, and may have half-written files. Lepton notices when it's plugged in and repairs it before mounting it, with the tool for its file system:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>File system</th><th>Repaired with</th></tr></thead>
+<tbody>
+<tr><td>FAT</td><td><code>fsck.fat -a</code> (dosfstools)</td></tr>
+<tr><td>exFAT</td><td><code>fsck.exfat -p</code>, then <code>-y</code> for what that leaves (exfatprogs)</td></tr>
+<tr><td>ext2/3/4</td><td><code>e2fsck -p</code>, then <code>-fy</code></td></tr>
+<tr><td>NTFS</td><td><code>ntfsfix</code>, when the kernel won't mount it for writing</td></tr>
+</tbody></table></div>
+<p>A clean drive is mounted at once. A repair runs in the background, with a notice on the desktop when it starts and when it's done; a big drive can take a minute. What the tools said is in the log, <code>/var/log/messages</code>. <code>lsblk</code> shows the drive once it's mounted. An NTFS drive Windows left hibernated (Fast Startup) isn't touched: it's mounted read-only, and shutting Windows down fully (or turning Fast Startup off) frees it.</p>
 <p>A drive you unmount by hand (<code>sudo umount /media/BACKUP</code>) also stays unmounted until it's plugged in again. To mount one somewhere else, use <code>sudo mount /dev/sdb1 /mnt/backup</code>.</p>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>Turn on <strong>Input → USB Sharing</strong> in the VM's settings, then click the <strong>USB</strong> icon in the toolbar while the VM runs and pick the drive or card reader. macOS lets go of it and Lepton mounts it. To give the drive back to the Mac, eject it in Lepton first, then pick it again in the USB menu. Eject it in the Finder first (without unplugging it), so macOS isn't using it. See <a href="usb.html">USB, hubs and displays</a>.</p>
@@ -163,12 +174,13 @@ eject sdb             # by device: every partition of the drive</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@0ca5d1f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@3d5a0ad. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#eject-before-you-unplug">Eject before you unplug</a></li>
+          <li><a href="#repairs">Repairs</a></li>
           <li><a href="#in-utm">In UTM</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
