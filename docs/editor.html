@@ -161,7 +161,7 @@
 <ul>
 <li>the <code>SPC</code> leader with which-key popups: <code>SPC f f/s</code> files (<code>SPC f S</code> or <code>C-x s</code> saves every changed one), <code>SPC b b/d</code> buffers, <code>SPC w /,-,d,m</code> windows, <code>SPC g s</code> git, <code>SPC p f</code> project files, <code>SPC s s</code> search the buffer, <code>SPC s p</code> / <code>SPC /</code> search the project (<code>RET</code> on a result opens its file at that line; motions such as <code>w</code> and <code>b</code> move in the results), <code>SPC t n/r</code> line numbers, <code>SPC x a r</code> align, <code>SPC q q</code> quit, <code>SPC SPC</code> M-x, <code>SPC ?</code> bindings;</li>
 <li>helm-style candidate lists;</li>
-<li>evil operators, motions and text objects with counts and <code>.</code>, visual modes, undo/redo, yank and paste, and splits;</li>
+<li>evil operators, motions and text objects with counts and <code>.</code>, visual modes, undo/redo, yank and paste, and splits; the case operators <code>g~</code>, <code>gu</code> and <code>gU</code>, and <code>g?</code>, ROT13 (<code>g?w</code> a word, <code>g??</code> the line, <code>g?</code> on a selection; twice gives the text back);</li>
 <li>keyboard macros: <code>q</code> and a register (<code>a</code>–<code>z</code>, <code>0</code>–<code>9</code>) records what you type, <code>q</code> stops (the mode line shows <code>[@q]</code> meanwhile), <code>@q</code> plays it back, <code>@@</code> plays the last one again, and a count repeats it (<code>5@q</code>). <code>qQ</code> (the capital) adds to macro <code>q</code>. As in Vim, a motion that can't move (<code>j</code> on the last line, <code>f</code> without its character) stops the macro and its count, so <code>100@q</code> with a <code>j</code> in it ends at the last line. Macros are kept across sessions: each one is saved when you stop recording, to <code>~/.local/state/le/macros</code> (<code>$XDG_STATE_HOME/le/macros</code> if set), and <code>le</code> loads them when it starts. Recording a register again replaces its macro there too; <code>qQ</code> adds to the one last saved. Other registers are kept, so a macro recorded in another <code>le</code> meanwhile is found when you play it. The file holds one macro a line, its register and its keys (<code>a [&quot;I&quot;, &quot;-&quot;, &quot; &quot;, &quot;ESC&quot;, &quot;j&quot;]</code>): edit it to change or delete one, or record an empty one (<code>qaq</code>);</li>
 <li>visual block (<code>C-v</code>), as in Vim: a rectangle of text, its columns as they show (tabs and wide characters too). <code>d</code>/<code>x</code> delete it, <code>y</code> copies it (and <code>p</code>/<code>P</code> put it back as a block beside the lines below, or as lines of their own on an empty line, which stays after them), <code>c</code> changes it, <code>I</code> inserts before it and <code>A</code> appends after it on every line (<code>$</code> first: at each line's end), <code>r</code> replaces each character, <code>~</code>/<code>u</code>/<code>U</code> change the case, <code>o</code>/<code>O</code> move to another corner, and <code>&gt;</code>, <code>&lt;</code> and <code>:</code> work on its lines;</li>
 <li>marks, as in Vim: <code>m</code> and a letter marks the place, <code>'</code> and the letter goes back to its line (<code>`</code> and the letter: to the very place), and both work after an operator (<code>d'a</code> deletes down to mark a). Marks move with their text as lines are added or removed above them. Lowercase marks belong to their file, uppercase ones (<code>mA</code>) take you back to their file from anywhere; <code>''</code> returns to where the last jump left from, <code>'&lt;</code> and <code>'&gt;</code> are the last visual selection, and <code>:marks</code> lists them. They last until <code>le</code> quits;</li>
@@ -197,6 +197,37 @@ le ~/fruit.txt</code></pre>
 </ul>
 <h3 id="mouse-and-pasting">Mouse and pasting<a class="anchor" href="#mouse-and-pasting" aria-label="Link to this section">#</a></h3>
 <p>In a terminal window (or tmux, or over SSH from your Mac) a click puts the cursor where you click, a drag selects, and the wheel scrolls. Ctrl+Shift+V (Cmd-V over SSH) pastes text exactly as you copied it, indentation and all, and one <code>u</code> takes it back.</p>
+<h2 id="the-g-commands">The g commands<a class="anchor" href="#the-g-commands" aria-label="Link to this section">#</a></h2>
+<p>Vim's <code>g</code> commands work as they do there (lines don't wrap in <code>le</code>, so <code>gj</code>, <code>gk</code>, <code>g^</code> and <code>g0</code> act on the whole line):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>g~</code> <code>gu</code> <code>gU</code> + motion</td><td>toggle, lower or upper case (<code>g~~</code>, <code>guu</code>, <code>gUU</code>: the line)</td></tr>
+<tr><td><code>g?</code> + motion</td><td>ROT13 (<code>g??</code>, <code>g?g?</code>: the line; <code>g?</code> on a selection; twice gives it back)</td></tr>
+<tr><td><code>gq</code> / <code>gw</code> + motion</td><td>fill the lines to <code>fill-column</code> (<code>gqap</code> a paragraph, <code>gqq</code> a line); <code>gw</code> leaves the cursor where it was; comment leaders (<code>#</code>, <code>//</code>, <code>;</code>, <code>--</code>, <code>&gt;</code>) are kept</td></tr>
+<tr><td><code>gj</code> <code>gk</code> <code>g0</code> <code>g^</code> <code>g$</code> <code>g_</code></td><td>down, up (characterwise), line start, first non-blank, end, last non-blank</td></tr>
+<tr><td><code>gm</code> <code>gM</code> <code>go</code></td><td>half the window's width along, half the line (<code>30gM</code>: 30%), byte N (<code>120go</code>)</td></tr>
+<tr><td><code>ge</code> <code>gE</code></td><td>back to the end of the previous word</td></tr>
+<tr><td><code>gg</code></td><td>the first line (<code>5gg</code>: line 5)</td></tr>
+<tr><td><code>gI</code></td><td>insert at column 0</td></tr>
+<tr><td><code>gi</code></td><td>insert where you last left insert state</td></tr>
+<tr><td><code>gJ</code></td><td>join lines without adding a space</td></tr>
+<tr><td><code>gp</code> <code>gP</code></td><td>paste, the cursor just after what was pasted</td></tr>
+<tr><td><code>gv</code></td><td>select the last selection again</td></tr>
+<tr><td><code>gn</code> <code>gN</code></td><td>select the next (previous) match of the last search; <code>cgn</code> changes it, then <code>.</code> changes the next</td></tr>
+<tr><td><code>g*</code> <code>g#</code></td><td>search for the word under the cursor, as part of words too</td></tr>
+<tr><td><code>g;</code> <code>g,</code></td><td>to older (newer) changes</td></tr>
+<tr><td><code>g&amp;</code></td><td>the last <code>:s</code> again, on every line</td></tr>
+<tr><td><code>gd</code> <code>gD</code></td><td>the word's first use in the buffer</td></tr>
+<tr><td><code>gf</code> <code>gF</code></td><td>open the file whose name is under the cursor (<code>gF</code>: and go to <code>FILE:LINE</code>'s line)</td></tr>
+<tr><td><code>gx</code></td><td>open the address or file under the cursor, as <code>open</code> would</td></tr>
+<tr><td><code>ga</code> <code>g8</code></td><td>the character's code (decimal, hex, octal), its UTF-8 bytes</td></tr>
+<tr><td><code>g C-g</code></td><td>the cursor's column, line, word and byte, of how many</td></tr>
+<tr><td><code>g&lt;</code></td><td>the last message again</td></tr>
+<tr><td><code>g-</code> <code>g+</code></td><td>undo, redo</td></tr>
+<tr><td><code>gr</code> <code>gR</code></td><td>replace one character, replace state</td></tr>
+<tr><td><code>gt</code> <code>gT</code></td><td>the next, previous buffer</td></tr>
+</tbody></table></div>
 <h2 id="big-files-and-many-buffers">Big files and many buffers<a class="anchor" href="#big-files-and-many-buffers" aria-label="Link to this section">#</a></h2>
 <p><code>le</code> keeps a buffer's lines in chunks: an edit copies the chunk it changes, not the file, and undo's 200 steps share the rest. A 50 MB file (660,000 lines) opens in a quarter of a second, and typing, <code>dd</code> and <code>u</code> stay at a few milliseconds a key; searching all of it takes about a third of a second. Hundreds of buffers are fine too: with 1,000 files open, keys still take well under a millisecond, and the buffer list (<code>SPC b b</code>) filters as you type.</p>
 <p>Word completion in a big file looks at the two megabytes around the cursor, nearest first, rather than at the whole file.</p>
@@ -257,7 +288,7 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@c2d1874. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2d50f9c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -265,6 +296,7 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
           <li><a href="#read-from-your-configuration">Read from your configuration</a></li>
           <li><a href="#spacemacs-defaults">Spacemacs defaults</a></li>
           <li><a href="#a-tour-beyond-the-basics">A tour: beyond the basics</a></li>
+          <li><a href="#the-g-commands">The g commands</a></li>
           <li><a href="#big-files-and-many-buffers">Big files and many buffers</a></li>
           <li><a href="#typst">Typst</a></li>
           <li><a href="#org-mode-folding">Org mode: folding</a></li>
