@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Firefox and other apps - Lepton OS docs</title>
-  <meta name="description" content="Firefox, installed on demand from Alpine Linux's packages and run on the desktop.">
+  <meta name="description" content="Firefox, installed on demand from Alpine Linux's packages and run on the desktop; and any Alpine package, found with app search.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -165,6 +165,19 @@
 <p>Alpine updates Firefox only in its current release, so when Alpine makes a new stable release (about twice a year), a new Lepton release moves to it.</p>
 <p>When a Lepton release adds packages to Firefox (as when FFmpeg was added for H.264 video, or the fonts for Asian languages), Firefox doesn't wait for the 10 days: its next start downloads them in the background, and the start after that uses them. <code>sudo app update firefox</code>, with Firefox closed, does it at once.</p>
 <p>If Firefox is broken or won't start, <code>sudo app reinstall firefox</code>, with Firefox closed, downloads and sets up all of its packages again. Your profile (bookmarks, history, logins) is in your home and stays as it is.</p>
+<h2 id="any-alpine-package">Any Alpine package<a class="anchor" href="#any-alpine-package" aria-label="Link to this section">#</a></h2>
+<p>Beside the apps above, any of Alpine's packages (about 28,000, from its <code>main</code> and <code>community</code> repositories) installs as an app, and its commands become Lepton commands:</p>
+<pre><code class="language-sh">app search json processor        # packages whose name or description has the words
+app search -n 50 editor          # more results (-a: docs, headers and other subpackages too)
+app info htop                    # what it is, its commands, what it needs, its size
+sudo app install htop            # it, and what it depends on
+htop                             # its commands work at the prompt
+echo '{&quot;a&quot;: 1}' | jq .a          # in pipes too
+sudo app update htop             # newer packages, as for any app
+sudo app remove htop</code></pre>
+<p><code>app list</code> shows the packages installed this way and their commands. A package installs into its own folder (<code>/var/lib/lepton/apps/NAME</code>) with everything it needs, including a terminal helper (util-linux's <code>script</code>, about 1 MB), so nothing else changes and <code>app remove</code> takes it all away. Programs run as you, with the package's libraries; on a terminal they get one of their own (full-screen programs such as <code>htop</code>, <code>vim</code> or <code>mc</code> work), in a pipe they read and write like other commands.</p>
+<p>A command with the name of one of Lepton's own (<code>ls</code>, <code>grep</code>, <code>ssh</code>...) doesn't replace it: <code>app run PACKAGE COMMAND</code> runs the package's.</p>
+<p>What doesn't come along is what a package's install scripts would do on Alpine: users and groups it creates, files it writes in <code>/etc</code>, and its service (OpenRC). Command-line programs (<code>htop</code>, <code>jq</code>, <code>nmap</code>, <code>ripgrep</code>, <code>python3</code>, <code>nodejs</code>, <code>vim</code>...) mostly just work; a daemon has to be started by hand, and graphical programs vary (GTK ones are the likeliest to run on the desktop). The index is downloaded once a day and kept, so searching is quick and works offline from the last copy.</p>
 <h2 id="whats-different-from-firefox-elsewhere">What's different from Firefox elsewhere<a class="anchor" href="#whats-different-from-firefox-elsewhere" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Print</strong> lists Lepton's <a href="printing.html">printers</a>, and prints to them.</li>
@@ -191,13 +204,13 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-app"><code>app</code></a></td><td>native Linux apps (from Alpine's packages): list, install, update, remove</td><td><code>app [list] | install NAME | reinstall NAME | update [NAME] | update-all | remove NAME</code></td></tr>
+<tr><td><a href="commands.html#cmd-app"><code>app</code></a></td><td>native Linux apps (from Alpine's packages): search, install any package, list, update, remove</td><td><code>app [list] | search WORDS | info NAME | install NAME | reinstall NAME | update [NAME] | update-all | remove NAME | run NAME COMMAND [ARGS]</code></td></tr>
 <tr><td><a href="commands.html#cmd-firefox"><code>firefox</code></a></td><td>the Firefox web browser (installs it the first time; needs Photon)</td><td><code>firefox [URL...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-widevine"><code>widevine</code></a></td><td>Widevine, the DRM plugin Firefox needs for Spotify, Netflix and other streaming sites</td><td><code>widevine [status] | install | update | remove</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a608c05. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ccfcce2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -205,6 +218,7 @@
           <li><a href="#starting-firefox">Starting Firefox</a></li>
           <li><a href="#what-gets-installed">What gets installed</a></li>
           <li><a href="#updates">Updates</a></li>
+          <li><a href="#any-alpine-package">Any Alpine package</a></li>
           <li><a href="#whats-different-from-firefox-elsewhere">What's different from Firefox elsewhere</a></li>
           <li><a href="#spotify-netflix-and-other-drm-sites">Spotify, Netflix and other DRM sites</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
