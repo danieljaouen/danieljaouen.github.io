@@ -199,9 +199,8 @@ sudo chroot ~/alpine /bin/sh -c 'cat /etc/os-release'</code></pre>
 <p>Copies are also sent to your computer's terminal with OSC 52, so they can land in the Mac clipboard over a serial console or SSH too.</p>
 <h2 id="elixir-and-erlang">Elixir and Erlang<a class="anchor" href="#elixir-and-erlang" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>iex</code> is interactive Elixir. It loads <code>~/.iex.exs</code>, so your helpers work: <code>sh &quot;ls&quot;</code> and <code>~x(ls -la)</code> run commands in <code>lsh</code>.</li>
-<li><code>elixir -e CODE</code>, or <code>elixir FILE.exs</code>; executable <code>*.exs</code> files on the path run as Elixir scripts.</li>
-<li><code>mix</code> runs in the project in the current directory, in an Erlang VM of its own (not Lepton's), as you: Hex, archives and <a href="phoenix.html">Phoenix</a> work as elsewhere. <code>iex -S mix</code> doesn't, as <code>iex</code> is Lepton's.</li>
+<li><code>iex</code> is interactive Elixir, and <code>elixir -e CODE</code> or <code>elixir FILE.exs</code> runs Elixir code; executable <code>*.exs</code> files on the path run as Elixir scripts. For you they run as on any other system: in an Erlang VM of their own, as you, so they can do what you can and no more (they can't write the system's files or read other people's). <code>~/.iex.exs</code> is loaded, <code>iex -S mix</code> works, and the packages <code>lpm</code> installed (Jason, say) are there. Run by root (<code>sudo iex</code>), they run inside Lepton's own VM, where Lepton's modules can be called (<code>Lepton.Proc.list()</code>) and <code>sh &quot;ls&quot;</code> and <code>~x(ls -la)</code> from <code>~/.iex.exs</code> run commands in <code>lsh</code>.</li>
+<li><code>mix</code> runs in the project in the current directory, in an Erlang VM of its own (not Lepton's), as you: Hex, archives and <a href="phoenix.html">Phoenix</a> work as elsewhere, and so does <code>iex -S mix</code>.</li>
 <li>Commands can be added at runtime with <code>Lepton.Commands.register/2</code>, or by <a href="packages.html#packages-that-add-commands">packages</a>.</li>
 </ul>
 <h2 id="help-and-information">Help and information<a class="anchor" href="#help-and-information" aria-label="Link to this section">#</a></h2>
@@ -250,7 +249,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@23ae450. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a47ad21. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

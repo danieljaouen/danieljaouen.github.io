@@ -138,8 +138,10 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>iex</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Interactive Elixir: type Elixir expressions and see their values. It runs inside Lepton itself, so you can call Lepton's own modules (for example <code>Lepton.Proc.list()</code>). <code>~/.iex.exs</code> is loaded first, so your helpers are available; <code>System.shell/2</code> runs commands in <code>lsh</code>.</p>
-<p>Type <code>exit</code> or press Ctrl-D to leave.</p>
+<p>Interactive Elixir: type Elixir expressions and see their values.</p>
+<p>For users other than root, it's Elixir's own IEx, in an Erlang VM of its own, started as you: it can do what you can and nothing more, and <code>~/.iex.exs</code> is loaded first. Run by root (<code>sudo iex</code>), it runs inside Lepton itself, so Lepton's own modules can be called (for example <code>Lepton.Proc.list()</code>); <code>~/.iex.exs</code> is loaded there too, and <code>System.shell/2</code> runs commands in <code>lsh</code>.</p>
+<p><code>iex -S mix</code> starts IEx with the Mix project in the current directory (compiled and running: <code>iex -S mix phx.server</code>), for users other than root. The packages <code>lpm</code> installed are on the code path.</p>
+<p>Type <code>exit</code> or press Ctrl-D to leave (in Elixir's IEx, Ctrl-C twice, or <code>System.halt()</code>).</p>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>~/.iex.exs</code>: evaluated at startup.</li>
@@ -148,7 +150,7 @@
 <p><a href="man-elixir.html">elixir(1)</a>, <a href="man-mix.html">mix(1)</a>, <a href="man-erl.html">erl(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@23ae450. <a href="https://github.com/danieljaouen/lepton/blob/main/man/iex.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a47ad21. <a href="https://github.com/danieljaouen/lepton/blob/main/man/iex.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

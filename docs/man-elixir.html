@@ -138,7 +138,8 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>elixir [-e CODE] [FILE.exs] [ARGS...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Run Elixir code: the expression CODE given with <code>-e</code>, or the script FILE.exs. ARGS are available as <code>System.argv()</code>, and as the variable <code>args</code>. The code runs inside Lepton, with the full standard library.</p>
+<p>Run Elixir code: the expression CODE given with <code>-e</code>, or the script FILE.exs. ARGS are available as <code>System.argv()</code>.</p>
+<p>For users other than root, it runs as on any other system: in an Erlang VM of its own, started as you, so it can do what you can and nothing more (writing <code>/etc</code>, say, is refused). Run by root, it runs inside Lepton's own VM, with Lepton's modules at hand (and the variables <code>args</code> and <code>ctx</code>): that's administering the system.</p>
 <p>An executable <code>*.exs</code> file can also be run by name, like any command.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -146,7 +147,7 @@
 <li><code>-v</code>: print the Elixir and Erlang/OTP versions.</li>
 </ul>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 on success, 1 if the code raised an error (which is printed).</p>
+<p>0 on success, 1 if the code raised an error (which is printed); as you, the status <code>System.halt/1</code> gives.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">elixir -e 'IO.puts(Enum.sum(1..100))'
 elixir script.exs one two</code></pre>
@@ -154,7 +155,7 @@ elixir script.exs one two</code></pre>
 <p><a href="man-iex.html">iex(1)</a>, <a href="man-mix.html">mix(1)</a>, <a href="man-erl.html">erl(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@23ae450. <a href="https://github.com/danieljaouen/lepton/blob/main/man/elixir.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a47ad21. <a href="https://github.com/danieljaouen/lepton/blob/main/man/elixir.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
