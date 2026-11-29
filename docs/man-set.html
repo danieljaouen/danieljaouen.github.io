@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>set(1) - Lepton OS docs</title>
-  <meta name="description" content="with ARGs (shell builtin)">
+  <meta name="description" content="shell options (shell builtin)">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -60,6 +60,7 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
           <li><a href="editor.html">The editor (le)</a></li>
           <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
@@ -133,16 +134,16 @@
       <article class="prose">
 <h1 id="set1">set(1)<a class="anchor" href="#set1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>set</code> - with ARGs (shell builtin)</p>
+<p><code>set</code> - shell options (shell builtin)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>set [--] [ARG...]</code></pre>
+<pre><code>set [-euxfCvn] [+euxfCvn] [-o NAME] [+o NAME] [--] [ARG...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>With ARGs, set the positional parameters <code>$1</code>, <code>$2</code>, ...; with no arguments, print the variables. <code>set -o</code> prints the shell's options. Shell options such as <code>set -e</code> are not supported.</p>
+<p>Shell options, and the positional parameters (<code>$1</code>, <code>$2</code>, ... become the ARGs; <code>set --</code> clears them). With no arguments, print the variables. <code>-e</code> (errexit): a failing command ends the shell or script, except in a condition (<code>if</code>, <code>while</code>, <code>until</code>), before the last of a <code>&amp;&amp;</code>/<code>||</code> list, or after <code>!</code>. <code>-x</code> (xtrace): print each command, expanded, after <code>$PS4</code> (<code>+ </code>), on standard error. <code>-u</code> (nounset): an unset variable is an error. <code>-o pipefail</code>: a pipeline's status is its last failing command's. <code>-f</code> (noglob): no globbing. <code>-C</code> (noclobber): <code>&gt;</code> won't overwrite a file (<code>&gt;|</code> will). <code>-v</code> (verbose): print commands as they're read. <code>-n</code> (noexec): read commands without running them (not at a prompt). <code>+</code> turns an option off; letters combine (<code>set -euo pipefail</code>). <code>set -o</code> lists the options, <code>set +o</code> as commands; <code>$-</code> holds the letters of those on. <code>lsh</code> takes them too: <code>lsh -ex script.sh</code>.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-builtins.html">builtins(1)</a>, <a href="man-lsh.html">lsh(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@3d5a0ad. <a href="https://github.com/danieljaouen/lepton/blob/main/man/builtins.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c2d1874. <a href="https://github.com/danieljaouen/lepton/blob/main/man/builtins.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

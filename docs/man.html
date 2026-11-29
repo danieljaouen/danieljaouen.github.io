@@ -60,6 +60,7 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
           <li><a href="editor.html">The editor (le)</a></li>
           <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
@@ -152,6 +153,7 @@
 <tr><td><a href="man-ln.html"><code>ln</code>(1)</a></td><td>make links between files</td></tr>
 <tr><td><a href="man-ls.html"><code>ls</code>(1)</a></td><td>list directory contents</td></tr>
 <tr><td><a href="man-mkdir.html"><code>mkdir</code>(1)</a></td><td>make directories</td></tr>
+<tr><td><a href="man-mktemp.html"><code>mktemp</code>(1)</a></td><td>make a temporary file (or folder, -d) with a name of its own, and print its path</td></tr>
 <tr><td><a href="man-mv.html"><code>mv</code>(1)</a></td><td>move (rename) files</td></tr>
 <tr><td><a href="man-ncdu.html"><code>ncdu</code>(1)</a></td><td>browse disk usage: what takes the space, largest first (q to quit)</td></tr>
 <tr><td><a href="man-printf.html"><code>printf</code>(1)</a></td><td>format and print data</td></tr>
@@ -401,18 +403,19 @@
 <tr><td><a href="man-hash.html"><code>hash</code>(1)</a></td><td>accepted for compatibility with zsh and bash scripts (shell builtin)</td></tr>
 <tr><td><a href="man-history.html"><code>history</code>(1)</a></td><td>print the command history (the last N commands) (shell builtin)</td></tr>
 <tr><td><a href="man-jobs.html"><code>jobs</code>(1)</a></td><td>list the background and stopped jobs with their numbers (shell builtin)</td></tr>
-<tr><td><a href="man-local.html"><code>local</code>(1)</a></td><td>the same as export (lsh has no functions) (shell builtin)</td></tr>
+<tr><td><a href="man-local.html"><code>local</code>(1)</a></td><td>in a function (shell builtin)</td></tr>
 <tr><td><a href="man-logout.html"><code>logout</code>(1)</a></td><td>leave the shell with status N (by default the status of the last command) (shell builtin)</td></tr>
 <tr><td><a href="man-popd.html"><code>popd</code>(1)</a></td><td>change back to the directory on top of the directory stack (shell builtin)</td></tr>
 <tr><td><a href="man-pushd.html"><code>pushd</code>(1)</a></td><td>change to DIR (shell builtin)</td></tr>
 <tr><td><a href="man-pwd.html"><code>pwd</code>(1)</a></td><td>print the current directory (shell builtin)</td></tr>
 <tr><td><a href="man-read.html"><code>read</code>(1)</a></td><td>read a line from standard input and split it into words (shell builtin)</td></tr>
 <tr><td><a href="man-rehash.html"><code>rehash</code>(1)</a></td><td>accepted for compatibility with zsh and bash scripts (shell builtin)</td></tr>
-<tr><td><a href="man-return.html"><code>return</code>(1)</a></td><td>accepted for compatibility with zsh and bash scripts (shell builtin)</td></tr>
-<tr><td><a href="man-set.html"><code>set</code>(1)</a></td><td>with ARGs (shell builtin)</td></tr>
+<tr><td><a href="man-return.html"><code>return</code>(1)</a></td><td>leave the function (or the file run by source) with status N (shell builtin)</td></tr>
+<tr><td><a href="man-set.html"><code>set</code>(1)</a></td><td>shell options (shell builtin)</td></tr>
 <tr><td><a href="man-setopt.html"><code>setopt</code>(1)</a></td><td>turn shell options on or off (shell builtin)</td></tr>
 <tr><td><a href="man-shift.html"><code>shift</code>(1)</a></td><td>drop the first N (1) positional parameters (shell builtin)</td></tr>
 <tr><td><a href="man-source.html"><code>source</code>(1)</a></td><td>run the commands in FILE in this shell (shell builtin)</td></tr>
+<tr><td><a href="man-trap.html"><code>trap</code>(1)</a></td><td>run COMMANDS when SIGNAL comes (shell builtin)</td></tr>
 <tr><td><a href="man-type.html"><code>type</code>(1)</a></td><td>say what NAME is (shell builtin)</td></tr>
 <tr><td><a href="man-umask.html"><code>umask</code>(1)</a></td><td>accepted for compatibility with zsh and bash scripts (shell builtin)</td></tr>
 <tr><td><a href="man-unalias.html"><code>unalias</code>(1)</a></td><td>remove aliases (all of them with -a) (shell builtin)</td></tr>
@@ -423,7 +426,7 @@
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@3d5a0ad.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@c2d1874.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

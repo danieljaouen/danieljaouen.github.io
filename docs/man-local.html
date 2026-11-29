@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>local(1) - Lepton OS docs</title>
-  <meta name="description" content="the same as export (lsh has no functions) (shell builtin)">
+  <meta name="description" content="in a function (shell builtin)">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -60,6 +60,7 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
           <li><a href="editor.html">The editor (le)</a></li>
           <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
@@ -133,16 +134,16 @@
       <article class="prose">
 <h1 id="local1">local(1)<a class="anchor" href="#local1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>local</code> - the same as export (lsh has no functions) (shell builtin)</p>
+<p><code>local</code> - in a function (shell builtin)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>local [NAME[=VALUE]...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>The same as <code>export</code> (lsh has no functions).</p>
+<p>In a function, make NAME the function's own: it has its old value (or none) again when the function returns. Outside a function, the same as <code>export</code>.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-builtins.html">builtins(1)</a>, <a href="man-lsh.html">lsh(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@3d5a0ad. <a href="https://github.com/danieljaouen/lepton/blob/main/man/builtins.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c2d1874. <a href="https://github.com/danieljaouen/lepton/blob/main/man/builtins.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

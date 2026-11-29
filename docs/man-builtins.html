@@ -60,6 +60,7 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
           <li><a href="editor.html">The editor (le)</a></li>
           <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
@@ -135,7 +136,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>builtins</code> - the shell's builtin commands</p>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Builtin commands run inside the shell, <code>lsh</code>, rather than as programs of their own, because most of them change the shell itself: its directory, variables, aliases or jobs. <code>man NAME</code> shows one of them; <code>type NAME</code> says whether a name is a builtin, an alias or a command.</p>
+<p>Builtin commands run inside the shell, <code>lsh</code>, rather than as programs of their own, because most of them change the shell itself: its directory, variables, aliases or jobs. <code>man NAME</code> shows one of them; <code>type NAME</code> says whether a name is a function, a builtin, an alias or a command. Functions (<code>name() { ... }</code>) are described in <a href="man-lsh.html">lsh(1)</a>.</p>
 <h2 id="builtins">BUILTINS<a class="anchor" href="#builtins" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>cd [DIR | -]</code>: change the current directory to DIR, to your home directory when DIR is left out, or back to the previous directory with <code>-</code> (which is printed). <code>PWD</code> and <code>OLDPWD</code> are updated.</li>
@@ -144,8 +145,10 @@
 <li><code>popd</code>: change back to the directory on top of the directory stack, removing it from the stack.</li>
 <li><code>dirs</code>: print the current directory and the directory stack.</li>
 <li><code>export [NAME[=VALUE]...]</code>: set environment variables, which commands started by the shell see. A NAME without a value is set to the empty string if it is not set already. With no arguments, print every variable.</li>
-<li><code>local [NAME[=VALUE]...]</code>: the same as <code>export</code> (lsh has no functions).</li>
-<li><code>unset NAME...</code>: remove variables (<code>unset TMUX</code>, not <code>unset $TMUX</code>: a name that isn't a variable's is an error).</li>
+<li><code>local [NAME[=VALUE]...]</code>: in a function, make NAME the function's own: it has its old value (or none) again when the function returns. Outside a function, the same as <code>export</code>.</li>
+<li><code>unset NAME...</code>: remove variables (<code>unset TMUX</code>, not <code>unset $TMUX</code>: a name that isn't a variable's is an error). <code>unset -f NAME...</code> removes functions.</li>
+<li><code>return [N]</code>: leave the function (or the file run by <code>source</code>) with status N, else the last command's.</li>
+<li><code>trap COMMANDS SIGNAL...</code>: run COMMANDS when SIGNAL comes: <code>EXIT</code> (the shell or script ends: its end, <code>exit</code>, <code>set -e</code>), <code>ERR</code> (a command fails, where <code>set -e</code> would stop), <code>INT</code> (C-c), <code>TERM</code> (<code>kill</code>: the shell then carries on), <code>HUP</code> (the terminal closed), <code>QUIT</code>. Names may have <code>SIG</code> before them or be numbers (<code>2</code> is <code>INT</code>). <code>trap - SIGNAL</code> puts it back, <code>trap '' SIGNAL</code> ignores it; <code>trap</code> or <code>trap -p</code> shows the traps, <code>trap -l</code> the signals. Subshells start without them.</li>
 <li><code>alias [NAME[=VALUE]...]</code>: define aliases, words replaced by VALUE when they start a command (<code>alias ll='ls -l'</code>). <code>alias NAME</code> prints one alias; with no arguments, print them all, including those from <code>~/.zshrc</code> and <code>/etc/lshrc</code>.</li>
 <li><code>unalias [-a] NAME...</code>: remove aliases (all of them with <code>-a</code>).</li>
 <li><code>history [N]</code>: print the command history (the last N commands).</li>
@@ -160,19 +163,19 @@
 <li><code>read [-p PROMPT] [-r] [NAME...]</code>: read a line from standard input and split it into words, setting each NAME to one word and the last NAME to the rest of the line (<code>REPLY</code> when no NAME is given). <code>-p</code> prints PROMPT first. Returns 1 at the end of input.</li>
 <li><code>eval ARG...</code>: run the ARGs, joined by spaces, as a shell command.</li>
 <li><code>shift [N]</code>: drop the first N (1) positional parameters, so <code>$2</code> becomes <code>$1</code>.</li>
-<li><code>set [--] [ARG...]</code>: with ARGs, set the positional parameters <code>$1</code>, <code>$2</code>, ...; with no arguments, print the variables. <code>set -o</code> prints the shell's options. Shell options such as <code>set -e</code> are not supported.</li>
-<li><code>setopt NAME...</code>, <code>unsetopt NAME...</code>: turn shell options on or off, as in zsh.</li>
+<li><code>set [-euxfCvn] [+euxfCvn] [-o NAME] [+o NAME] [--] [ARG...]</code>: shell options, and the positional parameters (<code>$1</code>, <code>$2</code>, ... become the ARGs; <code>set --</code> clears them). With no arguments, print the variables. <code>-e</code> (errexit): a failing command ends the shell or script, except in a condition (<code>if</code>, <code>while</code>, <code>until</code>), before the last of a <code>&amp;&amp;</code>/<code>||</code> list, or after <code>!</code>. <code>-x</code> (xtrace): print each command, expanded, after <code>$PS4</code> (<code>+ </code>), on standard error. <code>-u</code> (nounset): an unset variable is an error. <code>-o pipefail</code>: a pipeline's status is its last failing command's. <code>-f</code> (noglob): no globbing. <code>-C</code> (noclobber): <code>&gt;</code> won't overwrite a file (<code>&gt;|</code> will). <code>-v</code> (verbose): print commands as they're read. <code>-n</code> (noexec): read commands without running them (not at a prompt). <code>+</code> turns an option off; letters combine (<code>set -euo pipefail</code>). <code>set -o</code> lists the options, <code>set +o</code> as commands; <code>$-</code> holds the letters of those on. <code>lsh</code> takes them too: <code>lsh -ex script.sh</code>.</li>
+<li><code>setopt NAME...</code>, <code>unsetopt NAME...</code>: turn shell options on or off, as in zsh; zsh's names for <code>set</code>'s options work (<code>setopt ERR_EXIT</code>, <code>XTRACE</code>, <code>NO_UNSET</code>, <code>PIPE_FAIL</code>, <code>NO_GLOB</code>; <code>unsetopt CLOBBER</code> is <code>set -C</code>).</li>
 <li><code>bindkey</code>: list the line editor's key bindings.</li>
 <li><code>exec COMMAND [ARG...]</code>, <code>command COMMAND [ARG...]</code>: run COMMAND, ignoring aliases. (<code>exec</code> does not end the shell.)</li>
 <li><code>builtin COMMAND [ARG...]</code>: run the version of COMMAND that ships with Lepton, even when an official update installed with <code>lpm upgrade</code> stands in for it.</li>
 <li><code>break [N]</code>, <code>continue [N]</code>: leave the innermost loop (or N loops), or go on with its next round.</li>
-<li><code>hash</code>, <code>rehash</code>, <code>umask</code>, <code>return</code>: accepted for compatibility with zsh and bash scripts; they do nothing.</li>
+<li><code>hash</code>, <code>rehash</code>, <code>umask</code>: accepted for compatibility with zsh and bash scripts; they do nothing.</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-lsh.html">lsh(1)</a>, <a href="man-help.html">help(1)</a>, <a href="man-test.html">test(1)</a>, <a href="https://trylepton.app/docs/shell.html">https://trylepton.app/docs/shell.html</a></p>
+<p><a href="man-lsh.html">lsh(1)</a>, <a href="man-help.html">help(1)</a>, <a href="man-test.html">test(1)</a>, <a href="man-mktemp.html">mktemp(1)</a>, <a href="https://trylepton.app/docs/shell.html">https://trylepton.app/docs/shell.html</a>, <a href="https://trylepton.app/docs/scripting.html">https://trylepton.app/docs/scripting.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@3d5a0ad. <a href="https://github.com/danieljaouen/lepton/blob/main/man/builtins.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c2d1874. <a href="https://github.com/danieljaouen/lepton/blob/main/man/builtins.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

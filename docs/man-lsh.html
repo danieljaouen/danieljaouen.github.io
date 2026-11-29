@@ -60,6 +60,7 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
           <li><a href="editor.html">The editor (le)</a></li>
           <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
@@ -135,7 +136,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>lsh</code>, <code>sh</code>, <code>zsh</code>, <code>bash</code> - the Lepton shell</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>lsh [-c COMMANDS | SCRIPT [ARG...]]</code></pre>
+<pre><code>lsh [-euxfCvn] [-o OPTION] [-c COMMANDS | SCRIPT [ARG...]]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p><code>lsh</code> is Lepton's shell: the command language you type at every prompt and write scripts in. It also answers to <code>sh</code>, <code>zsh</code> and <code>bash</code>.</p>
 <ul>
@@ -144,6 +145,16 @@
 <li>With SCRIPT, run the commands in that file with ARGs as <code>$1</code>, <code>$2</code>, ...</li>
 <li>With no arguments and no terminal, run the commands read from standard input.</li>
 </ul>
+<h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
+<p><code>set</code>'s options, before <code>-c</code> or SCRIPT (see <a href="man-builtins.html">builtins(1)</a>):</p>
+<ul>
+<li><code>-e</code>: stop at the first command that fails (outside conditions and <code>&amp;&amp;</code>/<code>||</code> lists).</li>
+<li><code>-x</code>: print each command, expanded, before running it.</li>
+<li><code>-u</code>: an unset variable is an error.</li>
+<li><code>-o pipefail</code>: a pipeline fails when any of its commands does.</li>
+<li><code>-f</code>, <code>-C</code>, <code>-v</code>, <code>-n</code>: no globbing; <code>&gt;</code> won't overwrite a file; print commands as they're read; read without running (check a script's syntax).</li>
+</ul>
+<p>They combine (<code>lsh -euo pipefail script.sh</code>), and <code>+</code> turns one off.</p>
 <h2 id="line-editing">LINE EDITING<a class="anchor" href="#line-editing" aria-label="Link to this section">#</a></h2>
 <p>Emacs-style keys, as in oh-my-zsh: <code>C-a</code>/<code>C-e</code> start and end of line, <code>C-b</code>/<code>C-f</code> and <code>M-b</code>/<code>M-f</code> move, <code>M-t</code> swaps the words around the cursor, <code>C-k</code> and <code>C-u</code> kill, <code>C-w</code> kills a word, <code>C-y</code> yanks, <code>Tab</code> completes commands and paths (and puts in the names a pattern matches: <code>rm *.txt</code>, Tab), <code>C-x C-e</code> edits the line in <code>$EDITOR</code>, <code>C-l</code> clears the screen. Esc, then a key, is that key with Alt (<code>M-</code>), as in zsh.</p>
 <p>fzf's key bindings (<a href="man-fzf.html">fzf(1)</a>): <code>C-r</code> chooses a command from history (what is typed starts the search; the command chosen replaces the line, to run with Return), <code>C-t</code> puts in files and folders from under the current folder (Tab marks several), <code>M-c</code> goes to a folder under it. <code>$FZF_CTRL_T_COMMAND</code> and <code>$FZF_ALT_C_COMMAND</code> list them instead, if set. A dim suggestion from history is accepted with Right, <code>C-f</code> or <code>C-e</code>. Each command name (the first, and each after <code>|</code>, <code>&amp;&amp;</code>, <code>||</code> or <code>;</code>) turns green when it exists and red when it does not. <code>bindkey</code> lists every binding.</p>
@@ -154,7 +165,9 @@
 <li>Quoting: <code>'single'</code> (literal), <code>&quot;double&quot;</code> (with <code>$</code> expansion), <code>\</code>.</li>
 <li>Expansion: <code>$VAR</code>, <code>${VAR}</code>, <code>$?</code>, <code>$$</code>, <code>$!</code>, <code>$#</code>, <code>$@</code>, <code>$1</code>..., <code>~</code>, <code>$(command)</code>, backquotes, <code>$((arithmetic))</code>.</li>
 <li>Globs: <code>*</code>, <code>?</code>, <code>[abc]</code>, <code>[a-z]</code>, <code>[!a]</code> (or <code>[^a]</code>), <code>[[:alpha:]]</code> and the other POSIX classes, <code>**/</code> (any folders below). Dot files only for a pattern starting with a dot; the paths keep the way they were written; quoted characters are literal; a pattern that matches nothing stays as it is; a variable's value isn't globbed.</li>
+<li>History expansion: <code>!!</code>, <code>!N</code>, <code>!-N</code>, <code>!STR</code>, <code>!?STR?</code>, <code>!#</code>; words <code>:0</code>, <code>:N</code>, <code>^</code>, <code>$</code>, <code>*</code>, <code>:X-Y</code>, <code>%</code>; modifiers <code>:h</code>, <code>:t</code>, <code>:r</code>, <code>:e</code>, <code>:s/OLD/NEW/</code>, <code>:gs/OLD/NEW/</code>, <code>:&amp;</code>, <code>:u</code>, <code>:l</code>, <code>:q</code>, <code>:x</code>, <code>:p</code> (print, don't run); <code>^OLD^NEW^</code> for <code>!!:s^OLD^NEW^</code>. The expanded command is shown before it runs. Not in single quotes or after <code>\</code>.</li>
 <li>Braces, before globbing: <code>{a,b}</code>, <code>{1..10}</code>, <code>{01..10}</code>, <code>{a..e}</code>, <code>{10..0..2}</code>, nested and side by side. <code>{}</code>, <code>{x}</code> and quoted braces stay.</li>
+<li>Functions: <code>NAME() { ...; }</code> or <code>function NAME { ...; }</code>, with their own <code>$1</code>..., <code>$@</code> and <code>$#</code>, <code>return [N]</code> and <code>local</code> variables; they come before commands of the same name, and <code>~/.zshrc</code>'s are defined too. <code>trap</code> runs commands on <code>EXIT</code>, <code>ERR</code>, <code>INT</code>, <code>TERM</code>, <code>HUP</code>.</li>
 <li>Control: <code>if ...; then ...; elif ...; else ...; fi</code>, <code>for X in ...; do ...; done</code>, <code>while ...; do ...; done</code>, <code>until ...</code>, <code>break [N]</code>, <code>continue [N]</code>.</li>
 <li>Assignment: <code>NAME=value</code>, and <code>NAME=value command</code> for one command.</li>
 </ul>
@@ -174,12 +187,15 @@
 <pre><code class="language-sh">lsh -c 'echo $1' x hello
 lsh backup.sh ~/notes
 rm ./._*
-mkdir -p project/{src,test,docs}</code></pre>
+mkdir -p project/{src,test,docs}
+lsh -ex deploy.sh
+sudo !!
+^draft^final^</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-builtins.html">builtins(1)</a>, <a href="man-test.html">test(1)</a>, <a href="man-keys.html">keys(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="https://trylepton.app/docs/shell.html">https://trylepton.app/docs/shell.html</a></p>
+<p><a href="man-builtins.html">builtins(1)</a>, <a href="man-test.html">test(1)</a>, <a href="man-keys.html">keys(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-mktemp.html">mktemp(1)</a>, <a href="https://trylepton.app/docs/shell.html">https://trylepton.app/docs/shell.html</a>, <a href="https://trylepton.app/docs/scripting.html">https://trylepton.app/docs/scripting.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@3d5a0ad. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lsh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c2d1874. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lsh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -187,6 +203,7 @@ mkdir -p project/{src,test,docs}</code></pre>
           <li><a href="#name">NAME</a></li>
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#options">OPTIONS</a></li>
           <li><a href="#line-editing">LINE EDITING</a></li>
           <li><a href="#syntax">SYNTAX</a></li>
           <li><a href="#job-control">JOB CONTROL</a></li>
