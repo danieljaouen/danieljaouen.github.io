@@ -138,7 +138,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>firefox</code> - the Firefox web browser (installs it the first time; needs Photon)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>firefox [URL...]</code></pre>
+<pre><code>firefox [--tor] [URL...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Start the Firefox web browser on the desktop, opening each URL. Run it from a terminal window in <code>photon</code> or <code>classic</code>, or from the classic desktop's icon or Start menu. The first time, Firefox is installed (which takes <code>sudo</code> unless you are root); when updates are due, they are installed before it starts.</p>
 <p>Its fonts cover Chinese, Japanese and Korean (Noto CJK), and Thai, Hindi, Bengali, Tamil, Khmer, Lao, Myanmar, Arabic and Hebrew, besides Latin, Greek and Cyrillic. An install from before these fonts came with Firefox downloads them on its next start and uses them from the start after that; <code>sudo app update firefox</code>, with Firefox closed, does it at once.</p>
@@ -146,20 +146,25 @@
 <p>Firefox opens the windows and tabs you had open last time, whether you quit it or powered off or rebooted with it open (it saves them every 5 seconds). Settings &gt; General &gt; &quot;Open previous windows and tabs&quot; turns this off.</p>
 <p>When Firefox is already running, <code>firefox URL</code> opens URL in a new tab of it (and so does <code>open</code>). The running Firefox receives it over a D-Bus session bus that Lepton starts with Firefox and stops when it closes. If a Firefox started without that bus (installed before it came with Firefox) is still open, <code>firefox</code> says to close it and start it again.</p>
 <p>Spotify's web player, Netflix and other streaming sites need Widevine, a DRM plugin from Google: install it with <code>sudo widevine install</code>, and restart Firefox. See <a href="man-widevine.html">widevine(1)</a>.</p>
+<h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>--tor</code>: a Firefox of its own, beside the usual one, that goes through Tor: its own profile (<code>~/.mozilla/lepton-tor</code>) sends every connection to Tor's SOCKS port, names too, never directly, whatever Lepton's proxy is. It browses privately (nothing kept), resists fingerprinting, and has WebRTC, prefetching and geolocation off. Tor must be running (<code>sudo svc start tor</code>). It's <strong>Firefox (Tor)</strong> on the desktop's Start menu and icons. It isn't the Tor Browser. See <a href="man-tor.html">tor(1)</a>.</li>
+</ul>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>~/.cache/lepton/firefox.log</code>: Firefox's output.</li>
-<li><code>~/.mozilla</code>: your Firefox profile.</li>
+<li><code>~/.mozilla</code>: your Firefox profile; <code>~/.mozilla/lepton-tor</code>: the one <code>firefox --tor</code> uses (its <code>user.js</code> is written at each start).</li>
 <li><code>$XDG_RUNTIME_DIR/bus</code>: Firefox's session bus, while it runs.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">firefox
-firefox https://trylepton.app/</code></pre>
+firefox https://trylepton.app/
+firefox --tor https://check.torproject.org/</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-app.html">app(1)</a>, <a href="man-widevine.html">widevine(1)</a>, <a href="man-photon.html">photon(1)</a>, <a href="man-classic.html">classic(1)</a>, <a href="man-www.html">www(1)</a>, <a href="https://trylepton.app/docs/apps.html">https://trylepton.app/docs/apps.html</a></p>
+<p><a href="man-app.html">app(1)</a>, <a href="man-widevine.html">widevine(1)</a>, <a href="man-tor.html">tor(1)</a>, <a href="man-photon.html">photon(1)</a>, <a href="man-classic.html">classic(1)</a>, <a href="man-www.html">www(1)</a>, <a href="https://trylepton.app/docs/apps.html">https://trylepton.app/docs/apps.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firefox.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firefox.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -167,6 +172,7 @@ firefox https://trylepton.app/</code></pre>
           <li><a href="#name">NAME</a></li>
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#options">OPTIONS</a></li>
           <li><a href="#files">FILES</a></li>
           <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>

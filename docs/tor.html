@@ -158,18 +158,29 @@ sudo svc disable tor      # not at boot</code></pre>
 <p>Nothing goes through Tor until you say so. For everything Lepton connects to (<a href="proxy.html">proxy</a>):</p>
 <pre><code>sudo proxy set socks5h://127.0.0.1:9050
 sudo proxy off            # back to direct connections</code></pre>
+<p>(A Firefox already running keeps its way until it's restarted. For Firefox through Tor without changing anything else, see <a href="#firefox-through-tor">Firefox through Tor</a>.)</p>
 <p>For one command:</p>
 <pre><code>all_proxy=socks5h://127.0.0.1:9050 curl https://check.torproject.org/api/ip
 all_proxy=socks5h://127.0.0.1:9050 irc oftc</code></pre>
 <p><code>socks5h</code> (not <code>socks5</code>) lets Tor look names up, so the names you reach don't leak through your network's DNS, and <code>.onion</code> addresses work. Turn the proxy off before stopping Tor, or connections will fail.</p>
 <p>Some networks refuse Tor's exits or ask more of them: Libera.Chat, for example, takes Tor connections only on its onion service, with a key (see <a href="irc.html#over-tor">IRC over Tor</a>).</p>
+<h2 id="firefox-through-tor">Firefox through Tor<a class="anchor" href="#firefox-through-tor" aria-label="Link to this section">#</a></h2>
+<p><strong>Firefox (Tor)</strong>, on the Start menu (and, once Tor is installed, an icon on the desktop), or <code>firefox --tor</code>, is a Firefox of its own, beside your usual one, that goes through Tor without touching Lepton's proxy. Your usual Firefox keeps connecting directly; this one only ever through Tor:</p>
+<ul>
+<li>its own profile (<code>~/.mozilla/lepton-tor</code>), separate from your usual one: no bookmarks, logins or cookies shared;</li>
+<li>every connection to Tor's SOCKS port, names looked up by Tor (nothing leaks through your network's DNS, and <code>.onion</code> sites open), and never directly, even if Tor stops: pages just fail to load;</li>
+<li>private browsing: nothing kept when you close it;</li>
+<li>WebRTC off (it could reveal your address), with prefetching, speculative connections and geolocation;</li>
+<li>fingerprinting resisted (Firefox's settings from the Tor Browser: a common time zone, window size and fonts).</li>
+</ul>
+<p>It opens on check.torproject.org, which says whether you're using Tor. Tor must be installed and running (<code>sudo svc start tor</code>); if it isn't, it opens a window saying so.</p>
 <h2 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h2>
-<p>Firefox through the proxy isn't the Tor Browser: a browser can be recognised by much more than its address (its fonts, its window size, what's logged in). For anonymity on the web, the Tor Browser is the tool.</p>
+<p>Firefox through Tor isn't the Tor Browser: a browser can still be recognised by more than its address, and the Tor Browser goes further (its own fonts, letterboxing, a security slider, the same build as everyone else's). For anonymity on the web against someone determined, the Tor Browser is the tool.</p>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
 <p><code>/etc/tor/torrc</code> holds Tor's settings (SOCKS on 127.0.0.1:9050, the log to <code>svc logs tor</code>, and the name Libera.Chat's onion service goes by for <a href="irc.html#over-tor">IRC</a>); after a change, <code>sudo svc restart tor</code>. On an installed system it persists like the rest of <a href="system.html">/etc</a>.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -178,6 +189,7 @@ all_proxy=socks5h://127.0.0.1:9050 irc oftc</code></pre>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#turning-it-on-and-off">Turning it on and off</a></li>
           <li><a href="#sending-connections-through-it">Sending connections through it</a></li>
+          <li><a href="#firefox-through-tor">Firefox through Tor</a></li>
           <li><a href="#what-it-doesnt-do">What it doesn't do</a></li>
           <li><a href="#settings">Settings</a></li>
         </ul>

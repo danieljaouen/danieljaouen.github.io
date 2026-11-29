@@ -141,7 +141,7 @@
 <pre><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]... | irc cert NETWORK [--new]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Chat on IRC, laid out as irssi is: a window per channel and per private conversation, numbered (window 1 is the status window, where the servers' messages go), the topic on top, a status bar with the time, your nick, the window and <code>Act:</code> (the windows with something new: grey for joins and the like, white for messages, pink when someone says your nick or one of your highlight words, and for private messages). On a wide terminal a window list runs down the left. It's the desktop's IRC (on the Start menu). Lepton's own, written in Elixir: nothing to install.</p>
-<p>Connections use TLS (port 6697) and check the server's certificate, as Firefox and git do; <code>plain</code> (or <code>--plain</code>) connects without encryption. With a <code>sasl</code> line in the settings you log in to your account with SASL PLAIN while connecting; with a <code>cert</code> line (<code>irc cert</code>), with a key instead: a client certificate and SASL EXTERNAL. A nick that's taken gets a <code>_</code> (then two, then a number). Connections go through Lepton's proxy when one is set (<code>proxy set</code>, <code>all_proxy</code>: Tor's SOCKS port, say). Messages that mention you, and private messages, also show as a notice on the desktop. CTCP VERSION, PING and TIME are answered.</p>
+<p>Connections use TLS (port 6697) and check the server's certificate, as Firefox and git do; <code>plain</code> (or <code>--plain</code>) connects without encryption. With a <code>sasl</code> line in the settings you log in to your account with SASL PLAIN while connecting; with a <code>cert</code> line (<code>irc cert</code>), with a key instead: a client certificate and SASL EXTERNAL. A nick that's taken gets a <code>_</code> (then two, then a number). Connections go through Lepton's proxy when one is set (<code>proxy set</code>, <code>all_proxy</code>: Tor's SOCKS port, say). Messages that mention you, private messages and invitations also show as notices on the desktop, except for the window you're looking at while the IRC window has the keyboard; clicking one brings the IRC window forward on that channel. On the desktop the window's title says where you are (<code>IRC: #lepton</code>), and goes back to what it was when irc quits. CTCP VERSION, PING and TIME are answered.</p>
 <p>Lines you type go to the window's channel or person; a line starting with <code>/</code> is a command (<code>//</code> sends one that starts with <code>/</code>). Text pasted in several lines is sent a line at a time.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -195,7 +195,7 @@
 <p><a href="man-ssh.html">ssh(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-notify-send.html">notify-send(1)</a>, <a href="man-proxy.html">proxy(1)</a>, <a href="man-tor.html">tor(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/man/irc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/man/irc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
