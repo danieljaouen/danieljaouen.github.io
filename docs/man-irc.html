@@ -138,16 +138,17 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>irc</code> - chat on IRC, as irssi does: networks, channels and private messages in windows (TLS by default)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]...</code></pre>
+<pre><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]... | irc cert NETWORK [--new]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Chat on IRC, laid out as irssi is: a window per channel and per private conversation, numbered (window 1 is the status window, where the servers' messages go), the topic on top, a status bar with the time, your nick, the window and <code>Act:</code> (the windows with something new: grey for joins and the like, white for messages, pink when someone says your nick or one of your highlight words, and for private messages). On a wide terminal a window list runs down the left. It's the desktop's IRC (on the Start menu). Lepton's own, written in Elixir: nothing to install.</p>
-<p>Connections use TLS (port 6697) and check the server's certificate, as Firefox and git do; <code>plain</code> (or <code>--plain</code>) connects without encryption. With a <code>sasl</code> line in the settings you log in to your account with SASL PLAIN while connecting. A nick that's taken gets a <code>_</code> (then two, then a number). Connections go through Lepton's proxy when one is set (<code>proxy set</code>, <code>all_proxy</code>: Tor's SOCKS port, say). Messages that mention you, and private messages, also show as a notice on the desktop. CTCP VERSION, PING and TIME are answered.</p>
+<p>Connections use TLS (port 6697) and check the server's certificate, as Firefox and git do; <code>plain</code> (or <code>--plain</code>) connects without encryption. With a <code>sasl</code> line in the settings you log in to your account with SASL PLAIN while connecting; with a <code>cert</code> line (<code>irc cert</code>), with a key instead: a client certificate and SASL EXTERNAL. A nick that's taken gets a <code>_</code> (then two, then a number). Connections go through Lepton's proxy when one is set (<code>proxy set</code>, <code>all_proxy</code>: Tor's SOCKS port, say). Messages that mention you, and private messages, also show as a notice on the desktop. CTCP VERSION, PING and TIME are answered.</p>
 <p>Lines you type go to the window's channel or person; a line starting with <code>/</code> is a command (<code>//</code> sends one that starts with <code>/</code>). Text pasted in several lines is sent a line at a time.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>NETWORK</code>: connect to a network from the settings (<code>libera</code>, <code>oftc</code>, or one of yours), or <code>HOST[:PORT]</code>. Several connect to each. Without any, the settings' <code>autoconnect</code> networks.</li>
 <li><code>-n NICK</code>: the nick to use (else the settings' <code>nick</code>, else your user name).</li>
 <li><code>--plain</code>: no TLS, for a <code>HOST[:PORT]</code> (port 6667).</li>
+<li><code>irc cert NETWORK [--new]</code>: make a key and certificate to log in to NETWORK with (CertFP, SASL EXTERNAL), in <code>~/.config/lepton/irc-certs/NETWORK.pem</code>, add its <code>cert</code> line to the settings, and show its fingerprints; again, show them (<code>--new</code>: make a new one). Then, connected and logged in with your password, <code>/msg NickServ CERT ADD</code> adds it to your account; a password isn't needed after that.</li>
 </ul>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -156,6 +157,8 @@
 <li><code>/msg NICK|CHANNEL TEXT</code>, <code>/query NICK [TEXT]</code> (a window for talking with NICK), <code>/me TEXT</code>, <code>/notice NICK|CHANNEL TEXT</code>.</li>
 <li><code>/nick NEW</code>, <code>/away [MESSAGE]</code> (without one: back), <code>/whois NICK</code>.</li>
 <li><code>/topic [TEXT]</code>, <code>/names</code>, <code>/mode [TARGET] MODES</code>, <code>/op</code>, <code>/deop</code>, <code>/voice NICK...</code>, <code>/kick NICK [REASON]</code>, <code>/invite NICK [CHANNEL]</code>.</li>
+<li><code>/list [-min N] [PATTERN...]</code>: the server's channels, busiest first, with their topics, in fzf: type parts of a name or topic, Enter joins one. <code>-min N</code>: channels with more than N people; PATTERN: names matching it (<code>#elixir*</code>). A big network has thousands (Libera.Chat about 6,500, a quarter of a minute): the status bar counts them in.</li>
+<li><code>/log</code>: where this window's log is; <code>/log off</code>, <code>/log on</code>: stop or start logging it (while irc runs); <code>/log search WORDS</code>: every log's lines in fzf, newest first (Enter goes to that window).</li>
 <li><code>/ctcp NICK COMMAND</code>, <code>/quote LINE</code> (sent to the server as it is).</li>
 <li><code>/window N | next | prev | close | list</code>, <code>/go NAME</code>, <code>/close</code> (<code>/wc</code>; leaves the channel), <code>/clear</code>.</li>
 <li><code>/network [list | add NAME HOST [PORT] [plain] | remove NAME]</code>, <code>/channel [list | add CHANNEL NETWORK | remove CHANNEL NETWORK]</code> (channels joined on connecting): these change the settings file.</li>
@@ -182,16 +185,17 @@
 <p>When you come back to a window, a line (the trackbar) marks where you were when you left it.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <p><code>irc libera irc -n dan irc.oftc.net irc --plain 192.168.1.5:6667</code></p>
-<p>In <code>irc</code>: <code>/join #lepton</code>, then type; <code>M-2</code> goes to it, <code>M-1</code> back to the status window; <code>/query friend</code> talks to just one person.</p>
+<p>In <code>irc</code>: <code>/list -min 100</code> to find a channel, or <code>/join #lepton</code>, then type; <code>M-2</code> goes to it, <code>M-1</code> back to the status window; <code>/query friend</code> talks to just one person.</p>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<p><code>~/irclogs/NETWORK/NAME.log</code>: the logs, a file per channel and per conversation (as irssi's autolog keeps them): each line with its date and time, in plain text; <code>--- Log opened</code>, <code>--- Day changed</code> and <code>--- Log closed</code> lines between. Readable only by you. When a channel's or person's window opens, its last 100 lines show first, dimmed.</p>
 <p><code>~/.config/lepton/irc</code>: the settings, a line each (<code>#</code> comments):</p>
-<p><code>nick dan realname Dan network libera irc.libera.chat 6697 network home 192.168.1.5 6667 plain autoconnect libera autojoin libera #elixir #lepton sasl libera dan PASSWORD password home SERVERPASSWORD highlight lepton elixir</code></p>
-<p><code>network NAME HOST [PORT] [tls | plain | insecure]</code> (TLS unless <code>plain</code>; <code>insecure</code>: TLS without checking the certificate); without any <code>network</code> line, <code>libera</code> (irc.libera.chat) and <code>oftc</code> (irc.oftc.net) are there. The file is readable only by you (it may hold passwords).</p>
+<p><code>nick dan realname Dan network libera irc.libera.chat 6697 network home 192.168.1.5 6667 plain autoconnect libera autojoin libera #elixir #lepton sasl libera dan PASSWORD cert oftc ~/.config/lepton/irc-certs/oftc.pem password home SERVERPASSWORD highlight lepton elixir log on logdir ~/irclogs</code></p>
+<p><code>network NAME HOST [PORT] [tls | plain | insecure] [tor]</code> (TLS unless <code>plain</code>; <code>insecure</code>: TLS without checking the certificate; <code>tor</code>: always through Tor's SOCKS port, as for Libera.Chat's onion service: <code>network libera-tor palladium.libera.chat 6697 tor</code>, with a <code>cert</code> line); without any <code>network</code> line, <code>libera</code> (irc.libera.chat) and <code>oftc</code> (irc.oftc.net) are there. <code>cert NETWORK FILE</code>: a PEM file with a client certificate and its unencrypted key, shown in the TLS connection and used to log in (SASL EXTERNAL) when there's no <code>sasl</code> line. <code>log off</code> keeps no logs; <code>logdir</code> puts them elsewhere. The file is readable only by you (it may hold passwords).</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-ssh.html">ssh(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-notify-send.html">notify-send(1)</a>, <a href="man-proxy.html">proxy(1)</a>, <a href="man-tor.html">tor(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/man/irc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/man/irc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

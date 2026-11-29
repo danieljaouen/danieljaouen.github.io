@@ -154,7 +154,7 @@
 <p><code>sudo tor setup sudo svc start tor tor status tor check sudo proxy set socks5h://127.0.0.1:9050 all_proxy=socks5h://127.0.0.1:9050 curl https://check.torproject.org/api/ip sudo svc enable tor sudo proxy off; sudo svc stop tor</code></p>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>/etc/tor/torrc</code>: Tor's settings (<code>man tor</code> is Tor's own manual, online at torproject.org). Lepton's: SOCKS on 127.0.0.1:9050, the log to the service's. <code>sudo svc restart tor</code> after a change.</li>
+<li><code>/etc/tor/torrc</code>: Tor's settings (<code>man tor</code> is Tor's own manual, online at torproject.org). Lepton's: SOCKS on 127.0.0.1:9050, the log to the service's, and <code>MapAddress palladium.libera.chat ...onion</code> (Libera.Chat's onion service, for irc). <code>sudo svc restart tor</code> after a change.</li>
 <li><code>/var/lib/lepton/tor</code>: its state (keys, the network's directory).</li>
 <li><code>svc logs tor</code>: its log.</li>
 </ul>
@@ -162,7 +162,7 @@
 <p><a href="man-proxy.html">proxy(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-app.html">app(1)</a>, <a href="man-irc.html">irc(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/man/tor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/man/tor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

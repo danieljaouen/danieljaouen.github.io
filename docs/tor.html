@@ -160,16 +160,16 @@ sudo svc disable tor      # not at boot</code></pre>
 sudo proxy off            # back to direct connections</code></pre>
 <p>For one command:</p>
 <pre><code>all_proxy=socks5h://127.0.0.1:9050 curl https://check.torproject.org/api/ip
-all_proxy=socks5h://127.0.0.1:9050 irc libera</code></pre>
+all_proxy=socks5h://127.0.0.1:9050 irc oftc</code></pre>
 <p><code>socks5h</code> (not <code>socks5</code>) lets Tor look names up, so the names you reach don't leak through your network's DNS, and <code>.onion</code> addresses work. Turn the proxy off before stopping Tor, or connections will fail.</p>
-<p>Some networks refuse Tor's exits or ask more of them: Libera.Chat, for example, takes Tor connections only with a SASL login (see <a href="irc.html#tls-and-accounts">IRC</a>).</p>
+<p>Some networks refuse Tor's exits or ask more of them: Libera.Chat, for example, takes Tor connections only on its onion service, with a key (see <a href="irc.html#over-tor">IRC over Tor</a>).</p>
 <h2 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h2>
 <p>Firefox through the proxy isn't the Tor Browser: a browser can be recognised by much more than its address (its fonts, its window size, what's logged in). For anonymity on the web, the Tor Browser is the tool.</p>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
-<p><code>/etc/tor/torrc</code> holds Tor's settings (SOCKS on 127.0.0.1:9050, the log to <code>svc logs tor</code>); after a change, <code>sudo svc restart tor</code>. On an installed system it persists like the rest of <a href="system.html">/etc</a>.</p>
+<p><code>/etc/tor/torrc</code> holds Tor's settings (SOCKS on 127.0.0.1:9050, the log to <code>svc logs tor</code>, and the name Libera.Chat's onion service goes by for <a href="irc.html#over-tor">IRC</a>); after a change, <code>sudo svc restart tor</code>. On an installed system it persists like the rest of <a href="system.html">/etc</a>.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

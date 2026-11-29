@@ -144,7 +144,7 @@ hello, everyone</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-irc"><code>irc</code></a></td><td>chat on IRC, as irssi does: networks, channels and private messages in windows (TLS by default)</td><td><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]...</code></td></tr>
+<tr><td><a href="commands.html#cmd-irc"><code>irc</code></a></td><td>chat on IRC, as irssi does: networks, channels and private messages in windows (TLS by default)</td><td><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]... | irc cert NETWORK [--new]</code></td></tr>
 </tbody></table></div>
 <h2 id="the-screen">The screen<a class="anchor" href="#the-screen" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -178,15 +178,90 @@ hello, everyone</code></pre>
 <p><code>/help</code> lists them, <code>/help join</code> explains one; <code>man irc</code> has them all. The ones you'll use most:</p>
 <ul>
 <li><code>/join #channel</code>, <code>/part</code>, <code>/close</code> (<code>/wc</code>)</li>
+<li><code>/list</code>: every channel on the server, busiest first, in fzf; type parts of a name or topic and Enter joins it (<code>/list -min 100</code>: only those with more than 100 people; <code>/list #elixir*</code>: names matching)</li>
 <li><code>/msg nick text</code>, <code>/query nick</code>, <code>/me waves</code></li>
 <li><code>/nick newnick</code>, <code>/away gone for lunch</code>, <code>/away</code></li>
 <li><code>/topic</code>, <code>/names</code>, <code>/whois nick</code></li>
 <li><code>/connect network</code>, <code>/disconnect</code>, <code>/quit</code></li>
 </ul>
+<h2 id="logs">Logs<a class="anchor" href="#logs" aria-label="Link to this section">#</a></h2>
+<p>Every channel and conversation is logged, as irssi's autolog does: a file each, <code>~/irclogs/NETWORK/NAME.log</code> (<code>~/irclogs/libera/#elixir.log</code>, <code>~/irclogs/libera/friend.log</code>), each line with its date and time, in plain text, so <code>rg</code>, <code>less</code> and <code>grep</code> read them:</p>
+<pre><code>--- Log opened Sun Nov 29 14:02:00 2026
+2026-11-29 14:02 &lt;bob&gt; has anyone tried the new release?
+2026-11-29 14:03 * amy waves
+--- Day changed Mon Nov 30 2026
+2026-11-30 09:15 -!- joe [~joe@host] has joined #elixir</code></pre>
+<p>They're readable only by you. When you join a channel again (or someone writes to you again), its window starts with the last 100 lines of its log, dimmed, so you see where things were.</p>
+<ul>
+<li><code>/log</code>: where this window's log is.</li>
+<li><code>/log off</code>, <code>/log on</code>: stop or start logging this window (until <code>irc</code> quits).</li>
+<li><code>/log search WORDS</code>: every log's lines in <a href="fzf.html">fzf</a>, newest first; Enter goes to that window.</li>
+</ul>
+<p><code>log off</code> in the settings keeps no logs at all; <code>logdir ~/chat</code> keeps them elsewhere.</p>
 <h2 id="tls-and-accounts">TLS and accounts<a class="anchor" href="#tls-and-accounts" aria-label="Link to this section">#</a></h2>
 <p>Connections use TLS on port 6697 and check the server's certificate against the same authorities as Firefox and git (and your Lepton's local one); a certificate for another name, or from an authority Lepton doesn't know, is refused with a message saying so. <code>plain</code> in a network's line (or <code>irc --plain host</code>) connects without encryption, on port 6667; <code>insecure</code> keeps TLS but skips the certificate check (for a server with a self-signed certificate).</p>
-<p>Connections go through Lepton's <a href="proxy.html">proxy</a> when one is set (<code>proxy set</code>, or <code>all_proxy</code> for one command), so <code>irc</code> can reach IRC over <a href="tor.html">Tor</a>: <code>all_proxy=socks5h://127.0.0.1:9050 irc libera</code>.</p>
-<p>To log in to your account (NickServ) as you connect, give <code>irc</code> your account and password with a <code>sasl</code> line (below): it uses SASL PLAIN, inside the TLS connection.</p>
+<p>Connections go through Lepton's <a href="proxy.html">proxy</a> when one is set (<code>proxy set</code>, or <code>all_proxy</code> for one command), so <code>irc</code> can reach IRC over <a href="tor.html">Tor</a>: see <a href="#over-tor">Over Tor</a>.</p>
+<p>To log in to your account (NickServ) as you connect, give <code>irc</code> your account and password with a <code>sasl</code> line (below): it uses SASL PLAIN, inside the TLS connection. Or log in with a key, and no password at all: <a href="#logging-in-with-a-key">below</a>.</p>
+<h2 id="logging-in-with-a-key">Logging in with a key<a class="anchor" href="#logging-in-with-a-key" aria-label="Link to this section">#</a></h2>
+<p>Instead of a password, <code>irc</code> can log you in to your account with a key: a client certificate it shows in its TLS connection, which the network's NickServ knows by its fingerprint (CertFP), and SASL EXTERNAL, which logs you in by it as you connect. There's no password in your settings, nothing to type, and nothing a server or a phishing page could take and reuse. Libera.Chat and OFTC support it, as do most networks running Atheme or Anope services.</p>
+<p>You need an account first: register your nick once, with a password (<code>/msg NickServ REGISTER PASSWORD EMAIL</code>, then the e-mail's instructions). Then:</p>
+<ol>
+<li><strong>Make the key</strong> (in a terminal, not inside <code>irc</code>):<pre><code>irc cert libera</code></pre>
+<p>This makes a key and a certificate (P-256, valid ten years) in <code>~/.config/lepton/irc-certs/libera.pem</code>, readable only by you, adds <code>cert libera ~/.config/lepton/irc-certs/libera.pem</code> to your settings, and shows its fingerprints. Run it again to see them; <code>irc cert libera --new</code> makes a new one.</p>
+</li>
+</ol>
+<ol>
+<li><strong>Connect and log in once with your password</strong>: <code>irc libera</code>, then<pre><code>/msg NickServ IDENTIFY ACCOUNT PASSWORD</code></pre>
+<p>(or keep the <code>sasl libera ACCOUNT PASSWORD</code> line for this one connection).</p>
+</li>
+</ol>
+<ol>
+<li><strong>Add the certificate to your account</strong>:<pre><code>/msg NickServ CERT ADD</code></pre>
+<p>NickServ adds the one you're connected with, and says so. <code>/whois yournick</code> shows its fingerprint (<code>has client certificate fingerprint ...</code>), the same SHA-512 one <code>irc cert</code> printed.</p>
+</li>
+</ol>
+<ol>
+<li><strong>Take the password out</strong>: delete the <code>sasl libera ...</code> line from <code>~/.config/lepton/irc</code>, if you had one. From now on <code>irc</code> logs in with the certificate, using SASL EXTERNAL; the status window says <code>You are now logged in as ...</code> as you connect.</li>
+</ol>
+<p>The same steps work on OFTC (<code>irc cert oftc</code>, <code>/msg NickServ CERT ADD</code>). Keep <code>irc-certs</code> private, as you would an SSH key: anyone with the file can log in as you. If it's lost or copied, make a new one with <code>--new</code>, add it, and remove the old one (<code>/msg NickServ CERT DEL FINGERPRINT</code>; <code>/msg NickServ CERT LIST</code> lists them).</p>
+<p>A certificate you already use (from irssi or WeeChat, say, or made with OpenSSL on another machine) works too: put the certificate and its key, unencrypted, in one PEM file and name it with a <code>cert</code> line (<code>cert libera ~/.config/lepton/irc-certs/libera.pem</code>). With OpenSSL:</p>
+<pre><code>openssl req -x509 -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 \
+  -nodes -days 3650 -subj /CN=yournick -keyout key.pem -out cert.pem
+cat cert.pem key.pem &gt; libera.pem</code></pre>
+<p>An irssi <code>.pem</code> (its <code>tls_cert</code>) is usually one already.</p>
+<p>If the login fails, the status window says so and why: usually that the certificate isn't on your account yet (step 3).</p>
+<h2 id="over-tor">Over Tor<a class="anchor" href="#over-tor" aria-label="Link to this section">#</a></h2>
+<p>With <a href="tor.html">Tor</a> running, <code>irc</code> can reach networks through it, so they don't see your address and your network doesn't see where you chat. A <code>tor</code> in a network's line sends it through Tor always; <code>all_proxy=socks5h://127.0.0.1:9050 irc NETWORK</code> does it once.</p>
+<p>First, Tor itself (once):</p>
+<pre><code>sudo tor setup
+sudo svc start tor
+tor check</code></pre>
+<h3 id="liberachat">Libera.Chat<a class="anchor" href="#liberachat" aria-label="Link to this section">#</a></h3>
+<p>Libera.Chat takes Tor connections on its onion service only, and only with a key: an account and <a href="#logging-in-with-a-key">CertFP</a>, not a password (SASL PLAIN is refused over Tor). The account must have been made without Tor. So:</p>
+<ol>
+<li><strong>Without Tor</strong>, set up logging in with a key, as <a href="#logging-in-with-a-key">above</a>: register your nick if you haven't, <code>irc cert libera</code>, connect, <code>/msg NickServ CERT ADD</code>.</li>
+</ol>
+<ol>
+<li><strong>Name the onion.</strong> Libera.Chat's guide connects to <code>palladium.libera.chat</code>, which Tor maps to the onion service. Lepton's <code>/etc/tor/torrc</code> has that line from 1.53.0 on; with an older one, add it and restart Tor:<pre><code>MapAddress palladium.libera.chat libera75jm6of4wxpxt4aynol3xjmbtxgfyjpu34ss4d7r7q2v5zrpyd.onion</code></pre>
+<p>(<code>sudo le /etc/tor/torrc</code>, then <code>sudo svc restart tor</code>.)</p>
+</li>
+</ol>
+<ol>
+<li><strong>A network for it</strong>, with the same key, in <code>~/.config/lepton/irc</code>:<pre><code>network libera-tor palladium.libera.chat 6697 tor
+cert libera-tor ~/.config/lepton/irc-certs/libera.pem</code></pre>
+<p>(or <code>/network add libera-tor palladium.libera.chat 6697 tor</code>, and the <code>cert</code> line by hand).</p>
+</li>
+</ol>
+<ol>
+<li><strong>Connect</strong>: <code>irc libera-tor</code>. The certificate the server shows is checked as usual (it's valid for that name); you're logged in with the key as you connect, and your host shows as <code>gateway/tor-sasl/...</code>.</li>
+</ol>
+<p>Without a key, Libera.Chat says &quot;Public-key (NOT password) SASL authentication is required&quot; and closes the connection.</p>
+<h3 id="oftc">OFTC<a class="anchor" href="#oftc" aria-label="Link to this section">#</a></h3>
+<p>OFTC takes Tor connections without an account. The simplest way is its usual name, through Tor, with its certificate checked as usual:</p>
+<pre><code>network oftc-tor irc.oftc.net 6697 tor</code></pre>
+<p>Or its onion service, whose address itself proves which server you reached; its certificate isn't for that name, so tell <code>irc</code> not to check it:</p>
+<pre><code>network oftc-onion oftcnet6xg6roj6d7id4y4cu6dchysacqj2ldgea73qzdagufflqxrid.onion 6697 insecure tor</code></pre>
+<p>OFTC may stop new Tor connections for a while during abuse, and some channels refuse them; identifying to NickServ and <code>/msg NickServ set cloak on</code> usually gets you in.</p>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
 <p><code>~/.config/lepton/irc</code>, a line per setting:</p>
 <pre><code>nick dan
@@ -196,19 +271,22 @@ network home 192.168.1.5 6667 plain
 autoconnect libera
 autojoin libera #elixir #lepton
 sasl libera dan PASSWORD
-highlight lepton elixir</code></pre>
+highlight lepton elixir
+log on</code></pre>
 <ul>
 <li><code>nick</code>, <code>user</code>, <code>realname</code>: who you are (the nick defaults to your user name; <code>irc -n NICK</code> overrides it).</li>
-<li><code>network NAME HOST [PORT] [tls | plain | insecure]</code>: a network to <code>/connect</code> to by name. Without any, <code>libera</code> and <code>oftc</code> are there.</li>
+<li><code>network NAME HOST [PORT] [tls | plain | insecure] [tor]</code>: a network to <code>/connect</code> to by name (<code>tor</code>: always through <a href="#over-tor">Tor</a>). Without any, <code>libera</code> and <code>oftc</code> are there.</li>
 <li><code>autoconnect NAME...</code>: connected to when <code>irc</code> starts without one.</li>
 <li><code>autojoin NAME #channel...</code>: joined on connecting (again after a <code>/reconnect</code>, with the channels you were in).</li>
 <li><code>sasl NAME ACCOUNT PASSWORD</code>, <code>password NAME PASSWORD</code> (a server password).</li>
+<li><code>cert NAME FILE</code>: log in with a key instead (see <a href="#logging-in-with-a-key">above</a>).</li>
 <li><code>highlight WORD...</code>: words that count as mentions, as your nick does.</li>
+<li><code>log on|off</code>, <code>logdir DIR</code>: logging (on, in <code>~/irclogs</code>, by default).</li>
 </ul>
 <p><code>/network add libera2 irc.libera.chat</code>, <code>/channel add #elixir libera</code> and their <code>remove</code>s change the file for you. It's readable only by you, as it may hold passwords.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/irc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@838b613. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/irc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -217,7 +295,10 @@ highlight lepton elixir</code></pre>
           <li><a href="#the-screen">The screen</a></li>
           <li><a href="#keys">Keys</a></li>
           <li><a href="#commands">Commands</a></li>
+          <li><a href="#logs">Logs</a></li>
           <li><a href="#tls-and-accounts">TLS and accounts</a></li>
+          <li><a href="#logging-in-with-a-key">Logging in with a key</a></li>
+          <li><a href="#over-tor">Over Tor</a></li>
           <li><a href="#settings">Settings</a></li>
         </ul>
       </nav>
