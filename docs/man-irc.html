@@ -97,6 +97,7 @@
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -142,6 +143,7 @@
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Chat on IRC, laid out as irssi is: a window per channel and per private conversation, numbered (window 1 is the status window, where the servers' messages go), the topic on top, a status bar with the time, your nick, the window and <code>Act:</code> (the windows with something new: grey for joins and the like, white for messages, pink when someone says your nick or one of your highlight words, and for private messages). On a wide terminal a window list runs down the left. It's the desktop's IRC (on the Start menu). Lepton's own, written in Elixir: nothing to install.</p>
 <p>Connections use TLS (port 6697) and check the server's certificate, as Firefox and git do; <code>plain</code> (or <code>--plain</code>) connects without encryption. With a <code>sasl</code> line in the settings you log in to your account with SASL PLAIN while connecting; with a <code>cert</code> line (<code>irc cert</code>), with a key instead: a client certificate and SASL EXTERNAL. A nick that's taken gets a <code>_</code> (then two, then a number). Connections go through Lepton's proxy when one is set (<code>proxy set</code>, <code>all_proxy</code>: Tor's SOCKS port, say). Messages that mention you, private messages and invitations also show as notices on the desktop, except for the window you're looking at while the IRC window has the keyboard; clicking one brings the IRC window forward on that channel. On the desktop the window's title says where you are (<code>IRC: #lepton</code>), and goes back to what it was when irc quits. CTCP VERSION, PING and TIME are answered.</p>
+<p>A connection that drops (or goes quiet: a PING after a minute of silence, and no answer within another) is tried again by itself, after 5 s, 10 s, 30 s, 1 min, 2 min, then every 5 min, until it's back; the status bar counts down, and the channels you were in are joined again without taking you from the window you're reading. <code>/disconnect</code> stops the trying.</p>
 <p>Lines you type go to the window's channel or person; a line starting with <code>/</code> is a command (<code>//</code> sends one that starts with <code>/</code>). Text pasted in several lines is sent a line at a time.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -152,7 +154,7 @@
 </ul>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>/connect NETWORK | HOST[:PORT] [-plain]</code> (<code>/server</code>), <code>/disconnect [NETWORK] [MESSAGE]</code>, <code>/reconnect [NETWORK]</code>.</li>
+<li><code>/connect NETWORK | HOST[:PORT] [-plain]</code> (<code>/server</code>), <code>/disconnect [NETWORK] [MESSAGE]</code> (while it's waiting to reconnect: stop trying), <code>/reconnect [NETWORK]</code>.</li>
 <li><code>/join CHANNEL [KEY]</code> (<code>/j</code>; the <code>#</code> may be left out), <code>/part [CHANNEL] [MESSAGE]</code>.</li>
 <li><code>/msg NICK|CHANNEL TEXT</code>, <code>/query NICK [TEXT]</code> (a window for talking with NICK), <code>/me TEXT</code>, <code>/notice NICK|CHANNEL TEXT</code>.</li>
 <li><code>/nick NEW</code>, <code>/away [MESSAGE]</code> (without one: back), <code>/whois NICK</code>.</li>
@@ -195,7 +197,7 @@
 <p><a href="man-ssh.html">ssh(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-notify-send.html">notify-send(1)</a>, <a href="man-proxy.html">proxy(1)</a>, <a href="man-tor.html">tor(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/man/irc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ca28ced. <a href="https://github.com/danieljaouen/lepton/blob/main/man/irc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

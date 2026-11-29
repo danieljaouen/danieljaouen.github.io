@@ -97,6 +97,7 @@
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -164,11 +165,16 @@ svc logs cron     # what ran, and what the jobs printed</code></pre>
 <li>Jobs run without your <code>~/.zshrc</code>, so use commands, not aliases.</li>
 </ul>
 <h2 id="the-log">The log<a class="anchor" href="#the-log" aria-label="Link to this section">#</a></h2>
-<p>What a job prints goes to the cron log, not to a terminal or mail:</p>
+<p>What a job prints goes to the cron log, not to a terminal (and by mail too, with <code>MAILTO</code>: below):</p>
 <pre><code class="language-sh">svc logs cron       # recent lines
 svc logs cron -f    # follow it</code></pre>
 <pre><code class="language-text">Nov 20 03:00:00 cron[105]: (alice) CMD (rsync -a ~/notes/ /media/BACKUP/notes/)
 Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /media/BACKUP/notes/</code></pre>
+<h2 id="mail-mailto">Mail: MAILTO<a class="anchor" href="#mail-mailto" aria-label="Link to this section">#</a></h2>
+<p>With a <code>MAILTO</code> line, a job that prints anything mails it to you, as cron always has: set up <a href="mail.html">sending mail</a> once, then</p>
+<pre><code class="language-text">MAILTO=me@example.com
+0 3 * * * rsync -a ~/notes/ /media/BACKUP/notes/</code></pre>
+<p>The message's subject is <code>Cron &lt;alice@lepton&gt; rsync -a ...</code>, its text what the job printed (and its exit status, when that isn't 0). A job that prints nothing sends nothing, so a quiet backup stays quiet until something goes wrong. Several addresses go with commas; <code>MAILTO=</code> (empty) turns it off for the lines after it; <code>MAILFROM=</code> sets the sender. It goes through your own mail settings (<code>~/.config/lepton/mail</code>, else the system's); a mail that can't be sent is noted in the cron log.</p>
 <h2 id="the-service">The service<a class="anchor" href="#the-service" aria-label="Link to this section">#</a></h2>
 <p><code>cron</code> is on by default: it starts at boot and reads every crontab each minute, so a change takes effect at the next minute. To turn it off:</p>
 <pre><code class="language-sh">sudo svc disable --now cron</code></pre>
@@ -189,13 +195,14 @@ Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /med
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ca28ced. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#the-format">The format</a></li>
           <li><a href="#the-log">The log</a></li>
+          <li><a href="#mail-mailto">Mail: MAILTO</a></li>
           <li><a href="#the-service">The service</a></li>
           <li><a href="#the-systems-jobs">The system's jobs</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>

@@ -97,6 +97,7 @@
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -141,15 +142,15 @@
 <pre><code>crond</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>The cron daemon. At the start of every minute it reads everyone's crontab and runs the jobs that are due, each as its owner (see <code>crontab</code>). <code>@reboot</code> jobs run once, when it first starts after Lepton boots. If the machine was busy or asleep and minutes were missed, it catches up on the last five.</p>
-<p>You don't run <code>crond</code> yourself: the <code>cron</code> service runs it, and is on by default. Its log, <code>svc logs cron</code>, shows each job as it starts (<code>(alice) CMD (date)</code>), what the jobs print, and the exit status of jobs that fail.</p>
+<p>You don't run <code>crond</code> yourself: the <code>cron</code> service runs it, and is on by default. Its log, <code>svc logs cron</code>, shows each job as it starts (<code>(alice) CMD (date)</code>), what the jobs print, and the exit status of jobs that fail; a job with <code>MAILTO</code> set mails what it printed (<code>(alice) MAIL (me@example.com)</code>).</p>
 <pre><code class="language-sh">svc status cron
 sudo svc disable --now cron   # turn cron off
 sudo svc enable --now cron    # and back on</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-crontab.html">crontab(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-journalctl.html">journalctl(1)</a></p>
+<p><a href="man-crontab.html">crontab(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-journalctl.html">journalctl(1)</a>, <a href="man-sendmail.html">sendmail(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/man/crond.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ca28ced. <a href="https://github.com/danieljaouen/lepton/blob/main/man/crond.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

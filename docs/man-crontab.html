@@ -97,6 +97,7 @@
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -165,12 +166,12 @@
 <p>Times are local, in the time zone <code>date</code> shows (see <code>timedatectl</code>).</p>
 <p>Other lines:</p>
 <ul>
-<li><code>NAME=value</code> sets an environment variable for the jobs after it.</li>
+<li><code>NAME=value</code> sets an environment variable for the jobs after it. <code>MAILTO=ADDRESS[,ADDRESS]</code>: what the jobs after it print is mailed there (<code>MAILTO=</code> turns it off); <code>MAILFROM=</code> sets the sender.</li>
 <li>Blank lines and lines starting with <code>#</code> are ignored.</li>
 </ul>
 <p>In a command, <code>%</code> ends the command: what follows is given to it as standard input, each further <code>%</code> being a new line. Write <code>\%</code> for a <code>%</code> (as in <code>date +\%F</code>).</p>
 <h2 id="environment-of-jobs">ENVIRONMENT OF JOBS<a class="anchor" href="#environment-of-jobs" aria-label="Link to this section">#</a></h2>
-<p>Jobs run with <code>HOME</code>, <code>USER</code>, <code>LOGNAME</code>, <code>SHELL</code>, <code>PATH</code> and <code>LANG</code> set, plus your <code>NAME=value</code> lines, in your home directory, by the shell without its startup files (<code>~/.zshrc</code> aliases are not loaded). What a job prints, and a failing job's exit status, go to the cron log: <code>svc logs cron</code>.</p>
+<p>Jobs run with <code>HOME</code>, <code>USER</code>, <code>LOGNAME</code>, <code>SHELL</code>, <code>PATH</code> and <code>LANG</code> set, plus your <code>NAME=value</code> lines, in your home directory, by the shell without its startup files (<code>~/.zshrc</code> aliases are not loaded). What a job prints, and a failing job's exit status, go to the cron log: <code>svc logs cron</code>; with <code>MAILTO</code> set, a job that printed anything also mails it there (subject <code>Cron &lt;USER@HOST&gt; COMMAND</code>), through your mail settings (<a href="man-sendmail.html">sendmail(1)</a>). A job that prints nothing sends nothing.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-u USER</code>: manage USER's crontab (root only).</li>
@@ -185,10 +186,10 @@ crontab -l
 echo '0 * * * * date &gt;&gt; ~/hourly.log' | crontab -
 svc logs cron -f</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-crond.html">crond(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-date.html">date(1)</a>, <a href="https://trylepton.app/docs/cron.html">https://trylepton.app/docs/cron.html</a></p>
+<p><a href="man-crond.html">crond(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-date.html">date(1)</a>, <a href="man-sendmail.html">sendmail(1)</a>, <a href="https://trylepton.app/docs/cron.html">https://trylepton.app/docs/cron.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2f8f278. <a href="https://github.com/danieljaouen/lepton/blob/main/man/crontab.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ca28ced. <a href="https://github.com/danieljaouen/lepton/blob/main/man/crontab.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
