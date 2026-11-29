@@ -143,9 +143,10 @@
 ping -c 3 github.com
 nslookup github.com
 dig github.com MX     # DNS in full: dig @1.1.1.1 NAME TYPE, +short, -x ADDRESS
+whois github.com      # who it's registered to (also addresses, AS numbers)
 curl -sI https://trylepton.app/
 www https://trylepton.app/    # a text-mode web browser</code></pre>
-<p><code>dig</code> asks a DNS server (yours, or <code>@SERVER</code>) about a name and shows its whole answer, as BIND's dig does; <code>nslookup</code> just gives a name's addresses. <code>dhclient</code> re-runs DHCP on an interface. <code>curl</code> (also <code>wget</code>) fetches over HTTP and HTTPS and can save to a file with <code>-o</code>.</p>
+<p><code>dig</code> asks a DNS server (yours, or <code>@SERVER</code>) about a name and shows its whole answer, as BIND's dig does; <code>nslookup</code> just gives a name's addresses. <code>whois</code> says who a name, an address or an AS number belongs to: it asks IANA, the registry, then the registrar, as the usual clients do, and for registries that have dropped WHOIS (<code>.app</code>, <code>.dev</code> and others) asks RDAP, its successor, instead. <code>dhclient</code> re-runs DHCP on an interface. <code>curl</code> (also <code>wget</code>) fetches over HTTP and HTTPS and can save to a file with <code>-o</code>.</p>
 <p><code>ss</code> lists the sockets: what's listening, what's connected, and which process holds each. <code>netstat</code> is the same command.</p>
 <pre><code class="language-sh">ss -tulnp                # listening TCP and UDP sockets, numbers, processes
 ss -tnp                  # connected TCP sockets (the default: no listening ones)
@@ -194,6 +195,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 <tr><td><a href="commands.html#cmd-ping"><code>ping</code></a></td><td>send ICMP ECHO_REQUEST to a host</td><td><code>ping [-c COUNT] HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-nslookup"><code>nslookup</code></a></td><td>query DNS</td><td><code>nslookup NAME</code></td></tr>
 <tr><td><a href="commands.html#cmd-dig"><code>dig</code></a></td><td>ask a DNS server about a name and show its whole answer, as BIND's dig does</td><td><code>dig [@SERVER] [-p PORT] [-x ADDRESS] [-t TYPE] [-c CLASS] [NAME] [TYPE] [CLASS] [+short] [+tcp] [+norecurse] [+[no]all|answer|authority|additional|question|comments|stats|cmd] [+time=SECONDS]</code></td></tr>
+<tr><td><a href="commands.html#cmd-whois"><code>whois</code></a></td><td>who a domain name, an IP address or an AS number belongs to (IANA, the registry, then the registrar)</td><td><code>whois [-h SERVER] [-p PORT] [-n] [-v] NAME|ADDRESS|ASN</code></td></tr>
 <tr><td><a href="commands.html#cmd-curl"><code>curl</code></a></td><td>transfer a URL (HTTP/HTTPS)</td><td><code>curl [-o FILE] [-I] [-s] [-x PROXY] URL</code></td></tr>
 <tr><td><a href="commands.html#cmd-www"><code>www</code></a></td><td>text-mode web browser (preview of the Lepton browser)</td><td><code>www URL</code></td></tr>
 <tr><td><a href="commands.html#cmd-httpd"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
@@ -201,7 +203,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@817455d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c01288b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
