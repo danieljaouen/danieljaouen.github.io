@@ -140,7 +140,7 @@
 <li>zsh-syntax-highlighting: each command (the first, and each after <code>|</code>, <code>&amp;&amp;</code>, <code>||</code> or <code>;</code>) turns green when it exists and red when it doesn't;</li>
 <li>fzf's keys (<a href="fzf.html">Fuzzy finding</a>): <code>C-r</code> chooses a command from history, <code>C-t</code> puts in files and folders, <code>M-c</code> (Esc, then <code>c</code>) goes to a folder;</li>
 <li><code>M-t</code> swaps the words before and after the cursor, as in Emacs;</li>
-<li><code>Tab</code> completes commands and paths, and <code>C-x C-e</code> edits the line in <code>$EDITOR</code>; names with spaces or quotes complete as the shell reads them: <code>cat My\ Do</code>, Tab, gives <code>cat My\ Documents/</code>, and inside quotes (<code>cat &quot;My Do</code>) they stay quoted and the quote is closed after a file;</li>
+<li><code>Tab</code> completes commands and paths, and <code>C-x C-e</code> edits the line in <code>$EDITOR</code>; names with spaces or quotes complete as the shell reads them: <code>cat My\ Do</code>, Tab, gives <code>cat My\ Documents/</code>, and inside quotes (<code>cat &quot;My Do</code>) they stay quoted and the quote is closed after a file; so do names with <code>*</code>, <code>?</code>, <code>[ ]</code>, <code>{ }</code> or a leading <code>~</code> in them (<code>what\?.md</code>), so they're read as names and not patterns. Tab on a pattern (<code>rm *.txt</code>, Tab) puts the names it matches in its place;</li>
 <li>Alt types accents: Alt+e then <code>e</code> is é, Alt+u then <code>u</code> is ü (see <a href="accents.html">Typing accents</a>); for the Alt keys of the line editor (<code>M-b</code>, <code>M-f</code>, <code>M-.</code>, <code>M-c</code> ...) press Esc, then the key, as in zsh;</li>
 <li>pasting (bracketed paste, as zsh does it): pasted lines go into the command line, newlines and all, and nothing runs until you press Return, which runs them together. This works in Lepton's terminal windows, in <code>tmux</code>, and over SSH from terminals that support it (macOS's Terminal and iTerm2 do);</li>
 <li><strong>Shift+Enter</strong> (or Alt+Enter) starts a new line in the command instead of running it, as in zsh; Return runs it all. Over SSH from a Mac, use Option+Enter with &quot;Use Option as Meta key&quot; on, since macOS's Terminal sends Shift+Enter as a plain Return.</li>
@@ -158,6 +158,27 @@
 <p>The oh-my-zsh <code>git</code> plugin's aliases come from <code>/etc/lshrc</code>, and yours override them. <code>alias</code> lists everything that was loaded.</p>
 <h2 id="the-prompt">The prompt<a class="anchor" href="#the-prompt" aria-label="Link to this section">#</a></h2>
 <p>A starship engine reads <code>~/.config/starship.toml</code>: the format language, styles, <code>username show_always</code>, <code>hostname ssh_only = false</code>, <code>directory truncation_length = 1</code>, and your <code>git_branch</code> / <code>git_status</code> formats. If your character symbols are empty strings (stripped Nerd Font glyphs), starship's <code>❯</code> is used, or <code>&gt;</code> on the Linux console.</p>
+<h2 id="globbing-and-braces">Globbing and braces<a class="anchor" href="#globbing-and-braces" aria-label="Link to this section">#</a></h2>
+<p>Unquoted <code>*</code>, <code>?</code> and <code>[...]</code> in a word match file names, and the word becomes the names it matches, sorted:</p>
+<pre><code class="language-sh">ls *.jpg             # every .jpg here
+rm ./._*             # the ._ files a Mac leaves (dot files need the dot)
+cat notes-?.txt      # notes-1.txt, notes-a.txt, ...
+ls [a-c]*            # names starting with a, b or c; [!a-c]* (or [^a-c]*): not
+ls [[:upper:]]*      # POSIX classes: [:alpha:], [:digit:], [:space:], ...
+ls **/*.ex           # in this folder and every one below (zsh's **)
+ls */                # just the folders</code></pre>
+<ul>
+<li><code>*</code> and <code>?</code> don't match a name's leading dot: <code>.*</code> matches dot files, <code>*</code> doesn't; <code>.</code> and <code>..</code> are never matched.</li>
+<li>The paths keep the way you wrote them: <code>../photos/*.jpg</code> gives <code>../photos/a.jpg ...</code>.</li>
+<li>Quoted, the characters are themselves: <code>&quot;*&quot;.txt</code>, <code>'[x]'.txt</code> and <code>\*.txt</code> all mean the file <code>*.txt</code>.</li>
+<li>A pattern that matches nothing is left as it is (as in sh and bash), so <code>ls *.none</code> says <code>ls: cannot access '*.none'</code>.</li>
+<li>A variable's value isn't a pattern: with <code>p='*.md'</code>, <code>echo $p</code> prints <code>*.md</code> (zsh's way).</li>
+</ul>
+<p>Braces make several words from one, before globbing: <code>{a,b,c}</code>, sequences <code>{1..10}</code>, <code>{01..10}</code> (zero-padded), <code>{a..z}</code>, <code>{10..0..2}</code> (a step), nested <code>{a,b{1,2}}</code> and side by side <code>{a,b}{1,2}</code>:</p>
+<pre><code class="language-sh">mkdir -p project/{src,test,docs}
+cp report.txt{,.bak}     # cp report.txt report.txt.bak
+echo photo-{1..3}.jpg    # photo-1.jpg photo-2.jpg photo-3.jpg</code></pre>
+<p><code>{}</code> and <code>{x}</code> (no comma or <code>..</code>) and quoted braces stay as they are.</p>
 <h2 id="pipelines-redirection-and-jobs">Pipelines, redirection and jobs<a class="anchor" href="#pipelines-redirection-and-jobs" aria-label="Link to this section">#</a></h2>
 <p>Programs are BEAM processes connected by pipes with back-pressure; writing to a closed pipe ends the writer, like SIGPIPE.</p>
 <ul>
@@ -196,7 +217,7 @@ done</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@96b7e12. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1ece75b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -204,6 +225,7 @@ done</code></pre>
           <li><a href="#line-editing">Line editing</a></li>
           <li><a href="#your-zshrc">Your ~/.zshrc</a></li>
           <li><a href="#the-prompt">The prompt</a></li>
+          <li><a href="#globbing-and-braces">Globbing and braces</a></li>
           <li><a href="#pipelines-redirection-and-jobs">Pipelines, redirection and jobs</a></li>
           <li><a href="#scripting">Scripting</a></li>
           <li><a href="#builtins">Builtins</a></li>
