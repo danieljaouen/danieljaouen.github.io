@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Tor - Lepton OS docs</title>
+  <meta name="description" content="Tor as a service (off until you start it), and sending Lepton's connections through it.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html" aria-current="page">Tor</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="tor">Tor<a class="anchor" href="#tor" aria-label="Link to this section">#</a></h1>
+<p>Tor hides where your connections come from from the sites you reach, and what you reach from your network, by relaying them through three volunteers' machines. Lepton runs Tor's client as a service: a SOCKS proxy on <code>127.0.0.1:9050</code> that Lepton's connections (web, git, SSH, <a href="irc.html">IRC</a>) can go through.</p>
+<p><strong>Tor is off until you turn it on.</strong> Installing it doesn't start it, nor at boot; running, it changes nothing until you send connections to it.</p>
+<h2 id="installing">Installing<a class="anchor" href="#installing" aria-label="Link to this section">#</a></h2>
+<pre><code>sudo tor setup</code></pre>
+<p>installs Alpine's Tor as an app (about 10 MB), or click <strong>Install Tor</strong> on the <a href="desktop.html">desktop</a>; the icon then becomes <strong>Tor</strong>, which shows its status. Tor runs under its own <code>tor</code> account, not as root.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-tor"><code>tor</code></a></td><td>Tor, the anonymity network: install it, see how it is, check that traffic goes through it (off until you start it)</td><td><code>tor [status] | setup | check | server</code></td></tr>
+</tbody></table></div>
+<h2 id="turning-it-on-and-off">Turning it on and off<a class="anchor" href="#turning-it-on-and-off" aria-label="Link to this section">#</a></h2>
+<pre><code>sudo svc start tor        # on (until the next boot)
+sudo svc enable tor       # ... and at every boot
+tor status                # on? connected to the network yet?
+tor check                 # does traffic come out of Tor?
+sudo svc stop tor         # off
+sudo svc disable tor      # not at boot</code></pre>
+<p>Connecting to the network takes a few seconds to a minute the first time; <code>tor status</code> shows how far it got (<code>bootstrapped 100%</code>: ready).</p>
+<h2 id="sending-connections-through-it">Sending connections through it<a class="anchor" href="#sending-connections-through-it" aria-label="Link to this section">#</a></h2>
+<p>Nothing goes through Tor until you say so. For everything Lepton connects to (<a href="proxy.html">proxy</a>):</p>
+<pre><code>sudo proxy set socks5h://127.0.0.1:9050
+sudo proxy off            # back to direct connections</code></pre>
+<p>For one command:</p>
+<pre><code>all_proxy=socks5h://127.0.0.1:9050 curl https://check.torproject.org/api/ip
+all_proxy=socks5h://127.0.0.1:9050 irc libera</code></pre>
+<p><code>socks5h</code> (not <code>socks5</code>) lets Tor look names up, so the names you reach don't leak through your network's DNS, and <code>.onion</code> addresses work. Turn the proxy off before stopping Tor, or connections will fail.</p>
+<p>Some networks refuse Tor's exits or ask more of them: Libera.Chat, for example, takes Tor connections only with a SASL login (see <a href="irc.html#tls-and-accounts">IRC</a>).</p>
+<h2 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h2>
+<p>Firefox through the proxy isn't the Tor Browser: a browser can be recognised by much more than its address (its fonts, its window size, what's logged in). For anonymity on the web, the Tor Browser is the tool.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<p><code>/etc/tor/torrc</code> holds Tor's settings (SOCKS on 127.0.0.1:9050, the log to <code>svc logs tor</code>); after a change, <code>sudo svc restart tor</code>. On an installed system it persists like the rest of <a href="system.html">/etc</a>.</p>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tor.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#installing">Installing</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#turning-it-on-and-off">Turning it on and off</a></li>
+          <li><a href="#sending-connections-through-it">Sending connections through it</a></li>
+          <li><a href="#what-it-doesnt-do">What it doesn't do</a></li>
+          <li><a href="#settings">Settings</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

@@ -95,6 +95,8 @@
           <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -133,7 +135,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 201 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 203 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -274,6 +276,7 @@
 <tr><td><span class="anchor-target" id="cmd-fusermount"></span><a href="man-fusermount.html"><code>fusermount</code></a></td><td>unmount a FUSE filesystem (sshfs) you mounted</td><td><code>fusermount -u MOUNTPOINT</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ifconfig"></span><a href="man-ifconfig.html"><code>ifconfig</code></a></td><td>show network interfaces</td><td><code>ifconfig</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ip"></span><a href="man-ip.html"><code>ip</code></a></td><td>show / manipulate network interfaces, addresses and routes</td><td><code>ip [addr|link|route]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-irc"></span><a href="man-irc.html"><code>irc</code></a></td><td>chat on IRC, as irssi does: networks, channels and private messages in windows (TLS by default)</td><td><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-nc"></span><a href="man-nc.html"><code>nc</code></a></td><td>connect to a TCP port and pass standard input and output (netcat), optionally through a proxy</td><td><code>nc [-x PROXY[:PORT]] [-X 4|5|connect] [-w SECONDS] [-z] [-v] HOST PORT</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-nslookup"></span><a href="man-nslookup.html"><code>nslookup</code></a> · also <code>host</code></td><td>query DNS</td><td><code>nslookup NAME</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ping"></span><a href="man-ping.html"><code>ping</code></a></td><td>send ICMP ECHO_REQUEST to a host</td><td><code>ping [-c COUNT] HOST</code></td></tr>
@@ -334,6 +337,7 @@
 <tr><td><span class="anchor-target" id="cmd-psql"></span><a href="man-psql.html"><code>psql</code></a></td><td>PostgreSQL's SQL shell, with Lepton's line editor (as the postgres role by default)</td><td><code>psql [-U ROLE] [-d DATABASE] [-h HOST] [-p PORT] [-c SQL] [-f FILE] [DATABASE [ROLE]]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-sshd"></span><a href="man-sshd.html"><code>sshd</code></a></td><td>SSH server: log in to Lepton from other machines, with keys only (needs <a href="users.html">sudo</a>)</td><td><code>sshd [-p PORT]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-svc"></span><a href="man-svc.html"><code>svc</code></a> · also <code>systemctl</code></td><td>start, stop and restart long-running services (like systemctl)</td><td><code>svc [list|status|start|stop|restart|enable|disable|logs|cat|new|edit] ...</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-tor"></span><a href="man-tor.html"><code>tor</code></a></td><td>Tor, the anonymity network: install it, see how it is, check that traffic goes through it (off until you start it)</td><td><code>tor [status] | setup | check | server</code></td></tr>
 </tbody></table></div>
 <h2 id="vm">VM<a class="anchor" href="#vm" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -394,7 +398,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@a47ad21.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@e3f524e.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

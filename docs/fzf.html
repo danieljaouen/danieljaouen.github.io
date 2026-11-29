@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Fuzzy finding (fzf) - Lepton OS docs</title>
-  <meta name="description" content="fzf, and its keys in the shell (C-r, C-t, M-c), the Media Player, SNES and Torrents.">
+  <meta name="description" content="fzf, and its keys in the shell (C-r, C-t, M-c), the Media Player, SNES, Torrents and IRC.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -95,6 +95,8 @@
           <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,9 +150,10 @@ ls | fzf -f doc               # no screen: just the matches, best first</code></
 <li><strong>C-t</strong>: choose files and folders under here (Tab marks several); they go in where the cursor is, quoted as the shell needs.</li>
 <li><strong>M-c</strong>: choose a folder under here and go to it. Alt+C types ç while the accent keys are on (<code>keyboard accents</code>), so press Esc, then <code>c</code>: Esc before a key is Alt with it, as in zsh.</li>
 </ul>
-<h2 id="in-the-media-player-snes-and-torrents">In the Media Player, SNES and Torrents<a class="anchor" href="#in-the-media-player-snes-and-torrents" aria-label="Link to this section">#</a></h2>
+<h2 id="in-the-media-player-snes-torrents-and-irc">In the Media Player, SNES, Torrents and IRC<a class="anchor" href="#in-the-media-player-snes-torrents-and-irc" aria-label="Link to this section">#</a></h2>
 <p>In the Media Player's and SNES's file lists, <code>/</code> opens fzf over the media (or the games) in every folder below. Type parts of a name, and Enter plays it: in the Media Player, with what comes after it in its folder, or Tab marks several to play just those.</p>
 <p>In <a href="torrents.html">Torrents</a>, <code>/</code> finds a torrent by its name, and C-t in the prompt <code>a</code> opens picks a <code>.torrent</code> file from your home folder.</p>
+<p>In <a href="irc.html">IRC</a>, C-x b picks a window by its name, C-r a line you typed before, and C-s finds a line in the window and scrolls back to it.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -159,13 +162,13 @@ ls | fzf -f doc               # no screen: just the matches, best first</code></
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a47ad21. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/fzf.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/fzf.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#in-the-shell">In the shell</a></li>
-          <li><a href="#in-the-media-player-snes-and-torrents">In the Media Player, SNES and Torrents</a></li>
+          <li><a href="#in-the-media-player-snes-torrents-and-irc">In the Media Player, SNES, Torrents and IRC</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

@@ -95,6 +95,8 @@
           <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
           <li><a href="proxy.html" aria-current="page">Proxies</a></li>
           <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -133,7 +135,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="proxies">Proxies<a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h1>
-<p>Some networks only reach the internet through a <strong>proxy</strong>: a server that makes connections on your behalf. Offices and schools often have an HTTP proxy; a SOCKS proxy is what <code>ssh -D</code> and Tor provide. Lepton can send its connections through one, or through a <strong>chain</strong> of them, each reached through the one before (as <code>proxychains</code> does).</p>
+<p>Some networks only reach the internet through a <strong>proxy</strong>: a server that makes connections on your behalf. Offices and schools often have an HTTP proxy; a SOCKS proxy is what <code>ssh -D</code> and <a href="tor.html">Tor</a> provide. Lepton can send its connections through one, or through a <strong>chain</strong> of them, each reached through the one before (as <code>proxychains</code> does).</p>
 <pre><code class="language-sh">sudo proxy set http://proxy.example.com:3128        # one proxy
 sudo proxy set http://me:secret@proxy:8080          # with a user name and password
 sudo proxy set http://proxy:3128 socks5h://10.0.0.5:1080   # a chain: through both
@@ -182,7 +184,7 @@ ssh -o ProxyCommand='nc -X connect -x proxy:3128 %h %p' server.example.com</code
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a47ad21. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/proxy.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e3f524e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/proxy.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
