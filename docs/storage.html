@@ -147,6 +147,7 @@ eject /media/CAMERA       # ...then unplug it</code></pre>
 eject /media/BACKUP   # by folder (or any folder inside it)
 eject sdb             # by device: every partition of the drive</code></pre>
 <p><code>eject</code> fails while a program has a file on the drive open; close it first. A drive pulled out without ejecting is unmounted anyway, and its folder disappears.</p>
+<p><code>poweroff</code> and <code>reboot</code> unmount the drives (and sshfs mounts) themselves, after writing everything out, so you can switch off with a drive still plugged in. One a program still has open is made read-only instead.</p>
 <p>A drive you unmount by hand (<code>sudo umount /media/BACKUP</code>) also stays unmounted until it's plugged in again. To mount one somewhere else, use <code>sudo mount /dev/sdb1 /mnt/backup</code>.</p>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>Turn on <strong>Input → USB Sharing</strong> in the VM's settings, then click the <strong>USB</strong> icon in the toolbar while the VM runs and pick the drive or card reader. macOS lets go of it and Lepton mounts it. To give the drive back to the Mac, eject it in Lepton first, then pick it again in the USB menu. Eject it in the Finder first (without unplugging it), so macOS isn't using it. See <a href="usb.html">USB, hubs and displays</a>.</p>
@@ -162,7 +163,7 @@ eject sdb             # by device: every partition of the drive</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@508889e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@96b7e12. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

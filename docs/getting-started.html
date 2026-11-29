@@ -231,7 +231,7 @@ Where should Lepton go?
 <tr><td><a href="commands.html#cmd-lepton-install"><code>lepton-install</code></a></td><td>install Lepton from the ISO onto a disk, or upgrade it there (keeping your files) (needs <a href="users.html">sudo</a>)</td><td><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [/dev/DISK | /dev/PARTITION]</code></td></tr>
 </tbody></table></div>
 <h2 id="shut-down">Shut down<a class="anchor" href="#shut-down" aria-label="Link to this section">#</a></h2>
-<p>Type <code>sudo poweroff</code> (just <code>poweroff</code> on the live ISO, where you are root), or use UTM's power button → <strong>Request power down</strong>. Lepton hears the virtual power button, warns the consoles, stops running services, flushes the data partition and remounts it read-only, so the next start is a clean boot through GRUB. &quot;Force shut down&quot; and closing the VM window pull the plug and can't be intercepted.</p>
+<p>Type <code>sudo poweroff</code> (just <code>poweroff</code> on the live ISO, where you are root), or use UTM's power button → <strong>Request power down</strong>. Lepton hears the virtual power button, warns the consoles, stops running services, unmounts USB drives and sshfs mounts, flushes the data partition and remounts it read-only, so the next start is a clean boot through GRUB. &quot;Force shut down&quot; and closing the VM window pull the plug and can't be intercepted.</p>
 <p>Logging out with <code>C-d</code> returns an installed system to its login prompt. On the live ISO the console logs straight back in, with a reminder that <code>poweroff</code> is the way to shut down.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -254,7 +254,7 @@ Where should Lepton go?
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@508889e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@96b7e12. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
