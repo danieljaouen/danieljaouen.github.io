@@ -136,7 +136,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 207 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 208 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -291,6 +291,7 @@
 <tr><td><span class="anchor-target" id="cmd-ssh-keygen"></span><a href="man-ssh-keygen.html"><code>ssh-keygen</code></a></td><td>create an SSH key, show fingerprints, forget a host</td><td><code>ssh-keygen [-t ed25519] [-f FILE] [-C COMMENT] | -l -f FILE | -y -f FILE | -R HOST</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh-keyscan"></span><a href="man-ssh-keyscan.html"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-sshfs"></span><a href="man-sshfs.html"><code>sshfs</code></a></td><td>mount a directory of another machine over SSH (SFTP)</td><td><code>sshfs [USER@]HOST:[DIR] MOUNTPOINT [-p PORT] [-o OPTION=VALUE]...</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-traceroute"></span><a href="man-traceroute.html"><code>traceroute</code></a></td><td>the routers on the way to a host, and how long each takes to answer (no root needed)</td><td><code>traceroute [-n] [-m MAX] [-f FIRST] [-q QUERIES] [-w SECONDS] HOST</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-whois"></span><a href="man-whois.html"><code>whois</code></a></td><td>who a domain name, an IP address or an AS number belongs to (IANA, the registry, then the registrar)</td><td><code>whois [-h SERVER] [-p PORT] [-n] [-v] NAME|ADDRESS|ASN</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-www"></span><a href="man-www.html"><code>www</code></a> · also <code>lynx</code>, <code>browse</code></td><td>text-mode web browser (preview of the Lepton browser)</td><td><code>www URL</code></td></tr>
 </tbody></table></div>
@@ -403,7 +404,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@c01288b.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@8b87d05.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
