@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Archives and big files - Lepton OS docs</title>
-  <meta name="description" content="tar and unzip for .tar (gzip, bzip2, xz, zstd) and .zip files, and copying big files with cp and mv.">
+  <meta name="description" content="tar, gzip and unzip for .tar (gzip, bzip2, xz, zstd), .gz and .zip files, and copying big files with cp and mv.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -147,6 +147,20 @@ tar xOf notes.tgz notes/todo.txt  # a member to the screen (-O)</code></pre>
 <p>Name members after the archive to unpack just those (a folder brings everything in it; <code>*</code> and <code>?</code> work too). <code>--exclude=PATTERN</code> leaves files out when making one, <code>-k</code> keeps files that are already there.</p>
 <p>Archives from elsewhere unpack safely: a leading <code>/</code> is taken off the names, and a member whose name climbs out with <code>..</code> is skipped. Long names, symbolic links and permissions are kept both ways; the files you unpack are yours.</p>
 <p>gzip is built into Lepton and bzip2 comes with it (busybox's). xz and zstd are the <code>compressors</code> app (about 2 MB), which <code>tar</code> offers to install the first time it needs them; reading a <code>.tar.xz</code> works even without it.</p>
+<h2 id="gzip-gunzip-zcat-and-zgrep">gzip, gunzip, zcat and zgrep<a class="anchor" href="#gzip-gunzip-zcat-and-zgrep" aria-label="Link to this section">#</a></h2>
+<p><code>gzip</code> compresses single files, as GNU gzip: <code>FILE</code> becomes <code>FILE.gz</code> (the original goes; <code>-k</code> keeps it), with the same permissions and time, and the file's name and time inside. <code>gunzip</code> (or <code>gzip -d</code>) does the opposite, and <code>zcat</code> decompresses to the screen:</p>
+<pre><code class="language-sh">gzip access.log                 # access.log -&gt; access.log.gz
+gzip -k -9 dump.sql             # keep dump.sql; -9 smallest, -1 fastest (6 by default)
+gunzip access.log.gz            # back to access.log (.tgz becomes .tar)
+zcat access.log.gz | grep 404   # read it without unpacking it
+zgrep -n 404 access.log*.gz     # grep in gzip files (plain ones too)
+zless access.log.gz             # page through it
+gzip -c notes.txt &gt; notes.txt.gz   # -c: to standard output, the file kept
+pg_dump db | gzip &gt; db.sql.gz   # from standard input
+gzip -l *.gz                    # sizes and ratios
+gzip -t backup.gz               # check it's whole
+gzip -r logs/                   # every file in a folder, and below</code></pre>
+<p>Files are read and written in pieces, so a file of any size takes little memory. An existing file isn't overwritten without <code>-f</code>; a file already ending in <code>.gz</code> is left alone. <code>gunzip</code> reads files made of several gzip pieces one after another (<code>cat a.gz b.gz &gt; c.gz</code>), and says so when a file isn't gzip, or was cut short. <code>-v</code> says how much each file shrank, <code>-N</code> restores the name stored inside. <code>zgrep</code> takes all of <code>grep</code>'s options, and <code>zcat -f</code> and <code>zgrep</code> pass files that aren't gzip through as they are.</p>
 <h2 id="unzip">unzip<a class="anchor" href="#unzip" aria-label="Link to this section">#</a></h2>
 <p><code>unzip</code> lists, tests and unpacks <code>.zip</code> files, as Info-ZIP's <code>unzip</code>:</p>
 <pre><code class="language-sh">unzip photos.zip                  # unpack here
@@ -164,18 +178,24 @@ unzip photos.zip '*.jpg' -x 'thumbs/*'</code></pre>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-tar"><code>tar</code></a></td><td>create, list and extract tar archives, compressed too (.tar.gz, .tar.bz2, .tar.xz, .tar.zst), as GNU tar</td><td><code>tar -c|-x|-t [-v] [-z | -j | -J | --zstd] [-a] [-k] [-O] [-f ARCHIVE] [-C DIR] [--strip-components=N] [--exclude=PATTERN] [FILE...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-gzip"><code>gzip</code></a></td><td>compress files (FILE becomes FILE.gz), or decompress them with -d, as GNU gzip</td><td><code>gzip [-cdfklnNqrtv1-9] [-S SUF] [FILE...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-gunzip"><code>gunzip</code></a></td><td>decompress gzip files (FILE.gz becomes FILE), as GNU gunzip</td><td><code>gunzip [-cfklNqrtv] [-S SUF] [FILE...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-zcat"><code>zcat</code></a></td><td>decompress gzip files to standard output (gunzip -c)</td><td><code>zcat [-f] [FILE...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-zgrep"><code>zgrep</code></a></td><td>grep in gzip files (and plain ones): print lines that match patterns</td><td><code>zgrep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-zless"><code>zless</code></a></td><td>page through gzip files (and plain ones), as less</td><td><code>zless FILE...</code></td></tr>
 <tr><td><a href="commands.html#cmd-unzip"><code>unzip</code></a></td><td>list, test and extract .zip archives, as Info-ZIP's unzip</td><td><code>unzip [-l | -v | -t | -p | -Z1] [-o | -n] [-q] [-j] [-d DIR] ZIPFILE [MEMBER...] [-x MEMBER...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-cp"><code>cp</code></a></td><td>copy files and directories</td><td><code>cp [-rv] SOURCE... DEST</code></td></tr>
 <tr><td><a href="commands.html#cmd-mv"><code>mv</code></a></td><td>move (rename) files</td><td><code>mv [-v] SOURCE... DEST</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fec9f57. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/archives.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a608c05. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/archives.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#tar">tar</a></li>
+          <li><a href="#gzip-gunzip-zcat-and-zgrep">gzip, gunzip, zcat and zgrep</a></li>
           <li><a href="#unzip">unzip</a></li>
           <li><a href="#copying-big-files">Copying big files</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>

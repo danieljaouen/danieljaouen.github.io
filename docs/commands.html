@@ -133,7 +133,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 191 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 197 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -182,6 +182,8 @@
 <tr><td><span class="anchor-target" id="cmd-fzf"></span><a href="man-fzf.html"><code>fzf</code></a></td><td>a fuzzy finder: choose lines (or files) by typing parts of them, as fzf</td><td><code>fzf [-m] [-q QUERY] [-e] [-i | +i] [--reverse] [--prompt STR] [--header STR] [--tac] [--no-sort] [-1] [-0] [--print-query] [-f QUERY]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gpg"></span><a href="man-gpg.html"><code>gpg</code></a> · also <code>gpg2</code></td><td>OpenPGP encryption and signing, as GnuPG: keys (make, list, import, export), encrypt, decrypt, sign, verify</td><td><code>gpg [-e -r NAME | -c | -s | --clearsign | -b | -d | --verify | -k | -K | --import | --export | --quick-gen-key UID ...] [-a] [-o FILE] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-grep"></span><a href="man-grep.html"><code>grep</code></a></td><td>print lines that match patterns</td><td><code>grep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-gunzip"></span><a href="man-gunzip.html"><code>gunzip</code></a></td><td>decompress gzip files (FILE.gz becomes FILE), as GNU gunzip</td><td><code>gunzip [-cfklNqrtv] [-S SUF] [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-gzip"></span><a href="man-gzip.html"><code>gzip</code></a></td><td>compress files (FILE becomes FILE.gz), or decompress them with -d, as GNU gzip</td><td><code>gzip [-cdfklnNqrtv1-9] [-S SUF] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-head"></span><a href="man-head.html"><code>head</code></a></td><td>output the first part of files</td><td><code>head [-n N] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-hexdump"></span><a href="man-hexdump.html"><code>hexdump</code></a> · also <code>xxd</code></td><td>display file contents in hexadecimal</td><td><code>hexdump [FILE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-less"></span><a href="man-less.html"><code>less</code></a> · also <code>more</code></td><td>view text one screen at a time (vi keys)</td><td><code>less [FILE]</code></td></tr>
@@ -203,6 +205,9 @@
 <tr><td><span class="anchor-target" id="cmd-unzip"></span><a href="man-unzip.html"><code>unzip</code></a></td><td>list, test and extract .zip archives, as Info-ZIP's unzip</td><td><code>unzip [-l | -v | -t | -p | -Z1] [-o | -n] [-q] [-j] [-d DIR] ZIPFILE [MEMBER...] [-x MEMBER...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-wc"></span><a href="man-wc.html"><code>wc</code></a></td><td>print newline, word, and byte counts</td><td><code>wc [-lwcm] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-xargs"></span><a href="man-xargs.html"><code>xargs</code></a></td><td>build and execute command lines from standard input</td><td><code>xargs [-0] [-n N] [-I STR] [CMD [ARG...]]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-zcat"></span><a href="man-zcat.html"><code>zcat</code></a></td><td>decompress gzip files to standard output (gunzip -c)</td><td><code>zcat [-f] [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-zgrep"></span><a href="man-zgrep.html"><code>zgrep</code></a></td><td>grep in gzip files (and plain ones): print lines that match patterns</td><td><code>zgrep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-zless"></span><a href="man-zless.html"><code>zless</code></a></td><td>page through gzip files (and plain ones), as less</td><td><code>zless FILE...</code></td></tr>
 </tbody></table></div>
 <h2 id="system">System<a class="anchor" href="#system" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -271,6 +276,7 @@
 <tr><td><span class="anchor-target" id="cmd-ping"></span><a href="man-ping.html"><code>ping</code></a></td><td>send ICMP ECHO_REQUEST to a host</td><td><code>ping [-c COUNT] HOST</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-proxy"></span><a href="man-proxy.html"><code>proxy</code></a></td><td>the internet proxy (or chain of proxies) for web and SSH connections</td><td><code>proxy [status] | set URL... | off | no-proxy HOST,... | test [URL]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-rsync"></span><a href="man-rsync.html"><code>rsync</code></a></td><td>copy and synchronise files, locally or with another machine over SSH, sending only what changed</td><td><code>rsync [-avrlptnczuh] [--delete] [--exclude PATTERN] [-e 'ssh OPTIONS'] SOURCE... DEST</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-ss"></span><a href="man-ss.html"><code>ss</code></a> · also <code>netstat</code></td><td>list sockets: listening and connected TCP, UDP and Unix ones, and the processes holding them (ss -tulnp)</td><td><code>ss [-tuxwlanpe46sH] [state STATE] [sport = :PORT] [dport = :PORT]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh"></span><a href="man-ssh.html"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-o StrictHostKeyChecking=VALUE] [-T|-t] [USER@]HOST [COMMAND...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh-keygen"></span><a href="man-ssh-keygen.html"><code>ssh-keygen</code></a></td><td>create an SSH key, show fingerprints, forget a host</td><td><code>ssh-keygen [-t ed25519] [-f FILE] [-C COMMENT] | -l -f FILE | -y -f FILE | -R HOST</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh-keyscan"></span><a href="man-ssh-keyscan.html"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
@@ -384,7 +390,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@fec9f57.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@a608c05.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -142,6 +142,14 @@ nslookup github.com
 curl -sI https://trylepton.app/
 www https://trylepton.app/    # a text-mode web browser</code></pre>
 <p><code>dhclient</code> re-runs DHCP on an interface. <code>curl</code> (also <code>wget</code>) fetches over HTTP and HTTPS and can save to a file with <code>-o</code>.</p>
+<p><code>ss</code> lists the sockets: what's listening, what's connected, and which process holds each. <code>netstat</code> is the same command.</p>
+<pre><code class="language-sh">ss -tulnp                # listening TCP and UDP sockets, numbers, processes
+ss -tnp                  # connected TCP sockets (the default: no listening ones)
+ss -ta state established # by state (listening, established, time-wait, ...)
+ss -tln sport = :22      # by port (dport for the remote end)
+ss -x                    # Unix sockets
+ss -s                    # a summary: how many of each</code></pre>
+<p><code>-t</code> TCP, <code>-u</code> UDP, <code>-x</code> Unix, <code>-w</code> raw (none named: TCP, UDP and Unix); <code>-l</code> just listening sockets, <code>-a</code> all of them; <code>-n</code> ports as numbers (else names such as <code>ssh</code>); <code>-p</code> the process (as <code>ps</code> shows Lepton's, by their PIDs; a native program, by the Lepton process that started it); <code>-4</code>/<code>-6</code> one family; <code>-e</code> the owner's uid and the socket's inode; <code>-H</code> no header. Lepton's own services (sshd, httpd, ...) show as the Lepton process or service that owns the socket. Run it with <code>sudo</code> to see every process's sockets.</p>
 <p>On a network that only reaches the internet through a proxy, set it with <code>sudo proxy set http://proxy:3128</code>: see <a href="proxy.html">proxies</a>. <code>nc</code> connects to any TCP port (<code>nc -z host 22</code> checks it's open).</p>
 <h2 id="remote-machines">Remote machines<a class="anchor" href="#remote-machines" aria-label="Link to this section">#</a></h2>
 <p><code>ssh</code> logs in to other machines and runs commands on them, with keys from <code>ssh-keygen</code>; see <a href="ssh.html">SSH</a>.</p>
@@ -177,6 +185,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 <tbody>
 <tr><td><a href="commands.html#cmd-ip"><code>ip</code></a></td><td>show / manipulate network interfaces, addresses and routes</td><td><code>ip [addr|link|route]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ifconfig"><code>ifconfig</code></a></td><td>show network interfaces</td><td><code>ifconfig</code></td></tr>
+<tr><td><a href="commands.html#cmd-ss"><code>ss</code></a></td><td>list sockets: listening and connected TCP, UDP and Unix ones, and the processes holding them (ss -tulnp)</td><td><code>ss [-tuxwlanpe46sH] [state STATE] [sport = :PORT] [dport = :PORT]</code></td></tr>
 <tr><td><a href="commands.html#cmd-dhclient"><code>dhclient</code></a></td><td>configure an interface with DHCP (needs <a href="users.html">sudo</a>)</td><td><code>dhclient [IFACE]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ping"><code>ping</code></a></td><td>send ICMP ECHO_REQUEST to a host</td><td><code>ping [-c COUNT] HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-nslookup"><code>nslookup</code></a></td><td>query DNS</td><td><code>nslookup NAME</code></td></tr>
@@ -187,7 +196,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fec9f57. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a608c05. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
