@@ -139,7 +139,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>grep</code> - print lines that match patterns</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>grep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></pre>
+<pre><code>grep [-ivnclrHhoqEFw] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Search each FILE (standard input when none is given) for lines matching PATTERN, and print them. When more than one file is searched, each line is prefixed with its file name. On a terminal, file names, line numbers and matches are coloured.</p>
 <p>PATTERN is a basic regular expression, as in POSIX <code>grep</code>: <code>.</code>, <code>*</code>, <code>[...]</code>, <code>^</code> and <code>$</code> are special, while <code>\(</code>, <code>\)</code>, <code>\|</code>, <code>\+</code>, <code>\?</code> and <code>\{...\}</code> are the grouping, alternation and repetition operators. With <code>-E</code> it is an extended regular expression, in which <code>(</code>, <code>)</code>, <code>|</code>, <code>+</code>, <code>?</code> and <code>{...}</code> are operators without the backslash. Escapes such as <code>\d</code>, <code>\w</code>, <code>\s</code> and <code>\b</code> also work.</p>
@@ -155,6 +155,7 @@
 <li><code>-c</code>: print only a count of matching lines for each file.</li>
 <li><code>-l</code>: print only the names of files with a match.</li>
 <li><code>-o</code>: print only the matching parts, one per line.</li>
+<li><code>-A N</code>, <code>-B N</code>, <code>-C N</code> (or <code>-N</code>): print N lines of context after, before, or around each match (<code>--after-context=N</code>, <code>--before-context=N</code>, <code>--context=N</code>). Context lines are marked with <code>-</code> where matches have <code>:</code> (<code>file-12-</code> against <code>file:13:</code>), touching groups merge, and <code>--</code> separates the rest.</li>
 <li><code>-q</code>: print nothing; only set the exit status.</li>
 <li><code>-r</code>, <code>-R</code>: search directories recursively (the current directory when no FILE is given), skipping <code>.git</code> directories.</li>
 <li><code>-H</code>: always print file names.</li>
@@ -172,7 +173,7 @@ grep -E '^(error|warning):' build.log</code></pre>
 <p><a href="man-sed.html">sed(1)</a>, <a href="man-awk.html">awk(1)</a>, <a href="man-find.html">find(1)</a>, <a href="man-less.html">less(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@543ea17. <a href="https://github.com/danieljaouen/lepton/blob/main/man/grep.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@45d0c23. <a href="https://github.com/danieljaouen/lepton/blob/main/man/grep.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

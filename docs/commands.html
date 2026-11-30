@@ -184,7 +184,7 @@
 <tr><td><span class="anchor-target" id="cmd-diff"></span><a href="man-diff.html"><code>diff</code></a></td><td>compare files line by line (unified format)</td><td><code>diff [-u] FILE1 FILE2</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-fzf"></span><a href="man-fzf.html"><code>fzf</code></a></td><td>a fuzzy finder: choose lines (or files) by typing parts of them, as fzf</td><td><code>fzf [-m] [-q QUERY] [-e] [-i | +i] [--reverse] [--prompt STR] [--header STR] [--tac] [--no-sort] [-1] [-0] [--print-query] [-f QUERY]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gpg"></span><a href="man-gpg.html"><code>gpg</code></a> · also <code>gpg2</code></td><td>OpenPGP encryption and signing, as GnuPG: keys (make, list, import, export), encrypt, decrypt, sign, verify</td><td><code>gpg [-e -r NAME | -c | -s | --clearsign | -b | -d | --verify | -k | -K | --import | --export | --quick-gen-key UID ...] [-a] [-o FILE] [FILE...]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-grep"></span><a href="man-grep.html"><code>grep</code></a></td><td>print lines that match patterns</td><td><code>grep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-grep"></span><a href="man-grep.html"><code>grep</code></a></td><td>print lines that match patterns</td><td><code>grep [-ivnclrHhoqEFw] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gunzip"></span><a href="man-gunzip.html"><code>gunzip</code></a></td><td>decompress gzip files (FILE.gz becomes FILE), as GNU gunzip</td><td><code>gunzip [-cfklNqrtv] [-S SUF] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gzip"></span><a href="man-gzip.html"><code>gzip</code></a></td><td>compress files (FILE becomes FILE.gz), or decompress them with -d, as GNU gzip</td><td><code>gzip [-cdfklnNqrtv1-9] [-S SUF] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-head"></span><a href="man-head.html"><code>head</code></a></td><td>output the first part of files</td><td><code>head [-n N] [FILE...]</code></td></tr>
@@ -209,7 +209,7 @@
 <tr><td><span class="anchor-target" id="cmd-wc"></span><a href="man-wc.html"><code>wc</code></a></td><td>print newline, word, and byte counts</td><td><code>wc [-lwcm] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-xargs"></span><a href="man-xargs.html"><code>xargs</code></a></td><td>build and execute command lines from standard input</td><td><code>xargs [-0] [-n N] [-I STR] [CMD [ARG...]]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-zcat"></span><a href="man-zcat.html"><code>zcat</code></a></td><td>decompress gzip files to standard output (gunzip -c)</td><td><code>zcat [-f] [FILE...]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-zgrep"></span><a href="man-zgrep.html"><code>zgrep</code></a></td><td>grep in gzip files (and plain ones): print lines that match patterns</td><td><code>zgrep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-zgrep"></span><a href="man-zgrep.html"><code>zgrep</code></a></td><td>grep in gzip files (and plain ones): print lines that match patterns</td><td><code>zgrep [-ivnclrHhoqEFw] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-zless"></span><a href="man-zless.html"><code>zless</code></a></td><td>page through gzip files (and plain ones), as less</td><td><code>zless FILE...</code></td></tr>
 </tbody></table></div>
 <h2 id="system">System<a class="anchor" href="#system" aria-label="Link to this section">#</a></h2>
@@ -404,7 +404,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@543ea17.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@45d0c23.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -139,7 +139,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>zgrep</code> - grep in gzip files (and plain ones): print lines that match patterns</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>zgrep [-ivnclrHhoqEFw] PATTERN [FILE...]</code></pre>
+<pre><code>zgrep [-ivnclrHhoqEFw] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Search gzip files for lines matching PATTERN, as <a href="man-grep.html">grep(1)</a> searches plain ones: each FILE is decompressed as it's read (a file that isn't gzip is searched as it is), without unpacking it on disk. Without FILE, search standard input. All of grep's options work, and with several files each line starts with its file's name.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
@@ -155,7 +155,7 @@ zcat big.gz | head -n 1000 | zgrep pattern</code></pre>
 <p><a href="man-grep.html">grep(1)</a>, <a href="man-zcat.html">zcat(1)</a>, <a href="man-zless.html">zless(1)</a>, <a href="man-gzip.html">gzip(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@543ea17. <a href="https://github.com/danieljaouen/lepton/blob/main/man/zgrep.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@45d0c23. <a href="https://github.com/danieljaouen/lepton/blob/main/man/zgrep.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
