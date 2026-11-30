@@ -155,14 +155,14 @@
 <li><code>status [-s] [-b]</code>: show what is staged, changed and untracked (<code>-s</code> short format).</li>
 <li><code>add [-A] [PATH...]</code>: stage changes (all of them with <code>-A</code> or no PATH).</li>
 <li><code>rm [--cached] PATH...</code>: remove files from the index (and from the working tree unless <code>--cached</code>).</li>
-<li><code>restore [--staged | -S] PATH...</code>: discard changes to PATHs, or unstage them.</li>
+<li><code>restore [--staged | -S] PATH...</code>: discard changes to PATHs (put back, deleted ones too, as last added or committed), or unstage them. A directory is every tracked file under it: <code>git restore .</code> undoes every change from the current directory down. Untracked files are left alone.</li>
 <li><code>reset [--soft | --mixed | --hard] [COMMIT]</code>: move the branch to COMMIT (HEAD by default); <code>--mixed</code> (the default) also resets the index, <code>--hard</code> the working tree too. <code>reset PATH</code> unstages PATH.</li>
 <li><code>commit [-a] [-m MESSAGE | -F FILE] [--amend] [--allow-empty]</code>: record the staged changes. Without <code>-m</code> or <code>-F</code>, the editor opens for the message.</li>
 <li><code>log [-n N] [-p] [--oneline] [--graph] [--all] [--pretty=FORMAT] [REV]</code>: show the history; <code>--pretty=format:...</code> takes <code>%h</code>, <code>%H</code>, <code>%s</code>, <code>%an</code>, <code>%ar</code> and the like.</li>
 <li><code>show [REV]</code>: show a commit and its diff.</li>
 <li><code>diff [--cached | --staged] [PATH...]</code>: show unstaged (or staged) changes.</li>
 <li><code>branch [-a | -r] [-v]</code>: list branches; <code>branch NAME [START]</code> creates one; <code>branch -d NAME</code> deletes one.</li>
-<li><code>checkout BRANCH</code>, <code>switch BRANCH</code>: switch branches; <code>-b NAME</code> (or <code>switch -c NAME</code>) creates it first. <code>checkout -- PATH</code> discards changes to PATH.</li>
+<li><code>checkout BRANCH</code>, <code>switch BRANCH</code>: switch branches; <code>-b NAME</code> (or <code>switch -c NAME</code>) creates it first. <code>checkout PATH...</code> (or <code>checkout -- PATH...</code>) discards changes to PATHs, as <code>restore</code> does: <code>git checkout .</code> returns the current directory to its committed state.</li>
 <li><code>merge REV</code>: merge by fast-forward.</li>
 <li><code>stash</code>, <code>stash pop</code>: put changes aside and bring them back.</li>
 <li><code>tag [NAME [REV]]</code>: list tags or create a lightweight tag.</li>
@@ -185,7 +185,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8b87d05. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

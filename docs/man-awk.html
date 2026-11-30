@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>awk(1) - Lepton OS docs</title>
-  <meta name="description" content="pattern scanning (subset: print fields, -F, /re/, NR, NF)">
+  <meta name="description" content="pattern scanning and processing language">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -137,34 +137,60 @@
       <article class="prose">
 <h1 id="awk1">awk(1)<a class="anchor" href="#awk1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>awk</code> - pattern scanning (subset: print fields, -F, /re/, NR, NF)</p>
+<p><code>awk</code> - pattern scanning and processing language</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>awk [-F SEP] 'PROGRAM' [FILE...]</code></pre>
+<pre><code>awk [-F SEP] [-v VAR=VALUE] 'PROGRAM' | -f FILE [FILE | VAR=VALUE ...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>A small subset of <code>awk</code> for picking fields out of lines. PROGRAM has the form</p>
-<pre><code class="language-sh">[/REGEX/] [{ print EXPR, EXPR, ... }]</code></pre>
-<p>and is applied to each line of each FILE (or of standard input). Lines not matching REGEX are skipped; with no action the whole line is printed. Each EXPR is one of:</p>
+<p>The awk language: PROGRAM is run on each line (&quot;record&quot;) of each FILE, or of standard input. A program is a list of rules,</p>
+<pre><code class="language-sh">PATTERN { ACTION }</code></pre>
+<p>where a rule's ACTION runs for each record its PATTERN matches. With no PATTERN it runs for every record; with no ACTION the record is printed. <code>BEGIN { ... }</code> runs before the input is read, <code>END { ... }</code> after it. This is POSIX awk, with a few gawk extras.</p>
+<p>Each record is split into fields, <code>$1</code>, <code>$2</code>, ... (<code>$0</code> is the whole record, <code>NF</code> the number of fields, so <code>$NF</code> is the last), on runs of blanks or on FS (<code>-F</code>). Assigning to a field (or to NF) rebuilds <code>$0</code>, joined with OFS.</p>
+<h2 id="patterns">PATTERNS<a class="anchor" href="#patterns" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>$0</code>: the whole line.</li>
-<li><code>$1</code>, <code>$2</code>, <code>$3</code>: a field (fields are separated by white space, or by SEP with <code>-F</code>).</li>
-<li><code>$NF</code>: the last field.</li>
-<li><code>NR</code>: the line number.</li>
-<li><code>NF</code>: the number of fields.</li>
-<li><code>&quot;text&quot;</code>: a literal string.</li>
+<li><code>EXPR</code>: true when not 0 or &quot;&quot;: <code>$2 &gt; 28</code>, <code>NR % 2</code>, <code>!seen[$0]++</code>.</li>
+<li><code>/REGEX/</code>: the record matches the extended regular expression; <code>EXPR ~ /REGEX/</code> (or <code>!~</code>) tests any value: <code>$1 ~ /^b/</code>.</li>
+<li>Comparisons <code>== != &lt; &lt;= &gt; &gt;=</code>: as numbers when both sides are numbers (input that looks like one counts), else as strings.</li>
+<li><code>&amp;&amp;</code>, <code>||</code>, <code>!</code> and parentheses combine them: <code>$3 == &quot;nyc&quot; &amp;&amp; $2 &gt; 28</code>.</li>
+<li><code>PAT1, PAT2</code>: a range, from a record matching PAT1 to one matching PAT2.</li>
 </ul>
-<p>The values are printed separated by spaces. Variables, arithmetic, <code>BEGIN</code>/<code>END</code> blocks and functions are not supported.</p>
+<h2 id="actions">ACTIONS<a class="anchor" href="#actions" aria-label="Link to this section">#</a></h2>
+<p>Statements are separated by newlines or <code>;</code>:</p>
+<ul>
+<li><code>print [EXPR, ...]</code>: the values separated by OFS, then ORS; <code>printf FORMAT, EXPR, ...</code> formats as C does (<code>%d %i %o %x %X %u %c %s %e %f %g %%</code>, with flags, width and precision; <code>*</code> takes them from the arguments). Both can write <code>&gt; FILE</code>, <code>&gt;&gt; FILE</code> or <code>| COMMAND</code> (<code>&quot;/dev/stderr&quot;</code> is standard error).</li>
+<li><code>if (C) S [else S]</code>, <code>while (C) S</code>, <code>do S while (C)</code>, <code>for (I; C; N) S</code>, <code>for (KEY in ARRAY) S</code>, <code>break</code>, <code>continue</code>, <code>{ ... }</code>.</li>
+<li><code>next</code> (on to the next record), <code>nextfile</code>, <code>exit [STATUS]</code> (END still runs), <code>delete ARRAY[KEY]</code> or <code>delete ARRAY</code>.</li>
+<li><code>function NAME(PARAMS) { ... return EXPR }</code>: arrays are passed by reference, other values by value; extra parameters are local variables.</li>
+</ul>
+<h2 id="expressions">EXPRESSIONS<a class="anchor" href="#expressions" aria-label="Link to this section">#</a></h2>
+<p>Numbers, &quot;strings&quot; (with <code>\n</code>, <code>\t</code>, <code>\&quot;</code>, <code>\\</code> ...), variables (uninitialized ones are 0 and &quot;&quot;), <code>ARRAY[KEY]</code> (associative; <code>ARRAY[I, J]</code> joins with SUBSEP; <code>(KEY in ARRAY)</code> tests without making one), concatenation by juxtaposition (<code>$1 &quot;-&quot; $2</code>), <code>+ - * / % ^</code>, <code>++</code> and <code>--</code>, <code>= += -= *= /= %= ^=</code>, <code>C ? A : B</code>, and <code>$EXPR</code>.</p>
+<h2 id="functions">FUNCTIONS<a class="anchor" href="#functions" aria-label="Link to this section">#</a></h2>
+<p><code>length([S])</code> (or of an array), <code>substr(S, M [, N])</code>, <code>index(S, T)</code>, <code>split(S, ARRAY [, SEP])</code>, <code>sub(RE, REPL [, TARGET])</code> and <code>gsub(...)</code> (<code>&amp;</code> in REPL is the match), <code>match(S, RE)</code> (sets RSTART and RLENGTH), <code>sprintf(FORMAT, ...)</code>, <code>tolower(S)</code>, <code>toupper(S)</code>, <code>int</code>, <code>sqrt</code>, <code>exp</code>, <code>log</code>, <code>sin</code>, <code>cos</code>, <code>atan2</code>, <code>rand()</code>, <code>srand([SEED])</code>, <code>system(COMMAND)</code>, <code>close(FILE_OR_COMMAND)</code>, <code>fflush()</code>.</p>
+<p><code>getline</code> reads the next record (<code>getline VAR</code> into VAR); <code>getline &lt; FILE</code> reads from a file, <code>COMMAND | getline</code> from a command's output. Each returns 1, 0 at the end, or -1 for a file that can't be read.</p>
+<h2 id="variables">VARIABLES<a class="anchor" href="#variables" aria-label="Link to this section">#</a></h2>
+<p><code>NR</code> (records so far), <code>FNR</code> (in this file), <code>NF</code>, <code>FILENAME</code>, <code>FS</code> (input field separator: <code>&quot; &quot;</code> is runs of blanks, one other character is itself, longer is a regex), <code>OFS</code> and <code>ORS</code> (output field and record separators), <code>RS</code> (record separator: newline; <code>&quot;&quot;</code> is paragraphs separated by blank lines; one character; longer is a regex), <code>SUBSEP</code>, <code>RSTART</code>, <code>RLENGTH</code>, <code>CONVFMT</code> and <code>OFMT</code> (<code>%.6g</code>), <code>ENVIRON</code>, <code>ARGC</code> and <code>ARGV</code>.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>-F SEP</code>: fields are separated by SEP.</li>
+<li><code>-F SEP</code>: the field separator (FS); <code>\t</code> is a tab.</li>
+<li><code>-v VAR=VALUE</code>: set VAR before BEGIN runs (repeatable).</li>
+<li><code>-f FILE</code>: read the program from FILE (repeatable) instead of the first operand.</li>
 </ul>
+<p>An operand <code>VAR=VALUE</code> among the FILEs sets VAR when awk gets to it.</p>
+<h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
+<p>0, or the STATUS given to <code>exit</code>; 2 for a syntax error, an error while running, or a FILE that can't be read.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">ps | awk '{ print $1, $NF }'
-awk -F : '/bash/ { print $1 }' /etc/passwd</code></pre>
+awk -F : '$3 &gt;= 1000 &amp;&amp; $7 ~ /sh$/ { print $1 }' /etc/passwd
+awk '$2 &gt; 28 || $3 == &quot;nyc&quot;' people.txt
+awk '{ total += $2 } END { printf &quot;%d items, %.2f average\n&quot;, NR, total / NR }' sizes.txt
+awk '{ count[$1]++ } END { for (w in count) print count[w], w }' words.txt | sort -rn
+awk '!seen[$0]++' list.txt
+awk -v OFS=, '{ $1 = $1; print }' table.txt
+du -s * | awk '$1 &gt; 1000 { print $2 }'</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-cut.html">cut(1)</a>, <a href="man-sed.html">sed(1)</a>, <a href="man-grep.html">grep(1)</a></p>
+<p><a href="man-cut.html">cut(1)</a>, <a href="man-sed.html">sed(1)</a>, <a href="man-grep.html">grep(1)</a>, <a href="man-sort.html">sort(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8b87d05. <a href="https://github.com/danieljaouen/lepton/blob/main/man/awk.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/man/awk.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -172,7 +198,13 @@ awk -F : '/bash/ { print $1 }' /etc/passwd</code></pre>
           <li><a href="#name">NAME</a></li>
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#patterns">PATTERNS</a></li>
+          <li><a href="#actions">ACTIONS</a></li>
+          <li><a href="#expressions">EXPRESSIONS</a></li>
+          <li><a href="#functions">FUNCTIONS</a></li>
+          <li><a href="#variables">VARIABLES</a></li>
           <li><a href="#options">OPTIONS</a></li>
+          <li><a href="#exit-status">EXIT STATUS</a></li>
           <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
         </ul>

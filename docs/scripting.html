@@ -230,16 +230,25 @@ trap -l                                  # the signals</code></pre>
 <pre><code class="language-sh">lsh -n script.sh        # check its syntax, without running it
 lsh -x script.sh        # run it, printing each command first</code></pre>
 <p><code>mktemp</code> makes the scratch files and folders a script cleans up with <code>trap</code>.</p>
+<h2 id="awk-fields-patterns-and-totals">awk: fields, patterns and totals<a class="anchor" href="#awk-fields-patterns-and-totals" aria-label="Link to this section">#</a></h2>
+<p><code>awk</code> runs a small program on each line of its input, split into fields (<code>$1</code>, <code>$2</code>, ... <code>$NF</code>; <code>-F</code> sets the separator). A rule is a pattern and an action; the full language (POSIX awk) is there: comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code> ...), regex matches (<code>~</code>, <code>!~</code>), <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>, variables and associative arrays, <code>if</code>/<code>while</code>/<code>for</code>, <code>printf</code>, functions, <code>getline</code> and <code>BEGIN</code>/<code>END</code>.</p>
+<pre><code class="language-sh">awk -F : '$3 &gt;= 1000 &amp;&amp; $7 ~ /sh$/ { print $1 }' /etc/passwd   # users with a shell
+ps | awk '$1 == &quot;root&quot; || $NF ~ /beam/'                    # whole lines that match
+awk '{ s += $2 } END { printf &quot;%.1f average\n&quot;, s / NR }' data.txt
+awk '{ n[$1]++ } END { for (w in n) print n[w], w }' words | sort -rn
+awk -v limit=100 '$2 &gt; limit { print $1 }' sizes.txt</code></pre>
+<p>See <code>man awk</code> for the whole language.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-lsh"><code>lsh</code></a></td><td>the Lepton shell</td><td><code>lsh [-euxfCvn] [-o OPTION] [-c COMMANDS | SCRIPT [ARG...]]</code></td></tr>
 <tr><td><a href="commands.html#cmd-mktemp"><code>mktemp</code></a></td><td>make a temporary file (or folder, -d) with a name of its own, and print its path</td><td><code>mktemp [-d] [-p DIR] [TEMPLATE]</code></td></tr>
+<tr><td><a href="commands.html#cmd-awk"><code>awk</code></a></td><td>pattern scanning and processing language</td><td><code>awk [-F SEP] [-v VAR=VALUE] 'PROGRAM' | -f FILE [FILE | VAR=VALUE ...]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8b87d05. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/scripting.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/scripting.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -249,6 +258,7 @@ lsh -x script.sh        # run it, printing each command first</code></pre>
           <li><a href="#functions">Functions</a></li>
           <li><a href="#trap-cleaning-up-catching-signals">trap: cleaning up, catching signals</a></li>
           <li><a href="#debugging-a-script">Debugging a script</a></li>
+          <li><a href="#awk-fields-patterns-and-totals">awk: fields, patterns and totals</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
