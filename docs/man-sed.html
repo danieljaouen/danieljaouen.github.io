@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>sed(1) - Lepton OS docs</title>
-  <meta name="description" content="stream editor (s, d, p commands)">
+  <meta name="description" content="stream editor (s, d, p, q; addresses and ranges)">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -137,15 +137,15 @@
       <article class="prose">
 <h1 id="sed1">sed(1)<a class="anchor" href="#sed1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>sed</code> - stream editor (s, d, p commands)</p>
+<p><code>sed</code> - stream editor (s, d, p, q; addresses and ranges)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>sed [-n] [-i] [-e] SCRIPT [FILE...]</code></pre>
+<pre><code>sed [-n] [-i] [-E] [-e SCRIPT]... [-f FILE] [SCRIPT] [FILE...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Read each FILE (or standard input), apply the commands in SCRIPT to each line in turn, and print the result. Commands are separated by <code>;</code> or newlines. Each command may be preceded by an address, and then applies only to the matching lines:</p>
+<p>Read each FILE (or standard input), apply the commands in SCRIPT to each line in turn, and print the result. Commands are separated by <code>;</code> or newlines (a <code>;</code> inside an <code>s</code> command or a regex is part of it), and several <code>-e</code> scripts are run as one. Each command may be preceded by an address, and then applies only to the matching lines:</p>
 <ul>
 <li><code>N</code>: line number N.</li>
 <li><code>$</code>: the last line.</li>
-<li><code>/REGEX/</code>: lines matching REGEX.</li>
+<li><code>/REGEX/</code>: lines matching REGEX (<code>\cREGEXc</code>: with another delimiter c).</li>
 <li><code>ADDR1,ADDR2</code>: a range: from a line ADDR1 selects through the next line ADDR2 selects, inclusive (<code>1,6</code>, <code>/start/,/end/</code>, <code>5,$</code>). ADDR2's regex is looked for from the line after the start; a line number at or before the start ends the range there. After a range ends, it starts again at the next line ADDR1 selects.</li>
 <li><code>ADDR,+N</code>: a line ADDR selects and the N after it.</li>
 <li><code>0,/REGEX/</code>: from the first line through the first line matching REGEX, even if that's line 1.</li>
@@ -153,18 +153,20 @@
 </ul>
 <p>The commands are:</p>
 <ul>
-<li><code>s/REGEX/REPLACEMENT/FLAGS</code>: replace the first match of REGEX. In REPLACEMENT, <code>&amp;</code> is the whole match and <code>\1</code> ... <code>\9</code> are groups. Any character may stand in for <code>/</code>. FLAGS: <code>g</code> replace every match, <code>p</code> print the line if a replacement was made, <code>I</code> ignore case.</li>
+<li><code>s/REGEX/REPLACEMENT/FLAGS</code>: replace the first match of REGEX. In REPLACEMENT, <code>&amp;</code> is the whole match, <code>\1</code> ... <code>\9</code> are groups, <code>\n</code> a newline, <code>\t</code> a tab, and <code>\&amp;</code> and <code>\\</code> a <code>&amp;</code> and a backslash. Any character may stand in for <code>/</code> (<code>s|/usr|/opt|</code>); <code>\/</code> is a <code>/</code>. FLAGS: <code>g</code> replace every match, N (a number) only the Nth, <code>p</code> print the line if a replacement was made, <code>I</code> ignore case.</li>
+<li><code>y/ABC/XYZ/</code>: change each character of ABC to the one at its place in XYZ.</li>
 <li><code>d</code>: delete the line (do not print it).</li>
 <li><code>p</code>: print the line (again).</li>
 <li><code>q</code>: print the line and stop.</li>
 </ul>
-<p>Regular expressions use the extended syntax: <code>(...)</code>, <code>|</code>, <code>+</code> and <code>?</code> are operators, and <code>\d</code>, <code>\w</code>, <code>\s</code> and <code>\b</code> work.</p>
+<p>Regular expressions are POSIX basic ones, as GNU sed's are: <code>\(...\)</code>, <code>\{N,M\}</code>, <code>\|</code>, <code>\+</code> and <code>\?</code> are the operators, and <code>(</code>, <code>{</code>, <code>|</code>, <code>+</code> and <code>?</code> match themselves. With <code>-E</code> (or <code>-r</code>) they're extended: <code>(...)</code>, <code>{N,M}</code>, <code>|</code>, <code>+</code> and <code>?</code> are operators, as in <code>grep -E</code>. Either way <code>[[:digit:]]</code>-style classes, <code>\&lt;</code> and <code>\&gt;</code> (word boundaries), and <code>\d</code>, <code>\w</code>, <code>\s</code> and <code>\b</code> work.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-n</code>: print only what <code>p</code> and the <code>p</code> flag print.</li>
-<li><code>-e SCRIPT</code>: give the script as an option.</li>
+<li><code>-e SCRIPT</code>: a script (any number of them, run in order); then no SCRIPT operand.</li>
+<li><code>-f FILE</code>: a script from FILE.</li>
 <li><code>-i</code>: edit the FILEs in place instead of printing.</li>
-<li><code>-E</code>: accepted for compatibility (expressions are always extended).</li>
+<li><code>-E</code>, <code>-r</code>: extended regular expressions.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sed 's/colour/color/g' essay.txt
@@ -173,12 +175,14 @@ sed -n '/error/p' build.log
 sed '1d;$d' table.txt
 sed -n '10,20p' log.txt
 sed '/^BEGIN/,/^END/d' notes.txt
-sed -n '/error/,+3p' build.log</code></pre>
+sed -n '/error/,+3p' build.log
+sed -E 's/([0-9]+)-([0-9]+)/\2-\1/' dates.txt
+sed -e 's/a/b/' -e '/^$/d' list.txt</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-grep.html">grep(1)</a>, <a href="man-awk.html">awk(1)</a>, <a href="man-tr.html">tr(1)</a>, <a href="man-le.html">le(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7991570. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sed.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6864eaf. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sed.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

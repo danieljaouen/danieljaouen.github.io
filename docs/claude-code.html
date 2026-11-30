@@ -169,7 +169,7 @@ git diff | claude -p &quot;review this change&quot;</code></pre>
 <pre><code class="language-sh">lepton svc status
 lepton vm start test
 lepton -c 'vm log test | tail -5'</code></pre>
-<p><code>lepton</code> sends the command line to Lepton, which runs it as you, and prints what it prints. Commands that need a terminal (<code>le</code>, <code>vm console</code>) don't work this way. Claude Code finds <code>lepton</code> on its path and can use it like any other command.</p>
+<p><code>lepton</code> sends the command line to Lepton, which runs it as you, and prints what it prints. Commands that need a terminal (<code>le</code>, <code>vm console</code>) don't work this way. The command gets <code>lepton</code>'s standard input (unless that's a terminal), so it works in pipelines (<code>git log | lepton grep fix</code>), and its environment variables (<code>GH_TOKEN=... lepton git push</code>), but for <code>PATH</code>, <code>HOME</code>, <code>USER</code> and the others that describe the native side. Claude Code finds <code>lepton</code> on its path and can use it like any other command.</p>
 <p>It runs as you, with your files and your permissions. It can change the files you can change, so review what it proposes, as anywhere.</p>
 <h2 id="how-it-runs">How it runs<a class="anchor" href="#how-it-runs" aria-label="Link to this section">#</a></h2>
 <p>Claude Code's interface needs a real terminal, which a native program on Lepton doesn't get, because Lepton's terminals are Lepton's own. So <code>claude</code> runs it under util-linux's <code>script</code>, which gives it a pseudo-terminal and passes it your keys and its output. When the window changes size, Lepton tells Claude Code. When its output isn't a terminal (<code>claude -p ... | less</code>, or in a script), it runs on plain pipes instead.</p>
@@ -182,7 +182,7 @@ lepton -c 'vm log test | tail -5'</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7991570. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/claude-code.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6864eaf. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/claude-code.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
