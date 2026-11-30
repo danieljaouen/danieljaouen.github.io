@@ -136,7 +136,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 208 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 211 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -184,7 +184,7 @@
 <tr><td><span class="anchor-target" id="cmd-diff"></span><a href="man-diff.html"><code>diff</code></a></td><td>compare files line by line (unified format)</td><td><code>diff [-u] FILE1 FILE2</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-fzf"></span><a href="man-fzf.html"><code>fzf</code></a></td><td>a fuzzy finder: choose lines (or files) by typing parts of them, as fzf</td><td><code>fzf [-m] [-q QUERY] [-e] [-i | +i] [--reverse] [--prompt STR] [--header STR] [--tac] [--no-sort] [-1] [-0] [--print-query] [-f QUERY]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gpg"></span><a href="man-gpg.html"><code>gpg</code></a> · also <code>gpg2</code></td><td>OpenPGP encryption and signing, as GnuPG: keys (make, list, import, export), encrypt, decrypt, sign, verify</td><td><code>gpg [-e -r NAME | -c | -s | --clearsign | -b | -d | --verify | -k | -K | --import | --export | --quick-gen-key UID ...] [-a] [-o FILE] [FILE...]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-grep"></span><a href="man-grep.html"><code>grep</code></a></td><td>print lines that match patterns</td><td><code>grep [-ivnclrHhoqEFw] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-grep"></span><a href="man-grep.html"><code>grep</code></a></td><td>print lines that match patterns</td><td><code>grep [-ivnclrHhoqEFwa] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gunzip"></span><a href="man-gunzip.html"><code>gunzip</code></a></td><td>decompress gzip files (FILE.gz becomes FILE), as GNU gunzip</td><td><code>gunzip [-cfklNqrtv] [-S SUF] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gzip"></span><a href="man-gzip.html"><code>gzip</code></a></td><td>compress files (FILE becomes FILE.gz), or decompress them with -d, as GNU gzip</td><td><code>gzip [-cdfklnNqrtv1-9] [-S SUF] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-head"></span><a href="man-head.html"><code>head</code></a></td><td>output the first part of files</td><td><code>head [-n N] [FILE...]</code></td></tr>
@@ -209,7 +209,7 @@
 <tr><td><span class="anchor-target" id="cmd-wc"></span><a href="man-wc.html"><code>wc</code></a></td><td>print newline, word, and byte counts</td><td><code>wc [-lwcm] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-xargs"></span><a href="man-xargs.html"><code>xargs</code></a></td><td>build and execute command lines from standard input</td><td><code>xargs [-0] [-n N] [-I STR] [CMD [ARG...]]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-zcat"></span><a href="man-zcat.html"><code>zcat</code></a></td><td>decompress gzip files to standard output (gunzip -c)</td><td><code>zcat [-f] [FILE...]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-zgrep"></span><a href="man-zgrep.html"><code>zgrep</code></a></td><td>grep in gzip files (and plain ones): print lines that match patterns</td><td><code>zgrep [-ivnclrHhoqEFw] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-zgrep"></span><a href="man-zgrep.html"><code>zgrep</code></a></td><td>grep in gzip files (and plain ones): print lines that match patterns</td><td><code>zgrep [-ivnclrHhoqEFwa] [-A N] [-B N] [-C N] PATTERN [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-zless"></span><a href="man-zless.html"><code>zless</code></a></td><td>page through gzip files (and plain ones), as less</td><td><code>zless FILE...</code></td></tr>
 </tbody></table></div>
 <h2 id="system">System<a class="anchor" href="#system" aria-label="Link to this section">#</a></h2>
@@ -217,9 +217,11 @@
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><span class="anchor-target" id="cmd-apropos"></span><a href="man-apropos.html"><code>apropos</code></a></td><td>search the manual pages' names and summaries (-t: their text too)</td><td><code>apropos [-a] [-t] KEYWORD...</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-burn"></span><a href="man-burn.html"><code>burn</code></a></td><td>write an ISO to a USB drive or SD card (the Desktop's Burn ISO)</td><td><code>burn [IMAGE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-cal"></span><a href="man-cal.html"><code>cal</code></a></td><td>display a calendar</td><td><code>cal</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-clear"></span><a href="man-clear.html"><code>clear</code></a> · also <code>cls</code></td><td>clear the terminal screen</td><td><code>clear</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-date"></span><a href="man-date.html"><code>date</code></a></td><td>print the date and time (in the local time zone)</td><td><code>date [-u] [-I] [+FORMAT]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-dd"></span><a href="man-dd.html"><code>dd</code></a></td><td>copy a file, a device or standard input block by block</td><td><code>dd [if=FILE] [of=FILE] [bs=SIZE] [count=N] [skip=N] [seek=N] [conv=LIST] [status=progress|noxfer|none]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dmesg"></span><a href="man-dmesg.html"><code>dmesg</code></a></td><td>print the kernel ring buffer</td><td><code>dmesg</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-eject"></span><a href="man-eject.html"><code>eject</code></a></td><td>unmount a USB drive or SD card so it's safe to remove</td><td><code>eject [DEVICE|DIR]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-env"></span><a href="man-env.html"><code>env</code></a></td><td>print the environment, or run a command in a modified one</td><td><code>env [NAME=VALUE...] [COMMAND [ARG...]]</code></td></tr>
@@ -241,6 +243,7 @@
 <tr><td><span class="anchor-target" id="cmd-mount"></span><a href="man-mount.html"><code>mount</code></a></td><td>mount a filesystem / list mounts</td><td><code>mount [-t TYPE] [-o OPTS] SOURCE DIR</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-neofetch"></span><a href="man-neofetch.html"><code>neofetch</code></a> · also <code>fetch</code>, <code>about</code></td><td>show system information</td><td><code>neofetch</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ntpd"></span><a href="man-ntpd.html"><code>ntpd</code></a></td><td>keep the clock right with NTP (the ntpd service runs it); -q: set it once (needs <a href="users.html">sudo</a>)</td><td><code>ntpd [-q] [-p SERVER]...</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-od"></span><a href="man-od.html"><code>od</code></a></td><td>dump bytes as numbers or characters (octal, hex, decimal, C escapes)</td><td><code>od [-A o|d|x|n] [-t TYPE]... [-bcdosx] [-j SKIP] [-N COUNT] [-w WIDTH] [-v] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-pbcopy"></span><a href="man-pbcopy.html"><code>pbcopy</code></a> · also <code>xclip</code>, <code>xsel</code>, <code>wl-copy</code></td><td>copy standard input to the clipboard</td><td><code>pbcopy [-o]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-pbpaste"></span><a href="man-pbpaste.html"><code>pbpaste</code></a> · also <code>wl-paste</code></td><td>paste the clipboard to standard output</td><td><code>pbpaste</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-pgrep"></span><a href="man-pgrep.html"><code>pgrep</code></a></td><td>look up processes by name</td><td><code>pgrep PATTERN</code></td></tr>
@@ -404,7 +407,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@45d0c23.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@18fc84d.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>dd(1) - Lepton OS docs</title>
+  <meta name="description" content="copy a file, a device or standard input block by block">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="dd1">dd(1)<a class="anchor" href="#dd1" aria-label="Link to this section">#</a></h1>
+<h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
+<p><code>dd</code> - copy a file, a device or standard input block by block</p>
+<h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
+<pre><code>dd [if=FILE] [of=FILE] [bs=SIZE] [count=N] [skip=N] [seek=N] [conv=LIST] [status=progress|noxfer|none]</code></pre>
+<h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
+<p>Copy a file, block by block: from <code>if=FILE</code> (standard input if not given) to <code>of=FILE</code> (standard output if not given), as GNU dd does. It reads blocks of <code>ibs</code> bytes, writes blocks of <code>obs</code>, and says what it did on standard error:</p>
+<p><code>$ dd if=/dev/zero of=zeros bs=1M count=4 4+0 records in 4+0 records out 4194304 bytes (4.2 MB, 4.0 MiB) copied, 0.0102 s, 411 MB/s</code></p>
+<p><code>N+M records</code>: N whole blocks and M partial ones. A partial block is what was left at the end, or what a pipe had ready (<code>iflag=fullblock</code> waits for whole blocks).</p>
+<p>To write an ISO to a USB drive, the Desktop's Burn ISO (<code>burn</code>) is easier and safer: it lists only USB drives and SD cards, never Lepton's own disk, unmounts the drive first and checks what it wrote. With <code>dd</code>, find the drive with <code>lsblk</code>, unmount it (<code>eject</code> detaches it too, so use <code>umount</code>), and give the whole drive (<code>/dev/sdb</code>, not <code>/dev/sdb1</code>): writing to a device needs root, and <code>of=</code> the wrong disk erases it.</p>
+<h2 id="operands">OPERANDS<a class="anchor" href="#operands" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>if=FILE</code>: read FILE instead of standard input.</li>
+<li><code>of=FILE</code>: write FILE instead of standard output. A file is cut short where writing starts (after <code>seek</code>), unless <code>conv=notrunc</code>; a device isn't.</li>
+<li><code>bs=SIZE</code>: read and write SIZE bytes at a time (512); <code>ibs=SIZE</code> and <code>obs=SIZE</code> set the two apart.</li>
+<li><code>count=N</code>: copy only N input blocks (bytes, with <code>iflag=count_bytes</code>).</li>
+<li><code>skip=N</code>: skip N input blocks first (bytes, with <code>iflag=skip_bytes</code>).</li>
+<li><code>seek=N</code>: skip N output blocks first (bytes, with <code>oflag=seek_bytes</code>).</li>
+<li><code>conv=LIST</code>: <code>notrunc</code> (don't cut the output file short), <code>fsync</code> or <code>fdatasync</code> (write it all out to the disk before finishing), <code>sync</code> (pad partial input blocks with zeros), <code>excl</code> (fail if the output exists), <code>nocreat</code> (fail if it doesn't).</li>
+<li><code>iflag=LIST</code>, <code>oflag=LIST</code>: <code>fullblock</code>, <code>count_bytes</code>, <code>skip_bytes</code>, <code>seek_bytes</code>; <code>oflag=sync</code> is as <code>conv=fsync</code>.</li>
+<li><code>status=LEVEL</code>: <code>progress</code> (the bytes copied so far, each second), <code>noxfer</code> (no last line), <code>none</code> (nothing).</li>
+</ul>
+<p>SIZE and N are numbers with an optional suffix: <code>c</code> (1), <code>w</code> (2), <code>b</code> (512), <code>kB</code> (1000), <code>K</code> or <code>KiB</code> (1024), <code>MB</code>, <code>M</code> or <code>MiB</code>, <code>GB</code>, <code>G</code> or <code>GiB</code>, <code>TB</code>, <code>T</code> or <code>TiB</code>; <code>AxB</code> multiplies (<code>2x512</code>).</p>
+<h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
+<p>0 when everything was copied; 1 for a bad operand or a file that can't be opened, read or written.</p>
+<h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">dd if=/dev/zero of=disk.img bs=1M count=64
+dd if=lepton.iso of=/dev/sdb bs=4M conv=fsync status=progress
+dd if=/dev/sdb of=mbr.bin bs=512 count=1
+dd if=big.log bs=1 skip=1000 count=200
+head -c 100 /dev/urandom | dd of=random.bin</code></pre>
+<h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<p><a href="man-burn.html">burn(1)</a>, <a href="man-lsblk.html">lsblk(1)</a>, <a href="man-umount.html">umount(1)</a>, <a href="man-eject.html">eject(1)</a>, <a href="man-cp.html">cp(1)</a></p>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@18fc84d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dd.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#name">NAME</a></li>
+          <li><a href="#synopsis">SYNOPSIS</a></li>
+          <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#operands">OPERANDS</a></li>
+          <li><a href="#exit-status">EXIT STATUS</a></li>
+          <li><a href="#examples">EXAMPLES</a></li>
+          <li><a href="#see-also">SEE ALSO</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

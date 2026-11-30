@@ -164,6 +164,17 @@ eject sdb             # by device: every partition of the drive</code></pre>
 </tbody></table></div>
 <p>A clean drive is mounted at once. A repair runs in the background, with a notice on the desktop when it starts and when it's done; a big drive can take a minute. What the tools said is in the log, <code>/var/log/messages</code>. <code>lsblk</code> shows the drive once it's mounted. An NTFS drive Windows left hibernated (Fast Startup) isn't touched: it's mounted read-only, and shutting Windows down fully (or turning Fast Startup off) frees it.</p>
 <p>A drive you unmount by hand (<code>sudo umount /media/BACKUP</code>) also stays unmounted until it's plugged in again. To mount one somewhere else, use <code>sudo mount /dev/sdb1 /mnt/backup</code>.</p>
+<h2 id="writing-an-iso-to-a-usb-drive">Writing an ISO to a USB drive<a class="anchor" href="#writing-an-iso-to-a-usb-drive" aria-label="Link to this section">#</a></h2>
+<p>To make a bootable USB stick (an installer, a live system, Lepton's own ISO), use <strong>Burn ISO</strong> on the desktop (or <code>burn</code> in a terminal). It goes a step at a time:</p>
+<ol>
+<li>Choose the image: the <code>.iso</code> and <code>.img</code> files in your home folder and on USB drives are listed, newest first; <code>/</code> finds one anywhere in your home folder (or <code>burn ~/Downloads/some.iso</code> starts with it).</li>
+<li>Choose the drive: the USB drives and SD cards plugged in, with their size and name. Plug one in and it appears. One that's too small, Lepton's own disk, or one the system is using can't be chosen.</li>
+<li>Say yes: everything on the drive is erased. An ISO made only for CDs (no partition table) gets a warning: it may not boot from USB.</li>
+<li>It's written, then read back and compared, so a bad stick is found now rather than when you try to boot from it. A bar shows how far along it is, the speed and the time left.</li>
+</ol>
+<p>The drive's filesystems are unmounted first and not mounted again while it's written. When it's done it's safe to unplug (<code>e</code> ejects it first). You don't need to be root for this.</p>
+<p><code>dd</code> does the same by hand (it's how you'd do it on other systems), but it needs root to write to a device, and nothing stops it writing to the wrong disk: find the drive with <code>lsblk</code>, unmount its filesystems (<code>sudo umount /media/STICK</code>), then write the whole drive, not a partition (<code>/dev/sdb</code>, not <code>/dev/sdb1</code>):</p>
+<pre><code class="language-sh">sudo dd if=lepton.iso of=/dev/sdb bs=4M conv=fsync status=progress</code></pre>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>Turn on <strong>Input → USB Sharing</strong> in the VM's settings, then click the <strong>USB</strong> icon in the toolbar while the VM runs and pick the drive or card reader. macOS lets go of it and Lepton mounts it. To give the drive back to the Mac, eject it in Lepton first, then pick it again in the USB menu. Eject it in the Finder first (without unplugging it), so macOS isn't using it. See <a href="usb.html">USB, hubs and displays</a>.</p>
 <p><strong>Fast USB SSDs</strong> (a Samsung T7, most USB 3 SSDs) normally use UAS, a protocol that doesn't survive UTM's USB passthrough: the drive drops out at once and UTM says it was rejected by the host. In UTM (QEMU) Lepton uses such drives with usb-storage instead, the protocol USB sticks use: a little slower, but they work. Nothing changes on a real machine.</p>
@@ -175,16 +186,19 @@ eject sdb             # by device: every partition of the drive</code></pre>
 <tr><td><a href="commands.html#cmd-lsblk"><code>lsblk</code></a></td><td>disks, USB drives and SD cards: partitions, filesystems and where they're mounted</td><td><code>lsblk</code></td></tr>
 <tr><td><a href="commands.html#cmd-eject"><code>eject</code></a></td><td>unmount a USB drive or SD card so it's safe to remove</td><td><code>eject [DEVICE|DIR]</code></td></tr>
 <tr><td><a href="commands.html#cmd-mount"><code>mount</code></a></td><td>mount a filesystem / list mounts</td><td><code>mount [-t TYPE] [-o OPTS] SOURCE DIR</code></td></tr>
+<tr><td><a href="commands.html#cmd-burn"><code>burn</code></a></td><td>write an ISO to a USB drive or SD card (the Desktop's Burn ISO)</td><td><code>burn [IMAGE]</code></td></tr>
+<tr><td><a href="commands.html#cmd-dd"><code>dd</code></a></td><td>copy a file, a device or standard input block by block</td><td><code>dd [if=FILE] [of=FILE] [bs=SIZE] [count=N] [skip=N] [seek=N] [conv=LIST] [status=progress|noxfer|none]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@45d0c23. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@18fc84d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#eject-before-you-unplug">Eject before you unplug</a></li>
           <li><a href="#repairs">Repairs</a></li>
+          <li><a href="#writing-an-iso-to-a-usb-drive">Writing an ISO to a USB drive</a></li>
           <li><a href="#in-utm">In UTM</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
