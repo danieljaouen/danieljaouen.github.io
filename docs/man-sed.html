@@ -146,6 +146,10 @@
 <li><code>N</code>: line number N.</li>
 <li><code>$</code>: the last line.</li>
 <li><code>/REGEX/</code>: lines matching REGEX.</li>
+<li><code>ADDR1,ADDR2</code>: a range: from a line ADDR1 selects through the next line ADDR2 selects, inclusive (<code>1,6</code>, <code>/start/,/end/</code>, <code>5,$</code>). ADDR2's regex is looked for from the line after the start; a line number at or before the start ends the range there. After a range ends, it starts again at the next line ADDR1 selects.</li>
+<li><code>ADDR,+N</code>: a line ADDR selects and the N after it.</li>
+<li><code>0,/REGEX/</code>: from the first line through the first line matching REGEX, even if that's line 1.</li>
+<li><code>ADDR!</code>: the lines ADDR doesn't select (<code>3!d</code> keeps only line 3).</li>
 </ul>
 <p>The commands are:</p>
 <ul>
@@ -166,12 +170,15 @@
 <pre><code class="language-sh">sed 's/colour/color/g' essay.txt
 sed -i 's/^#\s*//' config.toml
 sed -n '/error/p' build.log
-sed '1d;$d' table.txt</code></pre>
+sed '1d;$d' table.txt
+sed -n '10,20p' log.txt
+sed '/^BEGIN/,/^END/d' notes.txt
+sed -n '/error/,+3p' build.log</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-grep.html">grep(1)</a>, <a href="man-awk.html">awk(1)</a>, <a href="man-tr.html">tr(1)</a>, <a href="man-le.html">le(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8b77f7d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sed.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7991570. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sed.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
