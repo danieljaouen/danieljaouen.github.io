@@ -148,7 +148,7 @@
 <li>Wi-Fi needs a supported adapter: virtual machines have no wireless hardware (pass a USB adapter through). WPA2 and WPA2/WPA3 networks work; WPA3-only and enterprise (802.1X) networks don't.</li>
 <li><a href="users.html">Users and sudo</a> are enforced by Lepton's commands, not the kernel: Lepton's commands and services run in one Erlang VM as root (see the warning above). <code>elixir</code>, <code>iex</code>, <code>.exs</code> scripts, <code>mix</code> and native programs run as you.</li>
 <li>Services are simple ones only: no dependencies (<code>After=</code>, <code>Requires=</code>), timers, socket activation or resource limits.</li>
-<li>git: no three-way merge (pulls fast-forward only) and no rebase.</li>
+<li>git: <code>git merge</code> and <code>git pull</code> only fast-forward (no merging of diverged branches), and there's no <code>git rebase</code>, <code>cherry-pick</code> or <code>revert</code>. Merge on GitHub (<code>gh pr merge</code>) or see <a href="git.html#when-the-remote-is-ahead-of-you">git: when the remote is ahead of you</a>.</li>
 <li>SSH: keys only (no password logins, in or out), no passphrase-protected keys, no <code>ssh-agent</code>, port forwarding from Lepton's <code>ssh</code>, or <code>scp</code>/<code>sftp</code> commands on Lepton (rsync and sshfs work; from other computers, sftp, scp and sshfs reach Lepton's <code>sshd</code>).</li>
 <li>sshfs: no hard links or device files on the mount; a slow connection can hold up other file operations while it answers.</li>
 <li>Printing: network IPP printers that take PDF (or JPEG); no USB printers, raster-only printers or sharing.</li>
@@ -165,7 +165,7 @@
 <p>The graphical desktop, <a href="desktop.html">Photon</a>, runs terminal windows and Wayland programs that draw with shared memory; see its guide for what it doesn't do yet. The web browser is <a href="apps.html">Firefox</a>, installed on demand; Lepton's own <code>www</code> is text-only.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8b77f7d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
     </main>
   </div>
   <script>

@@ -140,7 +140,30 @@
 <p>Lepton's <code>git</code> is format-compatible with upstream git: loose and packed objects, index v2, refs, packed-refs and <code>.gitignore</code> (in any directory). It talks to GitHub and other servers over HTTPS (&quot;smart HTTP&quot;) and <a href="#ssh-remotes">SSH</a> (side-band-64k packs, OFS/REF deltas).</p>
 <p>Supported subcommands: <code>init clone fetch pull push status add rm restore reset commit log show diff branch checkout switch merge stash tag remote config rev-parse ls-files ls-remote cat-file hash-object version</code>.</p>
 <p><code>~/.gitconfig</code> is honoured: <code>[include] path = .gitconfig.local</code>, all your aliases (<code>gl</code>, <code>gll</code> with <code>--pretty=format:</code> placeholders, <code>st</code>, <code>ci</code>, <code>co</code>, <code>br</code>, <code>df</code>, <code>dc</code>, <code>lg</code>, …), <code>user.name</code> / <code>user.email</code>, <code>core.pager = cat</code>, <code>core.excludesfile</code>, <code>http.sslVerify</code> and <code>url.&lt;base&gt;.insteadOf</code> / <code>pushInsteadOf</code>. The aliases are listed on the <a href="keybindings.html#git">key bindings page</a>.</p>
-<p>Limits: merges are fast-forward only (no three-way merge) and there is no rebase.</p>
+<p>To throw away changes, <code>git checkout .</code> (or <code>git restore .</code>) puts every tracked file from the current directory down back as committed, deleted ones included; <code>git checkout FILE</code> does one file. Untracked files are left alone (<code>git status</code> lists them).</p>
+<h3 id="pull-requests">Pull requests<a class="anchor" href="#pull-requests" aria-label="Link to this section">#</a></h3>
+<p><code>gh</code> opens, merges and checks out pull requests, so the round trip needs no browser:</p>
+<pre><code class="language-sh">git checkout -b fix-typo     # a branch for the change
+git commit -am &quot;Fix a typo&quot;
+gh pr create                 # pushes the branch, opens the PR (title from the commit)
+gh pr merge --squash -d      # merges it on GitHub, deletes the branch, back on main, pulled</code></pre>
+<p><code>gh pr merge</code> takes <code>--merge</code> (the default), <code>--squash</code> or <code>--rebase</code>; whichever, your <code>main</code> only needs to fast-forward to GitHub's, so <code>git pull</code> brings the merge in. <code>gh pr checkout N</code> checks out someone's pull request to try it; <code>gh pr view</code> shows the current branch's.</p>
+<h3 id="when-the-remote-is-ahead-of-you">When the remote is ahead of you<a class="anchor" href="#when-the-remote-is-ahead-of-you" aria-label="Link to this section">#</a></h3>
+<p>Merges are fast-forward only, so when you've committed locally and the remote has moved on too (<code>git status</code> says the branches &quot;have diverged&quot;), roll your commits back, set their changes aside, catch up, and bring them back:</p>
+<pre><code class="language-sh">git reset --soft HEAD~1      # undo your last commit (HEAD~2: two), keeping its changes
+git stash                    # put them aside
+git pull                     # fast-forward to the remote
+git stash pop                # your changes again, merged with the remote's
+git commit -am &quot;...&quot;         # and commit them on top</code></pre>
+<p><code>git stash pop</code> merges line by line: where you and the remote changed the same lines, the file gets <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> conflict markers to sort out, and the stash is kept until you <code>git stash drop</code> it. <code>git stash list</code> shows the stashes, newest first (<code>stash@{0}</code>).</p>
+<p>To throw your commits away instead, <code>git reset --hard HEAD~1</code> (or <code>git reset --hard origin/main</code>: everything the remote doesn't have); <code>git reset --hard ORIG_HEAD</code> undoes it.</p>
+<h3 id="not-available-git-merge-of-diverged-branches-and-git-rebase">Not available: git merge (of diverged branches) and git rebase<a class="anchor" href="#not-available-git-merge-of-diverged-branches-and-git-rebase" aria-label="Link to this section">#</a></h3>
+<p>Lepton's git has no three-way merge and no rebase:</p>
+<ul>
+<li><code>git merge</code> only fast-forwards: it moves your branch up to one that already contains it. Branches that have diverged (each with commits the other lacks) can't be merged; <code>git pull</code> likewise only fast-forwards.</li>
+<li><code>git rebase</code> (and <code>cherry-pick</code> and <code>revert</code>) isn't available.</li>
+</ul>
+<p>What to do instead: merge on GitHub (<code>gh pr create</code>, then <code>gh pr merge</code>, with <code>--squash</code> or <code>--rebase</code> if you like; see <a href="#pull-requests">Pull requests</a>), or put your commits back on top of the remote's by hand, as in <a href="#when-the-remote-is-ahead-of-you">When the remote is ahead of you</a>. Both git commands say so when they can't.</p>
 <h2 id="ssh-remotes">SSH remotes<a class="anchor" href="#ssh-remotes" aria-label="Link to this section">#</a></h2>
 <p>Private repositories are easiest over SSH: create a key once and every clone, fetch and push uses it, with no token to paste. See <a href="ssh.html">SSH</a> for the details.</p>
 <pre><code class="language-sh">ssh-keygen &amp;&amp; gh ssh-key add          # once (or add the .pub on github.com)
@@ -167,11 +190,11 @@ gh api /user</code></pre>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-git"><code>git</code></a></td><td>distributed version control, with HTTPS and SSH remotes (Elixir implementation)</td><td><code>git COMMAND [ARGS]</code></td></tr>
-<tr><td><a href="commands.html#cmd-gh"><code>gh</code></a></td><td>GitHub CLI (repos, issues, PRs, auth)</td><td><code>gh auth login|status|token|logout | repo view|list|clone|create | ssh-key list|add | config get|set git_protocol | issue list|view|create | pr list|view | browse | api PATH</code></td></tr>
+<tr><td><a href="commands.html#cmd-gh"><code>gh</code></a></td><td>GitHub CLI (repos, issues, PRs, auth)</td><td><code>gh auth login|status|token|logout | repo view|list|clone|create | ssh-key list|add | config get|set git_protocol | issue list|view|create | pr list|view|create|merge|checkout | browse | api PATH</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8b77f7d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

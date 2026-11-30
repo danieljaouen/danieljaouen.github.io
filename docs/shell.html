@@ -178,6 +178,7 @@ cd !$:h                  # its folder (after vi ~/notes/todo.txt: cd ~/notes)
 <p><strong>Modifiers</strong>, each after a <code>:</code>: <code>h</code> the folder part, <code>t</code> the file name, <code>r</code> without the extension, <code>e</code> just the extension, <code>s/OLD/NEW/</code> replace the first OLD (any character can stand for <code>/</code>; <code>&amp;</code> in NEW is OLD; <code>s//NEW/</code> reuses the last OLD), <code>gs/OLD/NEW/</code> replace them all, <code>&amp;</code> and <code>g&amp;</code> the last replacement again, <code>u</code> and <code>l</code> upper and lower case, <code>q</code> quote, <code>x</code> quote each word, <code>p</code> print instead of running.</p>
 <p><code>^OLD^NEW^</code> at the start of a line is <code>!!:s^OLD^NEW^</code>; what follows the last <code>^</code> is added (<code>^a^b^ -v</code>), or taken as modifiers (<code>^a^b^:p</code>). Nothing is expanded inside single quotes, after a backslash (<code>\!</code>), or where <code>!</code> is followed by a space, <code>=</code> or <code>(</code> (so <code>[ ! -e x ]</code> and <code>a!=b</code> are left alone). A command that can't be found (<code>!nosuch</code>) is an error, and nothing runs.</p>
 <h2 id="globbing-and-braces">Globbing and braces<a class="anchor" href="#globbing-and-braces" aria-label="Link to this section">#</a></h2>
+<p>A <code>~</code> at the start of a word is your home folder (<code>~/notes</code>), as it is after <code>=</code> or <code>:</code> in one (<code>PATH=$PATH:~/bin</code>); anywhere else it's just a <code>~</code>, so <code>git reset HEAD~1</code> means what it says.</p>
 <p>Unquoted <code>*</code>, <code>?</code> and <code>[...]</code> in a word match file names, and the word becomes the names it matches, sorted:</p>
 <pre><code class="language-sh">ls *.jpg             # every .jpg here
 rm ./._*             # the ._ files a Mac leaves (dot files need the dot)
@@ -227,7 +228,7 @@ greet Lepton</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8b77f7d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

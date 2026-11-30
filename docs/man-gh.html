@@ -139,7 +139,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>gh</code> - GitHub CLI (repos, issues, PRs, auth)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>gh auth login|status|token|logout | repo view|list|clone|create | ssh-key list|add | config get|set git_protocol | issue list|view|create | pr list|view | browse | api PATH</code></pre>
+<pre><code>gh auth login|status|token|logout | repo view|list|clone|create | ssh-key list|add | config get|set git_protocol | issue list|view|create | pr list|view|create|merge|checkout | browse | api PATH</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Work with GitHub from the command line, compatible with GitHub's own <code>gh</code>. Commands that act on &quot;this repository&quot; use the GitHub remote of the git repository you are in.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
@@ -154,7 +154,10 @@
 <li><code>ssh-key add [FILE] [-t TITLE]</code>: upload a public key (<code>~/.ssh/id_ed25519.pub</code> by default).</li>
 <li><code>config get git_protocol</code>, <code>config set git_protocol https|ssh</code>: how <code>repo clone</code> clones.</li>
 <li><code>issue list</code>, <code>issue view N</code>, <code>issue create -t TITLE [-b BODY]</code>: issues.</li>
-<li><code>pr list</code>, <code>pr view N</code>: pull requests.</li>
+<li><code>pr list</code>, <code>pr view [N]</code>: pull requests (without N, the current branch's).</li>
+<li><code>pr create [-t TITLE] [-b BODY] [-B BASE] [-H BRANCH] [-d | --draft]</code>: open a pull request for the current branch into BASE (the repository's default branch). The branch is pushed first if GitHub doesn't have it as it is here. Without <code>-t</code>, the title and body come from the branch's commit (or, with several, its name and a list of them).</li>
+<li><code>pr merge [N] [--merge | --squash | --rebase] [-d | --delete-branch]</code>: merge pull request N (the current branch's) on GitHub, with a merge commit (the default), squashed or rebased. <code>-d</code> also deletes the branch on GitHub and here, switches to the base branch and pulls it, so it has the merge.</li>
+<li><code>pr checkout N</code>: check out pull request N's branch (fetched if need be). Pull requests from forks aren't supported.</li>
 <li><code>browse</code>: print this repository's GitHub URL.</li>
 <li><code>api PATH [-X METHOD] [-f KEY=VALUE...]</code>: call the REST API and print the JSON (<code>{owner}/{repo}</code> in PATH means this repository).</li>
 </ul>
@@ -166,12 +169,15 @@
 <pre><code class="language-sh">gh auth login
 gh ssh-key add
 gh repo clone you/app
-gh api /user</code></pre>
+gh api /user
+git checkout -b fix-typo &amp;&amp; git commit -am &quot;Fix a typo&quot;
+gh pr create
+gh pr merge --squash -d</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-git.html">git(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/man/gh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8b77f7d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/gh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

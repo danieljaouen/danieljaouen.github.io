@@ -156,15 +156,16 @@
 <li><code>add [-A] [PATH...]</code>: stage changes (all of them with <code>-A</code> or no PATH).</li>
 <li><code>rm [--cached] PATH...</code>: remove files from the index (and from the working tree unless <code>--cached</code>).</li>
 <li><code>restore [--staged | -S] PATH...</code>: discard changes to PATHs (put back, deleted ones too, as last added or committed), or unstage them. A directory is every tracked file under it: <code>git restore .</code> undoes every change from the current directory down. Untracked files are left alone.</li>
-<li><code>reset [--soft | --mixed | --hard] [COMMIT]</code>: move the branch to COMMIT (HEAD by default); <code>--mixed</code> (the default) also resets the index, <code>--hard</code> the working tree too. <code>reset PATH</code> unstages PATH.</li>
-<li><code>commit [-a] [-m MESSAGE | -F FILE] [--amend] [--allow-empty]</code>: record the staged changes. Without <code>-m</code> or <code>-F</code>, the editor opens for the message.</li>
+<li><code>reset [--soft | --mixed | --hard] [COMMIT]</code>: move the branch to COMMIT (HEAD by default; <code>HEAD~1</code> is one commit back, <code>HEAD~3</code> three, <code>origin/main</code> the remote's). <code>--soft</code> keeps the index and working tree, so the commits undone become staged changes; <code>--mixed</code> (the default) resets the index, leaving the changes unstaged; <code>--hard</code> resets the working tree too, discarding them. The old commit is kept in ORIG_HEAD: <code>reset --hard ORIG_HEAD</code> undoes a reset. <code>reset PATH</code> unstages PATH.</li>
+<li><code>commit [-a] [-m MESSAGE... | -F FILE] [--amend] [--allow-empty]</code>: record the staged changes. Without <code>-m</code> or <code>-F</code>, the editor opens for the message. Several <code>-m</code>s are paragraphs: a subject, then a body.</li>
 <li><code>log [-n N] [-p] [--oneline] [--graph] [--all] [--pretty=FORMAT] [REV]</code>: show the history; <code>--pretty=format:...</code> takes <code>%h</code>, <code>%H</code>, <code>%s</code>, <code>%an</code>, <code>%ar</code> and the like.</li>
 <li><code>show [REV]</code>: show a commit and its diff.</li>
 <li><code>diff [--cached | --staged] [PATH...]</code>: show unstaged (or staged) changes.</li>
 <li><code>branch [-a | -r] [-v]</code>: list branches; <code>branch NAME [START]</code> creates one; <code>branch -d NAME</code> deletes one.</li>
 <li><code>checkout BRANCH</code>, <code>switch BRANCH</code>: switch branches; <code>-b NAME</code> (or <code>switch -c NAME</code>) creates it first. <code>checkout PATH...</code> (or <code>checkout -- PATH...</code>) discards changes to PATHs, as <code>restore</code> does: <code>git checkout .</code> returns the current directory to its committed state.</li>
-<li><code>merge REV</code>: merge by fast-forward.</li>
-<li><code>stash</code>, <code>stash pop</code>: put changes aside and bring them back.</li>
+<li><code>merge REV</code>: fast-forward to REV (only: see BUGS).</li>
+<li><code>stash [push] [-m MESSAGE]</code>: put the changes to tracked files (staged or not) aside, returning to HEAD. Stashes stack up: <code>stash list</code> shows them, newest first, as <code>stash@{0}</code>, <code>stash@{1}</code>, ...; <code>stash show [STASH]</code> lists a stash's files.</li>
+<li><code>stash pop [STASH]</code>: bring a stash's changes back (staged new files staged again) and drop it; <code>stash apply</code> keeps it, <code>stash drop</code> drops it. Changes made since (a pull, say) are merged with it line by line; where both changed the same lines, the file gets <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> conflict markers and the stash is kept. A file with local changes the stash would touch is refused.</li>
 <li><code>tag [NAME [REV]]</code>: list tags or create a lightweight tag.</li>
 <li><code>fetch [REMOTE]</code>, <code>pull [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch).</li>
 <li><code>push [-u] [-f] [REMOTE [BRANCH]]</code>: send commits; <code>-u</code> sets the upstream, <code>-f</code> forces.</li>
@@ -176,7 +177,7 @@
 <h2 id="authentication">AUTHENTICATION<a class="anchor" href="#authentication" aria-label="Link to this section">#</a></h2>
 <p>Over HTTPS, git uses the token stored by <code>gh auth login</code> (or <code>GH_TOKEN</code>). Over SSH it uses your keys in <code>~/.ssh</code> (see <code>ssh</code>).</p>
 <h2 id="bugs">BUGS<a class="anchor" href="#bugs" aria-label="Link to this section">#</a></h2>
-<p>Merges are fast-forward only (no three-way merge), and there is no rebase.</p>
+<p><code>merge</code> and <code>pull</code> only fast-forward: branches that have diverged (each with commits the other lacks) can't be merged; there's no three-way merge. <code>rebase</code>, <code>cherry-pick</code> and <code>revert</code> aren't available. Instead, merge on GitHub (<code>gh pr create</code>, <code>gh pr merge</code>), or put your commits back on top by hand: <code>reset --soft HEAD~N</code>, <code>stash</code>, <code>pull</code>, <code>stash pop</code>, <code>commit</code>.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">git clone git@github.com:you/app.git
 git add -A &amp;&amp; git commit -m &quot;Fix the thing&quot; &amp;&amp; git push
@@ -185,7 +186,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7b14222. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8b77f7d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
