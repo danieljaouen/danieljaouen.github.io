@@ -147,7 +147,7 @@
 <ul>
 <li><code>svc</code>, <code>svc list</code>: every service, with its state, PID and uptime.</li>
 <li><code>status NAME...</code>: state, PID, restarts and the last 10 log lines.</li>
-<li><code>start NAME...</code>, <code>stop NAME...</code>, <code>restart NAME...</code>: control services. Stopping ends the service and everything it started.</li>
+<li><code>start NAME...</code>, <code>stop NAME...</code>, <code>restart NAME...</code>: control services. Stopping ends the service and everything it started, and returns once its native programs (tor, PostgreSQL) have exited (killed after <code>TimeoutStopSec</code>): a restart finds their ports free.</li>
 <li><code>enable [--now] NAME...</code>, <code>disable [--now] NAME...</code>: start (or no longer start) at boot; <code>--now</code> also starts or stops it now.</li>
 <li><code>logs NAME [-n N] [-f]</code>: the log (its last N lines); <code>-f</code> follows it until Ctrl-C.</li>
 <li><code>cat NAME</code>: print the unit file.</li>
@@ -175,7 +175,7 @@ sudo svc enable --now clock</code></pre>
 <p><a href="man-journalctl.html">journalctl(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-sshd.html">sshd(1)</a>, <a href="man-crond.html">crond(1)</a>, <a href="man-ps.html">ps(1)</a>, <a href="https://trylepton.app/docs/services.html">https://trylepton.app/docs/services.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@78d91d9. <a href="https://github.com/danieljaouen/lepton/blob/main/man/svc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/man/svc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

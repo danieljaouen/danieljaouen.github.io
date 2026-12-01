@@ -160,17 +160,17 @@
 <li><code>reset [--soft | --mixed | --hard] [COMMIT]</code>: move the branch to COMMIT (HEAD by default; <code>HEAD~1</code> is one commit back, <code>HEAD~3</code> three, <code>origin/main</code> the remote's). <code>--soft</code> keeps the index and working tree, so the commits undone become staged changes; <code>--mixed</code> (the default) resets the index, leaving the changes unstaged; <code>--hard</code> resets the working tree too, discarding them. The old commit is kept in ORIG_HEAD: <code>reset --hard ORIG_HEAD</code> undoes a reset. <code>reset PATH</code> unstages PATH.</li>
 <li><code>commit [-a] [-q] [-m MESSAGE... | -F FILE] [--amend] [--allow-empty]</code>: record the staged changes. Without <code>-m</code> or <code>-F</code>, the editor opens for the message. Several <code>-m</code>s are paragraphs: a subject, then a body. <code>-q</code>: quietly.</li>
 <li><code>log [-n N] [-p] [--stat] [--oneline] [--graph] [--all] [--pretty=FORMAT] [REV]</code>: show the history. <code>--pretty=format:...</code> takes <code>%H</code> and <code>%h</code> (the commit), <code>%s</code> (subject), <code>%b</code> (body), <code>%B</code> (the whole message), <code>%an</code>, <code>%ae</code>, <code>%ar</code>, <code>%ad</code>, <code>%at</code> (author, and <code>%c...</code> the same), <code>%T</code> and <code>%t</code> (tree), <code>%P</code> and <code>%p</code> (parents), <code>%d</code> and <code>%D</code> (refs), <code>%n</code>, <code>%%</code>, and <code>%C(COLOUR)</code>...<code>%Creset</code>.</li>
-<li><code>show [--stat] [REV]</code>: show a commit and its diff.</li>
+<li><code>show [--stat] [REV]</code>: show a commit and its diff; <code>show REV:PATH</code>: the file PATH (from the top of the repository) as commit REV has it (<code>cat-file -p</code> and <code>rev-parse</code> take <code>REV:PATH</code> too).</li>
 <li><code>diff [--cached | --staged] [--stat | --shortstat] [PATH...]</code>: show unstaged (or staged) changes. <code>--stat</code>: each file changed, how many lines, and a bar of <code>+</code> and <code>-</code>, then the totals (<code>--shortstat</code>: just those); <code>log</code> and <code>show</code> take it too.</li>
 <li><code>branch [-a | -r] [-v]</code>: list branches; <code>branch NAME [START]</code> creates one; <code>branch -d NAME</code> deletes one.</li>
 <li><code>checkout BRANCH</code>, <code>switch BRANCH</code>: switch branches; <code>-b NAME</code> (or <code>switch -c NAME</code>) creates it first. <code>checkout PATH...</code> (or <code>checkout -- PATH...</code>) discards changes to PATHs, as <code>restore</code> does: <code>git checkout .</code> returns the current directory to its committed state.</li>
 <li><code>merge REV</code>: fast-forward to REV (only: see BUGS).</li>
 <li><code>stash [push] [-m MESSAGE]</code>: put the changes to tracked files (staged or not) aside, returning to HEAD. Stashes stack up: <code>stash list</code> shows them, newest first, as <code>stash@{0}</code>, <code>stash@{1}</code>, ...; <code>stash show [STASH]</code> lists a stash's files.</li>
-<li><code>stash pop [STASH]</code>: bring a stash's changes back (staged new files staged again) and drop it; <code>stash apply</code> keeps it, <code>stash drop</code> drops it. Changes made since (a pull, say) are merged with it line by line; where both changed the same lines, the file gets <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> conflict markers and the stash is kept. A file with local changes the stash would touch is refused.</li>
+<li><code>stash pop [-q] [STASH]</code>: bring a stash's changes back (staged new files staged again) and drop it; <code>stash apply</code> keeps it, <code>stash drop</code> drops it (<code>-q</code>: without saying so). Changes made since (a pull, say) are merged with it line by line; where both changed the same lines, the file gets <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> conflict markers and the stash is kept. A file with local changes the stash would touch is refused.</li>
 <li><code>tag [NAME [REV]]</code>: list tags or create a lightweight tag.</li>
 <li><code>submodule [status]</code>: the submodules, each with the commit recorded for it (<code>-</code>: not checked out; <code>+</code>: checked out at another commit).</li>
 <li><code>submodule update [--init] [PATH...]</code>: check each submodule out at the commit recorded for it (detached), fetching it if need be; with <code>--init</code>, clone one not checked out yet, from <code>.gitmodules</code>.</li>
-<li><code>fetch [REMOTE]</code>, <code>pull [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch).</li>
+<li><code>fetch [-q] [REMOTE]</code>, <code>pull [-q] [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch).</li>
 <li><code>push [-u] [-f] [REMOTE [BRANCH]]</code>: send commits; <code>-u</code> sets the upstream, <code>-f</code> forces.</li>
 <li><code>remote -v</code>, <code>remote add NAME URL</code>, <code>remote set-url NAME URL</code>: manage remotes.</li>
 <li><code>config [--global] KEY [VALUE]</code>, <code>config -l</code>: read or set configuration.</li>
@@ -189,7 +189,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@78d91d9. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
