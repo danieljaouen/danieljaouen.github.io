@@ -139,10 +139,10 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>tmux</code> - terminal multiplexer (key table from ~/.tmux.conf)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>tmux [new [-s NAME] | attach [-t NAME] | ls | kill-session -t NAME | list-keys]</code></pre>
+<pre><code>tmux [new [-s NAME] | attach [-t NAME] | ls | kill-session -t NAME | list-keys | resurrect [save|restore|ls]]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>A terminal multiplexer: several shells in windows and panes on one terminal, in sessions that keep running when you detach. It reads your <code>~/.tmux.conf</code> (the prefix key, <code>bind</code> and <code>unbind</code>, options, <code>\;</code> chains, <code>if-shell</code> and <code>source-file</code>) on top of tmux's defaults, where the prefix is <code>C-b</code>.</p>
-<p>With no arguments, start a new session.</p>
+<p>With no arguments, start a new session; after a reboot, bring back the saved sessions and attach to the one used last (see SESSIONS AFTER A REBOOT).</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>new [-s NAME] [-n WINDOW] [-d] [COMMAND]</code>: start a session (detached with <code>-d</code>) running COMMAND or your shell.</li>
@@ -152,9 +152,15 @@
 <li><code>kill-server</code>: end every session.</li>
 <li><code>list-keys</code>: list the key bindings.</li>
 <li><code>source-file FILE</code>: read FILE's commands into the running sessions.</li>
+<li><code>resurrect save</code>: save your sessions now (<code>prefix C-s</code>).</li>
+<li><code>resurrect restore</code>: bring back saved sessions that aren't running (<code>prefix C-r</code>).</li>
+<li><code>resurrect ls</code>, <code>resurrect</code>: list the saved sessions.</li>
 </ul>
+<h2 id="sessions-after-a-reboot">SESSIONS AFTER A REBOOT<a class="anchor" href="#sessions-after-a-reboot" aria-label="Link to this section">#</a></h2>
+<p>Sessions save themselves (windows, layouts, each pane's folder, what it showed, and the program its shell ran when it's <code>le</code>, <code>vi</code>, <code>man</code>, <code>less</code>, <code>top</code> and the like) when they change, every minute, and at <code>poweroff</code> and <code>reboot</code>, as tmux-resurrect and tmux-continuum would. After a reboot the next tmux command brings them back, and <code>tmux</code> with no arguments attaches to the one you used last. Ending a session (its last shell exits, <code>kill-session</code>, <code>kill-server</code>) forgets it.</p>
+<p>Options in <code>~/.tmux.conf</code>: <code>set -g @continuum-restore 'off'</code> (restore only with <code>prefix C-r</code>), <code>set -g @resurrect-capture-pane-contents 'off'</code> (leave out what panes showed), <code>set -g @resurrect-processes 'ssh psql'</code> (more programs to run again; <code>':all:'</code> any, <code>'false'</code> none).</p>
 <h2 id="keys">KEYS<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
-<p>After the prefix: <code>d</code> detach, <code>c</code> new window, <code>n</code>/<code>p</code> next and previous window, <code>0</code>-<code>9</code> select window, <code>%</code> and <code>&quot;</code> split, arrow keys move between panes, <code>x</code> kill pane, <code>z</code> zoom, <code>[</code> copy mode, <code>]</code> paste, <code>:</code> command prompt, <code>?</code> list keys. Your <code>~/.tmux.conf</code> may change any of these; <code>keys tmux</code> shows the result.</p>
+<p>After the prefix: <code>d</code> detach, <code>c</code> new window, <code>n</code>/<code>p</code> next and previous window, <code>0</code>-<code>9</code> select window, <code>%</code> and <code>&quot;</code> split, arrow keys move between panes, <code>x</code> kill pane, <code>z</code> zoom, <code>[</code> copy mode, <code>]</code> paste, <code>:</code> command prompt, <code>?</code> list keys, <code>C-s</code> save the sessions, <code>C-r</code> restore them. Your <code>~/.tmux.conf</code> may change any of these; <code>keys tmux</code> shows the result.</p>
 <p>In copy mode (vi keys with <code>mode-keys vi</code>), <code>{</code> and <code>}</code> move by paragraph (to the previous or next blank line), <code>v</code> or <code>Space</code> starts a selection and <code>y</code> or <code>Enter</code> copies it to the clipboard shared with the editor and <code>pbcopy</code>.</p>
 <p>Closing a pane (<code>kill-pane</code>) ends its shell and everything started in it.</p>
 <p>Inside a session (<code>$TMUX</code> set), a new session in the same terminal is refused, as in tmux; <code>TMUX= tmux</code> (or <code>unset TMUX</code>) nests one anyway, and <code>tmux new -d</code> is always allowed.</p>
@@ -162,12 +168,13 @@
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>~/.tmux.conf</code>: configuration.</li>
+<li><code>~/.local/share/tmux/resurrect/NAME.json</code>: session NAME, saved.</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-keys.html">keys(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-lsh.html">lsh(1)</a>, <a href="https://trylepton.app/docs/tmux.html">https://trylepton.app/docs/tmux.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/man/tmux.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/tmux.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -176,6 +183,7 @@
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
           <li><a href="#commands">COMMANDS</a></li>
+          <li><a href="#sessions-after-a-reboot">SESSIONS AFTER A REBOOT</a></li>
           <li><a href="#keys">KEYS</a></li>
           <li><a href="#files">FILES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>

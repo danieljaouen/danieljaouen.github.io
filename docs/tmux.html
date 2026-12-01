@@ -143,11 +143,20 @@
 <li><code>mode-keys vi</code>, <code>history-limit 100000</code>, <code>monitor-activity</code> and <code>set-titles</code>;</li>
 <li><code>if-shell &quot;uname | grep -q Linux&quot; &quot;source-file ~/.tmux.linux.conf&quot;</code>. The test runs in <code>lsh</code>, so the Linux branch is taken and <code>Y</code> in copy mode pipes to <code>xclip</code>.</li>
 </ul>
-<p>Your zoom hack (<code>+</code>/<code>-</code>, built on <code>new-window -d -n tmux-zoom</code> and cross-window <code>swap-pane</code>) works as written. <code>@themepack powerline/default/cyan</code> sets the status line colours. TPM and resurrect/continuum plugins are not run.</p>
+<p>Your zoom hack (<code>+</code>/<code>-</code>, built on <code>new-window -d -n tmux-zoom</code> and cross-window <code>swap-pane</code>) works as written. <code>@themepack powerline/default/cyan</code> sets the status line colours. TPM isn't run: what tmux-resurrect and tmux-continuum do is built in (below).</p>
 <h2 id="sessions">Sessions<a class="anchor" href="#sessions" aria-label="Link to this section">#</a></h2>
 <p>Sessions keep running after you detach with <code>prefix d</code>. Reattach with <code>tmux attach</code> (or <code>tmux attach -t NAME</code>); <code>tmux ls</code> lists them.</p>
 <p><code>kill-pane</code> ends the pane's shell and everything running in it, background jobs too; <code>kill-session</code> does that for every pane.</p>
 <p>Inside a session, <code>tmux</code> won't start another one in the same terminal (&quot;sessions should be nested with care&quot;), as tmux won't. To nest one on purpose, run <code>TMUX= tmux</code> (or <code>unset TMUX</code> first); <code>tmux new -d</code> (in the background) is always allowed. With the same prefix at both levels, press it twice for the inner session (<code>C-t C-t c</code>), when your <code>~/.tmux.conf</code> binds the prefix to <code>send-prefix</code>.</p>
+<h2 id="sessions-come-back-after-a-reboot">Sessions come back after a reboot<a class="anchor" href="#sessions-come-back-after-a-reboot" aria-label="Link to this section">#</a></h2>
+<p>What tmux-resurrect and tmux-continuum do, Lepton's tmux does by itself. Each session saves itself in <code>~/.local/share/tmux/resurrect/</code> (one <code>NAME.json</code> per session) when its windows or panes change, every minute when something else did, and at <code>poweroff</code> and <code>reboot</code>. After a reboot (or a crash), the next <code>tmux</code> command brings the sessions back:</p>
+<ul>
+<li><code>tmux</code> attaches to the session you used last (it starts a new one only when there was nothing to bring back); <code>tmux attach</code> does the same, and <code>tmux ls</code> lists them;</li>
+<li>each comes back with its windows (names, numbers, the active one), its panes in the same layout, and each pane's shell in the folder it was in;</li>
+<li>each pane shows what it showed (its last 2000 lines), with a new prompt below. <code>set -g @resurrect-capture-pane-contents 'off'</code> leaves that out;</li>
+<li>a pane whose shell was running <code>le</code>, <code>vi</code>, <code>vim</code>, <code>emacs</code>, <code>man</code>, <code>less</code>, <code>more</code>, <code>tail</code>, <code>top</code>, <code>htop</code>, <code>irc</code>, <code>irssi</code>, <code>weechat</code> or <code>mutt</code> runs it again, as tmux-resurrect does (quit it and you're at its shell). <code>set -g @resurrect-processes 'ssh psql'</code> adds programs, <code>':all:'</code> runs whatever was running and <code>'false'</code> none. A pane started with a command (<code>tmux new 'le notes.org'</code>) runs its command again.</li>
+</ul>
+<p>Ending a session on purpose (<code>exit</code> in its last pane, <code>kill-session</code>, <code>kill-server</code>) forgets it. <code>set -g @continuum-restore 'off'</code> stops the automatic restore; then <code>prefix C-r</code> (or <code>tmux resurrect restore</code>) brings the sessions back when you want them. <code>prefix C-s</code> (or <code>tmux resurrect save</code>) saves at once, and <code>tmux resurrect ls</code> lists what's saved.</p>
 <h2 id="copy-mode">Copy mode<a class="anchor" href="#copy-mode" aria-label="Link to this section">#</a></h2>
 <p><code>prefix [</code> enters vi copy mode: move with the vi keys (<code>{</code> and <code>}</code> by paragraph, to the blank line before or after), <code>v</code> starts a selection and <code>y</code> copies it to the clipboard shared with the editor, <code>pbcopy</code> and <code>pbpaste</code> (and with your computer's clipboard over OSC 52).</p>
 <h2 id="the-mouse">The mouse<a class="anchor" href="#the-mouse" aria-label="Link to this section">#</a></h2>
@@ -159,16 +168,17 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-tmux"><code>tmux</code></a></td><td>terminal multiplexer (key table from ~/.tmux.conf)</td><td><code>tmux [new [-s NAME] | attach [-t NAME] | ls | kill-session -t NAME | list-keys]</code></td></tr>
+<tr><td><a href="commands.html#cmd-tmux"><code>tmux</code></a></td><td>terminal multiplexer (key table from ~/.tmux.conf)</td><td><code>tmux [new [-s NAME] | attach [-t NAME] | ls | kill-session -t NAME | list-keys | resurrect [save|restore|ls]]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#sessions">Sessions</a></li>
+          <li><a href="#sessions-come-back-after-a-reboot">Sessions come back after a reboot</a></li>
           <li><a href="#copy-mode">Copy mode</a></li>
           <li><a href="#the-mouse">The mouse</a></li>
           <li><a href="#moving-between-the-editor-and-panes">Moving between the editor and panes</a></li>

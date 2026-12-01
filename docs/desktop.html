@@ -243,6 +243,8 @@ notifications                                  # the ones shown lately</code></p
 <li>the <strong>Start</strong> menu (click Start, or Ctrl+Esc): <a href="apps.html">Firefox</a>, <a href="tor.html#firefox-through-tor">Firefox (Tor)</a>, Terminal, Text Editor, <a href="typst.html">Typst Editor</a>, System Monitor, <a href="media.html">Media Player, Radio</a>, <a href="torrents.html">Torrents</a>, <a href="irc.html">IRC</a>, <a href="snes.html">SNES</a>, <a href="storage.html#writing-an-iso-to-a-usb-drive">Burn ISO</a>, <a href="printing.html">Printers</a> (choose your default printer), <a href="passwords.html">Passwords</a> (the password manager), Help and Exit Desktop</li>
 <li><strong>search</strong> (Ctrl+Alt+Space): type part of a name to find an app or an open window (letters in order are enough: <code>sm</code> finds System Monitor); Up and Down (or Ctrl+P and Ctrl+N) choose, Return or a click opens it, Esc closes the search. An app that is already open is listed as its window, marked <em>open</em>: choosing it brings that window to the front (restoring it if minimized) instead of opening a second one</li>
 </ul>
+<h3 id="after-a-restart">After a restart<a class="anchor" href="#after-a-restart" aria-label="Link to this section">#</a></h3>
+<p>When you restart (<code>reboot</code>) or power off with the classic desktop running, it notes its app windows; the next time you start <code>classic</code>, those apps open again instead of a terminal. Each window goes back to the display it was on (the primary one if that display isn't plugged in any more), where it was, at its size, and maximized (or tiled to a half), fullscreen or minimized as it was. They stack as they did, so each display shows the same window on top, and the window that had the focus has it again. Firefox opens once and brings back its own windows and tabs; each of them takes its old place. Apps open again as from the Start menu: a terminal starts a new shell (for tmux sessions, which come back too, see <a href="tmux.html#sessions-come-back-after-a-reboot">tmux</a>). Leaving the desktop yourself (Exit Desktop, Ctrl+Alt+Backspace) doesn't keep anything: the next <code>classic</code> starts fresh.</p>
 <h3 id="emoji">Emoji<a class="anchor" href="#emoji" aria-label="Link to this section">#</a></h3>
 <p>Click the yellow smiley beside the clock for the emoji picker: a tab for each category (smileys, people, nature, food, activities, travel, objects, symbols) and a grid of emoji. Point at one to see its code point; click it to type it into the window you were using, as many as you like. Clicking the smiley again, or anywhere else, closes it.</p>
 <p>Firefox's text fields and Lepton's terminal windows take the emoji as typed. When a window can't take text from the desktop, the emoji goes to the clipboard instead (the picker says so), to paste with Ctrl+V. Firefox draws emoji in colour; terminals in black and white, two cells wide.</p>
@@ -284,7 +286,7 @@ notifications                                  # the ones shown lately</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

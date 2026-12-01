@@ -138,7 +138,7 @@
 <h1 id="git-and-github">git and GitHub<a class="anchor" href="#git-and-github" aria-label="Link to this section">#</a></h1>
 <h2 id="git">git<a class="anchor" href="#git" aria-label="Link to this section">#</a></h2>
 <p>Lepton's <code>git</code> is format-compatible with upstream git: loose and packed objects, index v2, refs, packed-refs and <code>.gitignore</code> (in any directory). It talks to GitHub and other servers over HTTPS (&quot;smart HTTP&quot;) and <a href="#ssh-remotes">SSH</a> (side-band-64k packs, OFS/REF deltas).</p>
-<p>Supported subcommands: <code>init clone fetch pull push status add rm restore reset commit log show diff branch checkout switch merge stash tag submodule remote config rev-parse ls-files ls-remote cat-file hash-object version</code>.</p>
+<p>Supported subcommands: <code>init clone fetch pull push status add rm restore reset commit log show diff branch checkout switch merge rebase stash tag submodule remote config rev-parse ls-files ls-remote cat-file hash-object version</code>.</p>
 <p><code>~/.gitconfig</code> is honoured: <code>[include] path = .gitconfig.local</code>, all your aliases (<code>gl</code>, <code>gll</code> with <code>--pretty=format:</code> placeholders, <code>st</code>, <code>ci</code>, <code>co</code>, <code>br</code>, <code>df</code>, <code>dc</code>, <code>lg</code>, …), <code>user.name</code> / <code>user.email</code>, <code>core.pager = cat</code>, <code>core.excludesfile</code>, <code>http.sslVerify</code> and <code>url.&lt;base&gt;.insteadOf</code> / <code>pushInsteadOf</code>. The aliases are listed on the <a href="keybindings.html#git">key bindings page</a>.</p>
 <p>To throw away changes, <code>git checkout .</code> (or <code>git restore .</code>) puts every tracked file from the current directory down back as committed, deleted ones included; <code>git checkout FILE</code> does one file. Untracked files are left alone (<code>git status</code> lists them).</p>
 <h3 id="pull-requests">Pull requests<a class="anchor" href="#pull-requests" aria-label="Link to this section">#</a></h3>
@@ -149,7 +149,9 @@ gh pr create                 # pushes the branch, opens the PR (title from the c
 gh pr merge --squash -d      # merges it on GitHub, deletes the branch, back on main, pulled</code></pre>
 <p><code>gh pr merge</code> takes <code>--merge</code> (the default), <code>--squash</code> or <code>--rebase</code>; whichever, your <code>main</code> only needs to fast-forward to GitHub's, so <code>git pull</code> brings the merge in. <code>gh pr checkout N</code> checks out someone's pull request to try it; <code>gh pr view</code> shows the current branch's.</p>
 <h3 id="when-the-remote-is-ahead-of-you">When the remote is ahead of you<a class="anchor" href="#when-the-remote-is-ahead-of-you" aria-label="Link to this section">#</a></h3>
-<p>Merges are fast-forward only, so when you've committed locally and the remote has moved on too (<code>git status</code> says the branches &quot;have diverged&quot;), roll your commits back, set their changes aside, catch up, and bring them back:</p>
+<p>Merges are fast-forward only, so when you've committed locally and the remote has moved on too (<code>git status</code> says the branches &quot;have diverged&quot;), put your commits on top of the remote's:</p>
+<pre><code class="language-sh">git pull --rebase            # or -r; git rebase origin/main after a fetch</code></pre>
+<p>Each of your commits is made again on top of the remote's, with its message and author, as long as it doesn't change a file the remote changed too (a file both sides changed stops it, with nothing changed; there's no <code>--continue</code>). Then, by hand: roll your commits back, set their changes aside, catch up, and bring them back:</p>
 <pre><code class="language-sh">git reset --soft HEAD~1      # undo your last commit (HEAD~2: two), keeping its changes
 git stash                    # put them aside
 git pull                     # fast-forward to the remote
@@ -194,7 +196,7 @@ gh api /user</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -264,6 +264,8 @@
   prefix        C-h      (repeat) select-window -t :-
   prefix        C-l      (repeat) select-window -t :+
   prefix        C-o               rotate-window
+  prefix        C-r               run-shell &quot;tmux resurrect restore&quot;
+  prefix        C-s               run-shell &quot;tmux resurrect save&quot;
   prefix        C-t               send-prefix
   prefix        C-w               split-window -p 25 'vim .' \; swap-pane -D
   prefix        C-x               kill-pane
@@ -481,7 +483,7 @@ vim='le'</code></pre>
   git ush    -&gt; git push</code></pre>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@2ec5ee8.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@b90645f.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

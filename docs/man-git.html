@@ -170,7 +170,8 @@
 <li><code>tag [NAME [REV]]</code>: list tags or create a lightweight tag.</li>
 <li><code>submodule [status]</code>: the submodules, each with the commit recorded for it (<code>-</code>: not checked out; <code>+</code>: checked out at another commit).</li>
 <li><code>submodule update [--init] [PATH...]</code>: check each submodule out at the commit recorded for it (detached), fetching it if need be; with <code>--init</code>, clone one not checked out yet, from <code>.gitmodules</code>.</li>
-<li><code>fetch [-q] [REMOTE]</code>, <code>pull [-q] [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch).</li>
+<li><code>fetch [-q] [REMOTE]</code>, <code>pull [-q] [-r|--rebase] [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch; with <code>--rebase</code>, your own commits go on top of the remote's, as <code>rebase</code> does).</li>
+<li><code>rebase UPSTREAM</code>: make your branch's own commits again on top of UPSTREAM (<code>origin/main</code>), their messages and authors kept, when they don't change files UPSTREAM changed; otherwise nothing changes.</li>
 <li><code>push [-u] [-f] [REMOTE [BRANCH]]</code>: send commits; <code>-u</code> sets the upstream, <code>-f</code> forces.</li>
 <li><code>remote -v</code>, <code>remote add NAME URL</code>, <code>remote set-url NAME URL</code>: manage remotes.</li>
 <li><code>config [--global] KEY [VALUE]</code>, <code>config -l</code>: read or set configuration.</li>
@@ -180,7 +181,7 @@
 <h2 id="authentication">AUTHENTICATION<a class="anchor" href="#authentication" aria-label="Link to this section">#</a></h2>
 <p>Over HTTPS, git uses the token stored by <code>gh auth login</code> (or <code>GH_TOKEN</code>). Over SSH it uses your keys in <code>~/.ssh</code> (see <code>ssh</code>).</p>
 <h2 id="bugs">BUGS<a class="anchor" href="#bugs" aria-label="Link to this section">#</a></h2>
-<p><code>merge</code> and <code>pull</code> only fast-forward: branches that have diverged (each with commits the other lacks) can't be merged; there's no three-way merge. <code>rebase</code>, <code>cherry-pick</code> and <code>revert</code> aren't available. Instead, merge on GitHub (<code>gh pr create</code>, <code>gh pr merge</code>), or put your commits back on top by hand: <code>reset --soft HEAD~N</code>, <code>stash</code>, <code>pull</code>, <code>stash pop</code>, <code>commit</code>.</p>
+<p><code>merge</code> and <code>pull</code> only fast-forward: branches that have diverged (each with commits the other lacks) can't be merged; there's no three-way merge. <code>rebase</code> (and <code>pull --rebase</code>) moves commits only when they don't change files the other side changed: no conflicts to resolve, no <code>-i</code>, <code>--continue</code> or <code>--abort</code>. <code>cherry-pick</code> and <code>revert</code> aren't available. Otherwise merge on GitHub (<code>gh pr create</code>, <code>gh pr merge</code>), or put your commits back on top by hand: <code>reset --soft HEAD~N</code>, <code>stash</code>, <code>pull</code>, <code>stash pop</code>, <code>commit</code>.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">git clone git@github.com:you/app.git
 git add -A &amp;&amp; git commit -m &quot;Fix the thing&quot; &amp;&amp; git push
@@ -189,7 +190,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ec5ee8. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
