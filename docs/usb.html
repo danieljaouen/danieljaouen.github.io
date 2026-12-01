@@ -179,7 +179,7 @@ event2   keyboard  QEMU QEMU USB Keyboard  (USB 1-1.1)</code></pre>
 <li><strong>a second display of the VM.</strong> In UTM, add a second <strong>Display</strong> device in the VM's settings and set its <strong>Emulated Display Card</strong> to <code>virtio-gpu-pci</code> (or <code>virtio-gpu-gl-pci</code>), not the default <code>virtio-ramfb</code>; UTM then opens a second window. With QEMU, run <code>mix lepton.qemu --displays 2</code>.  A VM can have only one ramfb display (the firmware's framebuffer), and <code>virtio-ramfb</code> is a virtio GPU plus a ramfb. With two <code>virtio-ramfb</code> displays (or two <code>ramfb</code>), QEMU refuses to start the VM, before Lepton runs: <em>duplicate fw_cfg file name: vgaroms/vgabios-ramfb.bin</em> (or <em>etc/ramfb</em>). Keep the first display as it is and change the other one's card to <code>virtio-gpu-pci</code>.</li>
 <li><strong>a USB display adapter</strong> (passed to the VM like any USB device): adapters with DisplayLink's USB 2.0 chips (DL-120, DL-160, DL-165, DL-195) through the <code>udl</code> driver, and Generic USB Display gadgets (a Raspberry Pi acting as a monitor, for example) through <code>gud</code>.</li>
 </ul>
-<p>Displays plugged in while the desktop runs join it within two seconds, and a display that goes away leaves it.</p>
+<p>Displays plugged in while the desktop runs join it within two seconds, and a display that goes away leaves it. Photon draws on each through KMS when a DRM driver is behind it (virtio-gpu, <code>udl</code> and <code>gud</code> are DRM drivers), else through its framebuffer device; see <a href="desktop.html#how-the-screen-is-drawn">How the screen is drawn</a>.</p>
 <pre><code class="language-sh">photon display           # the displays and how they're arranged
 photon display extend    # one desktop across them, side by side (the default)
 photon display mirror    # the same picture on every display</code></pre>
@@ -201,7 +201,7 @@ photon display mirror    # the same picture on every display</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/usb.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@fb59e7f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/usb.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

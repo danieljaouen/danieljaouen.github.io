@@ -200,8 +200,19 @@ xdg-open https://trylepton.app</code></pre>
 <pre><code class="language-sh">photon term                 # open another terminal window
 photon term le notes.txt    # a window running a command
 photon info                 # the display, clients and windows
+photon stats                # how fast the screen is being drawn
 photon display mirror       # with two displays: mirror them (or extend)
 photon stop                 # quit</code></pre>
+<h2 id="how-the-screen-is-drawn">How the screen is drawn<a class="anchor" href="#how-the-screen-is-drawn" aria-label="Link to this section">#</a></h2>
+<p>Photon composes the screen itself, with the CPU, and redraws only what changed, at most 60 times a second. It hands each display the changed rectangles of a frame through DRM/KMS (the kernel's display interface) in one go: a frame never shows half drawn, and in a virtual machine (UTM, QEMU's virtio-gpu) the host gets exactly what changed rather than a box around it. A display without a DRM driver behind it (a plain firmware framebuffer) gets its rows through its framebuffer device instead; <code>photon display</code> says which each one uses.</p>
+<p><code>photon stats</code> shows the last ten seconds: how many frames were drawn, how long composing them and writing them to the displays took, and how many pixels changed. Drag a window around or play a video, then run it in a terminal:</p>
+<pre><code>Photon, the last 10 s: 412 frames (41.2 a second)
+  composing:        3.1 ms on average, 7.6 ms at most
+  writing:          2.2 ms on average, 6.0 ms at most
+  pixels per frame: 310,544 on average, 1,024,000 at most
+Displays:
+  /dev/fb0  1280x800  virtio_gpu, through KMS</code></pre>
+<p>When frames are quick here but the picture still stutters, the time goes after Photon: in a VM, to the host copying and showing them. If a display stays dark with KMS, start the desktop with <code>PHOTON_KMS=0</code> (<code>PHOTON_KMS=0 classic</code>) to use the framebuffer devices as before.</p>
 <h2 id="screenshots">Screenshots<a class="anchor" href="#screenshots" aria-label="Link to this section">#</a></h2>
 <p><strong>Print</strong> saves a screenshot of the whole desktop in <code>~/Pictures</code>, named for the time (<code>Screenshot-2026-11-23-153005.png</code>), and a notice at the top right says where it went. <strong>Alt+Print</strong> takes just the focused window, with its title bar, and <strong>Shift+Print</strong> lets you pick a region: drag a rectangle, or click a window to take that window (Esc cancels). Without a Print key (a Mac's keyboard), <strong>Super+Shift+3</strong>, <strong>4</strong> and <strong>5</strong> do the same, as on a Mac: whole desktop, region, window. In UTM, macOS keeps Command+Shift+3 and 4 for itself unless UTM captures the keyboard; the <code>screenshot</code> command works either way.</p>
 <p>From a shell, <code>screenshot</code> does the same, with a delay and a file name if you want them:</p>
@@ -273,20 +284,20 @@ notifications                                  # the ones shown lately</code></p
 <li>GPU-drawn (EGL) programs, transparency, the primary selection (pasting what's selected with the middle button), touch, and HiDPI scaling.</li>
 <li>Fonts other than the built-in 8x16 Terminus bitmap font and, for what it lacks (Chinese, Japanese, Korean, ...), GNU Unifont's bitmaps.</li>
 <li>Japanese and Chinese input (<a href="keyboard.html">other languages</a> and Korean work).</li>
-<li>Video drivers: programs draw with the CPU.</li>
+<li>GPU acceleration: Photon and programs draw with the CPU (Mesa, OpenGL composition and buffers shared with the GPU, <code>linux-dmabuf</code>, would come first).</li>
 <li>Arranging displays other than left to right, or changing a display's resolution. Wayland programs see one output, the whole desktop.</li>
 </ul>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-photon"><code>photon</code></a></td><td>the graphical desktop (Photon, a Wayland compositor) and its terminal windows</td><td><code>photon [start] | term [COMMAND...] | info | display [extend|mirror] | screenshot FILE.png | stop</code></td></tr>
+<tr><td><a href="commands.html#cmd-photon"><code>photon</code></a></td><td>the graphical desktop (Photon, a Wayland compositor) and its terminal windows</td><td><code>photon [start] | term [COMMAND...] | info | stats | display [extend|mirror] | screenshot FILE.png | stop</code></td></tr>
 <tr><td><a href="commands.html#cmd-classic"><code>classic</code></a></td><td>the classic desktop: Photon with a Windows 95-style window manager</td><td><code>classic</code></td></tr>
 <tr><td><a href="commands.html#cmd-open"><code>open</code></a></td><td>open files, folders and web addresses in the right app: text in le; images, PDFs, folders and pages in Firefox</td><td><code>open FILE|DIR|URL...</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b90645f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@fb59e7f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -296,6 +307,7 @@ notifications                                  # the ones shown lately</code></p
           <li><a href="#opening-files">Opening files</a></li>
           <li><a href="#the-clipboard">The clipboard</a></li>
           <li><a href="#drag-and-drop">Drag and drop</a></li>
+          <li><a href="#how-the-screen-is-drawn">How the screen is drawn</a></li>
           <li><a href="#screenshots">Screenshots</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#notifications">Notifications</a></li>
