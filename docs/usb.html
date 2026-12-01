@@ -184,7 +184,7 @@ event2   keyboard  QEMU QEMU USB Keyboard  (USB 1-1.1)</code></pre>
 photon display extend    # one desktop across them, side by side (the default)
 photon display mirror    # the same picture on every display</code></pre>
 <p><strong>Extended</strong> (the default): the displays sit left to right. The first (<code>/dev/fb0</code>, where the console was) is the primary display, and the next one continues to its right. Move the pointer off the right edge, or drag a window there, to reach the next display. New windows open on the primary display, and maximizing fills the display the window's title bar is on. The classic desktop's taskbar and Start menu stay on the primary display. The desktop is as tall as the primary display. A taller display shows black below that, and a shorter one shows only the top part.</p>
-<p><strong>The pointer.</strong> A mouse moves across all the displays. The VM's own pointer (UTM's and QEMU's tablet) belongs to one display. UTM has one, for the first display. <code>mix lepton.qemu --displays 2</code> gives each window its own. To move a window from the keyboard, press <strong>Alt+Shift+Right</strong> (or <strong>Left</strong>): the focused window moves to the next (or previous) display.</p>
+<p><strong>The pointer.</strong> A mouse moves across all the displays. The VM's own pointer (UTM's and QEMU's tablet) belongs to one display. UTM has one, for the first display. <code>mix lepton.qemu --displays 2</code> gives each window its own. To move a window from the keyboard, press <strong>Alt+Shift+Right</strong> (or <strong>Left</strong>): the focused window moves to the next (or previous) display. <strong>Ctrl+Alt+Right</strong> (or <strong>Left</strong>) moves it to the display beside it on that side.</p>
 <p><strong>Mirrored</strong>: every display shows the primary display's picture, scaled to fit and centred, with black bars where the shapes differ.</p>
 <h3 id="hdmi-on-a-usb-c-hub-or-dock">HDMI on a USB-C hub or dock<a class="anchor" href="#hdmi-on-a-usb-c-hub-or-dock" aria-label="Link to this section">#</a></h3>
 <p>An HDMI port on a USB-C hub is one of two kinds, and they behave differently:</p>
@@ -201,7 +201,7 @@ photon display mirror    # the same picture on every display</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@dd406c5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/usb.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@78d91d9. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/usb.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
