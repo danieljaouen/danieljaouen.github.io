@@ -145,7 +145,7 @@
 <p>Install Lepton from the running ISO onto a disk, so that your files, apps and accounts are kept, or upgrade an installed Lepton to the release you booted. Only root may install: on the live ISO you are root; on an installed system use <code>sudo</code>.</p>
 <p><code>lepton-install</code> asks which disk to use (unless DISK is named), shows what is on it, and asks you to confirm. On a disk without Lepton it installs, then asks you to create your user account (a name and a password), which may use <code>sudo</code>. On a disk that has Lepton it asks whether to upgrade (replace Lepton, keeping everything else) or erase it and install from scratch.</p>
 <p>A disk that has other systems on it keeps them: Lepton goes into an empty partition or free space, never into EFI, Apple or Microsoft system partitions or one with files in it. Name a PARTITION to choose the place yourself.</p>
-<p>On a Mac with Apple silicon (booted with the Asahi kernel) the internal disk, macOS's, is never offered and is refused when named: Lepton installs to an external drive there.</p>
+<p>On a Mac with Apple silicon (booted with the Asahi kernel) Lepton goes into free space on the Mac's SSD (left by Asahi's installer) or on an external drive. The SSD is never erased (<code>--erase</code> is refused there), and its own partitions are never offered. Installed on the SSD, Lepton's boot loader goes in the EFI partition Asahi's installer made, so the Mac starts Lepton from there.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-y</code>, <code>--yes</code>: do not ask: install, or upgrade an existing Lepton.</li>
@@ -164,7 +164,7 @@ sudo lepton-install --iso ~/Downloads/lepton.iso</code></pre>
 <p><a href="man-lsblk.html">lsblk(1)</a>, <a href="man-useradd.html">useradd(1)</a>, <a href="man-sudo.html">sudo(1)</a>, <a href="https://trylepton.app/docs/getting-started.html">https://trylepton.app/docs/getting-started.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@1bbc3ba. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton-install.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@81cf7ac. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton-install.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
