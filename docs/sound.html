@@ -137,7 +137,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="sound">Sound<a class="anchor" href="#sound" aria-label="Link to this section">#</a></h1>
-<p>Lepton plays sound through the VM's sound device or a USB headset, speaker or dock. There is one volume for everything: Lepton's own sounds and <a href="apps.html">Firefox</a> alike.</p>
+<p>Lepton plays sound through the VM's sound device, a USB headset, speaker or dock, <a href="bluetooth.html">Bluetooth headphones</a>, and a Mac's own speakers (<a href="apple-silicon.html">Macs with Apple silicon</a>). There is one volume for everything: Lepton's own sounds and <a href="apps.html">Firefox</a> alike.</p>
 <pre><code class="language-sh">volume              # Volume: 50% on HDA Intel
 volume 75           # set it (0 to 100)
 volume +10          # louder (volume up / volume down: 5 at a time)
@@ -159,6 +159,11 @@ beep 440 500        # a 440 Hz tone for half a second</code></pre>
 <p>Everything plays at once, mixed: the Radio, the Media Player, <code>play</code>, <code>beep</code>, games and Firefox's tabs all go through ALSA's mixer (dmix) on the card that plays.</p>
 <p>The volume works in software: each card gets a volume control of Lepton's (<code>Lepton Playback Volume</code>), and Lepton's sounds and Firefox's are made quieter, or silent when muted, before they reach the card. The card's own volume and mute are kept at full and on, because a virtual machine's sound card may not apply them: UTM's passes them on to UTM, which doesn't use them.</p>
 <p><strong>Drivers</strong>: Intel HD Audio (UTM's and QEMU's usual sound device), virtio-sound, and USB audio (headsets, speakers, sound cards, docks). They load when the device appears. Bluetooth headphones and speakers play through bluez-alsa; see <a href="bluetooth.html">Bluetooth</a>.</p>
+<p>On a <strong>Mac with Apple silicon</strong>, its sound card (<code>MacBook Pro J293</code>, say) plays on the built-in speakers once Asahi's speaker safety daemon, <code>speakersafetyd</code>, has unlocked them. Lepton runs it, and <code>sound</code> adds a line saying whether the speakers are on:</p>
+<pre><code class="language-text">$ sound
+* 0  MacBook Pro J293             volume: Lepton Playback Volume
+(* plays sound: the card added last)
+The Mac's speakers are on (speakersafetyd keeps them from overheating).</code></pre>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>Give the VM a sound device in its settings (<strong>Sound</strong>: Intel HD Audio, or VirtIO). Its sound comes out of your Mac. <code>mix lepton.qemu</code> gives its VM Intel HD Audio, played on the Mac's speakers too.</p>
 <h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
@@ -178,7 +183,7 @@ beep 440 500        # a 440 Hz tone for half a second</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@394c605. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@110424b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
