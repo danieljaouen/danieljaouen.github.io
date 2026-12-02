@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Macs with Apple silicon - Lepton OS docs</title>
+  <meta name="description" content="Run Lepton on a Mac with Apple silicon itself, not in a VM, with the Asahi kernel. Set the Mac up with Asahi's installer, then boot the ISO from a USB drive.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html" aria-current="page">Macs with Apple silicon</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="macs-with-apple-silicon">Macs with Apple silicon<a class="anchor" href="#macs-with-apple-silicon" aria-label="Link to this section">#</a></h1>
+<p>Lepton can run on a Mac with Apple silicon itself (M1, M2 and their Pro, Max and Ultra versions), not only in UTM. The ISO carries two Linux kernels:</p>
+<ul>
+<li><strong>Alpine's <code>linux-lts</code></strong>, for virtual machines (UTM, QEMU) and PCs.</li>
+<li><strong>The Asahi kernel</strong>, for Apple silicon Macs: the <a href="https://asahilinux.org">Asahi Linux</a> project's drivers for the Mac's disk, keyboard and trackpad, display, USB-C ports, Wi-Fi, Bluetooth and sound, as <a href="https://postmarketos.org">postmarketOS</a> builds it for the Alpine release Lepton uses.</li>
+</ul>
+<p>GRUB chooses for you. On a Mac set up as below, the entries &quot;on a Mac with Apple silicon&quot; come first, and anywhere else <code>linux-lts</code> does. You can also pick either one from the menu.</p>
+<p>This is new and hasn't been tried on many Macs yet. Keep a USB drive with the ISO at hand, and your Mac's data backed up, as you would before trying any other system on it.</p>
+<h2 id="set-up-the-mac">Set up the Mac<a class="anchor" href="#set-up-the-mac" aria-label="Link to this section">#</a></h2>
+<p>A Mac only starts systems its own firmware knows. Asahi's installer, run from macOS, adds one: a small boot partition with m1n1 and U-Boot, which start other systems the way a PC's firmware does (UEFI). macOS stays as it is.</p>
+<ol>
+<li>In macOS, open Terminal and run Asahi's installer:<pre><code class="language-sh">curl https://alx.sh | sh</code></pre>
+</li>
+</ol>
+<ol>
+<li>When it asks what to install, choose <strong>UEFI environment only (m1n1 + U-Boot + ESP)</strong>. It makes room next to macOS (a few hundred megabytes is enough) and copies the Mac's own firmware for Wi-Fi and Bluetooth to the new EFI partition (<code>vendorfw/firmware.cpio</code>), which Lepton reads at boot.</li>
+<li>Follow its steps to the end. They include shutting down, starting again while holding the power button, and confirming the new system in the startup options. This is Apple's way of letting another system start, and it's needed only once.</li>
+</ol>
+<h2 id="boot-lepton-from-a-usb-drive">Boot Lepton from a USB drive<a class="anchor" href="#boot-lepton-from-a-usb-drive" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Write the ISO to a USB drive or SSD: with <code>burn</code> in Lepton (in UTM, with the drive passed to the VM; see <a href="storage.html#writing-an-iso-to-a-usb-drive">Writing an ISO to a USB drive</a>), or with balenaEtcher or <code>dd</code> on the Mac.</li>
+<li>Plug it into the Mac, start the Mac holding the power button, and choose the new system's icon. U-Boot finds nothing to start on its own partition and starts the USB drive instead.</li>
+<li>GRUB starts Lepton with the Asahi kernel. The live system runs in RAM, as it does in UTM.</li>
+</ol>
+<h2 id="install-to-an-external-drive">Install to an external drive<a class="anchor" href="#install-to-an-external-drive" aria-label="Link to this section">#</a></h2>
+<p>To keep your files, run <code>lepton-install</code> and install to an external drive (a USB drive or SSD, the one you booted from or another one), then start from it as above. The installed drive carries both kernels, so it starts on a Mac and in a VM alike, and upgrades (<code>lepton-install --upgrade</code>) replace both. Other partitions on the drive, macOS's included, are left as they are.</p>
+<p>A drive Lepton was installed on before mid-November 2026 has a smaller OS partition (200 MiB, named &quot;EFI System&quot; rather than <code>LEPTON-OS</code>) with no room for the Asahi kernel. Upgrades there leave it out and say so, so that drive starts in a VM but not on a Mac. To start one on a Mac, install it afresh.</p>
+<p>On a Mac, <code>lepton-install</code> never offers the internal disk, and refuses it when you name it. macOS lives there, and a Mac whose internal disk was erased starts nothing until it is restored from another Mac.</p>
+<h2 id="what-works-and-what-doesnt-yet">What works, and what doesn't yet<a class="anchor" href="#what-works-and-what-doesnt-yet" aria-label="Link to this section">#</a></h2>
+<p>What the Asahi kernel drives, Lepton uses: the internal display (through KMS), the keyboard and trackpad, USB, Wi-Fi and Bluetooth (with the Mac's firmware). A few things are different:</p>
+<ul>
+<li><strong>16 KB memory pages.</strong> The Asahi kernel uses 16 KB pages where <code>linux-lts</code> uses 4 KB. Lepton itself doesn't mind. A few native programs that assume 4 KB pages can crash. Firefox is fine, but some <a href="apps.html">apps</a> may not be. Those need fixes from their makers, not a reinstall.</li>
+<li><strong>The speakers stay off.</strong> Driving a Mac's speakers safely needs a daemon Lepton doesn't have yet (Asahi's <code>speakersafetyd</code>). Headphones and USB or Bluetooth audio aren't affected.</li>
+<li><strong>No GPU acceleration yet.</strong> Photon draws with the CPU, as it does in a VM.</li>
+<li><strong>The Touch Bar stays dark</strong> (MacBook Pros that have one). The Asahi kernel sees it as a small display; Photon leaves it out of the desktop. Asahi shows the Esc and function keys on it with a program of its own (<code>tiny-dfr</code>), which Lepton doesn't have yet, so those Macs have <strong>no Esc or F1 to F12 keys</strong> in Lepton. Ctrl+[ is Esc in terminal windows, the shell and <code>le</code>; elsewhere (Firefox, Photon's own Esc to cancel) there's no stand-in yet. A USB keyboard has them all.</li>
+<li><strong>The keyboard:</strong> Cmd is Super. To use it as Alt, run <code>keyboard swap-alt on</code> (<a href="keyboard.html#alt-and-super-cmd-swapped">Languages and keyboards</a>).</li>
+<li>Without Asahi's installer having copied the Mac's firmware, Wi-Fi and Bluetooth don't work, and the log says so (<code>asahi: no vendorfw/firmware.cpio ...</code>).</li>
+</ul>
+<p>To see what the kernel found, start the &quot;verbose boot&quot; entry for Macs, and look at <code>dmesg</code> and <code>lsmod</code> once Lepton runs.</p>
+<h2 id="testing-it-without-a-mac">Testing it without a Mac<a class="anchor" href="#testing-it-without-a-mac" aria-label="Link to this section">#</a></h2>
+<p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@e3abe28. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#set-up-the-mac">Set up the Mac</a></li>
+          <li><a href="#boot-lepton-from-a-usb-drive">Boot Lepton from a USB drive</a></li>
+          <li><a href="#install-to-an-external-drive">Install to an external drive</a></li>
+          <li><a href="#what-works-and-what-doesnt-yet">What works, and what doesn't yet</a></li>
+          <li><a href="#testing-it-without-a-mac">Testing it without a Mac</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

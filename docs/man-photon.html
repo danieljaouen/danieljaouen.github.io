@@ -118,6 +118,7 @@
           <summary>Hardware</summary>
           <ul>
           <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
           <li><a href="storage.html">USB drives and SD cards</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
           </ul>
@@ -175,12 +176,12 @@
 <p>Programs in Photon's windows get <code>WAYLAND_DISPLAY</code> and <code>XDG_RUNTIME_DIR</code>, so Wayland programs such as Firefox can connect.</p>
 <p><code>PHOTON_KMS=0</code>: drive the displays through their framebuffer devices (<code>/dev/fbN</code>) rather than DRM/KMS, as Photon did before 1.69 (for a display that stays dark).</p>
 <h2 id="displays">DISPLAYS<a class="anchor" href="#displays" aria-label="Link to this section">#</a></h2>
-<p>Each display with a DRM driver (virtio-gpu in a VM, USB display adapters) is driven through KMS: Photon keeps the display's mode, draws into a buffer the display shows, and tells the kernel which rectangles of each frame changed, all at once. Other displays get their rows through <code>/dev/fbN</code>. Quitting gives each display back to the text console.</p>
+<p>Each display with a DRM driver (virtio-gpu in a VM, USB display adapters) is driven through KMS: Photon keeps the display's mode, draws into a buffer the display shows, and tells the kernel which rectangles of each frame changed, all at once. Other displays get their rows through <code>/dev/fbN</code>. Quitting gives each display back to the text console. A MacBook Pro's Touch Bar (a display to the Asahi kernel) isn't part of the desktop.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-classic.html">classic(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-input.html">input(1)</a>, <a href="man-screenshot.html">screenshot(1)</a>, <a href="https://trylepton.app/docs/desktop.html">https://trylepton.app/docs/desktop.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4fbbf77. <a href="https://github.com/danieljaouen/lepton/blob/main/man/photon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e3abe28. <a href="https://github.com/danieljaouen/lepton/blob/main/man/photon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

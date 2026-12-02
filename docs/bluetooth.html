@@ -118,6 +118,7 @@
           <summary>Hardware</summary>
           <ul>
           <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
           <li><a href="storage.html">USB drives and SD cards</a></li>
           <li><a href="bluetooth.html" aria-current="page">Bluetooth</a></li>
           </ul>
@@ -161,7 +162,7 @@ bluetooth devices                 # every device Lepton knows of</code></pre>
 <p>Connected headphones become where sound plays: Lepton's own sounds, <code>play</code>, <code>beep</code>, and Firefox. The <code>volume</code> command, the volume keys and the classic desktop's speaker set their volume. <code>sound</code> lists them; <code>sound use 0</code> sends sound back to the sound card while they stay connected, and <code>sound use bluetooth</code> brings it back to them. They play in A2DP quality: there's no microphone (headset) mode.</p>
 <h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>A USB Bluetooth adapter.</strong> A Mac's built-in Bluetooth belongs to macOS: in UTM, plug in a USB Bluetooth adapter, turn on <strong>Input → USB Sharing</strong> in the VM's settings, and pick the adapter from the <strong>USB</strong> icon in the toolbar. Most USB adapters work: Realtek and MediaTek ones (their firmware is included) and Broadcom ones. Intel adapters need firmware Lepton doesn't include.</li>
+<li><strong>A USB Bluetooth adapter.</strong> A Mac's built-in Bluetooth belongs to macOS: in UTM, plug in a USB Bluetooth adapter, turn on <strong>Input → USB Sharing</strong> in the VM's settings, and pick the adapter from the <strong>USB</strong> icon in the toolbar. Most USB adapters work: Realtek and MediaTek ones (their firmware is included) and Broadcom ones. Intel adapters need firmware Lepton doesn't include.  On a Mac with Apple silicon running Lepton itself (the Asahi kernel, <a href="apple-silicon.html">Macs with Apple silicon</a>), its built-in Bluetooth is Lepton's, with the Mac's own firmware.</li>
 <li><strong>Bluetooth support</strong> comes as an app: BlueZ (<code>bluetoothd</code>) with D-Bus, and bluez-alsa for headphones, from Alpine's packages (about 8 MB to download). The first <code>sudo bluetooth on</code> or <code>pair</code> installs it, as does the classic desktop's Install button or <code>sudo app install bluetooth</code>. It updates like <a href="apps.html#updates">Firefox</a>: Lepton checks every ten days and applies an update the next time Bluetooth starts.</li>
 </ul>
 <h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
@@ -177,7 +178,7 @@ bluetooth devices                 # every device Lepton knows of</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4fbbf77. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/bluetooth.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e3abe28. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/bluetooth.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
