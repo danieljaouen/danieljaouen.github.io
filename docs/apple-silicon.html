@@ -161,7 +161,7 @@
 <li>GRUB starts Lepton with the Asahi kernel. The live system runs in RAM, as it does in UTM.</li>
 </ol>
 <h2 id="install-to-an-external-drive">Install to an external drive<a class="anchor" href="#install-to-an-external-drive" aria-label="Link to this section">#</a></h2>
-<p>To keep your files, run <code>lepton-install</code> and install to an external drive (a USB drive or SSD, the one you booted from or another one), then start from it as above. The installed drive carries both kernels, so it starts on a Mac and in a VM alike, and upgrades (<code>lepton-install --upgrade</code>) replace both. Other partitions on the drive, macOS's included, are left as they are.</p>
+<p>To keep your files, run <code>lepton-install</code> and install to an external drive (a USB drive or SSD, the one you booted from or another one), then start from it as above. (The Asahi kernel can't mount the ISO's filesystem, ISO 9660, so on a Mac <code>lepton-install</code> reads the files it needs from the USB drive itself and copies them to memory first; that takes a moment longer.) The installed drive carries both kernels, so it starts on a Mac and in a VM alike, and upgrades (<code>lepton-install --upgrade</code>) replace both. Other partitions on the drive, macOS's included, are left as they are.</p>
 <p>A drive Lepton was installed on before mid-November 2026 has a smaller OS partition (200 MiB, named &quot;EFI System&quot; rather than <code>LEPTON-OS</code>) with no room for the Asahi kernel. Upgrades there leave it out and say so, so that drive starts in a VM but not on a Mac. To start one on a Mac, install it afresh.</p>
 <p>On a Mac, <code>lepton-install</code> never offers the internal disk, and refuses it when you name it. macOS lives there, and a Mac whose internal disk was erased starts nothing until it is restored from another Mac.</p>
 <h2 id="what-works-and-what-doesnt-yet">What works, and what doesn't yet<a class="anchor" href="#what-works-and-what-doesnt-yet" aria-label="Link to this section">#</a></h2>
@@ -189,7 +189,7 @@
 <p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bbd3f5d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1bbc3ba. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
