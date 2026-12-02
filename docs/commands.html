@@ -137,7 +137,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 211 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 213 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -218,6 +218,7 @@
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><span class="anchor-target" id="cmd-apropos"></span><a href="man-apropos.html"><code>apropos</code></a></td><td>search the manual pages' names and summaries (-t: their text too)</td><td><code>apropos [-a] [-t] KEYWORD...</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-battery"></span><a href="man-battery.html"><code>battery</code></a></td><td>the battery: how full, charging or not, and how long it lasts</td><td><code>battery [-s]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-burn"></span><a href="man-burn.html"><code>burn</code></a></td><td>write an ISO to a USB drive or SD card (the Desktop's Burn ISO)</td><td><code>burn [IMAGE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-cal"></span><a href="man-cal.html"><code>cal</code></a></td><td>display a calendar</td><td><code>cal</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-clear"></span><a href="man-clear.html"><code>clear</code></a> · also <code>cls</code></td><td>clear the terminal screen</td><td><code>clear</code></td></tr>
@@ -249,6 +250,7 @@
 <tr><td><span class="anchor-target" id="cmd-pbpaste"></span><a href="man-pbpaste.html"><code>pbpaste</code></a> · also <code>wl-paste</code></td><td>paste the clipboard to standard output</td><td><code>pbpaste</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-pgrep"></span><a href="man-pgrep.html"><code>pgrep</code></a></td><td>look up processes by name</td><td><code>pgrep PATTERN</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-pkill"></span><a href="man-pkill.html"><code>pkill</code></a></td><td>signal processes by name</td><td><code>pkill PATTERN</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-power"></span><a href="man-power.html"><code>power</code></a></td><td>the battery, and what the power key and closing the lid do (lid: the screen off, power off, or nothing)</td><td><code>power [status] | lid [display-off | poweroff | nothing]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-poweroff"></span><a href="man-poweroff.html"><code>poweroff</code></a> · also <code>halt</code>, <code>shutdown</code></td><td>power off the machine (flushes the disk first) (needs <a href="users.html">sudo</a>)</td><td><code>poweroff</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-printenv"></span><a href="man-printenv.html"><code>printenv</code></a></td><td>print environment variables</td><td><code>printenv [NAME...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ps"></span><a href="man-ps.html"><code>ps</code></a></td><td>report a snapshot of the current processes</td><td><code>ps [-e] [aux]</code></td></tr>
@@ -408,7 +410,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@81cf7ac.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@a5eb75b.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

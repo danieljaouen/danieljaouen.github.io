@@ -191,7 +191,8 @@ sudo chroot -m ~/alpine python3 --version
 sudo chroot ~/alpine /bin/sh -c 'cat /etc/os-release'</code></pre>
 <p>Without a command it runs the root's <code>/bin/sh</code>. <code>-m</code> binds <code>/proc</code>, <code>/sys</code>, <code>/dev</code> and <code>/etc/resolv.conf</code> into the root while the command runs, and takes them out after: most programs (and <code>apk</code>, for the network) need them. On a terminal the program gets one of its own, so shells and full-screen programs work; in a pipe it reads and writes as any command. <code>chroot</code> needs root (<code>sudo</code>), and what runs inside runs as root. Kept under your home on an installed system, the root stays from one boot to the next.</p>
 <h2 id="power">Power<a class="anchor" href="#power" aria-label="Link to this section">#</a></h2>
-<p><code>poweroff</code> (also <code>halt</code>, <code>shutdown</code>) and <code>reboot</code> stop services, flush the data partition and remount it read-only first. They need root: <code>sudo poweroff</code>. UTM's <strong>Request power down</strong> does the same through the virtual power button.</p>
+<p><code>poweroff</code> (also <code>halt</code>, <code>shutdown</code>) and <code>reboot</code> stop services, flush the data partition and remount it read-only first. They need root: <code>sudo poweroff</code>. UTM's <strong>Request power down</strong> does the same through the virtual power button, as a laptop's power key does.</p>
+<p>On a laptop (a Mac with Apple silicon, say), <code>battery</code> shows the charge and the time left, and Lepton warns when it runs low (10%, then 5%). <code>power</code> shows the battery and what the power key and the lid do; closing the lid turns the screen off until it opens, and <code>sudo power lid poweroff</code> (or <code>nothing</code>) changes that.</p>
 <h2 id="terminals">Terminals<a class="anchor" href="#terminals" aria-label="Link to this section">#</a></h2>
 <p>Each console runs a login session as <code>root</code>. On a serial console, full-screen programs (<code>le</code>, <code>tmux</code>, <code>less</code>, <code>top</code>) follow the terminal window's size as you resize it; <code>resize</code> sets the size by hand. Colours follow your terminal; <code>NO_COLOR=1</code> turns them off.</p>
 <h2 id="clipboard">Clipboard<a class="anchor" href="#clipboard" aria-label="Link to this section">#</a></h2>
@@ -237,6 +238,8 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 <tr><td><a href="commands.html#cmd-mount"><code>mount</code></a></td><td>mount a filesystem / list mounts</td><td><code>mount [-t TYPE] [-o OPTS] SOURCE DIR</code></td></tr>
 <tr><td><a href="commands.html#cmd-poweroff"><code>poweroff</code></a></td><td>power off the machine (flushes the disk first) (needs <a href="users.html">sudo</a>)</td><td><code>poweroff</code></td></tr>
 <tr><td><a href="commands.html#cmd-reboot"><code>reboot</code></a></td><td>reboot the machine (needs <a href="users.html">sudo</a>)</td><td><code>reboot</code></td></tr>
+<tr><td><a href="commands.html#cmd-battery"><code>battery</code></a></td><td>the battery: how full, charging or not, and how long it lasts</td><td><code>battery [-s]</code></td></tr>
+<tr><td><a href="commands.html#cmd-power"><code>power</code></a></td><td>the battery, and what the power key and closing the lid do (lid: the screen off, power off, or nothing)</td><td><code>power [status] | lid [display-off | poweroff | nothing]</code></td></tr>
 <tr><td><a href="commands.html#cmd-resize"><code>resize</code></a></td><td>set the terminal size from the terminal emulator's window</td><td><code>resize</code></td></tr>
 <tr><td><a href="commands.html#cmd-pbcopy"><code>pbcopy</code></a></td><td>copy standard input to the clipboard</td><td><code>pbcopy [-o]</code></td></tr>
 <tr><td><a href="commands.html#cmd-pbpaste"><code>pbpaste</code></a></td><td>paste the clipboard to standard output</td><td><code>pbpaste</code></td></tr>
@@ -253,7 +256,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@81cf7ac. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a5eb75b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

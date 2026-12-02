@@ -173,6 +173,9 @@
 <h2 id="what-works-and-what-doesnt-yet">What works, and what doesn't yet<a class="anchor" href="#what-works-and-what-doesnt-yet" aria-label="Link to this section">#</a></h2>
 <p>What the Asahi kernel drives, Lepton uses: the internal display (through KMS), the keyboard and trackpad, USB, Wi-Fi and Bluetooth (with the Mac's firmware). A few things are different:</p>
 <ul>
+<li><strong>The battery and the lid.</strong> The kernel saves power by itself: the CPU slows down when there's little to do, idle cores sleep, and parts of the chip nothing uses are switched off. <code>battery</code> shows the charge and the time left (the classic desktop's taskbar does too), and Lepton warns at 10% and 5%. The power key powers off cleanly; closing the lid turns the screen off until it opens (<code>power lid</code> changes that: power off, or nothing). The Mac doesn't sleep yet, so with the lid closed it keeps running.</li>
+</ul>
+<ul>
 <li><strong>16 KB memory pages.</strong> The Asahi kernel uses 16 KB pages where <code>linux-lts</code> uses 4 KB. Lepton itself doesn't mind. A few native programs that assume 4 KB pages can crash. Firefox is fine, but some <a href="apps.html">apps</a> may not be. Those need fixes from their makers, not a reinstall.</li>
 <li><strong>The speakers stay off.</strong> Driving a Mac's speakers safely needs a daemon Lepton doesn't have yet (Asahi's <code>speakersafetyd</code>). Headphones and USB or Bluetooth audio aren't affected.</li>
 <li><strong>No GPU acceleration yet.</strong> Photon draws with the CPU, as it does in a VM.</li>
@@ -195,7 +198,7 @@
 <p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@81cf7ac. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a5eb75b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
