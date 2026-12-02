@@ -144,6 +144,10 @@
 <li><code>kill PID</code> terminates a process, <code>kill -9</code> kills it, and <code>kill -STOP</code> / <code>kill -CONT</code> suspend and resume it;</li>
 <li>in the shell, <code>C-c</code> interrupts the foreground job, <code>C-z</code> suspends it, and <code>jobs</code>, <code>fg</code>, <code>bg</code> and <code>wait</code> manage background jobs.</li>
 </ul>
+<p>Underneath run Linux processes too: the programs Lepton starts (Firefox, daemons such as <code>wpa_supplicant</code> or <code>speakersafetyd</code>) and the kernel's threads. <code>ps -e</code> lists them after Lepton's, with their PIDs written <code>kPID</code>, and <code>pgrep</code> and <code>pkill</code> find them by command line as well. <code>kill kPID</code> signals one: your own as yourself, any of them as root (with <code>sudo</code>), except Lepton itself and kernel threads.</p>
+<pre><code class="language-sh">ps -e | grep speakersafetyd       # k289  k98 ?  S  - /usr/libexec/lepton/speakersafetyd ...
+sudo kill k289                    # ends it (Lepton starts it again)
+pgrep firefox                     # Lepton's processes, then Linux ones: k1058</code></pre>
 <p>For long-running apps that should survive logouts and restart when they fail, use <a href="services.html">services</a>.</p>
 <h2 id="storage-and-persistence">Storage and persistence<a class="anchor" href="#storage-and-persistence" aria-label="Link to this section">#</a></h2>
 <p>The live ISO runs entirely from RAM: nothing you do is kept. An <a href="getting-started.html#install-to-a-disk">installed</a> system keeps <code>/home</code> (your files), <code>/root</code> and <code>/var/lib/lepton</code> (accounts, packages, services, logs and settings) on its data partition, and <code>/var/log</code> (see <a href="#logs">logs</a>); everything else resets at boot.</p>
@@ -228,8 +232,8 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 <tr><td><a href="commands.html#cmd-ps"><code>ps</code></a></td><td>report a snapshot of the current processes</td><td><code>ps [-e] [aux]</code></td></tr>
 <tr><td><a href="commands.html#cmd-top"><code>top</code></a></td><td>display Lepton processes (q to quit)</td><td><code>top</code></td></tr>
 <tr><td><a href="commands.html#cmd-kill"><code>kill</code></a></td><td>send a signal to a process</td><td><code>kill [-9|-STOP|-CONT|-TERM] PID...</code></td></tr>
-<tr><td><a href="commands.html#cmd-pgrep"><code>pgrep</code></a></td><td>look up processes by name</td><td><code>pgrep PATTERN</code></td></tr>
-<tr><td><a href="commands.html#cmd-pkill"><code>pkill</code></a></td><td>signal processes by name</td><td><code>pkill PATTERN</code></td></tr>
+<tr><td><a href="commands.html#cmd-pgrep"><code>pgrep</code></a></td><td>look up processes by name (Lepton's, and Linux ones as kPID)</td><td><code>pgrep PATTERN</code></td></tr>
+<tr><td><a href="commands.html#cmd-pkill"><code>pkill</code></a></td><td>signal processes by name (Lepton's, and Linux ones you may signal)</td><td><code>pkill PATTERN</code></td></tr>
 <tr><td><a href="commands.html#cmd-df"><code>df</code></a></td><td>report file system space usage</td><td><code>df [-h] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-du"><code>du</code></a></td><td>estimate file space usage</td><td><code>du [-sh] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ncdu"><code>ncdu</code></a></td><td>browse disk usage: what takes the space, largest first (q to quit)</td><td><code>ncdu [-x] [DIR]</code></td></tr>
@@ -256,7 +260,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@852a764c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@79431445. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

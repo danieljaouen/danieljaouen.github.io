@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>pgrep(1) - Lepton OS docs</title>
-  <meta name="description" content="look up processes by name">
+  <meta name="description" content="look up processes by name (Lepton's, and Linux ones as kPID)">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -138,18 +138,21 @@
       <article class="prose">
 <h1 id="pgrep1">pgrep(1)<a class="anchor" href="#pgrep1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>pgrep</code> - look up processes by name</p>
+<p><code>pgrep</code> - look up processes by name (Lepton's, and Linux ones as kPID)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>pgrep PATTERN</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Print the PID of every process whose command line contains PATTERN (a plain string, not a regular expression).</p>
+<p>Print the PID of every process whose command line contains PATTERN (a plain string, not a regular expression): Lepton's first, then Linux processes (programs such as Firefox, daemons) as <code>kPID</code>, which <code>kill</code> takes. Never <code>pgrep</code> itself, Lepton's virtual machine or kernel threads.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 if a process matched, 1 otherwise.</p>
+<h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">pgrep firefox
+pgrep speakersafetyd        # k289</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-pkill.html">pkill(1)</a>, <a href="man-ps.html">ps(1)</a>, <a href="man-kill.html">kill(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@852a764c. <a href="https://github.com/danieljaouen/lepton/blob/main/man/pgrep.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@79431445. <a href="https://github.com/danieljaouen/lepton/blob/main/man/pgrep.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -158,6 +161,7 @@
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
           <li><a href="#exit-status">EXIT STATUS</a></li>
+          <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
         </ul>
       </nav>

@@ -159,11 +159,12 @@ beep 440 500        # a 440 Hz tone for half a second</code></pre>
 <p>Everything plays at once, mixed: the Radio, the Media Player, <code>play</code>, <code>beep</code>, games and Firefox's tabs all go through ALSA's mixer (dmix) on the card that plays.</p>
 <p>The volume works in software: each card gets a volume control of Lepton's (<code>Lepton Playback Volume</code>), and Lepton's sounds and Firefox's are made quieter, or silent when muted, before they reach the card. The card's own volume and mute are kept at full and on, because a virtual machine's sound card may not apply them: UTM's passes them on to UTM, which doesn't use them.</p>
 <p><strong>Drivers</strong>: Intel HD Audio (UTM's and QEMU's usual sound device), virtio-sound, and USB audio (headsets, speakers, sound cards, docks). They load when the device appears. Bluetooth headphones and speakers play through bluez-alsa; see <a href="bluetooth.html">Bluetooth</a>.</p>
-<p>On a <strong>Mac with Apple silicon</strong>, its sound card (<code>MacBook Pro J293</code>, say) plays on the built-in speakers only once Asahi's speaker safety daemon, <code>speakersafetyd</code>, has unlocked them. Lepton runs it, and <code>sound</code> adds a line saying whether the speakers are on. They aren't yet: the kernel locks them again as soon as sound starts (<a href="apple-silicon.html">Macs with Apple silicon</a>), and <code>sound</code> then says:</p>
+<p>On a <strong>Mac with Apple silicon</strong>, its sound card (<code>MacBook Pro J293</code>, say) plays on the built-in speakers once Asahi's speaker safety daemon, <code>speakersafetyd</code>, has unlocked them (<a href="apple-silicon.html">Macs with Apple silicon</a>). Lepton runs it, and <code>sound</code> adds a line saying whether the speakers are on:</p>
 <pre><code class="language-text">$ sound
 * 0  MacBook Pro J293             volume: Lepton Playback Volume
 (* plays sound: the card added last)
-The Mac's speakers are off: locked by the kernel (speakersafetyd didn't answer in time).</code></pre>
+The Mac's speakers are on (speakersafetyd keeps them from overheating).</code></pre>
+<p>If the kernel locks them again (it does when speakersafetyd stops answering), that line says they're off and why; Lepton starts speakersafetyd again if it stops.</p>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>Give the VM a sound device in its settings (<strong>Sound</strong>: Intel HD Audio, or VirtIO). Its sound comes out of your Mac. <code>mix lepton.qemu</code> gives its VM Intel HD Audio, played on the Mac's speakers too.</p>
 <h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
@@ -183,7 +184,7 @@ The Mac's speakers are off: locked by the kernel (speakersafetyd didn't answer i
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@852a764c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@79431445. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

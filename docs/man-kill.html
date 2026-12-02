@@ -143,6 +143,7 @@
 <pre><code>kill [-9|-STOP|-CONT|-TERM] PID...</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Send a signal to each process PID, as shown by <code>ps</code>. The default signal, TERM, ends the process. To act on a job of this shell, use <code>fg</code>, <code>bg</code> or <code>jobs</code> and <code>ps</code> to find its PID.</p>
+<p>A Linux process (a program such as Firefox, a daemon) is <code>kPID</code>, as <code>ps -e</code> lists it. You may signal your own; root may signal any, except Lepton itself (its virtual machine and helpers) and kernel threads.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-TERM</code>, <code>-15</code>: end the process (the default). Any signal not listed here is treated as TERM, so <code>-HUP</code> and <code>-INT</code> also end it.</li>
@@ -151,18 +152,19 @@
 <li><code>-CONT</code>: resume a paused process.</li>
 <li><code>-l</code>: list the signal names.</li>
 </ul>
-<p>PID 1 (init) cannot be signalled.</p>
+<p>PID 1 (init) cannot be signalled, nor can k1.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 if every signal was sent, 1 otherwise.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">kill 142
 kill -STOP 142; kill -CONT 142
-kill -9 142</code></pre>
+kill -9 142
+sudo kill k289              # a daemon, as ps -e lists it</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-ps.html">ps(1)</a>, <a href="man-pkill.html">pkill(1)</a>, <a href="man-pgrep.html">pgrep(1)</a>, <a href="man-jobs.html">jobs(1)</a>, <a href="man-fg.html">fg(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@852a764c. <a href="https://github.com/danieljaouen/lepton/blob/main/man/kill.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@79431445. <a href="https://github.com/danieljaouen/lepton/blob/main/man/kill.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
