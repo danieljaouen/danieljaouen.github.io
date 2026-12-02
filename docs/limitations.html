@@ -143,7 +143,7 @@
 <ul>
 <li>The live ISO keeps everything in RAM. An installed system persists <code>/home</code>, <code>/root</code>, <code>/var/lib/lepton</code>, <code>/var/log</code> and your changes to <code>/etc</code>; changes elsewhere reset at boot.</li>
 <li>Bluetooth in a VM needs a USB adapter (a Mac's built-in Bluetooth stays with macOS; on the Mac itself, with the Asahi kernel, it's Lepton's); no headset microphones, file transfer or phones (see <a href="bluetooth.html">Bluetooth</a>).</li>
-<li><a href="apple-silicon.html">Macs with Apple silicon</a>, on the Mac itself: new and little tried; no external displays through USB-C, no GPU acceleration, installs go to an external drive, and a few native programs may not cope with the Asahi kernel's 16 KB pages.</li>
+<li><a href="apple-silicon.html">Macs with Apple silicon</a>, on the Mac itself: new and little tried; the built-in speakers stay silent, no external displays through USB-C, no GPU acceleration, installs go to an external drive, and a few native programs may not cope with the Asahi kernel's 16 KB pages.</li>
 <li>Sound: no recording, and Lepton's own sounds (<code>beep</code>, <code>play</code>) don't mix with Firefox's (see <a href="sound.html">Sound</a>).</li>
 <li>Touchpads: tap-to-click and two-finger scrolling work; no tap-and-drag, pinch or swipe gestures, and no palm rejection.</li>
 <li>USB display adapters: DisplayLink's USB 2.0 chips and Generic USB Display gadgets only; newer DisplayLink docks need a closed-source driver. A USB-C hub's HDMI port (DisplayPort Alternate Mode) belongs to the Mac, not the VM. See <a href="usb.html">USB, hubs and displays</a>.</li>
@@ -167,7 +167,7 @@
 <p>The graphical desktop, <a href="desktop.html">Photon</a>, runs terminal windows and Wayland programs that draw with shared memory; see its guide for what it doesn't do yet. The web browser is <a href="apps.html">Firefox</a>, installed on demand; Lepton's own <code>www</code> is text-only.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@0907724a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@852a764c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
     </main>
   </div>
   <script>
