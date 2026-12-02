@@ -160,6 +160,7 @@ bluetooth devices                 # every device Lepton knows of</code></pre>
 <p>Click a device to pair with it (a new one), connect it (a paired one) or disconnect it (a connected one). A small terminal window does it with the <code>bluetooth</code> command, which asks for your password if you aren't root, and for the keyboard's number while pairing. The button below the list turns Bluetooth off or on, or installs it the first time.</p>
 <h2 id="headphones-and-speakers">Headphones and speakers<a class="anchor" href="#headphones-and-speakers" aria-label="Link to this section">#</a></h2>
 <p>Connected headphones become where sound plays: Lepton's own sounds, <code>play</code>, <code>beep</code>, and Firefox. The <code>volume</code> command, the volume keys and the classic desktop's speaker set their volume. <code>sound</code> lists them; <code>sound use 0</code> sends sound back to the sound card while they stay connected, and <code>sound use bluetooth</code> brings it back to them. They play in A2DP quality: there's no microphone (headset) mode.</p>
+<p>Headphones sometimes connect without their audio: only their buttons (or their call channel) are connected, so <code>sound</code> doesn't list them. Lepton notices after a few seconds and connects their audio; if that doesn't bring it, it disconnects and connects them once more (you may hear them chime). If they still have no audio, Lepton leaves them alone for ten minutes: they may be busy with a phone. <code>sudo bluetooth disconnect</code> and <code>connect</code> do it by hand.</p>
 <h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>A USB Bluetooth adapter.</strong> A Mac's built-in Bluetooth belongs to macOS: in UTM, plug in a USB Bluetooth adapter, turn on <strong>Input → USB Sharing</strong> in the VM's settings, and pick the adapter from the <strong>USB</strong> icon in the toolbar. Most USB adapters work: Realtek and MediaTek ones (their firmware is included) and Broadcom ones. Intel adapters need firmware Lepton doesn't include.  On a Mac with Apple silicon running Lepton itself (the Asahi kernel, <a href="apple-silicon.html">Macs with Apple silicon</a>), its built-in Bluetooth is Lepton's, with the Mac's own firmware.</li>
@@ -178,7 +179,7 @@ bluetooth devices                 # every device Lepton knows of</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@766db63c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/bluetooth.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@0907724a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/bluetooth.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
