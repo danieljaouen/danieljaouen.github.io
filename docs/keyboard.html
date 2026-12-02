@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Languages and keyboards - Lepton OS docs</title>
-  <meta name="description" content="Type Korean, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard, switch with Super+Space, compose Hangul in Firefox, make Caps Lock a Ctrl, swap Alt and Cmd, and choose natural or traditional scrolling.">
+  <meta name="description" content="Type Korean, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard, switch with Super+Space, compose Hangul in Firefox, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -138,6 +138,19 @@
       <article class="prose">
 <h1 id="languages-and-keyboards">Languages and keyboards<a class="anchor" href="#languages-and-keyboards" aria-label="Link to this section">#</a></h1>
 <p>Accented letters (é ü ñ č) type everywhere with Alt, on the console as well as on the desktop: see <a href="accents.html">Typing accents</a>.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<p>The Start menu's <strong>Settings</strong> (or <code>settings</code> in a terminal) shows the pointer's speed, scrolling, Caps Lock and the Alt/Cmd swap on one screen. Choose one with the arrow keys and change it with ←/→, Enter or a click (a click on the speed bar sets the speed there). Each change takes effect at once and is kept across reboots; the commands below set the same things.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-settings"><code>settings</code></a></td><td>the mouse's and keyboard's settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped</td><td><code>settings</code></td></tr>
+<tr><td><a href="commands.html#cmd-mouse"><code>mouse</code></a></td><td>the mouse and touchpad on the desktop: the pointer's speed; natural or traditional scrolling</td><td><code>mouse [speed [1-10 | +N | -N] | scroll [natural | traditional]]</code></td></tr>
+</tbody></table></div>
+<h2 id="pointer-speed">Pointer speed<a class="anchor" href="#pointer-speed" aria-label="Link to this section">#</a></h2>
+<p>The pointer's speed goes from 1 (slowest) to 10 (fastest), 5 by default, for the mouse and the touchpad:</p>
+<p>mouse speed 7</p>
+<p><code>mouse speed +1</code> and <code>mouse speed -1</code> go a step faster or slower, and <code>mouse speed</code> says what it is. On a display wider than 1280 pixels, such as a MacBook's (2560) or a 4K monitor, the pointer also moves as much faster, so the same movement crosses as much of the screen.</p>
 <h2 id="scrolling">Scrolling<a class="anchor" href="#scrolling" aria-label="Link to this section">#</a></h2>
 <p>Scrolling is <strong>natural</strong> by default, as on a Mac or an iPad: swipe up (or turn the wheel down) and the page moves up with your fingers. For the other way, where turning the wheel down shows what is below, as on Linux and Windows:</p>
 <p>mouse scroll traditional</p>
@@ -208,11 +221,14 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e450e869. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4a4ce267. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#settings">Settings</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#pointer-speed">Pointer speed</a></li>
           <li><a href="#scrolling">Scrolling</a></li>
           <li><a href="#caps-lock-as-ctrl">Caps Lock as Ctrl</a></li>
           <li><a href="#alt-and-super-cmd-swapped">Alt and Super (Cmd) swapped</a></li>

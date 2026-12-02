@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>mouse(1) - Lepton OS docs</title>
-  <meta name="description" content="the mouse on the desktop: natural or traditional scrolling">
+  <meta name="description" content="the mouse and touchpad on the desktop: the pointer's speed; natural or traditional scrolling">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -138,29 +138,36 @@
       <article class="prose">
 <h1 id="mouse1">mouse(1)<a class="anchor" href="#mouse1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>mouse</code> - the mouse on the desktop: natural or traditional scrolling</p>
+<p><code>mouse</code> - the mouse and touchpad on the desktop: the pointer's speed; natural or traditional scrolling</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>mouse [scroll [natural | traditional]]</code></pre>
+<pre><code>mouse [speed [1-10 | +N | -N] | scroll [natural | traditional]]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Set which way the mouse wheel (or a two-finger swipe on a trackpad) scrolls on the desktop (Photon): in Firefox, terminal windows and <code>le</code>.</p>
+<p>Set how the mouse and touchpad behave on the desktop (Photon): how fast the pointer moves, and which way the wheel (or a two-finger swipe on a trackpad) scrolls, in Firefox, terminal windows and <code>le</code>.</p>
+<p>The pointer's <strong>speed</strong> goes from 1 (slowest) to 10 (fastest); 5 is the default. On a display wider than 1280 pixels (a MacBook's 2560, a 4K monitor) the pointer moves as much faster, so a movement crosses as much of the screen as on a smaller one; the speed comes on top of that.</p>
+<p>Scrolling:</p>
 <ul>
 <li><code>natural</code> (the default): the content follows your fingers, as on a Mac or an iPad. Swiping up (or turning the wheel down) moves the page up, showing what is below.</li>
 <li><code>traditional</code>: the wheel moves the view, as on Linux and Windows: turning it down shows what is below.</li>
 </ul>
-<p>UTM passes the wheel on to Lepton as it turns, so natural scrolling here matches the Mac's. The setting is the system's, kept across reboots, and takes effect at once.</p>
+<p>UTM passes the wheel on to Lepton as it turns, so natural scrolling here matches the Mac's. The settings are the system's, kept across reboots, and take effect at once. The Start menu's Settings (<code>settings</code>) sets them too.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>mouse</code> or <code>mouse scroll</code>: say how scrolling is set.</li>
+<li><code>mouse</code>: say how both are set.</li>
+<li><code>mouse speed</code>: say the pointer's speed.</li>
+<li><code>mouse speed N</code> (1 to 10), <code>mouse speed +N</code>, <code>mouse speed -N</code>: set it, or make it N steps faster or slower.</li>
+<li><code>mouse scroll</code>: say how scrolling is set.</li>
 <li><code>mouse scroll natural</code>, <code>mouse scroll traditional</code>: set it.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-sh">mouse scroll traditional    # wheel down shows what is below
+<pre><code class="language-sh">mouse speed 7               # faster than the default (5)
+mouse speed +1              # a step faster
+mouse scroll traditional    # wheel down shows what is below
 mouse scroll natural        # back to the Mac's way</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-keyboard.html">keyboard(1)</a>, <a href="man-photon.html">photon(1)</a>, <a href="man-classic.html">classic(1)</a></p>
+<p><a href="man-settings.html">settings(1)</a>, <a href="man-keyboard.html">keyboard(1)</a>, <a href="man-photon.html">photon(1)</a>, <a href="man-classic.html">classic(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e450e869. <a href="https://github.com/danieljaouen/lepton/blob/main/man/mouse.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4a4ce267. <a href="https://github.com/danieljaouen/lepton/blob/main/man/mouse.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
