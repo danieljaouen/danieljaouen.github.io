@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Languages and keyboards - Lepton OS docs</title>
-  <meta name="description" content="Type Korean, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard, switch with Super+Space, compose Hangul in Firefox, make Caps Lock a Ctrl, and choose natural or traditional scrolling.">
+  <meta name="description" content="Type Korean, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard, switch with Super+Space, compose Hangul in Firefox, make Caps Lock a Ctrl, swap Alt and Cmd, and choose natural or traditional scrolling.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -146,6 +146,11 @@
 <p>keyboard caps ctrl</p>
 <p>It works on the desktop, for Photon's shortcuts and every program, and on the text console, so it is the same on a PC with Lepton on its own disk as in a VM. The setting is the system's and is kept across reboots. <code>keyboard caps lock</code> makes it Caps Lock again, and <code>keyboard caps</code> says which it is.</p>
 <p>In UTM, or over SSH, the keys come from the Mac: there, Caps Lock is whatever macOS makes it, so set it on the Mac as well.</p>
+<h2 id="alt-and-super-cmd-swapped">Alt and Super (Cmd) swapped<a class="anchor" href="#alt-and-super-cmd-swapped" aria-label="Link to this section">#</a></h2>
+<p>On a Mac's keyboard, Cmd sits beside the space bar, where a PC has Alt, and Lepton gets it as Super. To have it act as Alt (Alt+Tab, Alt+Enter, Alt+e for accents, Alt+drag to move a window) and Option as Super:</p>
+<p>keyboard swap-alt on</p>
+<p>On the desktop the Alt and Super keys trade places, left and right, for Photon's shortcuts and every program. The text console has no use for Super, so there the Super keys type as Alt too and Alt stays Alt. The setting is kept across reboots; <code>keyboard swap-alt off</code> puts the keys back, and <code>keyboard swap-alt</code> says which it is.</p>
+<p>macOS keeps some Cmd shortcuts for itself (Cmd+Tab, Cmd+Space) unless UTM has captured the keyboard; those never reach Lepton.</p>
 <h2 id="input-sources">Input sources<a class="anchor" href="#input-sources" aria-label="Link to this section">#</a></h2>
 <p>The desktop types US English until you add other input sources: a keyboard layout (Thai, Hindi, Arabic, ...) or Korean. Add them with <code>keyboard</code>:</p>
 <p>keyboard add ko th keyboard</p>
@@ -159,7 +164,7 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, ...) and Korean; accents (Alt+e e: é); Caps Lock as Ctrl</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock]</code></td></tr>
+<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, ...) and Korean; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
 </tbody></table></div>
 <h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -202,13 +207,14 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@103fbfa. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4fbbf77. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#scrolling">Scrolling</a></li>
           <li><a href="#caps-lock-as-ctrl">Caps Lock as Ctrl</a></li>
+          <li><a href="#alt-and-super-cmd-swapped">Alt and Super (Cmd) swapped</a></li>
           <li><a href="#input-sources">Input sources</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#sources">Sources</a></li>
