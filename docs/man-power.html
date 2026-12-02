@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>power(1) - Lepton OS docs</title>
-  <meta name="description" content="the battery, and what the power key and closing the lid do (lid: the screen off, power off, or nothing)">
+  <meta name="description" content="the battery, sleep, and what the power key and closing the lid do (lid: sleep, the screen off, power off, or nothing)">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -138,37 +138,41 @@
       <article class="prose">
 <h1 id="power1">power(1)<a class="anchor" href="#power1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>power</code> - the battery, and what the power key and closing the lid do (lid: the screen off, power off, or nothing)</p>
+<p><code>power</code> - the battery, sleep, and what the power key and closing the lid do (lid: sleep, the screen off, power off, or nothing)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>power [status] | lid [display-off | poweroff | nothing]</code></pre>
+<pre><code>power [status] | suspend | lid [suspend | display-off | poweroff | nothing]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>The battery, and what the power key and the lid do.</p>
+<p>The battery, sleep, and what the power key and the lid do.</p>
 <p>With no arguments (or <code>status</code>), show the battery (as <code>battery</code> does), what the power key does, and what closing the lid does.</p>
 <p>The <strong>power key</strong> (a laptop's, a Mac's, or a virtual machine's: UTM's stop button) powers off cleanly, as <code>poweroff</code> does: apps quit, tmux sessions are saved, the disks are flushed.</p>
 <p>Closing the <strong>lid</strong> does what <code>power lid</code> sets:</p>
 <ul>
-<li><code>display-off</code> (the default): the screen's backlight goes off, and comes back when the lid opens.</li>
+<li><code>suspend</code> (the default on a Mac with Apple silicon): sleep (suspend-to-idle) until the lid opens or a key is pressed. Woken with the lid still closed, it sleeps again after a few seconds.</li>
+<li><code>display-off</code> (the default elsewhere): the screen's backlight goes off, and comes back when the lid opens.</li>
 <li><code>poweroff</code>: power off cleanly, as the power key does.</li>
 <li><code>nothing</code>: carry on as if it were open.</li>
 </ul>
-<p>Only root changes it; it's kept on an installed system. Sleep (suspend) isn't there yet.</p>
+<p>Only root changes it; it's kept on an installed system.</p>
+<p><code>power suspend</code> sleeps now: the disks are flushed first, and on waking the desktop is drawn again and Wi-Fi reconnects. Only root, and only where the kernel can sleep (<code>/sys/power/state</code>).</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>status</code>: the battery and both settings (the default).</li>
+<li><code>suspend</code>: sleep now, until the lid opens or a key is pressed.</li>
 <li><code>lid</code>: what closing the lid does.</li>
-<li><code>lid ACTION</code>: set it: <code>display-off</code>, <code>poweroff</code> or <code>nothing</code>.</li>
+<li><code>lid ACTION</code>: set it: <code>suspend</code>, <code>display-off</code>, <code>poweroff</code> or <code>nothing</code>.</li>
 </ul>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 on success; 1 when someone other than root sets the lid; 2 for a usage error or an unknown action.</p>
+<p>0 on success; 1 when someone other than root sets the lid or suspends, or the kernel can't sleep; 2 for a usage error or an unknown action.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">power
+sudo power suspend
 sudo power lid poweroff
 sudo power lid display-off</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-battery.html">battery(1)</a>, <a href="man-poweroff.html">poweroff(1)</a>, <a href="https://trylepton.app/docs/apple-silicon.html">https://trylepton.app/docs/apple-silicon.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a5eb75b. <a href="https://github.com/danieljaouen/lepton/blob/main/man/power.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@059d7ec. <a href="https://github.com/danieljaouen/lepton/blob/main/man/power.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

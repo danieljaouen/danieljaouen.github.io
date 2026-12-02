@@ -145,6 +145,18 @@
 <li><code>if-shell &quot;uname | grep -q Linux&quot; &quot;source-file ~/.tmux.linux.conf&quot;</code>. The test runs in <code>lsh</code>, so the Linux branch is taken and <code>Y</code> in copy mode pipes to <code>xclip</code>.</li>
 </ul>
 <p>Your zoom hack (<code>+</code>/<code>-</code>, built on <code>new-window -d -n tmux-zoom</code> and cross-window <code>swap-pane</code>) works as written. <code>@themepack powerline/default/cyan</code> sets the status line colours. TPM isn't run: what tmux-resurrect and tmux-continuum do is built in (below).</p>
+<h2 id="the-status-line">The status line<a class="anchor" href="#the-status-line" aria-label="Link to this section">#</a></h2>
+<p>With nothing set, the status line looks as tmux-themepack's powerline theme does: the session and the windows on the left; on the right the battery's charge (on a laptop), the time, the date and the host.</p>
+<p>Your own <code>status-left</code> and <code>status-right</code> replace it, as in tmux, with <code>status-style</code> (or <code>status-bg</code> and <code>status-fg</code>), <code>status-left-length</code> and <code>status-right-length</code>, <code>window-status-format</code>, <code>window-status-current-format</code>, their styles and <code>window-status-separator</code>. In them:</p>
+<ul>
+<li><code>#S</code>, <code>#W</code>, <code>#I</code>, <code>#P</code>, <code>#H</code>, <code>#h</code>, <code>#T</code>, <code>#F</code> (and <code>##</code> for a <code>#</code>);</li>
+<li><code>#{session_name}</code>, <code>#{window_name}</code>, <code>#{window_index}</code>, <code>#{pane_index}</code>, <code>#{host}</code>, <code>#{host_short}</code>, <code>#{pane_title}</code>, <code>#{window_flags}</code>, <code>#{client_prefix}</code> and <code>#{battery_percentage}</code>; <code>#{?client_prefix,PREFIX,}</code> (one or the other), <code>#{=21:pane_title}</code> (the first 21 characters);</li>
+<li><code>#(command)</code>: the first line it prints, run by <code>lsh</code> as you every <code>status-interval</code> seconds (15 unless set): <code>#(battery -s)</code>, say;</li>
+<li><code>#[fg=colour235,bg=colour252,bold]</code>: colours (names, <code>colour0</code> to <code>colour255</code>, <code>#rrggbb</code>, <code>default</code>) and <code>bold</code>, <code>dim</code>, <code>underscore</code>, <code>italics</code>, <code>reverse</code>, <code>none</code>;</li>
+<li><code>%H:%M</code> and the rest of <code>strftime</code>.</li>
+</ul>
+<p>For example:</p>
+<p>set -g status-style &quot;bg=colour235,fg=colour250&quot; set -g status-left &quot;#[fg=colour148,bold] #S #[default]&quot; set -g status-right &quot;#{battery_percentage} #[fg=colour136]%H:%M %d-%b-%y&quot;</p>
 <h2 id="sessions">Sessions<a class="anchor" href="#sessions" aria-label="Link to this section">#</a></h2>
 <p>Sessions keep running after you detach with <code>prefix d</code>. Reattach with <code>tmux attach</code> (or <code>tmux attach -t NAME</code>); <code>tmux ls</code> lists them.</p>
 <p><code>kill-pane</code> ends the pane's shell and everything running in it, background jobs too; <code>kill-session</code> does that for every pane.</p>
@@ -173,11 +185,12 @@
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a5eb75b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@059d7ec. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#the-status-line">The status line</a></li>
           <li><a href="#sessions">Sessions</a></li>
           <li><a href="#sessions-come-back-after-a-reboot">Sessions come back after a reboot</a></li>
           <li><a href="#copy-mode">Copy mode</a></li>
