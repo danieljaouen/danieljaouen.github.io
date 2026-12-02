@@ -175,11 +175,21 @@
 <li>Without Asahi's installer having copied the Mac's firmware, Wi-Fi and Bluetooth don't work, and the log says so (<code>asahi: no vendorfw/firmware.cpio ...</code>).</li>
 </ul>
 <p>To see what the kernel found, start the &quot;verbose boot&quot; entry for Macs, and look at <code>dmesg</code> and <code>lsmod</code> once Lepton runs.</p>
+<h2 id="if-it-stops-while-starting">If it stops while starting<a class="anchor" href="#if-it-stops-while-starting" aria-label="Link to this section">#</a></h2>
+<p>Until the Mac's display driver (<code>appledrm</code>) runs, the screen shows only the kernel's early messages. Lepton writes its own there too, as lines starting with <code>lepton:</code>. It loads the display driver first, so the screen is normally in its hands within a few seconds.</p>
+<p>If the Mac stops with nothing more to show, start the <strong>&quot;on a Mac with Apple silicon (verbose boot)&quot;</strong> entry. It shows each driver's name (<code>lepton: loading NAME</code>) just before loading it, so when the Mac stops, the last name on the screen is the driver that stopped it. To start without that driver:</p>
+<ol>
+<li>In GRUB's menu, select the Mac entry you use and press <code>e</code>.</li>
+<li>On the line starting with <code>linux /boot/asahi</code>, add <code>module_blacklist=NAME</code> before the <code>--</code> (several names separated by commas: <code>module_blacklist=sep,aop</code>).</li>
+<li>Press Ctrl+X (or F10) to start.</li>
+</ol>
+<p>That lasts for this start only. Please report the name too, so Lepton can leave that driver alone for everyone.</p>
+<p>On a Mac, Lepton never loads the drivers for the camera (<code>apple_isp</code>), the Secure Enclave (<code>sep</code>) and the always-on processor (<code>aop</code>). It uses none of them, and they are the riskiest to start blindly.</p>
 <h2 id="testing-it-without-a-mac">Testing it without a Mac<a class="anchor" href="#testing-it-without-a-mac" aria-label="Link to this section">#</a></h2>
 <p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e3abe28. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8edd217. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -188,6 +198,7 @@
           <li><a href="#boot-lepton-from-a-usb-drive">Boot Lepton from a USB drive</a></li>
           <li><a href="#install-to-an-external-drive">Install to an external drive</a></li>
           <li><a href="#what-works-and-what-doesnt-yet">What works, and what doesn't yet</a></li>
+          <li><a href="#if-it-stops-while-starting">If it stops while starting</a></li>
           <li><a href="#testing-it-without-a-mac">Testing it without a Mac</a></li>
         </ul>
       </nav>
