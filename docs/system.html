@@ -195,7 +195,7 @@ sudo chroot -m ~/alpine python3 --version
 sudo chroot ~/alpine /bin/sh -c 'cat /etc/os-release'</code></pre>
 <p>Without a command it runs the root's <code>/bin/sh</code>. <code>-m</code> binds <code>/proc</code>, <code>/sys</code>, <code>/dev</code> and <code>/etc/resolv.conf</code> into the root while the command runs, and takes them out after: most programs (and <code>apk</code>, for the network) need them. On a terminal the program gets one of its own, so shells and full-screen programs work; in a pipe it reads and writes as any command. <code>chroot</code> needs root (<code>sudo</code>), and what runs inside runs as root. Kept under your home on an installed system, the root stays from one boot to the next.</p>
 <h2 id="power">Power<a class="anchor" href="#power" aria-label="Link to this section">#</a></h2>
-<p><code>poweroff</code> (also <code>halt</code>, <code>shutdown</code>) and <code>reboot</code> stop services, flush the data partition and remount it read-only first. They need root: <code>sudo poweroff</code>. UTM's <strong>Request power down</strong> does the same through the virtual power button, as a laptop's power key does.</p>
+<p><code>poweroff</code> (also <code>halt</code>, <code>shutdown</code>) and <code>reboot</code> stop services, flush the data partition and remount it read-only first, then have the kernel shut every driver down before the machine restarts or powers off (on a Mac, through its SMC: a full reset, the Wi-Fi chip's included). They need root: <code>sudo poweroff</code>. UTM's <strong>Request power down</strong> does the same through the virtual power button, as a laptop's power key does.</p>
 <p>On a laptop (a Mac with Apple silicon, say), <code>battery</code> shows the charge and the time left, and Lepton warns when it runs low (10%, then 5%). <code>power</code> shows the battery and what the power key and the lid do; closing the lid turns the screen off until it opens, and <code>sudo power lid poweroff</code> (or <code>nothing</code>) changes that.</p>
 <h2 id="terminals">Terminals<a class="anchor" href="#terminals" aria-label="Link to this section">#</a></h2>
 <p>Each console runs a login session as <code>root</code>. On a serial console, full-screen programs (<code>le</code>, <code>tmux</code>, <code>less</code>, <code>top</code>) follow the terminal window's size as you resize it; <code>resize</code> sets the size by hand. Colours follow your terminal; <code>NO_COLOR=1</code> turns them off.</p>
@@ -260,7 +260,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@c621eb2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e2142e2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
