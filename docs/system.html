@@ -170,7 +170,7 @@ sudo etc reset hosts    # back to the release's</code></pre>
 <p>Lepton logs what its services do to <code>/var/log/messages</code>, with the kernel's messages among them (<code>kernel: ...</code>). <code>dmesg</code> shows the kernel's log alone, and <code>less /var/log/messages</code> the whole log. Its times are UTC, whatever the <a href="time.html">time zone</a>; the services' own logs (<code>svc logs</code>) are in local time.</p>
 <p>The live ISO keeps the log in memory, so a restart erases it. An installed system keeps <code>/var/log</code> on its data partition:</p>
 <ul>
-<li>at each boot, the last boot's log moves to <code>/var/log/messages.previous</code>, so after a crash it shows what led up to it;</li>
+<li>at each boot, the last boot's log moves to <code>/var/log/messages.previous</code>, so after a crash it shows what led up to it; the four boots before are <code>messages.previous.2</code> (two boots ago) to <code>messages.previous.5</code>, so a problem a few restarts back can still be looked into;</li>
 <li>if Lepton itself stops, its crash dump goes to <code>/var/log/erl_crash.dump</code>.</li>
 </ul>
 <p>When the log reaches 4 MiB, it moves to <code>messages.0</code> (replacing the one there) and a new one starts.</p>
@@ -260,7 +260,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e2142e2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7420da3. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
