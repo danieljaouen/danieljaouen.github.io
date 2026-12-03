@@ -289,6 +289,8 @@ notifications                                  # the ones shown lately</code></p
 <li>GPU acceleration: Photon and programs draw with the CPU (Mesa, OpenGL composition and buffers shared with the GPU, <code>linux-dmabuf</code>, would come first).</li>
 <li>Arranging displays other than left to right, or changing a display's resolution. Wayland programs see one output, the whole desktop.</li>
 </ul>
+<h2 id="brightness">Brightness<a class="anchor" href="#brightness" aria-label="Link to this section">#</a></h2>
+<p>The screen's brightness (a laptop's, or a Mac's built-in display) is the <code>brightness</code> command: <code>brightness 60</code>, <code>brightness +10</code>. On a MacBook Pro with a Touch Bar the strip has brightness and volume controls (<a href="apple-silicon.html">Macs with Apple silicon</a>).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -296,10 +298,11 @@ notifications                                  # the ones shown lately</code></p
 <tr><td><a href="commands.html#cmd-photon"><code>photon</code></a></td><td>the graphical desktop (Photon, a Wayland compositor) and its terminal windows</td><td><code>photon [start] | term [COMMAND...] | info | stats | display [extend|mirror] | screenshot FILE.png | stop</code></td></tr>
 <tr><td><a href="commands.html#cmd-classic"><code>classic</code></a></td><td>the classic desktop: Photon with a Windows 95-style window manager</td><td><code>classic</code></td></tr>
 <tr><td><a href="commands.html#cmd-open"><code>open</code></a></td><td>open files, folders and web addresses in the right app: text in le; images, PDFs, folders and pages in Firefox</td><td><code>open FILE|DIR|URL...</code></td></tr>
+<tr><td><a href="commands.html#cmd-brightness"><code>brightness</code></a></td><td>the screen's brightness: show it, set it (0-100, +N, -N)</td><td><code>brightness [N | +N | -N | up | down]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4a4ce267. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1c46ac1. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -318,6 +321,7 @@ notifications                                  # the ones shown lately</code></p
           <li><a href="#more-than-one-display">More than one display</a></li>
           <li><a href="#wayland">Wayland</a></li>
           <li><a href="#what-it-doesnt-do-yet">What it doesn't do yet</a></li>
+          <li><a href="#brightness">Brightness</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
