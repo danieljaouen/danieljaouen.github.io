@@ -181,7 +181,7 @@ sudo app update htop             # newer packages, as for any app
 sudo app remove htop</code></pre>
 <p><code>app list</code> shows the packages installed this way and their commands. A package installs into its own folder (<code>/var/lib/lepton/apps/NAME</code>) with everything it needs (a terminal for its programs comes with Lepton: util-linux's <code>script</code>), so nothing else changes and <code>app remove</code> takes it all away. Programs run as you, with the package's libraries; on a terminal they get one of their own (full-screen programs such as <code>htop</code>, <code>vim</code> or <code>mc</code> work), in a pipe they read and write like other commands.</p>
 <p>A command with the name of one of Lepton's own (<code>ls</code>, <code>grep</code>, <code>ssh</code>...) doesn't replace it: <code>app run PACKAGE COMMAND</code> runs the package's.</p>
-<p>A package's commands include those of the packages built with it (<code>yt-dlp</code>'s program is in <code>yt-dlp-core</code>), and scripts run with the interpreter that came with them (<code>#!/usr/bin/python3</code> is the app's Python). Programs that go online trust the system's certificate authorities (<code>/etc/ssl/certs/ca-certificates.crt</code>, as <code>SSL_CERT_FILE</code> unless you set your own). <code>man COMMAND</code> gives a short page; <code>COMMAND --help</code> is the program's own help.</p>
+<p>A package's commands include those of the packages built with it (<code>yt-dlp</code>'s program is in <code>yt-dlp-core</code>), and scripts run with the interpreter that came with them (<code>#!/usr/bin/python3</code> is the app's Python). Programs that go online trust the system's certificate authorities (<code>/etc/ssl/certs/ca-certificates.crt</code>, as <code>SSL_CERT_FILE</code> unless you set your own). A package's manual pages come with it (its <code>-doc</code> package, and mandoc to lay them out): <code>man yt-dlp</code> shows the program's own page, as on any Linux. One installed before they came along gets them with <code>sudo app update NAME</code>; a package without pages gets a short one, and <code>COMMAND --help</code> is the program's own help.</p>
 <pre><code class="language-sh">sudo app install yt-dlp
 yt-dlp -x --audio-format mp3 URL   # with the FFmpeg it brings</code></pre>
 <p>Alpine's programs run as they are, and not all of them work on Lepton: command-line programs mostly do, graphical (GUI) apps often don't (they expect an X11 or a full Wayland desktop). <code>app install</code> says so.</p>
@@ -219,7 +219,7 @@ yt-dlp -x --audio-format mp3 URL   # with the FFmpeg it brings</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7420da3. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@332703d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
