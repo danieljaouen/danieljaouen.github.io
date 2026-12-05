@@ -151,7 +151,8 @@ gh pr merge --squash -d      # merges it on GitHub, deletes the branch, back on 
 <p><code>gh pr merge</code> takes <code>--merge</code> (the default), <code>--squash</code> or <code>--rebase</code>; whichever, your <code>main</code> only needs to fast-forward to GitHub's, so <code>git pull</code> brings the merge in. <code>gh pr checkout N</code> checks out someone's pull request to try it; <code>gh pr view</code> shows the current branch's.</p>
 <h3 id="when-the-remote-is-ahead-of-you">When the remote is ahead of you<a class="anchor" href="#when-the-remote-is-ahead-of-you" aria-label="Link to this section">#</a></h3>
 <p>Merges are fast-forward only, so when you've committed locally and the remote has moved on too (<code>git status</code> says the branches &quot;have diverged&quot;), put your commits on top of the remote's:</p>
-<pre><code class="language-sh">git pull --rebase            # or -r; git rebase origin/main after a fetch</code></pre>
+<pre><code class="language-sh">git pull --rebase            # or -r; git rebase origin/main after a fetch
+git pull --rebase --autostash  # uncommitted changes stashed first, applied after</code></pre>
 <p>Each of your commits is made again on top of the remote's, with its message and author, as long as it doesn't change a file the remote changed too (a file both sides changed stops it, with nothing changed; there's no <code>--continue</code>). Then, by hand: roll your commits back, set their changes aside, catch up, and bring them back:</p>
 <pre><code class="language-sh">git reset --soft HEAD~1      # undo your last commit (HEAD~2: two), keeping its changes
 git stash                    # put them aside
@@ -197,7 +198,7 @@ gh api /user</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@206a42b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7bc4230. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

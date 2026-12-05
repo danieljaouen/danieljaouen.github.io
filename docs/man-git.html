@@ -171,7 +171,7 @@
 <li><code>tag [NAME [REV]]</code>: list tags or create a lightweight tag.</li>
 <li><code>submodule [status]</code>: the submodules, each with the commit recorded for it (<code>-</code>: not checked out; <code>+</code>: checked out at another commit).</li>
 <li><code>submodule update [--init] [PATH...]</code>: check each submodule out at the commit recorded for it (detached), fetching it if need be; with <code>--init</code>, clone one not checked out yet, from <code>.gitmodules</code>.</li>
-<li><code>fetch [-q] [REMOTE]</code>, <code>pull [-q] [-r|--rebase] [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch; with <code>--rebase</code>, your own commits go on top of the remote's, as <code>rebase</code> does).</li>
+<li><code>fetch [-q] [REMOTE]</code>, <code>pull [-q] [-r|--rebase] [--autostash] [REMOTE [BRANCH]]</code>: get new commits (pull fast-forwards the current branch; with <code>--rebase</code>, your own commits go on top of the remote's, as <code>rebase</code> does; with <code>--autostash</code>, uncommitted changes are stashed first and applied again after, or kept in the stash if they conflict).</li>
 <li><code>rebase UPSTREAM</code>: make your branch's own commits again on top of UPSTREAM (<code>origin/main</code>), their messages and authors kept, when they don't change files UPSTREAM changed; otherwise nothing changes.</li>
 <li><code>push [-u] [-f] [REMOTE [BRANCH]]</code>: send commits; <code>-u</code> sets the upstream, <code>-f</code> forces.</li>
 <li><code>remote -v</code>, <code>remote add NAME URL</code>, <code>remote set-url NAME URL</code>: manage remotes.</li>
@@ -191,7 +191,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@206a42b. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7bc4230. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

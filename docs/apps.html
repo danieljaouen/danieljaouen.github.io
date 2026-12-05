@@ -184,9 +184,22 @@ sudo app remove htop</code></pre>
 <p>A package's commands include those of the packages built with it (<code>yt-dlp</code>'s program is in <code>yt-dlp-core</code>), and scripts run with the interpreter that came with them (<code>#!/usr/bin/python3</code> is the app's Python). Programs that go online trust the system's certificate authorities (<code>/etc/ssl/certs/ca-certificates.crt</code>, as <code>SSL_CERT_FILE</code> unless you set your own). A package's manual pages come with it (its <code>-doc</code> package, and mandoc to lay them out): <code>man yt-dlp</code> shows the program's own page, as on any Linux. One installed before they came along gets them with <code>sudo app update NAME</code>; a package without pages gets a short one, and <code>COMMAND --help</code> is the program's own help.</p>
 <pre><code class="language-sh">sudo app install yt-dlp
 yt-dlp -x --audio-format mp3 URL   # with the FFmpeg it brings</code></pre>
-<p>Alpine's programs run as they are, and not all of them work on Lepton: command-line programs mostly do, graphical (GUI) apps often don't (they expect an X11 or a full Wayland desktop). <code>app install</code> says so.</p>
+<p>Alpine's programs run as they are, and not all of them work on Lepton: command-line programs mostly do, graphical (GUI) apps often don't (they expect an X11 or a full Wayland desktop). <code>app install</code> says so. A graphical package (one built with Qt or GTK) gets fonts (DejaVu) with it, which Alpine's leave to the system; Qt programs find their plugins in the app's folder and draw on Photon's desktop with Photon's title bar.</p>
 <p>A package's settings files (its <code>/etc</code>, such as <code>/etc/nginx/nginx.conf</code>) are put in <code>/etc</code> when it's installed, where its programs look for them, unless a file is already there; on an installed system your edits to them are kept (see <a href="system.html#storage-and-persistence">Storage and persistence</a>).</p>
 <p>What doesn't come along is what a package's install scripts would do on Alpine: users and groups it creates, files they would generate, and its service (OpenRC). Command-line programs (<code>htop</code>, <code>jq</code>, <code>nmap</code>, <code>ripgrep</code>, <code>python3</code>, <code>nodejs</code>, <code>vim</code>...) mostly just work; a daemon has to be started by hand, and graphical programs vary (GTK ones are the likeliest to run on the desktop). The index is downloaded once a day and kept, so searching is quick and works offline from the last copy.</p>
+<h3 id="network-tools-nmap-and-wireshark">Network tools: nmap and Wireshark<a class="anchor" href="#network-tools-nmap-and-wireshark" aria-label="Link to this section">#</a></h3>
+<p>Both install as packages, with the parts Alpine splits off that they need: nmap's scripting engine (<code>nmap-nselibs</code> and <code>nmap-scripts</code>, for <code>-sV</code>, <code>-sC</code> and <code>-A</code>) and Wireshark's command-line <code>tshark</code>. Scans that send raw packets and capturing packets need root, so run them with <code>sudo</code>:</p>
+<pre><code class="language-sh">sudo app install nmap
+nmap -p 22,80,443 192.168.1.10       # a connect scan works as you
+sudo nmap -sS -sV 192.168.1.0/24     # SYN scan, service versions: root
+sudo nmap -O 192.168.1.10            # OS detection: root
+
+sudo app install wireshark           # Wireshark, tshark, dumpcap (about 630 MB)
+sudo wireshark                       # on the desktop; pick an interface and start
+sudo wireshark -i wlan0 -k           # capture on wlan0 at once
+sudo tshark -i wlan0 -c 20           # in the terminal
+sudo dumpcap -D                      # the interfaces</code></pre>
+<p>Without <code>sudo</code>, Wireshark opens and reads capture files but lists no interfaces to capture on. (Alpine lets members of a <code>wireshark</code> group capture without root; on Lepton <code>sudo</code> is the way.) Run <code>wireshark &amp;</code> to keep the terminal, or start it from a second one.</p>
 <h2 id="whats-different-from-firefox-elsewhere">What's different from Firefox elsewhere<a class="anchor" href="#whats-different-from-firefox-elsewhere" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Print</strong> lists Lepton's <a href="printing.html">printers</a>, and prints to them.</li>
@@ -219,7 +232,7 @@ yt-dlp -x --audio-format mp3 URL   # with the FFmpeg it brings</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@206a42b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7bc4230. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
