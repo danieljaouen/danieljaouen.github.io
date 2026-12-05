@@ -192,7 +192,7 @@ mix ecto.create</code></pre>
 <pre><code class="language-sh">psql -c &quot;CREATE ROLE myapp LOGIN PASSWORD 'a long secret' CREATEDB&quot;</code></pre>
 <p>When it sits behind <code>httpd</code> (step 6), make it listen on this machine only: in <code>config/runtime.exs</code>, change the endpoint's <code>ip: {0, 0, 0, 0, 0, 0, 0, 0}</code> to <code>ip: {127, 0, 0, 1}</code>.</p>
 <h2 id="5-build-and-run-it-as-a-service">5. Build and run it as a service<a class="anchor" href="#5-build-and-run-it-as-a-service" aria-label="Link to this section">#</a></h2>
-<p>Build the production copy as root, in a directory of its own, for example <code>/srv/myapp</code>; the service then runs it as <code>www-data</code>, an account made for web apps, which you give the directory to:</p>
+<p>Build the production copy as root, in a directory of its own, for example <code>/srv/myapp</code> (an installed Lepton keeps <code>/srv</code> on its data partition, so it's there after a restart; before 1.96.1 it wasn't, and the service then failed at boot); the service then runs it as <code>www-data</code>, an account made for web apps, which you give the directory to:</p>
 <pre><code class="language-sh">sudo -i
 git clone https://github.com/you/myapp.git /srv/myapp     # or copy it there
 cd /srv/myapp
@@ -252,12 +252,13 @@ psql myapp_prod &lt; /root/myapp-2026-11-21.sql         # restore into an empty 
 <tr><td>a dependency fails with <code>make</code> or <code>cc</code></td><td>it compiles C code: use a pure-Elixir alternative</td></tr>
 <tr><td><code>could not find static manifest</code> (500 errors in production)</td><td>run <code>mix compile</code> and then <code>mix assets.deploy</code> with <code>MIX_ENV=prod</code></td></tr>
 <tr><td>the service restarts over and over</td><td><code>svc logs myapp</code>: often a missing variable in <code>Environment=</code></td></tr>
+<tr><td><code>WorkingDirectory=/srv/myapp: no such directory</code> (or <code>spawn: could not cd to /srv/myapp</code>) after a restart</td><td>before 1.96.1 <code>/srv</code> wasn't kept: update, then clone and build the app again and install Hex for <code>www-data</code> (step 5); from then on both stay</td></tr>
 <tr><td><code>Mix requires the Hex package manager</code> in <code>svc logs myapp</code></td><td><code>sudo -u www-data mix local.hex --force</code>, then <code>sudo svc restart myapp</code></td></tr>
 <tr><td><code>permission denied</code> (<code>eacces</code>) in <code>svc logs myapp</code>, under <code>_build</code> or <code>priv</code></td><td>the app runs as <code>www-data</code>: <code>sudo chown -R www-data /srv/myapp</code> after building as root</td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@889b989. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/phoenix.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/phoenix.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

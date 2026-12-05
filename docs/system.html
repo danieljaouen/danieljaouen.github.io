@@ -151,7 +151,7 @@ sudo kill k289                    # ends it (Lepton starts it again)
 pgrep firefox                     # Lepton's processes, then Linux ones: k1058</code></pre>
 <p>For long-running apps that should survive logouts and restart when they fail, use <a href="services.html">services</a>.</p>
 <h2 id="storage-and-persistence">Storage and persistence<a class="anchor" href="#storage-and-persistence" aria-label="Link to this section">#</a></h2>
-<p>The live ISO runs entirely from RAM: nothing you do is kept. An <a href="getting-started.html#install-to-a-disk">installed</a> system keeps <code>/home</code> (your files), <code>/root</code> and <code>/var/lib/lepton</code> (accounts, packages, services, logs and settings) on its data partition, and <code>/var/log</code> (see <a href="#logs">logs</a>); everything else resets at boot.</p>
+<p>The live ISO runs entirely from RAM: nothing you do is kept. An <a href="getting-started.html#install-to-a-disk">installed</a> system keeps <code>/home</code> (your files), <code>/root</code>, <code>/srv</code> (what you serve: web apps, sites), <code>/var/www</code> (the <code>www-data</code> account's home) and <code>/var/lib/lepton</code> (accounts, packages, services, logs and settings) on its data partition, and <code>/var/log</code> (see <a href="#logs">logs</a>); everything else resets at boot (before 1.96.1, <code>/srv</code> and <code>/var/www</code> did too).</p>
 <p><code>/etc</code> is both: the release's, with your changes over it. A file you edit or add there (<code>/etc/nginx/nginx.conf</code>, a package's settings) is kept across restarts, and a file you delete stays deleted, while the files you never touched are the release's and change with it (an overlay file system; your changes are kept in <code>/persist/etc</code>). Lepton's own (<code>passwd</code>, <code>group</code>, <code>resolv.conf</code>, <code>localtime</code>) are written again at every boot, from what it keeps.</p>
 <pre><code class="language-sh">etc                     # are changes kept, and how many files differ
 etc diff                # which: M changed, A added, D deleted
@@ -261,7 +261,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@889b989. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
