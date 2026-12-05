@@ -140,7 +140,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>vault</code> - the password manager: logins, notes and cards in an encrypted vault</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>vault [status] | init | unlock [-t MIN] | lock | list [-t TAG] [QUERY] | show [-r] ITEM | get ITEM [FIELD] | copy ITEM [FIELD] | otp ITEM | add [-k KIND] [-g] [-n LEN] [-p] TITLE [FIELD=VALUE...] | edit [-g] [-p] ITEM [FIELD=VALUE...] | rm ITEM | generate [-n LEN] [-S] [-c] | audit | passwd | upgrade | import FILE | export [--csv] | gui</code></pre>
+<pre><code>vault [status] | init | unlock [-t MIN] | lock | list [-t TAG] [QUERY] | show [-r] ITEM | get ITEM [FIELD] | copy ITEM [FIELD] | otp ITEM | add [-k KIND] [-g] [-n LEN] [-p] TITLE [FIELD=VALUE...] | edit [-g] [-p] ITEM [FIELD=VALUE...] | rm ITEM | generate [-n LEN] [-S] [-c] | audit | passwd | upgrade | import FILE | export [--csv] | passkeys [clear] | gui</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>A password manager. It keeps logins, secure notes, cards and passkeys in a vault, encrypted with a master password: AES-256-GCM, with the key made by Argon2id (64 MiB, 3 passes; vaults made before it use PBKDF2-HMAC-SHA256 until <code>vault upgrade</code>). The classic desktop's <strong>Passwords</strong> window works on the same vault, and unlocking it in one unlocks it in the other.</p>
 <p>When the vault is locked, <code>vault</code> asks for the master password first. It reads it from the terminal, or, with no terminal, as the first line of standard input. The vault locks itself after 10 minutes without use.</p>
@@ -173,6 +173,7 @@
 <li><code>upgrade</code>: make the master password's key with Argon2id (64 MiB, 3 passes) instead of PBKDF2, for a vault made before Lepton 1.25; the master password stays the same. <code>vault status</code> says which a vault uses.</li>
 <li><code>import FILE</code>: add the items from a CSV export (1Password, Bitwarden, Chrome, Firefox, Safari or LastPass) or from <code>vault export</code> (JSON). With <code>-</code> as FILE, it reads standard input.</li>
 <li><code>export [--csv]</code>: write every item to standard output, as JSON or CSV. The export isn't encrypted.</li>
+<li><code>passkeys [clear]</code>: whether Firefox's virtual security key (which holds your passkeys) is running, and the end of its log: what each site asked it and how it answered. Nothing secret is logged. <code>clear</code> empties the log.</li>
 <li><code>gui</code>: open the Passwords window (on the desktop).</li>
 </ul>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
@@ -203,12 +204,13 @@ vault audit</code></pre>
 <ul>
 <li><code>~/.vault/vault</code>: the vault (only you can read it).</li>
 <li><code>~/.vault/vault.old</code>: the version from before the last change.</li>
+<li><code>~/.vault/passkeys.log</code>: what sites asked the virtual security key, and its answers (<code>vault passkeys</code>).</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-pbcopy.html">pbcopy(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="https://trylepton.app/docs/passwords.html">https://trylepton.app/docs/passwords.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@24621a3. <a href="https://github.com/danieljaouen/lepton/blob/main/man/vault.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ec13524. <a href="https://github.com/danieljaouen/lepton/blob/main/man/vault.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
