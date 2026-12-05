@@ -81,6 +81,7 @@
           <li><a href="users.html">Users and sudo</a></li>
           <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="docker.html">Docker</a></li>
           <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
           </ul>
@@ -137,7 +138,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 218 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 220 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -346,6 +347,8 @@
 <tr><td><span class="anchor-target" id="cmd-cert"></span><a href="man-cert.html"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] DOMAIN... | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-crond"></span><a href="man-crond.html"><code>crond</code></a></td><td>the cron daemon: runs the jobs in the crontabs (the cron service runs it) (needs <a href="users.html">sudo</a>)</td><td><code>crond</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-crontab"></span><a href="man-crontab.html"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it</td><td><code>crontab [-u USER] -l | -e | -r | FILE | -</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-docker"></span><a href="man-docker.html"><code>docker</code></a></td><td>Docker's command: run and manage containers and images (docker run, ps, images, compose, build...)</td><td><code>docker COMMAND [ARG...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-dockerd"></span><a href="man-dockerd.html"><code>dockerd</code></a></td><td>Docker's daemon: see how it is (running, where images are kept), or run it (the docker service does)</td><td><code>dockerd [status] | server</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-httpd"></span><a href="man-httpd.html"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-journalctl"></span><a href="man-journalctl.html"><code>journalctl</code></a></td><td>show service logs (journalctl -u NAME [-n N] [-f])</td><td><code>journalctl -u NAME [-n N] [-f]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-postgresql"></span><a href="man-postgresql.html"><code>postgresql</code></a></td><td>the PostgreSQL database server: set it up (for Phoenix apps), see how it is, run it</td><td><code>postgresql [status] | setup | server</code></td></tr>
@@ -415,7 +418,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@9c45357.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@d4e91d7.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
