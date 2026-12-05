@@ -204,6 +204,7 @@ sudo dumpcap -D                      # the interfaces</code></pre>
 <ul>
 <li><strong>Print</strong> lists Lepton's <a href="printing.html">printers</a>, and prints to them.</li>
 <li>It uses Lepton's <a href="proxy.html">proxy</a>, when one is set: Firefox is started with <code>http_proxy</code> and <code>https_proxy</code> pointing at Lepton, which takes each connection through the chain (restart Firefox after changing it).</li>
+<li><strong>Passkeys</strong> are kept in your <a href="passwords.html#passkeys">Passwords</a> vault: Firefox sees Lepton as a security key, and the Passwords window asks before a site makes or uses one. (A Firefox installed before Lepton 1.90.0 picks this up on its own within two starts, or at once with <code>sudo app update firefox</code>.)</li>
 </ul>
 <ul>
 <li>It draws with the CPU: the VM has no GPU, and the GPU drivers are not installed.</li>
@@ -232,7 +233,7 @@ sudo dumpcap -D                      # the interfaces</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b018fea. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@24621a3. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

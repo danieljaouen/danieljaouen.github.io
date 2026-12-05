@@ -142,14 +142,15 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>vault [status] | init | unlock [-t MIN] | lock | list [-t TAG] [QUERY] | show [-r] ITEM | get ITEM [FIELD] | copy ITEM [FIELD] | otp ITEM | add [-k KIND] [-g] [-n LEN] [-p] TITLE [FIELD=VALUE...] | edit [-g] [-p] ITEM [FIELD=VALUE...] | rm ITEM | generate [-n LEN] [-S] [-c] | audit | passwd | upgrade | import FILE | export [--csv] | gui</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>A password manager. It keeps logins, secure notes and cards in a vault, encrypted with a master password: AES-256-GCM, with the key made by PBKDF2-HMAC-SHA256 (600,000 iterations). The classic desktop's <strong>Passwords</strong> window works on the same vault, and unlocking it in one unlocks it in the other.</p>
+<p>A password manager. It keeps logins, secure notes, cards and passkeys in a vault, encrypted with a master password: AES-256-GCM, with the key made by Argon2id (64 MiB, 3 passes; vaults made before it use PBKDF2-HMAC-SHA256 until <code>vault upgrade</code>). The classic desktop's <strong>Passwords</strong> window works on the same vault, and unlocking it in one unlocks it in the other.</p>
 <p>When the vault is locked, <code>vault</code> asks for the master password first. It reads it from the terminal, or, with no terminal, as the first line of standard input. The vault locks itself after 10 minutes without use.</p>
 <p>To name an ITEM, give its title, the start of its ID (from <code>vault list</code>), or any part of its title that matches only that item.</p>
 <p>FIELD=VALUE sets a field, and <code>FIELD=</code> removes it. Each kind has its own fields:</p>
 <ul>
 <li>a login: <code>username</code>, <code>password</code>, <code>url</code>, <code>otp</code> (a TOTP secret or an <code>otpauth://</code> link) and <code>notes</code>;</li>
 <li>a card: <code>cardholder</code>, <code>number</code>, <code>expiry</code>, <code>code</code> and <code>notes</code>;</li>
-<li>a note: <code>notes</code>.</li>
+<li>a note: <code>notes</code>;</li>
+<li>a passkey: <code>site</code>, <code>username</code> and <code>notes</code>. Passkeys are made by websites, through Firefox (which asks you first, in the Passwords window), not with <code>vault add</code>; their private keys are kept in fields that <code>vault</code> never shows.</li>
 </ul>
 <p>Any other name makes a new field. <code>tags=</code> takes a list separated by commas, and <code>favorite=true</code> lists an item first.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
@@ -204,10 +205,10 @@ vault audit</code></pre>
 <li><code>~/.vault/vault.old</code>: the version from before the last change.</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-pbcopy.html">pbcopy(1)</a>, <a href="https://trylepton.app/docs/passwords.html">https://trylepton.app/docs/passwords.html</a></p>
+<p><a href="man-pbcopy.html">pbcopy(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="https://trylepton.app/docs/passwords.html">https://trylepton.app/docs/passwords.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b018fea. <a href="https://github.com/danieljaouen/lepton/blob/main/man/vault.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@24621a3. <a href="https://github.com/danieljaouen/lepton/blob/main/man/vault.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
