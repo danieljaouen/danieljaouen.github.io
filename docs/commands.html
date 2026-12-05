@@ -137,7 +137,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 217 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 218 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -281,6 +281,7 @@
 <tr><td><span class="anchor-target" id="cmd-curl"></span><a href="man-curl.html"><code>curl</code></a></td><td>transfer a URL (HTTP/HTTPS)</td><td><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-x PROXY] URL</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dhclient"></span><a href="man-dhclient.html"><code>dhclient</code></a> · also <code>udhcpc</code>, <code>dhcpcd</code></td><td>configure an interface with DHCP (needs <a href="users.html">sudo</a>)</td><td><code>dhclient [IFACE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dig"></span><a href="man-dig.html"><code>dig</code></a></td><td>ask a DNS server about a name and show its whole answer, as BIND's dig does</td><td><code>dig [@SERVER] [-p PORT] [-x ADDRESS] [-t TYPE] [-c CLASS] [NAME] [TYPE] [CLASS] [+short] [+tcp] [+norecurse] [+[no]all|answer|authority|additional|question|comments|stats|cmd] [+time=SECONDS]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-dns"></span><a href="man-dns.html"><code>dns</code></a></td><td>the DNS servers the system asks: DHCP's, or your own (kept across reboots)</td><td><code>dns [set SERVER... | dhcp]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-fusermount"></span><a href="man-fusermount.html"><code>fusermount</code></a></td><td>unmount a FUSE filesystem (sshfs) you mounted</td><td><code>fusermount -u MOUNTPOINT</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ifconfig"></span><a href="man-ifconfig.html"><code>ifconfig</code></a></td><td>show network interfaces</td><td><code>ifconfig</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ip"></span><a href="man-ip.html"><code>ip</code></a></td><td>show / manipulate network interfaces, addresses and routes</td><td><code>ip [addr|link|route]</code></td></tr>
@@ -414,7 +415,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@98ee63a.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@e33d30a.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

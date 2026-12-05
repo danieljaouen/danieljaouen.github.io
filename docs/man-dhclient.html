@@ -142,15 +142,15 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>dhclient [IFACE]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Ask for an IPv4 address, router and DNS servers by DHCP on each IFACE (every Ethernet interface by default), and configure the interface with them. Lepton does this by itself at boot and when a network adapter is plugged in; use <code>dhclient</code> to run it again by hand. Only root may run it: use <code>sudo</code>.</p>
+<p>Ask for an IPv4 address, router and DNS servers by DHCP on each IFACE (every Ethernet interface by default), and configure the interface with them. Lepton does this by itself at boot and when a network adapter is plugged in; use <code>dhclient</code> to run it again by hand. Only root may run it: use <code>sudo</code>. DNS servers you chose with <code>dns set</code> stay in use; DHCP's are used otherwise.</p>
 <p><code>udhcpc</code> and <code>dhcpcd</code> are the same command. Their options are ignored.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo dhclient eth0</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-ip.html">ip(1)</a>, <a href="man-wifi.html">wifi(1)</a>, <a href="man-nslookup.html">nslookup(1)</a></p>
+<p><a href="man-dns.html">dns(1)</a>, <a href="man-ip.html">ip(1)</a>, <a href="man-wifi.html">wifi(1)</a>, <a href="man-nslookup.html">nslookup(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@98ee63a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dhclient.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e33d30a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dhclient.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

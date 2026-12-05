@@ -138,7 +138,7 @@
       <article class="prose">
 <h1 id="networking">Networking<a class="anchor" href="#networking" aria-label="Link to this section">#</a></h1>
 <p>The network comes up by itself: at boot, Lepton brings up each ethernet interface and runs a DHCP client in the background. In UTM and QEMU the network card is virtio, configured this way automatically.</p>
-<p>Everything is done from Elixir: links, addresses and routes are set over rtnetlink through <code>:socket</code>, the DHCP client is written in Elixir, DNS uses Erlang's resolver, and TLS uses <code>:ssl</code> with the bundled CA certificates.</p>
+<p>Everything is done from Elixir: links, addresses and routes are set over rtnetlink through <code>:socket</code>, the DHCP client is written in Elixir, DNS uses Erlang's resolver (see <a href="#dns-servers">DNS servers</a>), and TLS uses <code>:ssl</code> with the bundled CA certificates.</p>
 <h2 id="looking-around">Looking around<a class="anchor" href="#looking-around" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">ip addr               # addresses (also: ip link, ip route)
 ping -c 3 github.com
@@ -158,6 +158,12 @@ ss -x                    # Unix sockets
 ss -s                    # a summary: how many of each</code></pre>
 <p><code>-t</code> TCP, <code>-u</code> UDP, <code>-x</code> Unix, <code>-w</code> raw (none named: TCP, UDP and Unix); <code>-l</code> just listening sockets, <code>-a</code> all of them; <code>-n</code> ports as numbers (else names such as <code>ssh</code>); <code>-p</code> the process (as <code>ps</code> shows Lepton's, by their PIDs; a native program, by the Lepton process that started it); <code>-4</code>/<code>-6</code> one family; <code>-e</code> the owner's uid and the socket's inode; <code>-H</code> no header. Lepton's own services (sshd, httpd, ...) show as the Lepton process or service that owns the socket. Run it with <code>sudo</code> to see every process's sockets.</p>
 <p>On a network that only reaches the internet through a proxy, set it with <code>sudo proxy set http://proxy:3128</code>: see <a href="proxy.html">proxies</a>. <code>nc</code> connects to any TCP port (<code>nc -z host 22</code> checks it's open).</p>
+<h2 id="dns-servers">DNS servers<a class="anchor" href="#dns-servers" aria-label="Link to this section">#</a></h2>
+<p>Names are looked up in <code>/etc/hosts</code> first, then by asking DNS servers: the ones DHCP gives as each network comes up (usually your router), or servers of your own:</p>
+<pre><code class="language-sh">dns                            # the servers in use, and where they come from
+sudo dns set 1.1.1.1 1.0.0.1   # yours, in this order (IPv6 addresses too)
+sudo dns dhcp                  # back to DHCP's</code></pre>
+<p>Servers you set are used by everything: Lepton's own commands through Erlang's resolver, and native programs (Firefox, nmap), <code>dig</code> and <code>nslookup</code> through <code>/etc/resolv.conf</code>. They're kept across reboots and reconnects, until <code>dns dhcp</code>; DHCP's search domain is kept with them. Don't edit <code>/etc/resolv.conf</code> itself: Lepton writes it again at every boot and whenever a network comes up. To give one name an address of your own, add it to <code>/etc/hosts</code> (kept on an installed system). To ask another server just once: <code>dig @9.9.9.9 example.com</code>.</p>
 <h2 id="remote-machines">Remote machines<a class="anchor" href="#remote-machines" aria-label="Link to this section">#</a></h2>
 <p><code>ssh</code> logs in to other machines and runs commands on them, with keys from <code>ssh-keygen</code>; see <a href="ssh.html">SSH</a>.</p>
 <h2 id="serving">Serving<a class="anchor" href="#serving" aria-label="Link to this section">#</a></h2>
@@ -170,7 +176,7 @@ sudo wifi connect Cafe &quot;&quot;       # an open network
 sudo wifi connect MyNetwork     # (saved already: switches to it, no passphrase)
 wifi                            # status: connected network and address
 sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
-<p>Saved networks are kept in <code>/var/lib/lepton/wpa_supplicant.conf</code> (in wpa_supplicant's format) with each passphrase stored only as its WPA PSK. An installed system keeps them and reconnects at boot. With Wi-Fi hardware and nothing saved, Lepton asks for a network at startup (<code>sudo wifi setup</code> asks again). Saved networks are system settings: changing them takes <a href="users.html">sudo</a>.</p>
+<p>Saved networks are kept in <code>/var/lib/lepton/wpa_supplicant.conf</code> (in wpa_supplicant's format) with each passphrase stored only as its WPA PSK. An installed system keeps them and reconnects at boot. With Wi-Fi hardware and nothing saved, Lepton asks for a network at startup (<code>sudo wifi setup</code> asks again): it scans and lists the networks around, strongest first, with their signal and security. Pick one with the arrow keys (or its number) and Enter, and type its passphrase (none for an open network); <code>r</code> scans again, &quot;Other network&quot; lets you type a name (a hidden network), Esc skips. When the scan finds nothing, you type the name. Saved networks are system settings: changing them takes <a href="users.html">sudo</a>.</p>
 <h3 id="on-the-classic-desktop">On the classic desktop<a class="anchor" href="#on-the-classic-desktop" aria-label="Link to this section">#</a></h3>
 <p>With Wi-Fi hardware, the <a href="desktop.html#the-classic-desktop">classic desktop</a>'s taskbar shows the signal next to the volume: dark bars when connected (more of them for a stronger signal), grey ones when not. Click it for the networks in range, with their signal and a padlock on the ones that need a passphrase. The network you're on is highlighted, and the line below the list says where you are connected and your address.</p>
 <p>Click a network to join it. A small terminal window opens and runs <code>wifi connect</code> for you: it asks for the passphrase (none for an open network or one you've saved), and for your password if you aren't root, since joining changes the saved networks. It closes itself once you're connected. <strong>Refresh</strong> looks for networks again; opening the list does too.</p>
@@ -194,6 +200,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 <tr><td><a href="commands.html#cmd-ifconfig"><code>ifconfig</code></a></td><td>show network interfaces</td><td><code>ifconfig</code></td></tr>
 <tr><td><a href="commands.html#cmd-ss"><code>ss</code></a></td><td>list sockets: listening and connected TCP, UDP and Unix ones, and the processes holding them (ss -tulnp)</td><td><code>ss [-tuxwlanpe46sH] [state STATE] [sport = :PORT] [dport = :PORT]</code></td></tr>
 <tr><td><a href="commands.html#cmd-dhclient"><code>dhclient</code></a></td><td>configure an interface with DHCP (needs <a href="users.html">sudo</a>)</td><td><code>dhclient [IFACE]</code></td></tr>
+<tr><td><a href="commands.html#cmd-dns"><code>dns</code></a></td><td>the DNS servers the system asks: DHCP's, or your own (kept across reboots)</td><td><code>dns [set SERVER... | dhcp]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ping"><code>ping</code></a></td><td>send ICMP ECHO_REQUEST to a host</td><td><code>ping [-c COUNT] HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-traceroute"><code>traceroute</code></a></td><td>the routers on the way to a host, and how long each takes to answer (no root needed)</td><td><code>traceroute [-n] [-m MAX] [-f FIRST] [-q QUERIES] [-w SECONDS] HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-nslookup"><code>nslookup</code></a></td><td>query DNS</td><td><code>nslookup NAME</code></td></tr>
@@ -207,12 +214,13 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@98ee63a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e33d30a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#looking-around">Looking around</a></li>
+          <li><a href="#dns-servers">DNS servers</a></li>
           <li><a href="#remote-machines">Remote machines</a></li>
           <li><a href="#serving">Serving</a></li>
           <li><a href="#wi-fi">Wi-Fi</a></li>
