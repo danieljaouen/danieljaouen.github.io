@@ -143,7 +143,7 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>su [-|-l] [USER] [-c COMMAND]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Start a shell as USER (root by default). <code>exit</code> or Ctrl-D returns to your own shell. You need USER's password, unless you are root. root has no password, so to become root use <code>sudo su -</code> or <code>sudo -i</code>.</p>
+<p>Start a shell as USER (root by default). <code>exit</code> or Ctrl-D returns to your own shell. You need USER's password, unless you are root. root has no password, so to become root use <code>sudo su -</code> or <code>sudo -i</code>. Neither do the system accounts services run as (<code>www-data</code>, <code>postgres</code>, <code>tor</code>): only root may become them, <code>sudo su - www-data</code>; to run one command, <code>sudo -u www-data COMMAND</code>.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-</code>, <code>-l</code>, <code>--login</code>: a login shell, starting in USER's home with USER's environment.</li>
@@ -152,12 +152,13 @@
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo su -
 su bob
-su - bob -c 'ls ~'</code></pre>
+su - bob -c 'ls ~'
+sudo su - www-data</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-sudo.html">sudo(1)</a>, <a href="man-whoami.html">whoami(1)</a>, <a href="man-passwd.html">passwd(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@451419f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/su.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/man/su.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

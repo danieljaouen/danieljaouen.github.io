@@ -141,11 +141,12 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>sudo</code> - run a command as root, after asking for your password</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>sudo [-S] COMMAND [ARG...] | sudo [-S] -i | -s | sudo -k | -v | -l</code></pre>
+<pre><code>sudo [-S] [-u USER] COMMAND [ARG...] | sudo [-S] [-u USER] -i | -s | sudo -k | -v | -l</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Run COMMAND as root, after asking for your own password. Once you have typed it, <code>sudo</code> remembers it for 5 minutes on that terminal. Members of the <code>sudo</code> group may use <code>sudo</code>; the installer puts your account in it. On the live ISO you are already root.</p>
+<p>Run COMMAND as root, after asking for your own password. Once you have typed it, <code>sudo</code> remembers it for 5 minutes on that terminal. Members of the <code>sudo</code> group may use <code>sudo</code>; the installer puts your account in it. On the live ISO you are already root. With <code>-u USER</code>, COMMAND runs as USER instead: any account, the system accounts services run as (<code>www-data</code>, <code>postgres</code>) included.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
+<li><code>-u USER</code>: run COMMAND (or the shell of <code>-i</code> and <code>-s</code>) as USER rather than root. A system account's home (<code>www-data</code>'s <code>/var/www</code>) is made the first time.</li>
 <li><code>-i</code>: start a root login shell, in <code>/root</code> (like <code>sudo su -</code>).</li>
 <li><code>-s</code>: start a root shell, staying in the current directory.</li>
 <li><code>-k</code>: forget the password now.</li>
@@ -159,12 +160,13 @@
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo poweroff
 sudo le /etc/hosts
-sudo -i</code></pre>
+sudo -i
+sudo -u www-data mix local.hex --force</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-su.html">su(1)</a>, <a href="man-passwd.html">passwd(1)</a>, <a href="man-id.html">id(1)</a>, <a href="https://trylepton.app/docs/users.html">https://trylepton.app/docs/users.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@451419f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sudo.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sudo.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

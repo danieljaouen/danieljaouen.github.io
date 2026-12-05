@@ -218,9 +218,11 @@ Environment=MIX_ENV=prod PORT=4000 PHX_HOST=myapp.example.com
 Environment=DATABASE_URL=ecto://myapp:SECRET@localhost/myapp_prod
 Environment=SECRET_KEY_BASE=PASTE_IT_HERE</code></pre>
 <pre><code class="language-sh">chown -R www-data /srv/myapp   # the app's files: it builds and writes there
+sudo -u www-data mix local.hex --force   # Hex for www-data, which Mix needs to load the deps
 svc enable --now myapp      # start it, and at every boot
 svc status myapp
 svc logs -f myapp           # the app's log (C-c to stop following)</code></pre>
+<p>Each account has its own Hex (in <code>~/.mix</code>), and the Hex root installed isn't <code>www-data</code>'s. Without one, the service fails with &quot;Mix requires the Hex package manager&quot;. <code>sudo -u www-data</code> runs a command as <code>www-data</code>, and makes its home, <code>/var/www</code>, the first time. <code>www-data</code> has no password, so only root can <code>su</code> to it.</p>
 <p>The app runs as <code>www-data</code>, an account with no rights but over its own files, as apps behind nginx do elsewhere (see <a href="services.html#running-as-another-account-user">Running as another account</a>). The unit file holds the app's secrets, and it is root's: keep it that way. Stopping the service (and powering off) stops the app's VM gracefully. If it is still running 10 seconds later, it is killed. At boot the app may start before PostgreSQL is ready. That's fine: Ecto keeps trying to connect until it is.</p>
 <h2 id="6-https-in-front-of-it">6. HTTPS in front of it<a class="anchor" href="#6-https-in-front-of-it" aria-label="Link to this section">#</a></h2>
 <p><code>httpd</code> takes the browser's HTTPS, with a certificate for the app's name, and passes each request on to the app, LiveView's WebSockets included:</p>
@@ -250,11 +252,12 @@ psql myapp_prod &lt; /root/myapp-2026-11-21.sql         # restore into an empty 
 <tr><td>a dependency fails with <code>make</code> or <code>cc</code></td><td>it compiles C code: use a pure-Elixir alternative</td></tr>
 <tr><td><code>could not find static manifest</code> (500 errors in production)</td><td>run <code>mix compile</code> and then <code>mix assets.deploy</code> with <code>MIX_ENV=prod</code></td></tr>
 <tr><td>the service restarts over and over</td><td><code>svc logs myapp</code>: often a missing variable in <code>Environment=</code></td></tr>
+<tr><td><code>Mix requires the Hex package manager</code> in <code>svc logs myapp</code></td><td><code>sudo -u www-data mix local.hex --force</code>, then <code>sudo svc restart myapp</code></td></tr>
 <tr><td><code>permission denied</code> (<code>eacces</code>) in <code>svc logs myapp</code>, under <code>_build</code> or <code>priv</code></td><td>the app runs as <code>www-data</code>: <code>sudo chown -R www-data /srv/myapp</code> after building as root</td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@451419f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/phoenix.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/phoenix.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

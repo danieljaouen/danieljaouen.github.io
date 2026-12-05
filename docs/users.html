@@ -157,6 +157,7 @@ sudo le /etc/hosts
 <tr><td><code>sudo su -</code></td><td>a root login shell (in <code>/root</code>); <code>exit</code> or <code>C-d</code> takes you back to your own shell</td></tr>
 <tr><td><code>sudo -i</code></td><td>the same</td></tr>
 <tr><td><code>sudo -s</code></td><td>a root shell, staying where you are</td></tr>
+<tr><td><code>sudo -u USER COMMAND…</code></td><td>run it as USER instead of root, a system account such as <code>www-data</code> too</td></tr>
 <tr><td><code>sudo -k</code></td><td>forget the password now</td></tr>
 <tr><td><code>sudo -v</code></td><td>ask for the password now, to start the 5 minutes</td></tr>
 <tr><td><code>sudo -l</code></td><td>may you use sudo?</td></tr>
@@ -164,6 +165,7 @@ sudo le /etc/hosts
 <tr><td><code>sudo -n …</code></td><td>never ask; fail instead</td></tr>
 </tbody></table></div>
 <p>Members of the <code>sudo</code> group may use sudo; the installer puts your account in it.</p>
+<p>Services run as system accounts (<code>www-data</code> for web apps, <code>postgres</code>, <code>tor</code>), which have no password: no one logs in as them, and only root may <code>su</code> to them. <code>sudo -u www-data COMMAND</code> runs a command as one, for what it keeps in its home (<code>/var/www</code>, made the first time), such as Mix's Hex: <code>sudo -u www-data mix local.hex --force</code>.</p>
 <h2 id="what-needs-root">What needs root<a class="anchor" href="#what-needs-root" aria-label="Link to this section">#</a></h2>
 <p>Without sudo, these are refused with &quot;permission denied&quot;:</p>
 <ul>
@@ -190,7 +192,7 @@ id                          # who you are and your groups</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-sudo"><code>sudo</code></a></td><td>run a command as root, after asking for your password</td><td><code>sudo [-S] COMMAND [ARG...] | sudo [-S] -i | -s | sudo -k | -v | -l</code></td></tr>
+<tr><td><a href="commands.html#cmd-sudo"><code>sudo</code></a></td><td>run a command as root, after asking for your password</td><td><code>sudo [-S] [-u USER] COMMAND [ARG...] | sudo [-S] [-u USER] -i | -s | sudo -k | -v | -l</code></td></tr>
 <tr><td><a href="commands.html#cmd-su"><code>su</code></a></td><td>become another user (default root) in a new shell; exit or C-d returns</td><td><code>su [-|-l] [USER] [-c COMMAND]</code></td></tr>
 <tr><td><a href="commands.html#cmd-passwd"><code>passwd</code></a></td><td>change your password (root: anyone's)</td><td><code>passwd [--stdin] [USER]</code></td></tr>
 <tr><td><a href="commands.html#cmd-useradd"><code>useradd</code></a></td><td>create a user account (and its home) (needs <a href="users.html">sudo</a>)</td><td><code>useradd [--sudo] [-c FULL_NAME] [--password-stdin] NAME</code></td></tr>
@@ -201,7 +203,7 @@ id                          # who you are and your groups</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@451419f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
