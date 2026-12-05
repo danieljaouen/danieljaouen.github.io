@@ -146,6 +146,7 @@
 <p>Your stations are kept in <code>~/.config/lepton/radio</code>. Until you add one, a few listener-supported stations are there to try (SomaFM, Radio Paradise, KEXP, FIP).</p>
 <p><code>radio STATION</code> plays one of yours (its name, or the start of it), or an address, with a status line, until <code>q</code>.</p>
 <p>Streams are read the way radio players read them (Icecast and SHOUTcast, with their song titles; playlists; HLS) and decoded by FFmpeg, an app: <code>sudo app install ffmpeg</code>. A stream that drops is opened again.</p>
+<p>With a proxy set (<a href="man-proxy.html">proxy(1)</a>), the directory search and the streams both go through it.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>radio</code>: the full-screen radio.</li>
@@ -178,10 +179,10 @@ radio rm &quot;Groove Salad&quot;</code></pre>
 <li><code>~/.config/lepton/radio</code>: your stations, a name, a tab and an address a line (<code>#</code> starts a comment).</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-play.html">play(1)</a>, <a href="man-volume.html">volume(1)</a>, <a href="https://trylepton.app/docs/media.html">https://trylepton.app/docs/media.html</a></p>
+<p><a href="man-play.html">play(1)</a>, <a href="man-volume.html">volume(1)</a>, <a href="man-proxy.html">proxy(1)</a>, <a href="https://trylepton.app/docs/media.html">https://trylepton.app/docs/media.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e532325. <a href="https://github.com/danieljaouen/lepton/blob/main/man/radio.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b018fea. <a href="https://github.com/danieljaouen/lepton/blob/main/man/radio.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -161,6 +161,13 @@ torrent</code></pre>
 <li><strong><code>--peer HOST:PORT</code></strong>: a peer you know, one on your network, say.</li>
 </ul>
 <p>A magnet link carries the torrent's hash but not its list of files: the first peer that has the list sends it (and its hash must match). Every piece is checked against its SHA-1 before it's kept; a bad one is fetched again from someone else.</p>
+<h2 id="through-a-proxy">Through a proxy<a class="anchor" href="#through-a-proxy" aria-label="Link to this section">#</a></h2>
+<p>With a <a href="proxy.html">proxy</a> set (<code>sudo proxy set ...</code>), Torrents uses it for what it can carry, so peers and trackers see the proxy's address rather than yours:</p>
+<ul>
+<li>connections to peers, and HTTP and HTTPS trackers, go through it;</li>
+<li>UDP trackers and the DHT are <strong>not used</strong>: they speak UDP, which proxies don't carry, and reaching them directly would give your address away. <code>torrent add</code> says so, and the list shows &quot;peers (through the proxy)&quot;.</li>
+</ul>
+<p>So with a proxy, peers come only from HTTP(S) trackers, from <code>--peer</code>, and from peers that connect to Lepton. A magnet link with only UDP trackers, or none, finds no peers this way.</p>
 <h2 id="sharing-your-own-files">Sharing your own files<a class="anchor" href="#sharing-your-own-files" aria-label="Link to this section">#</a></h2>
 <pre><code>torrent create -t udp://tracker.opentrackr.org:1337/announce ~/Photos/trip
 torrent add -d ~/Photos trip.torrent</code></pre>
@@ -175,7 +182,7 @@ torrent info file.torrent</code></pre>
 <p>Each torrent is recorded in <code>~/.local/state/lepton/torrents/</code>.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e532325. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/torrents.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b018fea. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/torrents.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -183,6 +190,7 @@ torrent info file.torrent</code></pre>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#from-firefox">From Firefox</a></li>
           <li><a href="#where-peers-come-from">Where peers come from</a></li>
+          <li><a href="#through-a-proxy">Through a proxy</a></li>
           <li><a href="#sharing-your-own-files">Sharing your own files</a></li>
           <li><a href="#your-list">Your list</a></li>
         </ul>

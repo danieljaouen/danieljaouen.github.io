@@ -145,6 +145,7 @@
 <p>Download with BitTorrent, from magnet links and <code>.torrent</code> files, and share back what you have while the torrent stays added (seeding).</p>
 <p>Downloads run in Lepton itself: they go on after the command ends, and after you log out. In a terminal, <code>torrent</code> shows yours, with their progress, speeds and peers, updated each second (this is the desktop's Torrents). Torrents that were running start again the next time you use <code>torrent</code> (after a restart, say), checking what's already on disk first.</p>
 <p>Peers come from the trackers a torrent names (HTTP, HTTPS and UDP), from the DHT (for magnet links without trackers, or when peers are few), and from peers that connect to Lepton (on port 6881, or the next free one up to 6889). A magnet link's list of files comes from the first peer that has it. Every piece is checked (SHA-1) before it's kept.</p>
+<p>With a proxy set (<a href="man-proxy.html">proxy(1)</a>), peers and HTTP(S) trackers are reached through it, and UDP trackers and the DHT aren't used: they speak UDP, which a proxy can't carry, and going around it would give your address away. <code>torrent add</code> says so, and the list shows &quot;peers (through the proxy)&quot;.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>torrent</code>: the list, updated live (in a terminal); else as <code>list</code>.</li>
@@ -180,10 +181,10 @@ torrent create -t udp://tracker.opentrackr.org:1337/announce ~/Photos/trip</code
 <li><code>~/Downloads</code>: where files go by default.</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-play.html">play(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="https://trylepton.app/docs/torrents.html">https://trylepton.app/docs/torrents.html</a></p>
+<p><a href="man-play.html">play(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-proxy.html">proxy(1)</a>, <a href="https://trylepton.app/docs/torrents.html">https://trylepton.app/docs/torrents.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e532325. <a href="https://github.com/danieljaouen/lepton/blob/main/man/torrent.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b018fea. <a href="https://github.com/danieljaouen/lepton/blob/main/man/torrent.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
