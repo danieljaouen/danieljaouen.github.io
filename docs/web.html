@@ -143,8 +143,9 @@ httpd -x http://127.0.0.1:4000               # an app, on http://localhost:8080/
 sudo cert local myapp.local                  # a certificate for a development name
 sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000   # the app on HTTPS</code></pre>
 <h2 id="serving-files">Serving files<a class="anchor" href="#serving-files" aria-label="Link to this section">#</a></h2>
-<p><code>httpd [-p PORT] [DIR]</code> serves DIR (the current directory) on PORT (8080). A directory's <code>index.html</code> is its page; nothing outside DIR is served. As a <a href="services.html#httpd">service</a>, <code>sudo svc start httpd</code> serves <code>~/public</code> (root's) on port 8080.</p>
+<p><code>httpd [-p PORT] [DIR]</code> serves DIR (the current directory) on PORT (8080). A directory's <code>index.html</code> is its page; nothing outside DIR is served, and a symbolic link that leads out of it is refused. Files are served with the rights of whoever started <code>httpd</code> (never the password hashes, unless that's root), and ports below 1024 (80 and 443) take <code>sudo</code>, as on other systems. As a <a href="services.html#httpd">service</a>, <code>sudo svc start httpd</code> serves <code>~/public</code> (root's) on port 8080.</p>
 <h2 id="in-front-of-an-app">In front of an app<a class="anchor" href="#in-front-of-an-app" aria-label="Link to this section">#</a></h2>
+<p><code>httpd</code> runs in Lepton itself, as root, as nginx's main process does elsewhere; the app behind it is a program of its own, running as whoever started it. As a <a href="services.html#running-as-another-account-user">service</a>, give it <code>User=www-data</code>: an account with no rights but over the app's files, as the apps behind nginx have.</p>
 <p>With <code>-x URL</code> (or <code>proxy =</code> in the config file) every request goes to the app at URL, an <code>http://</code> address: usually the app on this machine (<code>http://127.0.0.1:4000</code>), or on another on your network. <code>httpd</code> adds the headers that tell the app what the browser asked for:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Header</th><th>Says</th></tr></thead>
@@ -260,7 +261,7 @@ root = &quot;/srv/www&quot;</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e33d30a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2ef5032. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
