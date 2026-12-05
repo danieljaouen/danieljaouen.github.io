@@ -142,7 +142,7 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>sshfs [USER@]HOST:[DIR] MOUNTPOINT [-p PORT] [-o OPTION=VALUE]...</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Mount DIR of another machine on MOUNTPOINT, over SSH: its files then appear under MOUNTPOINT, for every program (<code>ls</code>, <code>le</code>, <code>cp</code>, Firefox). Reading and writing them goes over SFTP, on the SSH connection <code>ssh</code> would make, with your keys, <code>~/.ssh/config</code>, known hosts, jump hosts and proxies. DIR is relative to your home there (all of it when left out).</p>
+<p>Mount DIR of another machine on MOUNTPOINT, over SSH: its files then appear under MOUNTPOINT, for every program (<code>ls</code>, <code>le</code>, <code>cp</code>, Firefox). Reading and writing them goes over SFTP, on the SSH connection <code>ssh</code> would make, with your keys, <code>~/.ssh/config</code>, known hosts, jump hosts and proxies. DIR is relative to your home there (all of it when left out; <code>~</code> and <code>~/DIR</code> mean the same).</p>
 <p>MOUNTPOINT must be an existing directory you may write to (in your home, say). The files appear as yours. <code>sshfs</code> returns once mounted, and a process stays to serve the mount (it shows in <code>ps</code>). Unmount with <code>fusermount -u MOUNTPOINT</code>.</p>
 <p>The other machine needs an SFTP server: OpenSSH's (Linux, macOS with Remote Login on) and Lepton's <code>sshd</code> have one.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
@@ -160,10 +160,10 @@ fusermount -u ~/server
 
 sshfs -o ProxyJump=bastion me@server.internal: ~/inside</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-fusermount.html">fusermount(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-rsync.html">rsync(1)</a>, <a href="https://trylepton.app/docs/ssh.html#mounting-another-machine-sshfs">https://trylepton.app/docs/ssh.html#mounting-another-machine-sshfs</a></p>
+<p><a href="man-fusermount.html">fusermount(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-scp.html">scp(1)</a>, <a href="man-rsync.html">rsync(1)</a>, <a href="https://trylepton.app/docs/ssh.html#mounting-another-machine-sshfs">https://trylepton.app/docs/ssh.html#mounting-another-machine-sshfs</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@571499a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sshfs.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1adddbf. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sshfs.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

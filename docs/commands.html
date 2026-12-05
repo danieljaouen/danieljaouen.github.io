@@ -137,7 +137,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 216 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 217 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -291,6 +291,7 @@
 <tr><td><span class="anchor-target" id="cmd-ping"></span><a href="man-ping.html"><code>ping</code></a></td><td>send ICMP ECHO_REQUEST to a host</td><td><code>ping [-c COUNT] HOST</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-proxy"></span><a href="man-proxy.html"><code>proxy</code></a></td><td>the internet proxy (or chain of proxies) for web and SSH connections</td><td><code>proxy [status] | set URL... | off | no-proxy HOST,... | test [URL]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-rsync"></span><a href="man-rsync.html"><code>rsync</code></a></td><td>copy and synchronise files, locally or with another machine over SSH, sending only what changed</td><td><code>rsync [-avrlptnczuh] [--delete] [--exclude PATTERN] [-e 'ssh OPTIONS'] SOURCE... DEST</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-scp"></span><a href="man-scp.html"><code>scp</code></a></td><td>copy files to and from another machine over SSH (SFTP)</td><td><code>scp [-rpq] [-P PORT] [-i KEY] [-J JUMP] [-o OPTION] SOURCE... TARGET</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-sendmail"></span><a href="man-sendmail.html"><code>sendmail</code></a></td><td>send a message (read from standard input) through your mail provider's server, as sendmail and msmtp do</td><td><code>sendmail [-t] [-i] [-v] [-f FROM] [-F NAME] [RECIPIENT...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ss"></span><a href="man-ss.html"><code>ss</code></a> · also <code>netstat</code></td><td>list sockets: listening and connected TCP, UDP and Unix ones, and the processes holding them (ss -tulnp)</td><td><code>ss [-tuxwlanpe46sH] [state STATE] [sport = :PORT] [dport = :PORT]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh"></span><a href="man-ssh.html"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-o StrictHostKeyChecking=VALUE] [-T|-t] [USER@]HOST [COMMAND...]</code></td></tr>
@@ -413,7 +414,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@571499a.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@1adddbf.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

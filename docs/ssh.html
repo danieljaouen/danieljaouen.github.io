@@ -199,8 +199,15 @@ ssh -J me@hop1,me@hop2:2222 server.internal</code></pre>
 <p><code>ProxyCommand</code> runs a command whose input and output are the connection, as in OpenSSH (<code>%h</code> and <code>%p</code> are the host and port). Lepton has the commands it is usually given: <code>ssh -W</code> and <code>nc</code>, which can go through an HTTP or SOCKS proxy:</p>
 <pre><code class="language-sh">ssh -o ProxyCommand='ssh -W %h:%p bastion' server.internal
 ssh -o ProxyCommand='nc -X connect -x proxy.example.com:3128 %h %p' server.example.com</code></pre>
-<p>SSH also goes through the system's <a href="proxy.html">proxy</a> chain, or the <code>all_proxy</code> variable, when one is set. <code>ProxyJump none</code> or <code>ProxyCommand none</code> in a <code>Host</code> block turns them off for that host. git and rsync over SSH take the same ways, and host keys are always checked under the server's own name.</p>
+<p>SSH also goes through the system's <a href="proxy.html">proxy</a> chain, or the <code>all_proxy</code> variable, when one is set. <code>ProxyJump none</code> or <code>ProxyCommand none</code> in a <code>Host</code> block turns them off for that host. git, rsync and scp over SSH take the same ways, and host keys are always checked under the server's own name.</p>
 <p>Lepton's own SSH server can be a jump host: <code>ssh -J alice@lepton server</code> from another computer goes on through it.</p>
+<h2 id="copying-files-scp">Copying files (scp)<a class="anchor" href="#copying-files-scp" aria-label="Link to this section">#</a></h2>
+<p><code>scp</code> copies files to and from another machine over SFTP, on the same SSH connection (<code>~/.ssh/config</code>'s hosts, keys, jump hosts and proxies). A remote path is relative to your home there, and <code>~</code> and wildcards are the other machine's:</p>
+<pre><code class="language-sh">scp neo:~/Downloads/touchbar.HEIC ~/Pictures/
+scp 'neo:~/Downloads/*.HEIC' ~/Pictures/     # quoted: matched on neo
+scp -r ~/notes me@server:backup/
+scp -P 2222 report.pdf me@server.example.com:</code></pre>
+<p>For a folder you copy again and again, <a href="rsync.html">rsync</a> sends only what changed.</p>
 <h2 id="mounting-another-machine-sshfs">Mounting another machine (sshfs)<a class="anchor" href="#mounting-another-machine-sshfs" aria-label="Link to this section">#</a></h2>
 <p><code>sshfs</code> mounts a directory of another machine in yours: its files then appear there for every program, read and written over SFTP on an SSH connection (with your keys, config, jump hosts and proxies).</p>
 <pre><code class="language-sh">mkdir ~/server
@@ -232,7 +239,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 </ul>
 <p>In UTM, the VM must be reachable from your network: use <strong>Bridged</strong> networking, or the Mac itself can reach a <strong>Shared Network</strong> VM at the address <code>svc logs sshd</code> shows.</p>
 <h2 id="not-supported">Not supported<a class="anchor" href="#not-supported" aria-label="Link to this section">#</a></h2>
-<p>Logging in with a password (in both directions: keys only), passphrase-protected keys, <code>ssh-agent</code>, agent forwarding, <code>-L</code>/<code>-R</code>/<code>-D</code> port forwarding from Lepton's <code>ssh</code>, and <code>scp</code>/<code>sftp</code> commands on Lepton (from another computer to Lepton they work; on Lepton, use <a href="rsync.html">rsync</a> or <code>sshfs</code>).</p>
+<p>Logging in with a password (in both directions: keys only), passphrase-protected keys, <code>ssh-agent</code>, agent forwarding, <code>-L</code>/<code>-R</code>/<code>-D</code> port forwarding from Lepton's <code>ssh</code>, and an interactive <code>sftp</code> command on Lepton (from another computer to Lepton it works; on Lepton, use <code>scp</code>, <a href="rsync.html">rsync</a> or <code>sshfs</code>).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -241,13 +248,14 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 <tr><td><a href="commands.html#cmd-ssh-keygen"><code>ssh-keygen</code></a></td><td>create an SSH key, show fingerprints, forget a host</td><td><code>ssh-keygen [-t ed25519] [-f FILE] [-C COMMENT] | -l -f FILE | -y -f FILE | -R HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-ssh-keyscan"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
 <tr><td><a href="commands.html#cmd-sshd"><code>sshd</code></a></td><td>SSH server: log in to Lepton from other machines, with keys only (needs <a href="users.html">sudo</a>)</td><td><code>sshd [-p PORT]</code></td></tr>
+<tr><td><a href="commands.html#cmd-scp"><code>scp</code></a></td><td>copy files to and from another machine over SSH (SFTP)</td><td><code>scp [-rpq] [-P PORT] [-i KEY] [-J JUMP] [-o OPTION] SOURCE... TARGET</code></td></tr>
 <tr><td><a href="commands.html#cmd-sshfs"><code>sshfs</code></a></td><td>mount a directory of another machine over SSH (SFTP)</td><td><code>sshfs [USER@]HOST:[DIR] MOUNTPOINT [-p PORT] [-o OPTION=VALUE]...</code></td></tr>
 <tr><td><a href="commands.html#cmd-fusermount"><code>fusermount</code></a></td><td>unmount a FUSE filesystem (sshfs) you mounted</td><td><code>fusermount -u MOUNTPOINT</code></td></tr>
 <tr><td><a href="commands.html#cmd-nc"><code>nc</code></a></td><td>connect to a TCP port and pass standard input and output (netcat), optionally through a proxy</td><td><code>nc [-x PROXY[:PORT]] [-X 4|5|connect] [-w SECONDS] [-z] [-v] HOST PORT</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@571499a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1adddbf. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -258,6 +266,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
           <li><a href="#the-ssh-command">The ssh command</a></li>
           <li><a href="#sshconfig">~/.ssh/config</a></li>
           <li><a href="#jump-hosts-and-proxies">Jump hosts and proxies</a></li>
+          <li><a href="#copying-files-scp">Copying files (scp)</a></li>
           <li><a href="#mounting-another-machine-sshfs">Mounting another machine (sshfs)</a></li>
           <li><a href="#logging-in-to-lepton">Logging in to Lepton</a></li>
           <li><a href="#not-supported">Not supported</a></li>

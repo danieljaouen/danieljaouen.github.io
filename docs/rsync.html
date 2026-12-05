@@ -149,6 +149,10 @@ rsync -avn --delete src/ backup/            # dry run: show what would change</c
 rsync -av me@mac.local:Projects/app/ ~/app/  # pull
 rsync -av -e 'ssh -p 2222' ~/app/ me@server:app/</code></pre>
 <p>It speaks rsync's own protocol (version 27), so the other end can be Linux's rsync, macOS's (openrsync, or Homebrew's rsync 3), or Lepton.</p>
+<p><code>host</code> can be a <code>Host</code> of your <code>~/.ssh/config</code>: its <code>HostName</code>, <code>User</code>, <code>Port</code>, <code>IdentityFile</code> and <code>ProxyJump</code> apply, as for <code>ssh</code> (with no user anywhere, your own name). In the remote path, <code>~</code> and wildcards are the other machine's, expanded there (quote a wildcard so this shell leaves it alone); spaces and other characters are part of the name:</p>
+<pre><code class="language-sh">rsync neo:~/Downloads/touchbar.HEIC ~/Pictures/   # neo's home
+rsync 'neo:~/Downloads/*.HEIC' ~/Pictures/        # every match on neo
+rsync 'neo:Downloads/my photo.jpg' ~/Pictures/</code></pre>
 <h2 id="from-your-mac-to-lepton">From your Mac to Lepton<a class="anchor" href="#from-your-mac-to-lepton" aria-label="Link to this section">#</a></h2>
 <p>With Lepton's <a href="ssh.html#logging-in-to-lepton">SSH server</a> enabled, your Mac's own <code>rsync</code> can sync to and from Lepton: Lepton runs its rsync on its side.</p>
 <pre><code class="language-sh">rsync -avz ~/Projects/app/ alice@192.168.1.23:app/    # Mac -&gt; Lepton
@@ -178,7 +182,7 @@ rsync -avz alice@192.168.1.23:notes/ ~/lepton-notes/  # Lepton -&gt; Mac</code><
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@571499a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/rsync.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1adddbf. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/rsync.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
