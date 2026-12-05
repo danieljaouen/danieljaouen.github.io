@@ -140,7 +140,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>ssh</code> - OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>ssh [-p PORT] [-i KEY] [-l USER] [-o StrictHostKeyChecking=VALUE] [-T|-t] [USER@]HOST [COMMAND...]</code></pre>
+<pre><code>ssh [-p PORT] [-i KEY] [-l USER] [-J JUMP] [-o OPTION=VALUE] [-W HOST:PORT] [-T|-t] [-v] [USER@]HOST [COMMAND...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Log in to the SSH server HOST and open a shell there, or run COMMAND on it and exit with COMMAND's exit status. Standard input is passed to the remote command, so <code>echo hi | ssh host cat</code> works.</p>
 <p>Authentication uses keys only: <code>~/.ssh/id_ed25519</code>, <code>id_ecdsa</code> and <code>id_rsa</code>, any <code>IdentityFile</code> from <code>~/.ssh/config</code>, and any <code>-i</code> KEY. Keys protected by a passphrase are not supported. The server's host key is checked against <code>~/.ssh/known_hosts</code> and <code>/etc/ssh/ssh_known_hosts</code> (which includes GitHub's keys). An unknown host's fingerprint is shown and you are asked before it is added; a host whose key has changed is refused.</p>
@@ -156,21 +156,21 @@
 <li><code>-o ProxyJump=...</code>, <code>-o ProxyCommand=COMMAND</code>: as in <code>~/.ssh/config</code>. The command's input and output are the connection; <code>%h</code>, <code>%p</code>, <code>%r</code> and <code>%n</code> are the host, port, user and the name given.</li>
 <li><code>-T</code>: do not ask for a terminal.</li>
 <li><code>-t</code>: ask for a terminal even when running COMMAND.</li>
-<li><code>-q</code>, <code>-v</code>, <code>-n</code>, <code>-A</code>, <code>-x</code>, <code>-4</code>, <code>-6</code>: accepted for compatibility.</li>
+<li><code>-v</code>: verbose. Say what happens, on standard error, as OpenSSH's <code>debug1:</code> lines: the settings from <code>~/.ssh/config</code> and the identity files, how it connects, the server's version and the key exchange's algorithms, the host key and whether it is known, the key offered, and the command and its exit status. <code>-vv</code> and <code>-vvv</code> are the same.</li>
+<li><code>-q</code>, <code>-n</code>, <code>-A</code>, <code>-x</code>, <code>-4</code>, <code>-6</code>: accepted for compatibility.</li>
 </ul>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>~/.ssh/config</code>: <code>Host</code> blocks with <code>HostName</code>, <code>User</code>, <code>Port</code>, <code>IdentityFile</code>, <code>StrictHostKeyChecking</code>, <code>UserKnownHostsFile</code>, <code>ProxyJump</code> and <code>ProxyCommand</code> (<code>none</code> to turn one off), as in OpenSSH.</li>
+<li><code>~/.ssh/known_hosts</code>: the hosts you have trusted.</li>
 </ul>
 <h2 id="proxies">PROXIES<a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h2>
 <p>The way to the server is, first that applies: a ProxyCommand, a ProxyJump chain, the system's proxy chain (see <code>proxy</code>) or the <code>all_proxy</code> variable, or directly. Host keys are checked under the server's own name and port, whichever way the connection goes.</p>
-<ul>
-<li><code>~/.ssh/known_hosts</code>: the hosts you have trusted.</li>
-</ul>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>The exit status of the remote command, or 255 if the connection failed.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">ssh -T git@github.com
+ssh -v neo true
 ssh me@server
 ssh -p 2222 -i ~/.ssh/work_ed25519 me@server uptime
 ssh -J bastion me@server.internal
@@ -179,7 +179,7 @@ ssh -o ProxyCommand='nc -X connect -x proxy:3128 %h %p' me@server</code></pre>
 <p><a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-ssh-keyscan.html">ssh-keyscan(1)</a>, <a href="man-sshd.html">sshd(1)</a>, <a href="man-scp.html">scp(1)</a>, <a href="man-rsync.html">rsync(1)</a>, <a href="man-proxy.html">proxy(1)</a>, <a href="man-nc.html">nc(1)</a>, <a href="man-git.html">git(1)</a>, <a href="man-gh.html">gh(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bd63033. <a href="https://github.com/danieljaouen/lepton/blob/main/man/ssh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@9c45357. <a href="https://github.com/danieljaouen/lepton/blob/main/man/ssh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

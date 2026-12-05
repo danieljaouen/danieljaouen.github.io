@@ -295,7 +295,7 @@
 <tr><td><span class="anchor-target" id="cmd-scp"></span><a href="man-scp.html"><code>scp</code></a></td><td>copy files to and from another machine over SSH (SFTP)</td><td><code>scp [-rpq] [-P PORT] [-i KEY] [-J JUMP] [-o OPTION] SOURCE... TARGET</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-sendmail"></span><a href="man-sendmail.html"><code>sendmail</code></a></td><td>send a message (read from standard input) through your mail provider's server, as sendmail and msmtp do</td><td><code>sendmail [-t] [-i] [-v] [-f FROM] [-F NAME] [RECIPIENT...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ss"></span><a href="man-ss.html"><code>ss</code></a> · also <code>netstat</code></td><td>list sockets: listening and connected TCP, UDP and Unix ones, and the processes holding them (ss -tulnp)</td><td><code>ss [-tuxwlanpe46sH] [state STATE] [sport = :PORT] [dport = :PORT]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-ssh"></span><a href="man-ssh.html"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-o StrictHostKeyChecking=VALUE] [-T|-t] [USER@]HOST [COMMAND...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-ssh"></span><a href="man-ssh.html"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-J JUMP] [-o OPTION=VALUE] [-W HOST:PORT] [-T|-t] [-v] [USER@]HOST [COMMAND...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh-keygen"></span><a href="man-ssh-keygen.html"><code>ssh-keygen</code></a></td><td>create an SSH key, show fingerprints, forget a host</td><td><code>ssh-keygen [-t ed25519] [-f FILE] [-C COMMENT] | -l -f FILE | -y -f FILE | -R HOST</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ssh-keyscan"></span><a href="man-ssh-keyscan.html"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-sshfs"></span><a href="man-sshfs.html"><code>sshfs</code></a></td><td>mount a directory of another machine over SSH (SFTP)</td><td><code>sshfs [USER@]HOST:[DIR] MOUNTPOINT [-p PORT] [-o OPTION=VALUE]...</code></td></tr>
@@ -415,7 +415,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@bd63033.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@9c45357.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

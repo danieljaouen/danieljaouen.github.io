@@ -170,6 +170,15 @@ ssh -p 2222 -i ~/.ssh/work_ed25519 me@server
 echo hello | ssh server cat    # piped input goes to the remote command
 ssh -o StrictHostKeyChecking=accept-new server true</code></pre>
 <p>An interactive session uses the full terminal and follows window resizes (serial terminals too). Type <code>~.</code> at the start of a line to disconnect. <code>-T</code> skips the terminal, and <code>-t</code> asks for one even with a command.</p>
+<p>When a connection fails, or does something you didn't expect, <code>ssh -v</code> shows what happened, as OpenSSH's <code>debug1:</code> lines on standard error:</p>
+<ul>
+<li>the settings <code>~/.ssh/config</code> gave the host;</li>
+<li>the keys it found;</li>
+<li>the way it connected (directly, or through a jump host, a proxy command or the proxy chain);</li>
+<li>the server's software, and the algorithms agreed on;</li>
+<li>the host key, and whether it's known;</li>
+<li>the key offered, the login, the command, and its exit status.</li>
+</ul>
 <h2 id="sshconfig">~/.ssh/config<a class="anchor" href="#sshconfig" aria-label="Link to this section">#</a></h2>
 <p><code>Host</code> blocks with patterns (<code>*</code>, <code>?</code>, <code>!negation</code>) and the first value wins, as in OpenSSH. These keywords are read:</p>
 <div class="table-wrap"><table>
@@ -244,7 +253,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-ssh"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-o StrictHostKeyChecking=VALUE] [-T|-t] [USER@]HOST [COMMAND...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-ssh"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-J JUMP] [-o OPTION=VALUE] [-W HOST:PORT] [-T|-t] [-v] [USER@]HOST [COMMAND...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ssh-keygen"><code>ssh-keygen</code></a></td><td>create an SSH key, show fingerprints, forget a host</td><td><code>ssh-keygen [-t ed25519] [-f FILE] [-C COMMENT] | -l -f FILE | -y -f FILE | -R HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-ssh-keyscan"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
 <tr><td><a href="commands.html#cmd-sshd"><code>sshd</code></a></td><td>SSH server: log in to Lepton from other machines, with keys only (needs <a href="users.html">sudo</a>)</td><td><code>sshd [-p PORT]</code></td></tr>
@@ -255,7 +264,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bd63033. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@9c45357. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
