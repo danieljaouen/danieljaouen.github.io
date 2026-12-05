@@ -172,9 +172,25 @@
 </ul>
 <p>Ending a session on purpose (<code>exit</code> in its last pane, <code>kill-session</code>, <code>kill-server</code>) forgets it. <code>set -g @continuum-restore 'off'</code> stops the automatic restore; then <code>prefix C-r</code> (or <code>tmux resurrect restore</code>) brings the sessions back when you want them. <code>prefix C-s</code> (or <code>tmux resurrect save</code>) saves at once, and <code>tmux resurrect ls</code> lists what's saved.</p>
 <h2 id="copy-mode">Copy mode<a class="anchor" href="#copy-mode" aria-label="Link to this section">#</a></h2>
-<p><code>prefix [</code> enters vi copy mode: move with the vi keys (<code>{</code> and <code>}</code> by paragraph, to the blank line before or after), <code>v</code> starts a selection and <code>y</code> copies it to the clipboard shared with the editor, <code>pbcopy</code> and <code>pbpaste</code> (and with your computer's clipboard over OSC 52).</p>
+<p><code>prefix [</code> enters vi copy mode: move with the vi keys, <code>v</code> starts a selection and <code>y</code> copies it to the clipboard shared with the editor, <code>pbcopy</code> and <code>pbpaste</code> (and with your computer's clipboard over OSC 52). The motions are vi's, with or without a selection:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>Move</th></tr></thead>
+<tbody>
+<tr><td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>a character or line</td></tr>
+<tr><td><code>w</code> <code>b</code> <code>e</code></td><td>to the next word, back a word, to a word's end (a word is letters, digits and <code>_</code>, or a run of other characters such as <code>.(</code>), across lines</td></tr>
+<tr><td><code>W</code> <code>B</code> <code>E</code></td><td>the same by WORDS, separated by blanks (<code>foo.bar(baz)</code> is one)</td></tr>
+<tr><td><code>0</code> <code>^</code> <code>$</code></td><td>the line's start, its first non-blank, its end</td></tr>
+<tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + a character</td><td>to it on the line, forward or back (<code>t</code> and <code>T</code>: next to it); <code>;</code> and <code>,</code> again, the same or the other way</td></tr>
+<tr><td><code>%</code></td><td>the matching bracket: <code>()</code> <code>[]</code> <code>{}</code></td></tr>
+<tr><td><code>{</code> <code>}</code></td><td>the blank line before or after the paragraph</td></tr>
+<tr><td><code>g</code> <code>G</code>, <code>H</code> <code>M</code> <code>L</code></td><td>the history's top or bottom; the view's top, middle or bottom</td></tr>
+<tr><td><code>C-u</code> <code>C-d</code>, <code>C-b</code> <code>C-f</code></td><td>half a page, a page</td></tr>
+<tr><td><code>C-e</code> <code>C-y</code> (<code>J</code> <code>K</code>)</td><td>the view a line down or up</td></tr>
+<tr><td><code>/</code> <code>?</code>, <code>n</code> <code>N</code></td><td>search down or up, again</td></tr>
+</tbody></table></div>
+<p>A count first repeats a motion: <code>3w</code>, <code>2e</code>. <code>V</code> selects whole lines, <code>o</code> goes to the selection's other end, and <code>D</code> copies from the cursor to the line's end.</p>
 <h2 id="the-mouse">The mouse<a class="anchor" href="#the-mouse" aria-label="Link to this section">#</a></h2>
-<p>With <code>set -g mouse on</code> (as in your tmux.conf), a click selects the pane under it, and programs that ask for the mouse, such as <code>le</code>, get clicks, drags and the wheel in their pane. In the status line, a click on a window's name (<code>0:zsh</code>, <code>1:notes*</code> ...) switches to that window, and the wheel there goes to the next or previous one: open a window with <code>prefix c</code>, name it with <code>prefix ,</code>, and click the other to go back.</p>
+<p>With <code>set -g mouse on</code> (as in your tmux.conf), a click selects the pane under it, and programs that ask for the mouse, such as <code>le</code>, get clicks, drags and the wheel in their pane. Over a pane whose program doesn't (a shell at its prompt), the wheel scrolls back through the pane's history, in copy mode, as tmux does: scrolling back down to the bottom leaves it (so does <code>q</code>), and copy mode's keys work meanwhile, to select and copy. A click there enters copy mode with the cursor where you clicked, and a drag selects: letting go copies the selection to the clipboard and leaves copy mode. In the status line, a click on a window's name (<code>0:zsh</code>, <code>1:notes*</code> ...) switches to that window, and the wheel there goes to the next or previous one: open a window with <code>prefix c</code>, name it with <code>prefix ,</code>, and click the other to go back.</p>
 <h2 id="moving-between-the-editor-and-panes">Moving between the editor and panes<a class="anchor" href="#moving-between-the-editor-and-panes" aria-label="Link to this section">#</a></h2>
 <p>With the Spacemacs <strong>tmux layer</strong> enabled, <code>C-h/j/k/l</code> in <code>le</code> moves between editor windows and, at an edge, on to the neighbouring tmux pane.</p>
 <p>Every binding loaded from your configuration is on the <a href="keybindings.html#tmux">key bindings page</a>.</p>
@@ -186,7 +202,7 @@
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@889b989. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

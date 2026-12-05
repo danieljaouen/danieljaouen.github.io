@@ -175,7 +175,7 @@ Your files, apps, accounts and settings were kept.</code></pre>
 <p>Log in as usual: you're on the new release.</p>
 <h2 id="update-from-inside-lepton">Update from inside Lepton<a class="anchor" href="#update-from-inside-lepton" aria-label="Link to this section">#</a></h2>
 <p>Without changing the VM's settings at all, Lepton can download the ISO and update itself. It runs from memory, so it can replace its own partition while it runs:</p>
-<pre><code class="language-sh">curl -o lepton.iso https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
+<pre><code class="language-sh">curl -L -o lepton.iso https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
 sha256sum lepton.iso                  # the same as the SHA-256 on trylepton.app
 sudo lepton-install --iso lepton.iso
 sudo reboot
@@ -198,7 +198,7 @@ rm lepton.iso                         # after the restart: it's no longer needed
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@889b989. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

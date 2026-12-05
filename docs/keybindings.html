@@ -193,38 +193,54 @@
 <p><code>keys tmux</code>: the key tables from <code>~/.tmux.conf</code>.</p>
 <pre><code>Multiplexer (tmux) - from ~/.tmux.conf   prefix: C-t
   copy-mode-vi  $                 send-keys -X end-of-line
+  copy-mode-vi  %                 send-keys -X next-matching-bracket
+  copy-mode-vi  ,                 send-keys -X jump-reverse
   copy-mode-vi  /                 command-prompt -p &quot;(search down)&quot; &quot;send -X search-forward '%%'&quot;
   copy-mode-vi  0                 send-keys -X start-of-line
+  copy-mode-vi  ;                 send-keys -X jump-again
   copy-mode-vi  &lt;down&gt;            send-keys -X cursor-down
   copy-mode-vi  &lt;left&gt;            send-keys -X cursor-left
   copy-mode-vi  &lt;right&gt;           send-keys -X cursor-right
   copy-mode-vi  &lt;up&gt;              send-keys -X cursor-up
   copy-mode-vi  ?                 command-prompt -p &quot;(search up)&quot; &quot;send -X search-backward '%%'&quot;
+  copy-mode-vi  B                 send-keys -X previous-space
   copy-mode-vi  C-b               send-keys -X page-up
   copy-mode-vi  C-c               send-keys -X cancel
   copy-mode-vi  C-d               send-keys -X halfpage-down
+  copy-mode-vi  C-e               send-keys -X scroll-down
   copy-mode-vi  C-f               send-keys -X page-down
   copy-mode-vi  C-u               send-keys -X halfpage-up
+  copy-mode-vi  C-y               send-keys -X scroll-up
+  copy-mode-vi  D                 send-keys -X copy-end-of-line
+  copy-mode-vi  E                 send-keys -X next-space-end
   copy-mode-vi  ESC               send-keys -X clear-selection
+  copy-mode-vi  F                 command-prompt -1 -p &quot;(jump backward)&quot; &quot;send -X jump-backward '%%'&quot;
   copy-mode-vi  G                 send-keys -X history-bottom
   copy-mode-vi  H                 send-keys -X top-line
+  copy-mode-vi  J                 send-keys -X scroll-down
+  copy-mode-vi  K                 send-keys -X scroll-up
   copy-mode-vi  L                 send-keys -X bottom-line
   copy-mode-vi  M                 send-keys -X middle-line
   copy-mode-vi  N                 send-keys -X search-reverse
   copy-mode-vi  RET               send-keys -X copy-selection-and-cancel
   copy-mode-vi  SPC               send-keys -X begin-selection
+  copy-mode-vi  T                 command-prompt -1 -p &quot;(jump to backward)&quot; &quot;send -X jump-to-backward '%%'&quot;
   copy-mode-vi  V                 send-keys -X select-line
+  copy-mode-vi  W                 send-keys -X next-space
   copy-mode-vi  Y                 send-keys -X copy-pipe-and-cancel 'xclip -sel clip -i'
   copy-mode-vi  ^                 send-keys -X back-to-indentation
   copy-mode-vi  b                 send-keys -X previous-word
   copy-mode-vi  e                 send-keys -X next-word-end
+  copy-mode-vi  f                 command-prompt -1 -p &quot;(jump forward)&quot; &quot;send -X jump-forward '%%'&quot;
   copy-mode-vi  g                 send-keys -X history-top
   copy-mode-vi  h                 send-keys -X cursor-left
   copy-mode-vi  j                 send-keys -X cursor-down
   copy-mode-vi  k                 send-keys -X cursor-up
   copy-mode-vi  l                 send-keys -X cursor-right
   copy-mode-vi  n                 send-keys -X search-again
+  copy-mode-vi  o                 send-keys -X other-end
   copy-mode-vi  q                 send-keys -X cancel
+  copy-mode-vi  t                 command-prompt -1 -p &quot;(jump to forward)&quot; &quot;send -X jump-to-forward '%%'&quot;
   copy-mode-vi  v                 send-keys -X begin-selection
   copy-mode-vi  w                 send-keys -X next-word
   copy-mode-vi  y                 send-keys -X copy-selection
@@ -485,7 +501,7 @@ vim='le'</code></pre>
   git ush    -&gt; git push</code></pre>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@91e66cd.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@889b989.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

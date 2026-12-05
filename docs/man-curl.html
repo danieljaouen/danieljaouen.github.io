@@ -143,7 +143,7 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-x PROXY] URL</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Fetch URL over HTTP or HTTPS and write the response body to standard output (or to a file). Redirects are followed. A URL without a scheme gets <code>http://</code>. HTTPS certificates are verified against the system's certificate authorities.</p>
+<p>Fetch URL over HTTP or HTTPS and write the response body to standard output (or to a file). Redirects are followed with <code>-L</code>, as curl does (without it, a redirect's own answer is shown). A URL without a scheme gets <code>http://</code>. HTTPS certificates are verified against the system's certificate authorities, and Lepton's own (the one <code>cert local</code> and <code>httpd</code> sign with).</p>
 <p>A download is written to its file as it arrives, so a large one (an ISO) needn't fit in memory, and it may take as long as it needs. Binary output (a NUL byte, or bytes that aren't UTF-8) is not printed on a terminal, where it would garble the screen or end a <code>tmux</code> session: save it with <code>-o</code> or <code>-O</code>, or print it anyway with <code>-o -</code>. Through a pipe or into a file, it is written as it is.</p>
 <p>To save to a file by default, use <code>wget</code>.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
@@ -156,12 +156,13 @@
 <li><code>-k</code>: do not verify the server's certificate.</li>
 <li><code>-x PROXY</code>, <code>--proxy=PROXY</code>: go through PROXY (<code>http://</code>, <code>socks5://</code>, <code>socks5h://</code>, ...) instead of the configured one.</li>
 <li><code>--noproxy=HOSTS</code>: reach these hosts directly (<code>*</code> for all).</li>
-<li><code>-L</code>, <code>-H</code>, <code>-X</code>: accepted for compatibility (redirects are always followed).</li>
+<li><code>-L</code>, <code>--location</code>: follow redirects.</li>
+<li><code>-H</code>, <code>-X</code>: accepted for compatibility.</li>
 </ul>
 <h2 id="proxies">PROXIES<a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h2>
 <p>Requests go through the system's proxy, if one is set (see <code>proxy</code>), or through <code>https_proxy</code>, <code>http_proxy</code> or <code>all_proxy</code> when set.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 6 if the request failed, 23 if the output couldn't be written (binary refused on a terminal, or <code>-O</code> with no file name in the URL).</p>
+<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 23 if the output couldn't be written (binary refused on a terminal, or <code>-O</code> with no file name in the URL). A failed request says why, as curl does, with curl's status: 6 the name couldn't be resolved, 7 the connection failed (refused, no route), 28 it timed out, 35 the TLS handshake failed, 60 the server's certificate isn't trusted (<code>-k</code> connects anyway), 52 the server sent nothing, 56 receiving failed.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">curl https://trylepton.app/
 curl -o page.html https://example.com/
@@ -172,7 +173,7 @@ curl -sL https://example.com/file.tar.gz | tar xz</code></pre>
 <p><a href="man-wget.html">wget(1)</a>, <a href="man-www.html">www(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-gh.html">gh(1)</a>, <a href="man-proxy.html">proxy(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@91e66cd. <a href="https://github.com/danieljaouen/lepton/blob/main/man/curl.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@889b989. <a href="https://github.com/danieljaouen/lepton/blob/main/man/curl.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
