@@ -140,13 +140,14 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>tail</code> - output the last part of files</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>tail [-n N] [-f] [FILE...]</code></pre>
+<pre><code>tail [-n N | -c BYTES] [-f] [FILE...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Print the last 10 lines of each FILE (or of standard input).</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-n N</code>, <code>-N</code>: print the last N lines instead.</li>
 <li><code>-n +N</code>: print everything from line N on.</li>
+<li><code>-c BYTES</code>: print the last BYTES bytes instead; <code>-c +N</code>: everything from byte N on.</li>
 <li><code>-f</code>: after printing, keep watching the FILE and print what is appended to it as it arrives (checked twice a second). Stop with Ctrl-C.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
@@ -157,7 +158,7 @@ tail -n +2 data.csv</code></pre>
 <p><a href="man-head.html">head(1)</a>, <a href="man-journalctl.html">journalctl(1)</a>, <a href="man-dmesg.html">dmesg(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6a3f49e. <a href="https://github.com/danieljaouen/lepton/blob/main/man/tail.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@571499a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/tail.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

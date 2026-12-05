@@ -140,21 +140,23 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>head</code> - output the first part of files</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>head [-n N] [FILE...]</code></pre>
+<pre><code>head [-n N | -c BYTES] [FILE...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Print the first 10 lines of each FILE (or of standard input). With more than one FILE, each is preceded by a <code>==&gt; FILE &lt;==</code> header.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-n N</code>, <code>-N</code>: print the first N lines instead.</li>
+<li><code>-c BYTES</code>: print the first BYTES bytes instead (binary input too: <code>head -c 16 /dev/urandom</code>).</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">head -n 3 /etc/passwd
-ls -t | head -5</code></pre>
+ls -t | head -5
+head -c 32 /dev/urandom | od -x</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-tail.html">tail(1)</a>, <a href="man-cat.html">cat(1)</a>, <a href="man-less.html">less(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6a3f49e. <a href="https://github.com/danieljaouen/lepton/blob/main/man/head.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@571499a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/head.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -137,7 +137,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="command-reference">Command reference<a class="anchor" href="#command-reference" aria-label="Link to this section">#</a></h1>
-<p>All 215 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
+<p>All 216 commands that ship with Lepton, generated from the command registry. Each name links to its <a href="man.html">manual page</a>. Inside Lepton, <code>help</code> lists them and <code>man COMMAND</code> shows one. Packages can add more (<a href="packages.html#packages-that-add-commands">packages</a>).</p>
 <h2 id="files-and-basics">Files and basics<a class="anchor" href="#files-and-basics" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -188,7 +188,7 @@
 <tr><td><span class="anchor-target" id="cmd-grep"></span><a href="man-grep.html"><code>grep</code></a></td><td>print lines that match patterns</td><td><code>grep [-ivnclrHhoqEFwa] [-A N] [-B N] [-C N] [-m N] PATTERN [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gunzip"></span><a href="man-gunzip.html"><code>gunzip</code></a></td><td>decompress gzip files (FILE.gz becomes FILE), as GNU gunzip</td><td><code>gunzip [-cfklNqrtv] [-S SUF] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-gzip"></span><a href="man-gzip.html"><code>gzip</code></a></td><td>compress files (FILE becomes FILE.gz), or decompress them with -d, as GNU gzip</td><td><code>gzip [-cdfklnNqrtv1-9] [-S SUF] [FILE...]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-head"></span><a href="man-head.html"><code>head</code></a></td><td>output the first part of files</td><td><code>head [-n N] [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-head"></span><a href="man-head.html"><code>head</code></a></td><td>output the first part of files</td><td><code>head [-n N | -c BYTES] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-hexdump"></span><a href="man-hexdump.html"><code>hexdump</code></a> · also <code>xxd</code></td><td>display file contents in hexadecimal</td><td><code>hexdump [FILE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-less"></span><a href="man-less.html"><code>less</code></a> · also <code>more</code></td><td>view text one screen at a time (vi keys)</td><td><code>less [FILE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-md5sum"></span><a href="man-md5sum.html"><code>md5sum</code></a></td><td>compute MD5 message digest</td><td><code>md5sum [FILE...]</code></td></tr>
@@ -202,7 +202,7 @@
 <tr><td><span class="anchor-target" id="cmd-sort"></span><a href="man-sort.html"><code>sort</code></a></td><td>sort lines of text files</td><td><code>sort [-rnuf] [-k N] [-t SEP] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-strings"></span><a href="man-strings.html"><code>strings</code></a></td><td>print printable character sequences in files</td><td><code>strings [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-tac"></span><a href="man-tac.html"><code>tac</code></a></td><td>concatenate and print files in reverse</td><td><code>tac [FILE...]</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-tail"></span><a href="man-tail.html"><code>tail</code></a></td><td>output the last part of files</td><td><code>tail [-n N] [-f] [FILE...]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-tail"></span><a href="man-tail.html"><code>tail</code></a></td><td>output the last part of files</td><td><code>tail [-n N | -c BYTES] [-f] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-tar"></span><a href="man-tar.html"><code>tar</code></a></td><td>create, list and extract tar archives, compressed too (.tar.gz, .tar.bz2, .tar.xz, .tar.zst), as GNU tar</td><td><code>tar -c|-x|-t [-v] [-z | -j | -J | --zstd] [-a] [-k] [-O] [-f ARCHIVE] [-C DIR] [--strip-components=N] [--exclude=PATTERN] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-tr"></span><a href="man-tr.html"><code>tr</code></a></td><td>translate or delete characters</td><td><code>tr [-d] SET1 [SET2]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-uniq"></span><a href="man-uniq.html"><code>uniq</code></a></td><td>report or omit repeated lines</td><td><code>uniq [-cdu] [FILE]</code></td></tr>
@@ -243,7 +243,7 @@
 <tr><td><span class="anchor-target" id="cmd-man"></span><a href="man-man.html"><code>man</code></a></td><td>show the manual page for a command</td><td><code>man [-k KEYWORD | -f NAME] [1] NAME</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-modprobe"></span><a href="man-modprobe.html"><code>modprobe</code></a></td><td>add a module (and its dependencies) to the kernel (needs <a href="users.html">sudo</a>)</td><td><code>modprobe MODULE [PARAM=VALUE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-mount"></span><a href="man-mount.html"><code>mount</code></a></td><td>mount a filesystem / list mounts</td><td><code>mount [-t TYPE] [-o OPTS] SOURCE DIR</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-neofetch"></span><a href="man-neofetch.html"><code>neofetch</code></a> · also <code>fetch</code>, <code>about</code></td><td>show system information</td><td><code>neofetch</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-neofetch"></span><a href="man-neofetch.html"><code>neofetch</code></a> · also <code>about</code></td><td>show system information</td><td><code>neofetch</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-ntpd"></span><a href="man-ntpd.html"><code>ntpd</code></a></td><td>keep the clock right with NTP (the ntpd service runs it); -q: set it once (needs <a href="users.html">sudo</a>)</td><td><code>ntpd [-q] [-p SERVER]...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-od"></span><a href="man-od.html"><code>od</code></a></td><td>dump bytes as numbers or characters (octal, hex, decimal, C escapes)</td><td><code>od [-A o|d|x|n] [-t TYPE]... [-bcdosx] [-j SKIP] [-N COUNT] [-w WIDTH] [-v] [FILE...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-pbcopy"></span><a href="man-pbcopy.html"><code>pbcopy</code></a> · also <code>xclip</code>, <code>xsel</code>, <code>wl-copy</code></td><td>copy standard input to the clipboard</td><td><code>pbcopy [-o]</code></td></tr>
@@ -278,7 +278,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><span class="anchor-target" id="cmd-curl"></span><a href="man-curl.html"><code>curl</code></a> · also <code>wget</code>, <code>fetch</code></td><td>transfer a URL (HTTP/HTTPS)</td><td><code>curl [-o FILE] [-I] [-s] [-x PROXY] URL</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-curl"></span><a href="man-curl.html"><code>curl</code></a></td><td>transfer a URL (HTTP/HTTPS)</td><td><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-x PROXY] URL</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dhclient"></span><a href="man-dhclient.html"><code>dhclient</code></a> · also <code>udhcpc</code>, <code>dhcpcd</code></td><td>configure an interface with DHCP (needs <a href="users.html">sudo</a>)</td><td><code>dhclient [IFACE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dig"></span><a href="man-dig.html"><code>dig</code></a></td><td>ask a DNS server about a name and show its whole answer, as BIND's dig does</td><td><code>dig [@SERVER] [-p PORT] [-x ADDRESS] [-t TYPE] [-c CLASS] [NAME] [TYPE] [CLASS] [+short] [+tcp] [+norecurse] [+[no]all|answer|authority|additional|question|comments|stats|cmd] [+time=SECONDS]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-fusermount"></span><a href="man-fusermount.html"><code>fusermount</code></a></td><td>unmount a FUSE filesystem (sshfs) you mounted</td><td><code>fusermount -u MOUNTPOINT</code></td></tr>
@@ -298,6 +298,7 @@
 <tr><td><span class="anchor-target" id="cmd-ssh-keyscan"></span><a href="man-ssh-keyscan.html"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-sshfs"></span><a href="man-sshfs.html"><code>sshfs</code></a></td><td>mount a directory of another machine over SSH (SFTP)</td><td><code>sshfs [USER@]HOST:[DIR] MOUNTPOINT [-p PORT] [-o OPTION=VALUE]...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-traceroute"></span><a href="man-traceroute.html"><code>traceroute</code></a></td><td>the routers on the way to a host, and how long each takes to answer (no root needed)</td><td><code>traceroute [-n] [-m MAX] [-f FIRST] [-q QUERIES] [-w SECONDS] HOST</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-wget"></span><a href="man-wget.html"><code>wget</code></a> · also <code>fetch</code></td><td>download a URL to a file (HTTP/HTTPS)</td><td><code>wget [-O FILE] [-q] [-k] URL...</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-whois"></span><a href="man-whois.html"><code>whois</code></a></td><td>who a domain name, an IP address or an AS number belongs to (IANA, the registry, then the registrar)</td><td><code>whois [-h SERVER] [-p PORT] [-n] [-v] NAME|ADDRESS|ASN</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-www"></span><a href="man-www.html"><code>www</code></a> · also <code>lynx</code>, <code>browse</code></td><td>text-mode web browser (preview of the Lepton browser)</td><td><code>www URL</code></td></tr>
 </tbody></table></div>
@@ -412,7 +413,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@6a3f49e.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@571499a.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

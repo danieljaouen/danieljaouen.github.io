@@ -138,16 +138,17 @@
       <article class="prose">
 <h1 id="curl1">curl(1)<a class="anchor" href="#curl1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>curl</code>, <code>wget</code>, <code>fetch</code> - transfer a URL (HTTP/HTTPS)</p>
+<p><code>curl</code> - transfer a URL (HTTP/HTTPS)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>curl [-o FILE] [-I] [-s] [-x PROXY] URL</code></pre>
+<pre><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-x PROXY] URL</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Fetch URL over HTTP or HTTPS and write the response body to standard output (or to a file). Redirects are followed. A URL without a scheme gets <code>http://</code>. HTTPS certificates are verified against the system's certificate authorities.</p>
-<p><code>wget</code> and <code>fetch</code> are the same command; with them, use <code>-O</code> to save to a file named after the URL.</p>
+<p>A download is written to its file as it arrives, so a large one (an ISO) needn't fit in memory, and it may take as long as it needs. Binary output (a NUL byte, or bytes that aren't UTF-8) is not printed on a terminal, where it would garble the screen or end a <code>tmux</code> session: save it with <code>-o</code> or <code>-O</code>, or print it anyway with <code>-o -</code>. Through a pipe or into a file, it is written as it is.</p>
+<p>To save to a file by default, use <code>wget</code>.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>-o FILE</code>: write the body to FILE.</li>
-<li><code>-O</code>: write the body to a file named after the last part of the URL's path.</li>
+<li><code>-o FILE</code>, <code>--output=FILE</code>: write the body to FILE (<code>-o -</code>: standard output, binary too).</li>
+<li><code>-O</code>, <code>--remote-name</code>: write the body to a file named after the last part of the URL's path, in the current folder.</li>
 <li><code>-I</code>: send a HEAD request and print the status line and headers.</li>
 <li><code>-d DATA</code>: send DATA as a form POST.</li>
 <li><code>-s</code>: silent: do not report where the body was saved.</li>
@@ -159,16 +160,18 @@
 <h2 id="proxies">PROXIES<a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h2>
 <p>Requests go through the system's proxy, if one is set (see <code>proxy</code>), or through <code>https_proxy</code>, <code>http_proxy</code> or <code>all_proxy</code> when set.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 6 if the request failed.</p>
+<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 6 if the request failed, 23 if the output couldn't be written (binary refused on a terminal, or <code>-O</code> with no file name in the URL).</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">curl https://trylepton.app/
 curl -o page.html https://example.com/
-curl -I https://github.com/</code></pre>
+curl -I https://github.com/
+curl -LO https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
+curl -sL https://example.com/file.tar.gz | tar xz</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-www.html">www(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-gh.html">gh(1)</a>, <a href="man-proxy.html">proxy(1)</a></p>
+<p><a href="man-wget.html">wget(1)</a>, <a href="man-www.html">www(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-gh.html">gh(1)</a>, <a href="man-proxy.html">proxy(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6a3f49e. <a href="https://github.com/danieljaouen/lepton/blob/main/man/curl.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@571499a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/curl.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
