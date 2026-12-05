@@ -140,10 +140,10 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>lepton</code> - run a Lepton command line; from native programs (Claude Code's bash), /usr/bin/lepton does the same through Lepton's bridge</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>lepton [-i | -n] COMMAND [ARGS...] | lepton [-i | -n] -c LINE</code></pre>
+<pre><code>lepton [-i | -n | -t] COMMAND [ARGS...] | lepton [-i | -n | -t] -c LINE</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Run a Lepton command line. At Lepton's prompt it simply runs it; its use is from native programs. Lepton's own commands (<code>svc</code>, <code>app</code>, <code>vm</code>, Lepton's <code>git</code>, ...) are functions in Lepton's Erlang VM, not files, so a native program, such as Claude Code's bash, can't run them as it runs a program. There, <code>lepton</code> is <code>/usr/bin/lepton</code>, which sends the command line to Lepton over a socket only you can open (<code>/run/lepton/bridge/UID/socket</code>); Lepton runs it in <code>lsh</code> as you, and <code>lepton</code> prints its output and exits with its status.</p>
-<p>The command gets no terminal, so programs that need one (<code>le</code>, <code>vm console</code>) don't work this way.</p>
+<p>The command gets no terminal, so programs that need one (<code>le</code>, <code>vm console</code>) don't work this way, except with <code>-t</code>: run from a program on one of Lepton's terminals (Claude Code, for one), the command runs on that Lepton terminal itself, borrowed until it ends. That is how Claude Code's <code>$EDITOR</code>, <code>le</code>, opens Lepton's editor (Ctrl-G in its prompt): Claude Code has a <code>le</code> script on its path that runs <code>lepton -t le FILE</code>.</p>
 <p>The command reads <code>lepton</code>'s standard input, so <code>lepton</code> works in a pipeline (<code>git log | lepton grep fix</code>), unless that input is a terminal: then it gets none, so <code>lepton</code> doesn't take your typing (<code>-i</code> sends it anyway). It gets <code>lepton</code>'s environment variables too (<code>GH_TOKEN=... lepton git push</code>), except those that describe the native side: <code>PATH</code>, <code>HOME</code>, <code>USER</code>, <code>LOGNAME</code>, <code>SHELL</code>, <code>PWD</code>, <code>TERM</code> and the like stay Lepton's own.</p>
 <p>If whatever reads <code>lepton</code>'s output stops early (<code>lepton git log | head</code>), <code>lepton</code> stops quietly, with status 141 as for SIGPIPE, and the command with it.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
@@ -151,6 +151,7 @@
 <li><code>-c LINE</code>: run LINE as a command line (pipes, <code>;</code>, <code>&amp;&amp;</code>).</li>
 <li><code>-i</code>: send standard input even when it's a terminal.</li>
 <li><code>-n</code>: don't send standard input (the command reads none).</li>
+<li><code>-t</code>: run the command on the Lepton terminal the program runs on (keys, screen and size are that terminal's), for programs that need one, such as <code>le</code>. Only from a program started on one of Lepton's terminals, as you; elsewhere it says so and exits with status 1.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">lepton svc status
@@ -158,7 +159,8 @@ lepton vm start test
 lepton -c 'vm log test | tail -5'
 echo hello | lepton tr a-z A-Z
 git log --oneline | lepton grep -i fix
-GH_TOKEN=$(cat ~/token) lepton git push</code></pre>
+GH_TOKEN=$(cat ~/token) lepton git push
+lepton -t le notes.org</code></pre>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>/usr/bin/lepton</code>: the client, an escript.</li>
@@ -168,7 +170,7 @@ GH_TOKEN=$(cat ~/token) lepton git push</code></pre>
 <p><a href="man-claude.html">claude(1)</a>, <a href="man-lsh.html">lsh(1)</a>, <a href="https://trylepton.app/docs/claude-code.html">https://trylepton.app/docs/claude-code.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ef5032. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a851149. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

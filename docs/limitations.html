@@ -159,7 +159,7 @@
 <li><code>le</code> is a Spacemacs work-alike, not Emacs: it doesn't <em>evaluate</em> Elisp, so layers and packages aren't loaded. Unsupported bindings are reported.</li>
 <li>Packages that rely on Mix-specific features (compile-time config, application callbacks, NIFs) are not supported.</li>
 <li>Native ELF programs can run through a port (standard input and output only, no terminal). For the ones that start others through a shell (Mix's rebar3, PostgreSQL's <code>initdb</code>), <code>/bin/sh</code> is busybox's; at Lepton's prompt the shell is always <code>lsh</code>.</li>
-<li><a href="claude-code.html">Claude Code</a> runs its commands in Alpine's bash, and Lepton's own commands through <code>lepton COMMAND</code>, without a terminal; it gets a terminal of its own through <code>script</code>.</li>
+<li><a href="claude-code.html">Claude Code</a> runs its commands in Alpine's bash, and Lepton's own commands through <code>lepton COMMAND</code>, without a terminal (but <code>lepton -t</code>, which lends them Claude Code's); it gets a terminal of its own through <code>script</code>.</li>
 <li><a href="virtual-machines.html">Virtual machines</a> are arm64 only, headless (no display), and need nested virtualization (an M3 or later Mac) for full speed.</li>
 <li><code>mix</code> can't build dependencies that compile C code (NIFs with a Makefile, like <code>bcrypt_elixir</code>): Lepton has no C compiler. Use pure-Elixir ones (<code>pbkdf2_elixir</code>), and <code>iex -S mix</code> isn't available.</li>
 <li>The Linux framebuffer console approximates 256-colour themes; a serial console in an xterm-compatible terminal renders them fully.</li>
@@ -167,7 +167,7 @@
 <p>The graphical desktop, <a href="desktop.html">Photon</a>, runs terminal windows and Wayland programs that draw with shared memory; see its guide for what it doesn't do yet. The web browser is <a href="apps.html">Firefox</a>, installed on demand; Lepton's own <code>www</code> is text-only.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2ef5032. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a851149. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
     </main>
   </div>
   <script>
