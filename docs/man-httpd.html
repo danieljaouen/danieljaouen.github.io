@@ -141,7 +141,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>httpd</code> - web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></pre>
+<pre><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-l RATE] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>A web server: it serves the files in DIR (the current directory by default), or, with <code>-x</code>, passes every request on to the web app at APP_URL (a Phoenix app, say), adding <code>X-Forwarded-For</code>, <code>-Proto</code>, <code>-Host</code> and <code>-Port</code> (keeping a proxy's own <code>-Proto</code>, <code>-Host</code> and <code>-Port</code> when it connects from this machine or a private network: a Cloudflare Tunnel's), and passing WebSockets through. Headers naming the browser's address (<code>CF-Connecting-IP</code>, <code>X-Real-IP</code>, a list in <code>X-Forwarded-For</code>) are passed on from such a proxy only. With <code>-s</code> it serves HTTPS too, choosing the certificate by the name asked for, from those <code>cert</code> keeps. It answers Let's Encrypt's challenges, and renews Let's Encrypt certificates within 30 days of expiry, twice a day.</p>
 <p>It runs until interrupted (Ctrl-C), or as a service: <code>sudo svc start httpd</code> serves <code>~/public</code> (root's) on port 8080.</p>
@@ -153,21 +153,23 @@
 <li><code>-s PORT</code>: HTTPS on PORT too.</li>
 <li><code>-x APP_URL</code>: pass requests to the app at APP_URL (<code>http://HOST:PORT</code>).</li>
 <li><code>-b MAX_BODY</code>: the largest request body passed on to the app, as <code>100M</code> (bytes, or K, M, G); larger ones get <code>413</code>. No limit by default.</li>
+<li><code>-l RATE</code>: at most RATE requests per client address, as <code>120/m</code> (or <code>/s</code>, <code>/h</code>; a number alone is per minute); beyond, <code>429</code> with <code>Retry-After</code>. Behind a proxy on this machine or a private network (cloudflared) the address is its <code>CF-Connecting-IP</code>, else the last public one in <code>X-Forwarded-For</code>. No limit by default.</li>
 <li><code>-c CERT -k KEY</code>: the certificate for names <code>cert</code> has none for.</li>
 <li><code>-r</code>: send plain HTTP to HTTPS (except Let's Encrypt's challenges).</li>
-<li><code>-f CONFIG</code>: sites from CONFIG (TOML: <code>port</code>, <code>tls_port</code>, <code>redirect_https</code>, <code>max_body</code>, <code>max_connections</code>, and <code>[site.NAME]</code> tables with <code>host</code> and <code>root</code> or <code>proxy</code>, optionally <code>cert</code> and <code>key</code>).</li>
+<li><code>-f CONFIG</code>: sites from CONFIG (TOML: <code>port</code>, <code>tls_port</code>, <code>redirect_https</code>, <code>max_body</code>, <code>max_connections</code>, <code>rate_limit</code>, and <code>[site.NAME]</code> tables with <code>host</code> and <code>root</code> or <code>proxy</code>, optionally <code>cert</code>, <code>key</code> and <code>rate_limit</code>: a site's own is counted on its own, and <code>&quot;off&quot;</code> exempts it).</li>
 </ul>
 <p>Ports below 1024 need root.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">httpd ~/public
 httpd -x http://127.0.0.1:4000
 sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000
+httpd -l 120/m -x http://127.0.0.1:4000
 sudo httpd -f /etc/lepton/httpd.toml</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-cert.html">cert(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-curl.html">curl(1)</a>, <a href="https://trylepton.app/docs/web.html">https://trylepton.app/docs/web.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6e1cd10. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@3fdff47. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
