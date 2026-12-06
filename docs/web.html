@@ -156,6 +156,7 @@ sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000   # the app on HTTPS</code><
 <tr><td><code>X-Forwarded-Host</code></td><td>the name asked for (<code>myapp.example.com</code>)</td></tr>
 <tr><td><code>X-Forwarded-Port</code></td><td>the port asked for (443)</td></tr>
 </tbody></table></div>
+<p><strong>Behind another proxy</strong> (a Cloudflare Tunnel, whose <code>cloudflared</code> passes requests on to <code>httpd</code> over plain HTTP; a router's or another server's proxy): when the request comes from this machine or a private network (<code>127.*</code>, <code>10.*</code>, <code>172.16-31.*</code>, <code>192.168.*</code>, <code>::1</code>, <code>fc00::/7</code>; Docker's <code>172.17.*</code>), <code>httpd</code> keeps that proxy's <code>X-Forwarded-Proto</code>, <code>-Host</code> and <code>-Port</code>. So the app hears <code>https</code> for what the browser asked over HTTPS, and Phoenix's <code>force_ssl</code> doesn't send it to HTTPS again, and again (&quot;too many redirects&quot;). <code>-r</code> doesn't redirect such requests either. From anywhere else they're replaced, so no one on the internet can pretend.</p>
 <p>A <strong>WebSocket</strong> (Phoenix's LiveView and channels) needs nothing more: <code>httpd</code> passes the upgrade on, and then the connection both ways until either side closes it.</p>
 <h2 id="https">HTTPS<a class="anchor" href="#https" aria-label="Link to this section">#</a></h2>
 <p><code>-s PORT</code> (<code>tls_port =</code>) adds HTTPS on PORT. The certificate is chosen by the name the browser asks for (SNI), from those <code>cert</code> keeps; <code>-c CERT -k KEY</code> give one to use for any name. A browser that asks for no name (an address, <code>https://127.0.0.1</code>) or for one no certificate has gets the first one kept. With none kept at all, <code>httpd</code> makes one from Lepton's own certificate authority for this machine (<code>localhost</code>, its name, <code>127.0.0.1</code>, <code>::1</code>) and says so: <code>curl https://localhost</code> works at once, and a browser elsewhere warns until it trusts the CA (below). <code>-r</code> (<code>redirect_https = true</code>) sends plain HTTP to HTTPS. Ports below 1024 (80, 443) need root: run it with <code>sudo</code>, or as a service.</p>
@@ -271,7 +272,7 @@ root = &quot;/srv/www&quot;</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6c1082a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
