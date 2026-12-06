@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>crontab(1) - Lepton OS docs</title>
-  <meta name="description" content="your table of commands to run at set times (cron): list, edit, install or remove it">
+  <meta name="description" content="your table of commands to run at set times (cron): list, edit, install or remove it, or test a job now">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -139,15 +139,16 @@
       <article class="prose">
 <h1 id="crontab1">crontab(1)<a class="anchor" href="#crontab1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>crontab</code> - your table of commands to run at set times (cron): list, edit, install or remove it</p>
+<p><code>crontab</code> - your table of commands to run at set times (cron): list, edit, install or remove it, or test a job now</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>crontab [-u USER] -l | -e | -r | FILE | -</code></pre>
+<pre><code>crontab [-u USER] -l | -e | -r | -t [N] | FILE | -</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Manage your crontab: the table of commands the <code>cron</code> service runs at set times, as you, in your home directory. Each user has their own.</p>
 <ul>
 <li><code>crontab -e</code>: edit your crontab in the editor (<code>le</code>). When you save and quit, it is checked and installed; if it has mistakes, they are shown by line and you can edit it again.</li>
 <li><code>crontab -l</code>: print it.</li>
 <li><code>crontab -r</code>: remove it.</li>
+<li><code>crontab -t</code>: number the jobs that run as you (your crontab's, then the lines of <code>/etc/crontab</code> that name you). <code>crontab -t N</code> runs job N now, as cron would (see TESTING A JOB).</li>
 <li><code>crontab FILE</code>: install FILE as your crontab, replacing the old one. <code>crontab -</code> reads it from standard input.</li>
 </ul>
 <h2 id="format">FORMAT<a class="anchor" href="#format" aria-label="Link to this section">#</a></h2>
@@ -174,9 +175,12 @@
 <p>In a command, <code>%</code> ends the command: what follows is given to it as standard input, each further <code>%</code> being a new line. Write <code>\%</code> for a <code>%</code> (as in <code>date +\%F</code>).</p>
 <h2 id="environment-of-jobs">ENVIRONMENT OF JOBS<a class="anchor" href="#environment-of-jobs" aria-label="Link to this section">#</a></h2>
 <p>Jobs run with <code>HOME</code>, <code>USER</code>, <code>LOGNAME</code>, <code>SHELL</code>, <code>PATH</code> and <code>LANG</code> set, plus your <code>NAME=value</code> lines, in your home directory, by the shell without its startup files (<code>~/.zshrc</code> aliases are not loaded). What a job prints, and a failing job's exit status, go to the cron log: <code>svc logs cron</code>; with <code>MAILTO</code> set, a job that printed anything also mails it there (subject <code>Cron &lt;USER@HOST&gt; COMMAND</code>), through your mail settings (<a href="man-sendmail.html">sendmail(1)</a>). A job that prints nothing sends nothing.</p>
+<h2 id="testing-a-job">TESTING A JOB<a class="anchor" href="#testing-a-job" aria-label="Link to this section">#</a></h2>
+<p><code>crontab -t N</code> runs a job straight away, the way a scheduled run does: as you, in your home directory, with the environment above and the job's <code>%</code> input, without your <code>~/.zshrc</code>. What it prints is shown on the terminal (not in the cron log), then <code>exited with status S</code> if it failed; crontab exits with the job's status. With <code>MAILTO</code> set, the output is mailed too, so this tests your mail settings as well. A <code>@reboot</code> job can be tested this way without rebooting.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>-u USER</code>: manage USER's crontab (root only).</li>
+<li><code>-t [N]</code>: list the jobs, numbered; with N, run job N now.</li>
+<li><code>-u USER</code>: manage USER's crontab (root only); with <code>-t</code>, list or run USER's jobs, as USER.</li>
 </ul>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -185,13 +189,15 @@
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">crontab -e
 crontab -l
+crontab -t          # number your jobs
+crontab -t 2        # run the second one now
 echo '0 * * * * date &gt;&gt; ~/hourly.log' | crontab -
 svc logs cron -f</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-crond.html">crond(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-date.html">date(1)</a>, <a href="man-sendmail.html">sendmail(1)</a>, <a href="https://trylepton.app/docs/cron.html">https://trylepton.app/docs/cron.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4240fe2. <a href="https://github.com/danieljaouen/lepton/blob/main/man/crontab.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ea41eed. <a href="https://github.com/danieljaouen/lepton/blob/main/man/crontab.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -201,6 +207,7 @@ svc logs cron -f</code></pre>
           <li><a href="#description">DESCRIPTION</a></li>
           <li><a href="#format">FORMAT</a></li>
           <li><a href="#environment-of-jobs">ENVIRONMENT OF JOBS</a></li>
+          <li><a href="#testing-a-job">TESTING A JOB</a></li>
           <li><a href="#options">OPTIONS</a></li>
           <li><a href="#files">FILES</a></li>
           <li><a href="#examples">EXAMPLES</a></li>

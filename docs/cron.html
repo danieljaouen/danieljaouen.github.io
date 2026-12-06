@@ -142,6 +142,7 @@
 <pre><code class="language-sh">crontab -e        # edit yours (in le); it's checked when you save
 crontab -l        # show it
 crontab -r        # remove it
+crontab -t        # number your jobs; crontab -t 2 runs the second now
 svc logs cron     # what ran, and what the jobs printed</code></pre>
 <h2 id="the-format">The format<a class="anchor" href="#the-format" aria-label="Link to this section">#</a></h2>
 <pre><code># m   h   dom mon dow   command
@@ -172,6 +173,14 @@ svc logs cron     # what ran, and what the jobs printed</code></pre>
 svc logs cron -f    # follow it</code></pre>
 <pre><code class="language-text">Nov 20 03:00:00 cron[105]: (alice) CMD (rsync -a ~/notes/ /media/BACKUP/notes/)
 Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /media/BACKUP/notes/</code></pre>
+<h2 id="testing-a-job">Testing a job<a class="anchor" href="#testing-a-job" aria-label="Link to this section">#</a></h2>
+<p>To see a job work without waiting for its time, number your jobs with <code>crontab -t</code> and run one with <code>crontab -t N</code>:</p>
+<pre><code class="language-text">$ crontab -t
+1  0 3 * * 1-5 rsync -a ~/notes/ /media/BACKUP/notes/
+2  @reboot date &gt;&gt; ~/boots.log
+$ crontab -t 1
+running: rsync -a ~/notes/ /media/BACKUP/notes/</code></pre>
+<p>It runs the way cron would: as you, in your home directory, with cron's environment and not your <code>~/.zshrc</code>, so a job that works here works on schedule. What it prints is shown on the terminal, followed by its exit status if it failed, and with <code>MAILTO</code> set it's mailed too. The lines of <code>/etc/crontab</code> that run as you are listed after your own (root sees logrotate there); root tests another user's jobs with <code>crontab -u USER -t N</code>.</p>
 <h2 id="mail-mailto">Mail: MAILTO<a class="anchor" href="#mail-mailto" aria-label="Link to this section">#</a></h2>
 <p>With a <code>MAILTO</code> line, a job that prints anything mails it to you, as cron always has: set up <a href="mail.html">sending mail</a> once, then</p>
 <pre><code class="language-text">MAILTO=me@example.com
@@ -192,18 +201,19 @@ Nov 20 03:00:01 cron[105]: (alice) exited with status 23: rsync -a ~/notes/ /med
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-crontab"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it</td><td><code>crontab [-u USER] -l | -e | -r | FILE | -</code></td></tr>
+<tr><td><a href="commands.html#cmd-crontab"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it, or test a job now</td><td><code>crontab [-u USER] -l | -e | -r | -t [N] | FILE | -</code></td></tr>
 <tr><td><a href="commands.html#cmd-crond"><code>crond</code></a></td><td>the cron daemon: runs the jobs in the crontabs (the cron service runs it) (needs <a href="users.html">sudo</a>)</td><td><code>crond</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4240fe2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ea41eed. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#the-format">The format</a></li>
           <li><a href="#the-log">The log</a></li>
+          <li><a href="#testing-a-job">Testing a job</a></li>
           <li><a href="#mail-mailto">Mail: MAILTO</a></li>
           <li><a href="#the-service">The service</a></li>
           <li><a href="#the-systems-jobs">The system's jobs</a></li>

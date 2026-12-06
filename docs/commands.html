@@ -347,7 +347,7 @@
 <tbody>
 <tr><td><span class="anchor-target" id="cmd-cert"></span><a href="man-cert.html"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN... | cloudflare [--remove] | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-crond"></span><a href="man-crond.html"><code>crond</code></a></td><td>the cron daemon: runs the jobs in the crontabs (the cron service runs it) (needs <a href="users.html">sudo</a>)</td><td><code>crond</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-crontab"></span><a href="man-crontab.html"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it</td><td><code>crontab [-u USER] -l | -e | -r | FILE | -</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-crontab"></span><a href="man-crontab.html"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it, or test a job now</td><td><code>crontab [-u USER] -l | -e | -r | -t [N] | FILE | -</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-docker"></span><a href="man-docker.html"><code>docker</code></a></td><td>Docker's command: run and manage containers and images (docker run, ps, images, compose, build...)</td><td><code>docker COMMAND [ARG...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dockerd"></span><a href="man-dockerd.html"><code>dockerd</code></a></td><td>Docker's daemon: see how it is (running, where images are kept), or run it (the docker service does)</td><td><code>dockerd [status] | server</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-httpd"></span><a href="man-httpd.html"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-l RATE] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
@@ -419,7 +419,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@4240fe2.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@ea41eed.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
