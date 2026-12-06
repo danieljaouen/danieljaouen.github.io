@@ -147,6 +147,7 @@
 <p>It runs until interrupted (Ctrl-C), or as a service: <code>sudo svc start httpd</code> serves <code>~/public</code> (root's) on port 8080.</p>
 <p>Files are served with the rights of the account that started it (the password hashes never, but to root), and only from inside DIR: a symbolic link leading out of it is refused (403). <code>/sub/page/</code> serves <code>sub/page.html</code> when there's no <code>sub/page/index.html</code> (the address stays). Hidden files (<code>.git</code>, <code>.env</code>) aren't served, but for <code>/.well-known/</code>, and folders aren't listed. Ports below 1024 (80, 443) need root: <code>sudo httpd -p 80</code>. The app behind <code>-x</code> runs as itself; as a service it can run as the <code>www-data</code> account (<code>User=www-data</code>, see <a href="man-svc.html">svc(1)</a>).</p>
 <p>The URL and each header line may be up to 64 KiB, and the headers 256 KiB in all (beyond: <code>414</code> or <code>431</code>), sent within 20 seconds (<code>408</code>); the body is passed on as it comes (up to <code>-b</code>; <code>413</code>), and one two servers could read two ways is refused (<code>400</code>), as are chunks or trailers looser than RFC 9112 and request targets that aren't a path or URL. At most 1024 connections are open at once (<code>503</code>).</p>
+<p>An address that gets 30 failed requests in a row (<code>301</code>s and <code>4xx</code>, not <code>429</code>) is banned for an hour (<code>403</code>, with <code>Retry-After</code>; <code>ban_after</code>, <code>ban_for</code> in CONFIG); one that works wipes the count out. Addresses on this machine and private networks (a proxy in front) are never banned; restarting <code>httpd</code> lifts every ban.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-p PORT</code>: HTTP on PORT (8080).</li>
@@ -156,7 +157,7 @@
 <li><code>-l RATE</code>: at most RATE requests per client address, as <code>120/m</code> (or <code>/s</code>, <code>/h</code>; a number alone is per minute); beyond, <code>429</code> with <code>Retry-After</code>. Behind a proxy on this machine or a private network (cloudflared) the address is its <code>CF-Connecting-IP</code>, else the last public one in <code>X-Forwarded-For</code>. No limit by default. At most <code>rate_limit_max</code> (100,000) counts are kept; when full, new addresses are let through uncounted until old counts are swept.</li>
 <li><code>-c CERT -k KEY</code>: the certificate for names <code>cert</code> has none for.</li>
 <li><code>-r</code>: send plain HTTP to HTTPS (except Let's Encrypt's challenges).</li>
-<li><code>-f CONFIG</code>: sites from CONFIG (TOML: <code>port</code>, <code>tls_port</code>, <code>redirect_https</code>, <code>max_body</code>, <code>max_connections</code>, <code>rate_limit</code>, <code>rate_limit_max</code>, and <code>[site.NAME]</code> tables with <code>host</code> and <code>root</code> or <code>proxy</code>, optionally <code>cert</code>, <code>key</code> and <code>rate_limit</code>: a site's own is counted on its own, and <code>&quot;off&quot;</code> exempts it).</li>
+<li><code>-f CONFIG</code>: sites from CONFIG (TOML: <code>port</code>, <code>tls_port</code>, <code>redirect_https</code>, <code>max_body</code>, <code>max_connections</code>, <code>rate_limit</code>, <code>rate_limit_max</code>, <code>ban_after</code>, <code>ban_for</code>, and <code>[site.NAME]</code> tables with <code>host</code> and <code>root</code> or <code>proxy</code>, optionally <code>cert</code>, <code>key</code> and <code>rate_limit</code>: a site's own is counted on its own, and <code>&quot;off&quot;</code> exempts it).</li>
 </ul>
 <p>Ports below 1024 need root.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
@@ -169,7 +170,7 @@ sudo httpd -f /etc/lepton/httpd.toml</code></pre>
 <p><a href="man-cert.html">cert(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-curl.html">curl(1)</a>, <a href="https://trylepton.app/docs/web.html">https://trylepton.app/docs/web.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b7eec57. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4240fe2. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

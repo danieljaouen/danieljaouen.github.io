@@ -254,6 +254,8 @@ max_body = &quot;100M&quot;       # the largest request body for an app (-b; def
 max_connections = 1024   # open at once (the default)
 rate_limit = &quot;600/m&quot;     # requests per address (-l; default: none; see Rate limits)
 rate_limit_max = 100000  # the most counts kept for it (the default: about 15 MiB)
+ban_after = 30           # failed requests in a row before a ban (0: never; see Bans)
+ban_for = &quot;1h&quot;           # how long a ban lasts
 
 [site.myapp]
 host = &quot;myapp.example.com&quot;
@@ -287,6 +289,12 @@ host = &quot;static.example.com&quot;
 root = &quot;/srv/static&quot;
 rate_limit = &quot;off&quot;</code></pre>
 <p>Let's Encrypt's challenges are never counted.</p>
+<h3 id="bans">Bans<a class="anchor" href="#bans" aria-label="Link to this section">#</a></h3>
+<p>A scanner looking for weak spots (<code>/.env</code>, <code>/wp-login.php</code>, <code>/phpmyadmin</code>, ...) gets one <code>404</code> after another. So <code>httpd</code> bans an address after <strong>30 failed requests in a row</strong> (redirects, <code>301</code>, and client errors, <code>4xx</code>, but for the rate limit's <code>429</code>) for <strong>an hour</strong>: its requests get <code>403 Forbidden</code>, with <code>Retry-After</code>, and never reach your files or app. Anything that works (<code>2xx</code>, <code>304</code>) wipes the count out, and a person's pages bring their CSS, scripts and pictures with them, which work, so visitors aren't caught. The log says who was banned:</p>
+<pre><code>httpd: banned 203.0.113.7 for 1h after 30 failed requests in a row (404 last)</code></pre>
+<p>The address is the same one the rate limit counts (behind <code>cloudflared</code>, the visitor's), an IPv6 one by its <code>/64</code>. Addresses on this machine and private networks are never banned: one of them is the proxy every visitor comes through. Bans are kept in memory (at most <code>rate_limit_max</code> addresses), so restarting <code>httpd</code> (<code>sudo svc restart httpd</code>) lifts them all.</p>
+<pre><code class="language-toml">ban_after = 30    # failed requests in a row (0: never ban)
+ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1d&quot;)</code></pre>
 <h3 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h3>
 <p>HTTP/1.1 only (no HTTP/2 or 3), one request per connection to the app, no compression, caching or access control; Let's Encrypt's DNS check only for domains whose DNS is at Cloudflare (otherwise, the HTTP check, which needs port 80).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
@@ -298,7 +306,7 @@ rate_limit = &quot;off&quot;</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b7eec57. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4240fe2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
