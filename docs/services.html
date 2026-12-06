@@ -166,6 +166,7 @@ sudo svc enable --now clock      # start now and at every boot</code></pre>
 <p>A service is a unit file in systemd syntax, named <code>NAME.service</code>, in <code>~/.config/lepton/services/</code> (yours; it persists on an installed system) or <code>/etc/lepton/services/</code> (shipped with Lepton). Yours override a shipped unit with the same name. <code>ExecStart</code> is any <code>lsh</code> command line.</p>
 <pre><code class="language-ini">[Unit]
 Description=Static web server for ~/public (port 8080)
+After=network-online.target   # wait for a network address (see below)
 
 [Service]
 ExecStart=mkdir -p ~/public &amp;&amp; httpd -p 8080 ~/public
@@ -179,6 +180,17 @@ TimeoutStopSec=5        # wait this long before killing on stop
 [Install]
 WantedBy=multi-user.target   # in a shipped unit: on by default</code></pre>
 <p>Other keys are ignored, and <code>svc status</code> lists them.</p>
+<h3 id="order-after-requires-wants">Order: <code>After=</code>, <code>Requires=</code>, <code>Wants=</code><a class="anchor" href="#order-after-requires-wants" aria-label="Link to this section">#</a></h3>
+<p>As in systemd, <code>[Unit]</code> says what a service needs and waits for (each key takes names, separated by spaces, and may be repeated):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>After=docker.service</code></td><td>if Docker is being started too (at boot, or by <code>Requires=</code>), wait until it is up: running, and for Docker answering on its socket</td></tr>
+<tr><td><code>After=network-online.target</code></td><td>wait until the network has an address</td></tr>
+<tr><td><code>Requires=docker.service</code></td><td>start Docker first; if it can't start, neither does this. <code>svc stop docker</code> stops this first, and <code>svc restart docker</code> starts it again after</td></tr>
+<tr><td><code>Wants=docker.service</code></td><td>start Docker first, but start anyway if it fails</td></tr>
+</tbody></table></div>
+<p>A wait gives up after 90 seconds, and the service starts anyway; what it waited for is in its log (<code>svc logs NAME</code>). A service whose command is <code>docker run ...</code> waits for Docker as if it said <code>After=docker.service</code> (<a href="docker.html#a-container-as-a-service">a container as a service</a>). At boot, services that wait for nothing start at once, the others as soon as what they wait for is up.</p>
 <h3 id="running-as-another-account-user">Running as another account (<code>User=</code>)<a class="anchor" href="#running-as-another-account-user" aria-label="Link to this section">#</a></h3>
 <p>A service runs as root unless its unit names an account with <code>User=</code>. For a web app behind <code>httpd</code>, use <code>www-data</code>, a system account made for that (user and group 82, home <code>/var/www</code>; no one logs in as it). This is how nginx and the apps behind it run on other systems: the server that takes the connections on ports 80 and 443 (<code>httpd</code>, as a root service) passes each request on to the app, which runs with nobody's rights but its own.</p>
 <p>With <code>User=</code>, the command runs in Lepton's shell as that account (its rights, <code>HOME</code>, <code>USER</code>; <code>WorkingDirectory</code> defaults to its home, made for it if missing), and the native programs it starts run with the account's user ID: Mix, and so Phoenix, or an app's commands. Give it the files it writes: <code>sudo chown -R www-data /srv/myapp</code>. <code>httpd</code> itself needs root for ports below 1024, so leave <code>User=</code> out of its unit (or use a port above, <code>-p 8080</code>).</p>
@@ -209,7 +221,7 @@ WantedBy=multi-user.target   # in a shipped unit: on by default</code></pre>
 sudo svc start httpd
 curl http://localhost:8080/</code></pre>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
-<p>Only simple services: no dependencies between services (<code>After=</code>, <code>Requires=</code>), timers, socket activation or resource limits. Everything runs as <code>root</code>.</p>
+<p>Only simple services: <code>After=</code>, <code>Requires=</code> and <code>Wants=</code> but not <code>Before=</code>, <code>BindsTo=</code> or other dependencies, readiness only for Docker (other services are up once started), and no timers (see <a href="cron.html">cron</a>), socket activation or resource limits.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -220,7 +232,7 @@ curl http://localhost:8080/</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

@@ -344,7 +344,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><span class="anchor-target" id="cmd-cert"></span><a href="man-cert.html"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] DOMAIN... | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-cert"></span><a href="man-cert.html"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN... | cloudflare [--remove] | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-crond"></span><a href="man-crond.html"><code>crond</code></a></td><td>the cron daemon: runs the jobs in the crontabs (the cron service runs it) (needs <a href="users.html">sudo</a>)</td><td><code>crond</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-crontab"></span><a href="man-crontab.html"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it</td><td><code>crontab [-u USER] -l | -e | -r | FILE | -</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-docker"></span><a href="man-docker.html"><code>docker</code></a></td><td>Docker's command: run and manage containers and images (docker run, ps, images, compose, build...)</td><td><code>docker COMMAND [ARG...]</code></td></tr>
@@ -418,7 +418,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@710a1a2.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@e46c7fc.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

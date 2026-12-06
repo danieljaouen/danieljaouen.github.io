@@ -208,6 +208,8 @@ mix phx.gen.secret | tail -1        # copy this: SECRET_KEY_BASE</code></pre>
 <p>Then the service, <code>/root/.config/lepton/services/myapp.service</code> (<code>svc edit myapp</code> creates it in <code>le</code>):</p>
 <pre><code class="language-ini">[Unit]
 Description=myapp (Phoenix)
+Wants=postgresql.service
+After=postgresql.service network-online.target
 
 [Service]
 ExecStart=mix phx.server
@@ -223,7 +225,7 @@ svc enable --now myapp      # start it, and at every boot
 svc status myapp
 svc logs -f myapp           # the app's log (C-c to stop following)</code></pre>
 <p>Each account has its own Hex (in <code>~/.mix</code>), and the Hex root installed isn't <code>www-data</code>'s. Without one, the service fails with &quot;Mix requires the Hex package manager&quot;. <code>sudo -u www-data</code> runs a command as <code>www-data</code>, and makes its home, <code>/var/www</code>, the first time. <code>www-data</code> has no password, so only root can <code>su</code> to it.</p>
-<p>The app runs as <code>www-data</code>, an account with no rights but over its own files, as apps behind nginx do elsewhere (see <a href="services.html#running-as-another-account-user">Running as another account</a>). The unit file holds the app's secrets, and it is root's: keep it that way. Stopping the service (and powering off) stops the app's VM gracefully. If it is still running 10 seconds later, it is killed. At boot the app may start before PostgreSQL is ready. That's fine: Ecto keeps trying to connect until it is.</p>
+<p>The app runs as <code>www-data</code>, an account with no rights but over its own files, as apps behind nginx do elsewhere (see <a href="services.html#running-as-another-account-user">Running as another account</a>). The unit file holds the app's secrets, and it is root's: keep it that way. Stopping the service (and powering off) stops the app's VM gracefully. If it is still running 10 seconds later, it is killed. <code>Wants=</code> and <code>After=</code> start PostgreSQL first, and the app once PostgreSQL runs and the network has an address (see <a href="services.html#order-after-requires-wants">order</a>). PostgreSQL may take a moment more to take connections: Ecto keeps trying until it does.</p>
 <h2 id="6-https-in-front-of-it">6. HTTPS in front of it<a class="anchor" href="#6-https-in-front-of-it" aria-label="Link to this section">#</a></h2>
 <p><code>httpd</code> takes the browser's HTTPS, with a certificate for the app's name, and passes each request on to the app, LiveView's WebSockets included:</p>
 <pre><code class="language-sh">sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000</code></pre>
@@ -258,7 +260,7 @@ psql myapp_prod &lt; /root/myapp-2026-11-21.sql         # restore into an empty 
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/phoenix.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/phoenix.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

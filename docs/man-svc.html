@@ -149,7 +149,7 @@
 <ul>
 <li><code>svc</code>, <code>svc list</code>: every service, with its state, PID and uptime.</li>
 <li><code>status NAME...</code>: state, PID, restarts and the last 10 log lines.</li>
-<li><code>start NAME...</code>, <code>stop NAME...</code>, <code>restart NAME...</code>: control services. Stopping ends the service and everything it started, and returns once its native programs (tor, PostgreSQL) have exited (killed after <code>TimeoutStopSec</code>): a restart finds their ports free.</li>
+<li><code>start NAME...</code>, <code>stop NAME...</code>, <code>restart NAME...</code>: control services. Starting one first starts what it <code>Requires=</code> or <code>Wants=</code>, and waits for what it is <code>After=</code>; stopping one first stops the running services that require it, and a restart starts them again. Stopping ends the service and everything it started, and returns once its native programs (tor, PostgreSQL) have exited (killed after <code>TimeoutStopSec</code>): a restart finds their ports free.</li>
 <li><code>enable [--now] NAME...</code>, <code>disable [--now] NAME...</code>: start (or no longer start) at boot; <code>--now</code> also starts or stops it now.</li>
 <li><code>logs NAME [-n N] [-f]</code>: the log (its last N lines); <code>-f</code> follows it until Ctrl-C.</li>
 <li><code>cat NAME</code>: print the unit file.</li>
@@ -158,8 +158,10 @@
 <li><code>is-active NAME</code>, <code>is-enabled NAME</code>: for scripts: exit status 0 means yes.</li>
 </ul>
 <h2 id="unit-files">UNIT FILES<a class="anchor" href="#unit-files" aria-label="Link to this section">#</a></h2>
-<p>A service is a file <code>NAME.service</code> in systemd syntax, in <code>~/.config/lepton/services/</code> (yours, which win) or <code>/etc/lepton/services/</code> (shipped). The <code>[Service]</code> keys read are <code>ExecStart</code> (a shell command line), <code>Restart</code> (<code>no</code>, <code>on-failure</code>, <code>always</code>), <code>RestartSec</code>, <code>Environment</code>, <code>WorkingDirectory</code>, <code>TimeoutStopSec</code> and <code>User</code> (the account it runs as, such as the system account <code>www-data</code>; root by default); <code>[Unit]</code> has <code>Description</code>. A shipped unit with <code>WantedBy=</code> in <code>[Install]</code> is enabled by default (<code>cron</code>, <code>ntpd</code> and <code>cups</code> are), until disabled.</p>
-<pre><code class="language-sh">[Service]
+<p>A service is a file <code>NAME.service</code> in systemd syntax, in <code>~/.config/lepton/services/</code> (yours, which win) or <code>/etc/lepton/services/</code> (shipped). The <code>[Service]</code> keys read are <code>ExecStart</code> (a shell command line), <code>Restart</code> (<code>no</code>, <code>on-failure</code>, <code>always</code>), <code>RestartSec</code>, <code>Environment</code>, <code>WorkingDirectory</code>, <code>TimeoutStopSec</code> and <code>User</code> (the account it runs as, such as the system account <code>www-data</code>; root by default); <code>[Unit]</code> has <code>Description</code>, <code>After=</code> (wait for these services, or <code>network-online.target</code>, at boot), <code>Requires=</code> and <code>Wants=</code> (start these first). A shipped unit with <code>WantedBy=</code> in <code>[Install]</code> is enabled by default (<code>cron</code>, <code>ntpd</code> and <code>cups</code> are), until disabled.</p>
+<pre><code class="language-sh">[Unit]
+After=network-online.target
+[Service]
 ExecStart=httpd -p 8080 ~/public
 Restart=on-failure</code></pre>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
@@ -177,7 +179,7 @@ sudo svc enable --now clock</code></pre>
 <p><a href="man-journalctl.html">journalctl(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-sshd.html">sshd(1)</a>, <a href="man-crond.html">crond(1)</a>, <a href="man-ps.html">ps(1)</a>, <a href="https://trylepton.app/docs/services.html">https://trylepton.app/docs/services.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/man/svc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/man/svc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

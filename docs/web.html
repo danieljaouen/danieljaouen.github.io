@@ -191,6 +191,15 @@ sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000   # the app on HTTPS</code><
 <pre><code class="language-sh">sudo cert letsencrypt --staging -m you@example.com myapp.example.com   # a trial run first
 sudo cert letsencrypt -m you@example.com myapp.example.com www.myapp.example.com</code></pre>
 <p><code>--staging</code> uses Let's Encrypt's test service (its certificates aren't trusted, but its limits are generous): use it until everything works.</p>
+<h4 id="behind-nat-a-tunnel-or-for-a-wildcard-the-dns-check">Behind NAT, a tunnel, or for a wildcard: the DNS check<a class="anchor" href="#behind-nat-a-tunnel-or-for-a-wildcard-the-dns-check" aria-label="Link to this section">#</a></h4>
+<p>When nothing from the internet reaches this machine on port 80 (a home network without port forwarding, a Cloudflare Tunnel), or for a wildcard certificate (<code>*.example.com</code>), Let's Encrypt can check a DNS record instead (its DNS-01 challenge). If the domain's DNS is at Cloudflare, <code>cert</code> adds the record through Cloudflare's API and removes it after:</p>
+<ol>
+<li>In Cloudflare, My Profile, API Tokens, Create Token: the <strong>Edit zone DNS</strong> template, for your zone.</li>
+<li>Give it to Lepton (it asks for it, hidden, checks it with Cloudflare, and keeps it for root alone):</li>
+</ol>
+<pre><code class="language-sh">sudo cert cloudflare
+sudo cert letsencrypt --dns cloudflare -m you@example.com example.com '*.example.com'</code></pre>
+<p>Neither <code>httpd</code> on port 80 nor an A record is needed. Renewals use the DNS check too, by themselves. <code>sudo cert cloudflare --remove</code> forgets the token; <code>CLOUDFLARE_API_TOKEN</code> in the environment is used instead of the kept one when set. (Behind a Cloudflare Tunnel, Cloudflare already serves HTTPS to visitors: a certificate here is for the tunnel's own connection to this machine, or for other names.)</p>
 <h3 id="renewal">Renewal<a class="anchor" href="#renewal" aria-label="Link to this section">#</a></h3>
 <p>Let's Encrypt's certificates last 90 days. A running <code>httpd</code> renews them by itself: twice a day it renews each one with less than 30 days left, and uses the new one at once, with no restart. <code>svc logs httpd</code> says what was renewed. <code>sudo cert renew</code> does the same by hand. Local and self-signed certificates last 397 days; <code>cert list</code> shows the days left, and making one again with the same name replaces it.</p>
 <h2 id="a-new-phoenix-app-step-by-step">A new Phoenix app, step by step<a class="anchor" href="#a-new-phoenix-app-step-by-step" aria-label="Link to this section">#</a></h2>
@@ -252,17 +261,17 @@ host = &quot;*&quot;
 root = &quot;/srv/www&quot;</code></pre>
 <p>Options on the command line add a site for any name, after these.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
-<p>HTTP/1.1 only (no HTTP/2 or 3), one request per connection to the app, no compression, caching, rate limits or access control; Let's Encrypt by its HTTP-01 challenge only (no DNS-01, so no wildcard certificates from it).</p>
+<p>HTTP/1.1 only (no HTTP/2 or 3), one request per connection to the app, no compression, caching, rate limits or access control; Let's Encrypt's DNS check only for domains whose DNS is at Cloudflare (otherwise, the HTTP check, which needs port 80).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-httpd"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
-<tr><td><a href="commands.html#cmd-cert"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] DOMAIN... | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
+<tr><td><a href="commands.html#cmd-cert"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN... | cloudflare [--remove] | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

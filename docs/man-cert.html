@@ -141,7 +141,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>cert</code> - TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] DOMAIN... | renew | import NAME CERT KEY | rm NAME | ca | trust</code></pre>
+<pre><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN... | cloudflare [--remove] | renew | import NAME CERT KEY | rm NAME | ca | trust</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Make and keep TLS certificates for <code>httpd</code>, in <code>/var/lib/lepton/certs</code> (<code>NAME.crt</code>, <code>NAME.key</code>). <code>httpd</code> picks each by the names in it. Making, renewing and removing them needs root.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
@@ -149,7 +149,8 @@
 <li><code>list</code> (or nothing): the certificates, their days left, names and issuer.</li>
 <li><code>local HOST...</code>: a certificate for HOSTs (names or addresses) from Lepton's local CA, made the first time. Lepton and its Firefox trust it; add <code>cert ca</code> to other computers for theirs to.</li>
 <li><code>self-signed HOST...</code>: a certificate nobody trusts, for a quick test.</li>
-<li><code>letsencrypt [-m EMAIL] [--staging] DOMAIN...</code>: a certificate from Let's Encrypt. Each DOMAIN must point at this machine, with <code>httpd</code> answering on port 80 (it answers the HTTP-01 challenge). <code>--staging</code> uses Let's Encrypt's test service.</li>
+<li><code>letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN...</code>: a certificate from Let's Encrypt. Each DOMAIN must point at this machine, with <code>httpd</code> answering on port 80 (it answers the HTTP-01 challenge). <code>--dns cloudflare</code> checks a DNS record instead (DNS-01), added and removed through Cloudflare's API: nothing need reach this machine (behind NAT, a Cloudflare Tunnel), and DOMAIN may be a wildcard (<code>'*.example.com'</code>). <code>--staging</code> uses Let's Encrypt's test service.</li>
+<li><code>cloudflare [--remove]</code>: ask for a Cloudflare API token (&quot;Edit zone DNS&quot;), check it with Cloudflare and keep it, for <code>--dns cloudflare</code> and its renewals; <code>--remove</code> forgets it.</li>
 <li><code>renew</code>: renew Let's Encrypt certificates with less than 30 days left (a running <code>httpd</code> does this by itself, twice a day).</li>
 <li><code>import NAME CERT KEY</code>: keep a certificate (and chain) and key made elsewhere, as NAME.</li>
 <li><code>rm NAME</code>: remove one.</li>
@@ -159,17 +160,22 @@
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo cert local myapp.local localhost 127.0.0.1
 sudo cert letsencrypt -m you@example.com myapp.example.com
+sudo cert cloudflare
+sudo cert letsencrypt --dns cloudflare example.com '*.example.com'
 cert ca &gt; lepton-ca.crt</code></pre>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>/var/lib/lepton/certs/</code>: the certificates and keys.</li>
 <li><code>/var/lib/lepton/certs/ca/</code>: the local CA (keep its key private).</li>
+<li><code>/var/lib/lepton/certs/acme/cloudflare.token</code>: the Cloudflare API token (root only).</li>
 </ul>
+<h2 id="environment">ENVIRONMENT<a class="anchor" href="#environment" aria-label="Link to this section">#</a></h2>
+<p><code>CLOUDFLARE_API_TOKEN</code>: used instead of the kept token when set.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-httpd.html">httpd(1)</a>, <a href="https://trylepton.app/docs/web.html">https://trylepton.app/docs/web.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/man/cert.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/man/cert.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -180,6 +186,7 @@ cert ca &gt; lepton-ca.crt</code></pre>
           <li><a href="#commands">COMMANDS</a></li>
           <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#files">FILES</a></li>
+          <li><a href="#environment">ENVIRONMENT</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
         </ul>
       </nav>

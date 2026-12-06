@@ -165,6 +165,21 @@ docker build -t myapp .              # an image from a Dockerfile</code></pre>
 sudo svc restart docker              # after changing /etc/docker/daemon.json, or an update
 sudo svc disable docker              # don't start it at boot</code></pre>
 <p><code>sudo app update docker</code> gets a newer Docker; <code>sudo svc restart docker</code> then runs it (which stops running containers, unless they have a restart policy).</p>
+<h3 id="a-container-as-a-service">A container as a service<a class="anchor" href="#a-container-as-a-service" aria-label="Link to this section">#</a></h3>
+<p>Two ways to have a container come back at every boot:</p>
+<ul>
+<li>Docker's own restart policy: <code>docker run -d --restart unless-stopped ...</code> (or <code>restart: unless-stopped</code> in a Compose file). Docker starts it again when its service starts.</li>
+<li>A <a href="services.html">service</a> of its own, whose command is <code>docker run</code> (in the foreground, without <code>-d</code>). It waits at boot until Docker answers, as if its unit said <code>After=docker.service</code>; add <code>Requires=docker.service</code> to stop it with Docker, and to start Docker when it starts:</li>
+</ul>
+<pre><code class="language-ini">[Unit]
+Description=Cloudflare Tunnel
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+ExecStart=docker run --rm cloudflare/cloudflared:latest tunnel run --token TOKEN
+Restart=always
+RestartSec=5</code></pre>
 <h2 id="what-lepton-does-for-it">What Lepton does for it<a class="anchor" href="#what-lepton-does-for-it" aria-label="Link to this section">#</a></h2>
 <p>On other Linux systems the distribution's packaging gets the system ready for Docker. On Lepton, the service does, each time it starts:</p>
 <ul>
@@ -175,7 +190,7 @@ sudo svc disable docker              # don't start it at boot</code></pre>
 <p>Lepton has no firewall of its own, so Docker's rules don't collide with one.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@710a1a2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/docker.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e46c7fc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/docker.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
