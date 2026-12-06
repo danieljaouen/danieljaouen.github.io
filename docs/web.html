@@ -248,6 +248,8 @@ sudo svc enable --now myapp httpd</code></pre>
 <pre><code class="language-toml">port = 80
 tls_port = 443
 redirect_https = true
+max_body = &quot;100M&quot;       # the largest request body for an app (-b; default: no limit)
+max_connections = 1024   # open at once (the default)
 
 [site.myapp]
 host = &quot;myapp.example.com&quot;
@@ -262,17 +264,19 @@ host = &quot;*&quot;
 root = &quot;/srv/www&quot;</code></pre>
 <p>Options on the command line add a site for any name, after these.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<p>Request sizes: the URL (its path and query) and each header line up to 64 KiB, and 256 KiB of headers in all; beyond, <code>httpd</code> answers <code>414 URI Too Long</code> or <code>431 Request Header Fields Too Large</code> (and <code>400 Bad Request</code> to what isn't HTTP), and says so in its log. Nothing is cut short. A request's body (an upload) is passed on to the app as it comes, never kept by <code>httpd</code>; <code>-b 100M</code> (<code>max_body =</code>) sets the largest it passes on (beyond: <code>413 Content Too Large</code>), and the app may have its own limit (Phoenix's <code>Plug.Parsers</code> takes 8 MB unless its <code>:length</code> says otherwise). File sites take no uploads (<code>405</code>).</p>
+<p>Against abuse: a body that two servers could read two ways (both <code>Content-Length</code> and chunked, two lengths, an unknown <code>Transfer-Encoding</code>: how requests are smuggled past a proxy) is refused (<code>400</code>), or, with chunks, passed on without its <code>Content-Length</code>. A client has 20 seconds for a request's headers (beyond: <code>408</code>) and 30 for each piece of its body, and at most <code>max_connections</code> (1024) are open at once (beyond: <code>503</code>). There are no per-address limits: behind a Cloudflare Tunnel every request comes from <code>cloudflared</code>.</p>
 <p>HTTP/1.1 only (no HTTP/2 or 3), one request per connection to the app, no compression, caching, rate limits or access control; Let's Encrypt's DNS check only for domains whose DNS is at Cloudflare (otherwise, the HTTP check, which needs port 80).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-httpd"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
+<tr><td><a href="commands.html#cmd-httpd"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
 <tr><td><a href="commands.html#cmd-cert"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN... | cloudflare [--remove] | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6c1082a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@17c466b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

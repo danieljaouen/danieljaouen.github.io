@@ -349,7 +349,7 @@
 <tr><td><span class="anchor-target" id="cmd-crontab"></span><a href="man-crontab.html"><code>crontab</code></a></td><td>your table of commands to run at set times (cron): list, edit, install or remove it</td><td><code>crontab [-u USER] -l | -e | -r | FILE | -</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-docker"></span><a href="man-docker.html"><code>docker</code></a></td><td>Docker's command: run and manage containers and images (docker run, ps, images, compose, build...)</td><td><code>docker COMMAND [ARG...]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dockerd"></span><a href="man-dockerd.html"><code>dockerd</code></a></td><td>Docker's daemon: see how it is (running, where images are kept), or run it (the docker service does)</td><td><code>dockerd [status] | server</code></td></tr>
-<tr><td><span class="anchor-target" id="cmd-httpd"></span><a href="man-httpd.html"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-httpd"></span><a href="man-httpd.html"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-journalctl"></span><a href="man-journalctl.html"><code>journalctl</code></a></td><td>show service logs (journalctl -u NAME [-n N] [-f])</td><td><code>journalctl -u NAME [-n N] [-f]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-postgresql"></span><a href="man-postgresql.html"><code>postgresql</code></a></td><td>the PostgreSQL database server: set it up (for Phoenix apps), see how it is, run it</td><td><code>postgresql [status] | setup | server</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-psql"></span><a href="man-psql.html"><code>psql</code></a></td><td>PostgreSQL's SQL shell, with Lepton's line editor (as the postgres role by default)</td><td><code>psql [-U ROLE] [-d DATABASE] [-h HOST] [-p PORT] [-c SQL] [-f FILE] [DATABASE [ROLE]]</code></td></tr>
@@ -418,7 +418,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@6c1082a.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@17c466b.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
