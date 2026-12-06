@@ -146,7 +146,7 @@
 <li>zsh-syntax-highlighting: each command (the first, and each after <code>|</code>, <code>&amp;&amp;</code>, <code>||</code> or <code>;</code>) turns green when it exists and red when it doesn't;</li>
 <li>fzf's keys (<a href="fzf.html">Fuzzy finding</a>): <code>C-r</code> chooses a command from history, <code>C-t</code> puts in files and folders, <code>M-c</code> (Esc, then <code>c</code>) goes to a folder;</li>
 <li><code>M-t</code> swaps the words before and after the cursor, as in Emacs;</li>
-<li><code>Tab</code> completes commands and paths, and <code>C-x C-e</code> edits the line in <code>$EDITOR</code>; names with spaces or quotes complete as the shell reads them: <code>cat My\ Do</code>, Tab, gives <code>cat My\ Documents/</code>, and inside quotes (<code>cat &quot;My Do</code>) they stay quoted and the quote is closed after a file; so do names with <code>*</code>, <code>?</code>, <code>[ ]</code>, <code>{ }</code> or a leading <code>~</code> in them (<code>what\?.md</code>), so they're read as names and not patterns. Tab on a pattern (<code>rm *.txt</code>, Tab) puts the names it matches in its place;</li>
+<li><code>Tab</code> completes commands and paths, and <code>C-x C-e</code> edits the line in <code>$EDITOR</code>. When no name starts with what you typed, Tab takes the names that contain it, in any case, as zsh can be set to: in a Phoenix project, <code>l lib/web</code>, Tab, gives <code>l lib/word_quiz_web/</code> (several share what they have in common, and a second Tab lists them). Names with spaces or quotes complete as the shell reads them: <code>cat My\ Do</code>, Tab, gives <code>cat My\ Documents/</code>, and inside quotes (<code>cat &quot;My Do</code>) they stay quoted and the quote is closed after a file; so do names with <code>*</code>, <code>?</code>, <code>[ ]</code>, <code>{ }</code> or a leading <code>~</code> in them (<code>what\?.md</code>), so they're read as names and not patterns. Tab on a pattern (<code>rm *.txt</code>, Tab) puts the names it matches in its place;</li>
 <li>Alt types accents: Alt+e then <code>e</code> is é, Alt+u then <code>u</code> is ü (see <a href="accents.html">Typing accents</a>); for the Alt keys of the line editor (<code>M-b</code>, <code>M-f</code>, <code>M-.</code>, <code>M-c</code> ...) press Esc, then the key, as in zsh;</li>
 <li>pasting (bracketed paste, as zsh does it): pasted lines go into the command line, newlines and all, and nothing runs until you press Return, which runs them together. This works in Lepton's terminal windows, in <code>tmux</code>, and over SSH from terminals that support it (macOS's Terminal and iTerm2 do);</li>
 <li><strong>Shift+Enter</strong> (or Alt+Enter) starts a new line in the command instead of running it, as in zsh; Return runs it all. Over SSH from a Mac, use Option+Enter with &quot;Use Option as Meta key&quot; on, since macOS's Terminal sends Shift+Enter as a plain Return.</li>
@@ -230,7 +230,7 @@ greet Lepton</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@d32657e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b7eec57. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
