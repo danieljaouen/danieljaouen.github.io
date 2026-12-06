@@ -153,10 +153,10 @@
 <li><code>-s PORT</code>: HTTPS on PORT too.</li>
 <li><code>-x APP_URL</code>: pass requests to the app at APP_URL (<code>http://HOST:PORT</code>).</li>
 <li><code>-b MAX_BODY</code>: the largest request body passed on to the app, as <code>100M</code> (bytes, or K, M, G); larger ones get <code>413</code>. No limit by default.</li>
-<li><code>-l RATE</code>: at most RATE requests per client address, as <code>120/m</code> (or <code>/s</code>, <code>/h</code>; a number alone is per minute); beyond, <code>429</code> with <code>Retry-After</code>. Behind a proxy on this machine or a private network (cloudflared) the address is its <code>CF-Connecting-IP</code>, else the last public one in <code>X-Forwarded-For</code>. No limit by default.</li>
+<li><code>-l RATE</code>: at most RATE requests per client address, as <code>120/m</code> (or <code>/s</code>, <code>/h</code>; a number alone is per minute); beyond, <code>429</code> with <code>Retry-After</code>. Behind a proxy on this machine or a private network (cloudflared) the address is its <code>CF-Connecting-IP</code>, else the last public one in <code>X-Forwarded-For</code>. No limit by default. At most <code>rate_limit_max</code> (100,000) counts are kept; when full, new addresses are let through uncounted until old counts are swept.</li>
 <li><code>-c CERT -k KEY</code>: the certificate for names <code>cert</code> has none for.</li>
 <li><code>-r</code>: send plain HTTP to HTTPS (except Let's Encrypt's challenges).</li>
-<li><code>-f CONFIG</code>: sites from CONFIG (TOML: <code>port</code>, <code>tls_port</code>, <code>redirect_https</code>, <code>max_body</code>, <code>max_connections</code>, <code>rate_limit</code>, and <code>[site.NAME]</code> tables with <code>host</code> and <code>root</code> or <code>proxy</code>, optionally <code>cert</code>, <code>key</code> and <code>rate_limit</code>: a site's own is counted on its own, and <code>&quot;off&quot;</code> exempts it).</li>
+<li><code>-f CONFIG</code>: sites from CONFIG (TOML: <code>port</code>, <code>tls_port</code>, <code>redirect_https</code>, <code>max_body</code>, <code>max_connections</code>, <code>rate_limit</code>, <code>rate_limit_max</code>, and <code>[site.NAME]</code> tables with <code>host</code> and <code>root</code> or <code>proxy</code>, optionally <code>cert</code>, <code>key</code> and <code>rate_limit</code>: a site's own is counted on its own, and <code>&quot;off&quot;</code> exempts it).</li>
 </ul>
 <p>Ports below 1024 need root.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
@@ -169,7 +169,7 @@ sudo httpd -f /etc/lepton/httpd.toml</code></pre>
 <p><a href="man-cert.html">cert(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-curl.html">curl(1)</a>, <a href="https://trylepton.app/docs/web.html">https://trylepton.app/docs/web.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@3fdff47. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8c8e9e3. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
