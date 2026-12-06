@@ -188,6 +188,7 @@ id                          # who you are and your groups</code></pre>
 <p>The files your commands create are yours, even though Lepton writes them as root. That covers redirects (<code>&gt;</code>, <code>&gt;&gt;</code>), <code>touch</code>, <code>mkdir</code>, <code>cp</code>, <code>tee</code>, <code>ln -s</code>, files saved in <code>le</code>, downloads, git repositories (and the folders <code>git clone</code> makes on the way), rsync, ssh keys and the hosts ssh remembers (<code>~/.ssh</code>), so programs that run as you, such as Firefox, <code>mix</code> and <code>ssh</code>, can change them. Writing to a file that already exists keeps its owner, and so do files made with <code>sudo</code>.</p>
 <p>Older releases left some of what they wrote in your home directory root's (<code>~/.ssh</code>, a folder made by <code>git clone</code>), so that a program running as you couldn't write there: <code>mix phx.new</code> said &quot;permission denied&quot;, say. Lepton gives such files back once, at the first boot of 1.25.2 or later. <code>sudo chown -R $USER:$USER ~</code> does the same by hand.</p>
 <p><code>su [-] [USER]</code> switches to another user in a new shell. Root may become anyone; anyone else must type that user's password. Root has no password, so become root with <code>sudo su -</code>.</p>
+<p><code>who</code> lists who is logged in, at the consoles and over <a href="ssh.html">SSH</a>: each login's account, terminal, time and, over SSH, address. <code>who am i</code> shows your own.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -198,12 +199,13 @@ id                          # who you are and your groups</code></pre>
 <tr><td><a href="commands.html#cmd-useradd"><code>useradd</code></a></td><td>create a user account (and its home) (needs <a href="users.html">sudo</a>)</td><td><code>useradd [--sudo] [-c FULL_NAME] [--password-stdin] NAME</code></td></tr>
 <tr><td><a href="commands.html#cmd-userdel"><code>userdel</code></a></td><td>delete a user account (needs <a href="users.html">sudo</a>)</td><td><code>userdel [-r] NAME</code></td></tr>
 <tr><td><a href="commands.html#cmd-whoami"><code>whoami</code></a></td><td>print effective user name</td><td><code>whoami</code></td></tr>
+<tr><td><a href="commands.html#cmd-who"><code>who</code></a></td><td>show who is logged in: at the console or over SSH, since when, from where</td><td><code>who [-H] [-q] [-b] [-m | am i]</code></td></tr>
 <tr><td><a href="commands.html#cmd-id"><code>id</code></a></td><td>print user and group information</td><td><code>id [USER]</code></td></tr>
 <tr><td><a href="commands.html#cmd-chown"><code>chown</code></a></td><td>change file owner (needs <a href="users.html">sudo</a>)</td><td><code>chown [-R] USER[:GROUP] FILE...</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8c8e9e3. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d32657e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
