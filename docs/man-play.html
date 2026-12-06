@@ -141,7 +141,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>play</code> - the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>play [--no-video] [--start TIME] [FILE|URL...]</code></pre>
+<pre><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [FILE|URL...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Play videos and music: files, folders, playlists (<code>.m3u</code>, <code>.pls</code>) and addresses (<code>https://...</code>, HLS streams). On the desktop, a video opens in a window of its own; in a terminal, a line shows what plays and where it is. Several files play one after another (a folder: the media in it).</p>
 <p>FFmpeg decodes (it's an app: <code>sudo app install ffmpeg</code> installs it, about 47 MB). WAV files need no FFmpeg: when every file is one, Lepton plays them itself, one after another, at the current volume (Ctrl-C stops). Lepton plays the sound itself, on the sound card <code>volume</code> sets (the system volume applies), and draws the pictures itself. Nearly any format plays: MP4, MKV, WebM, MOV, AVI; MP3, AAC, FLAC, Ogg, Opus, WAV.</p>
@@ -150,6 +150,8 @@
 <ul>
 <li><code>--no-video</code> (<code>-n</code>): the sound only, no window.</li>
 <li><code>--start TIME</code> (<code>-s</code>): start TIME into the first file: seconds, <code>M:SS</code> or <code>H:MM:SS</code>.</li>
+<li><code>--repeat</code> (<code>-r</code>): repeat the list: after the last file, the first again (a single file: again and again), until <code>q</code>.</li>
+<li><code>--repeat-one</code>: repeat each file: it plays from its start again when it ends, until <code>n</code>, <code>p</code> or <code>q</code>.</li>
 </ul>
 <h2 id="keys">KEYS<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
 <p>In the terminal and in the window:</p>
@@ -158,6 +160,7 @@
 <li>Left, Right: 5 seconds back or on; Up, Down: a minute.</li>
 <li><code>9</code>, <code>0</code> (or <code>-</code>, <code>+</code>): the volume (the system's); <code>m</code>: mute.</li>
 <li><code>n</code>, <code>p</code>: the next or previous file (terminal).</li>
+<li><code>r</code>: repeat the list (<code>[repeat]</code>), then the file playing (<code>[repeat one]</code>), then off again.</li>
 <li><code>q</code>, Esc: stop (in the window: close it).</li>
 </ul>
 <p>In the window, also: <code>f</code> or a double click fills the screen (Esc returns); a click on the picture pauses; a click on the bar's progress line goes there. (In a virtual machine whose desktop doesn't draw through KMS, <code>PHOTON_KMS=0</code>, the picture is at most 768x672, black around it.)</p>
@@ -166,6 +169,8 @@
 play ~/Music/album
 play --start 1:30 talk.webm
 play --no-video concert.mkv
+play --repeat ~/Music/album
+play --repeat-one lullaby.mp3
 play https://example.com/stream.m3u8</code></pre>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 when everything played, 1 if a file couldn't be played, 2 for a mistake in the command, 130 if WAV files were stopped with Ctrl-C.</p>
@@ -177,7 +182,7 @@ play https://example.com/stream.m3u8</code></pre>
 <p><a href="man-radio.html">radio(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-volume.html">volume(1)</a>, <a href="man-beep.html">beep(1)</a>, <a href="man-sound.html">sound(1)</a>, <a href="man-app.html">app(1)</a>, <a href="https://trylepton.app/docs/media.html">https://trylepton.app/docs/media.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@17c466b. <a href="https://github.com/danieljaouen/lepton/blob/main/man/play.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4f1bb9a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/play.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
