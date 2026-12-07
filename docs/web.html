@@ -253,7 +253,7 @@ redirect_https = true
 max_body = &quot;100M&quot;       # the largest request body for an app (-b; default: no limit)
 max_connections = 1024   # open at once (the default)
 rate_limit = &quot;600/m&quot;     # requests per address (-l; default: none; see Rate limits)
-rate_limit_max = 100000  # the most counts kept for it (the default: about 15 MiB)
+rate_limit_max = 100_000 # the most addresses counted, for rate limits and bans (the default: about 15 MiB)
 ban_after = 30           # failed requests in a row before a ban (0: never; see Bans)
 ban_for = &quot;1h&quot;           # how long a ban lasts
 
@@ -268,6 +268,7 @@ root = &quot;/srv/blog&quot;
 [site.default]
 host = &quot;*&quot;
 root = &quot;/srv/www&quot;</code></pre>
+<p>Numbers may be written with <code>_</code> between digits, as TOML allows (<code>1_000_000</code>). A value <code>httpd</code> can't read (<code>rate_limit_max = &quot;10k&quot;</code>, <code>max_body = &quot;lots&quot;</code>) stops it with a message naming the key, rather than being guessed at.</p>
 <p>Options on the command line add a site for any name, after these.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
 <p>Request sizes: the URL (its path and query) and each header line up to 64 KiB, and 256 KiB of headers in all; beyond, <code>httpd</code> answers <code>414 URI Too Long</code> or <code>431 Request Header Fields Too Large</code> (and <code>400 Bad Request</code> to what isn't HTTP), and says so in its log. Nothing is cut short. A request's body (an upload) is passed on to the app as it comes, never kept by <code>httpd</code>; <code>-b 100M</code> (<code>max_body =</code>) sets the largest it passes on (beyond: <code>413 Content Too Large</code>), and the app may have its own limit (Phoenix's <code>Plug.Parsers</code> takes 8 MB unless its <code>:length</code> says otherwise). File sites take no uploads (<code>405</code>).</p>
@@ -310,7 +311,7 @@ ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@15579dc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c72a6dc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
