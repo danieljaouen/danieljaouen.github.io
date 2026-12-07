@@ -146,16 +146,17 @@
 <p>Run COMMAND every two seconds and show its output full screen, under a header naming the interval and the command, until you press <code>q</code> or Ctrl-C. COMMAND is run by the shell, so pipes work (quote them).</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>-n SECS</code>: run every SECS seconds.</li>
+<li><code>-n SECS</code>: run every SECS seconds; decimals are allowed (<code>-n 0.5</code>), down to a tenth of a second.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">watch free -h
-watch -n 5 'ls -l ~/Downloads | tail'</code></pre>
+watch -n 5 'ls -l ~/Downloads | tail'
+watch -n 0.5 date</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-top.html">top(1)</a>, <a href="man-sleep.html">sleep(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@c72a6dc. <a href="https://github.com/danieljaouen/lepton/blob/main/man/watch.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@78f6c0f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/watch.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

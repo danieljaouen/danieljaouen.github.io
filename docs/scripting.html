@@ -232,6 +232,7 @@ trap -l                                  # the signals</code></pre>
 <pre><code class="language-sh">lsh -n script.sh        # check its syntax, without running it
 lsh -x script.sh        # run it, printing each command first</code></pre>
 <p><code>mktemp</code> makes the scratch files and folders a script cleans up with <code>trap</code>.</p>
+<p>An option that takes a number and gets something else (<code>head -n 5x</code>, <code>ssh -p 22a</code>, <code>watch -n soon</code>) stops the command with exit status 2 and says so (<code>head: -n: not a number: &quot;5x&quot;</code>), rather than going on with the digits it could read, so a typo in a script fails where it is.</p>
 <h2 id="awk-fields-patterns-and-totals">awk: fields, patterns and totals<a class="anchor" href="#awk-fields-patterns-and-totals" aria-label="Link to this section">#</a></h2>
 <p><code>awk</code> runs a small program on each line of its input, split into fields (<code>$1</code>, <code>$2</code>, ... <code>$NF</code>; <code>-F</code> sets the separator). A rule is a pattern and an action; the full language (POSIX awk) is there: comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code> ...), regex matches (<code>~</code>, <code>!~</code>), <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>, variables and associative arrays, <code>if</code>/<code>while</code>/<code>for</code>, <code>printf</code>, functions, <code>getline</code> and <code>BEGIN</code>/<code>END</code>.</p>
 <pre><code class="language-sh">awk -F : '$3 &gt;= 1000 &amp;&amp; $7 ~ /sh$/ { print $1 }' /etc/passwd   # users with a shell
@@ -250,7 +251,7 @@ awk -v limit=100 '$2 &gt; limit { print $1 }' sizes.txt</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@c72a6dc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/scripting.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@78f6c0f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/scripting.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
