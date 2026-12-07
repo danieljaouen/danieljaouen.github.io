@@ -154,8 +154,8 @@ camera mic                   # five seconds from the microphone: how loud?</code
 </ul>
 <p>For the sound, the first of these:</p>
 <ul>
-<li><strong>A Mac's internal microphones</strong>: their own sound card (three microphones). Lepton mixes them into one and makes them louder, as Asahi Linux does.</li>
-<li><strong>A microphone that only records</strong>: a USB microphone, or a webcam's.</li>
+<li><strong>A microphone plugged in</strong>: a USB microphone, or a webcam's.</li>
+<li><strong>A Mac's internal microphones</strong>: their own sound card (three microphones). Lepton mixes them into one and makes them louder, as Asahi Linux does. (See below: on a MacBook Pro 13&quot; M1 they give only silence for now.)</li>
 <li><strong>A headset's microphone</strong>, on the headphone jack.</li>
 </ul>
 <p>Never a Mac's &quot;Speaker Sense&quot;, which measures the speakers, not the room. Without a microphone, videos are recorded without sound, and the window says so.</p>
@@ -169,17 +169,18 @@ camera mic                   # five seconds from the microphone: how loud?</code
 <ul>
 <li><strong>&quot;no camera&quot;</strong>: on a Mac, the camera's driver starts at boot once the firmware is there; <code>lepton dmesg | grep isp</code> shows what it said. A USB webcam: unplug it and plug it in again.</li>
 <li><strong>A photo or video &quot;didn't work&quot;</strong>: FFmpeg's own words are in <code>~/.cache/lepton/camera.log</code>.</li>
-<li><strong>Silence from a Mac's microphones</strong>: restart. Their driver can't be started twice, so it only works as Lepton starts it at boot.</li>
+<li><strong>Silence from a Mac's microphones</strong>: their driver can't be started twice, so if it was stopped and started again, restart the Mac. On a MacBook Pro 13&quot; M1 they give silence anyway, for now (below): plug in a USB microphone, or a headset.</li>
 </ul>
 <h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
 <ul>
+<li>A Mac's internal microphones record silence on the MacBook Pro 13&quot; M1 Lepton is tested on: they start, click, and go quiet. The camera works, and so does a USB or headset microphone.</li>
 <li>Beamforming (aiming a Mac's three microphones at you, as macOS does): they're mixed evenly, so the room is heard as much as you.</li>
 <li>Using the microphone outside the Camera and <code>camera mic</code>.</li>
 <li>Choosing a camera or microphone when there are several: the first is used.</li>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@3cf70d8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/camera.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@fa656ed. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/camera.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
