@@ -148,6 +148,7 @@
 <p>Files are served with the rights of the account that started it (the password hashes never, but to root), and only from inside DIR: a symbolic link leading out of it is refused (403). <code>/sub/page/</code> serves <code>sub/page.html</code> when there's no <code>sub/page/index.html</code> (the address stays). Hidden files (<code>.git</code>, <code>.env</code>) aren't served, but for <code>/.well-known/</code>, and folders aren't listed. Ports below 1024 (80, 443) need root: <code>sudo httpd -p 80</code>. The app behind <code>-x</code> runs as itself; as a service it can run as the <code>www-data</code> account (<code>User=www-data</code>, see <a href="man-svc.html">svc(1)</a>).</p>
 <p>The URL and each header line may be up to 64 KiB, and the headers 256 KiB in all (beyond: <code>414</code> or <code>431</code>), sent within 20 seconds (<code>408</code>); the body is passed on as it comes (up to <code>-b</code>; <code>413</code>), and one two servers could read two ways is refused (<code>400</code>), as are chunks or trailers looser than RFC 9112 and request targets that aren't a path or URL. At most 1024 connections are open at once (<code>503</code>).</p>
 <p>An address that gets 30 failed requests in a row (<code>301</code>s and <code>4xx</code>, not <code>429</code>) is banned for an hour (<code>403</code>, with <code>Retry-After</code>; <code>ban_after</code>, <code>ban_for</code> in CONFIG); one that works wipes the count out. Addresses on this machine and private networks (a proxy in front) are never banned; restarting <code>httpd</code> lifts every ban.</p>
+<p>Each request is logged (<code>svc logs httpd</code>) with the client's address, the method and target, the status and the host. Query parameters that carry secrets (names ending in <code>token</code>, <code>secret</code>, <code>password</code>, <code>signature</code>, <code>api_key</code>, <code>access_key</code>, <code>session_id</code>, and <code>code</code>, <code>sig</code>, <code>auth</code>, <code>key</code>, <code>pwd</code>, <code>passwd</code>, <code>X-Amz-Credential</code>) are logged as <code>REDACTED</code>.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-p PORT</code>: HTTP on PORT (8080).</li>
@@ -170,7 +171,7 @@ sudo httpd -f /etc/lepton/httpd.toml</code></pre>
 <p><a href="man-cert.html">cert(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-curl.html">curl(1)</a>, <a href="https://trylepton.app/docs/web.html">https://trylepton.app/docs/web.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ea41eed. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@15579dc. <a href="https://github.com/danieljaouen/lepton/blob/main/man/httpd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

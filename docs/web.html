@@ -295,7 +295,11 @@ rate_limit = &quot;off&quot;</code></pre>
 <p>The address is the same one the rate limit counts (behind <code>cloudflared</code>, the visitor's), an IPv6 one by its <code>/64</code>. Addresses on this machine and private networks are never banned: one of them is the proxy every visitor comes through. Bans are kept in memory (at most <code>rate_limit_max</code> addresses), so restarting <code>httpd</code> (<code>sudo svc restart httpd</code>) lifts them all.</p>
 <pre><code class="language-toml">ban_after = 30    # failed requests in a row (0: never ban)
 ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1d&quot;)</code></pre>
-<h3 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h3>
+<h2 id="the-log">The log<a class="anchor" href="#the-log" aria-label="Link to this section">#</a></h2>
+<p><code>svc logs httpd</code> shows a line for each request: the client's address (behind <code>cloudflared</code>, the visitor's), the method and target, the status and the site's name:</p>
+<pre><code>httpd: 203.0.113.7 &quot;GET /live/longpoll?_csrf_token=REDACTED&amp;vsn=2.0.0&amp;token=REDACTED&quot; 200 example.com</code></pre>
+<p>Query parameters that carry secrets are logged as <code>REDACTED</code>, so the log doesn't keep what would let someone take over a session: any whose name ends in <code>token</code>, <code>secret</code>, <code>password</code>, <code>signature</code>, <code>api_key</code>, <code>access_key</code> or <code>session_id</code> (Phoenix's <code>token</code> and <code>_csrf_token</code>, OAuth's <code>access_token</code>, S3's <code>X-Amz-Signature</code>...), and <code>code</code>, <code>sig</code>, <code>auth</code>, <code>key</code>, <code>pwd</code>, <code>passwd</code> and <code>X-Amz-Credential</code>. The rest of the target is logged as it came.</p>
+<h2 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h2>
 <p>HTTP/1.1 only (no HTTP/2 or 3), one request per connection to the app, no compression, caching or access control; Let's Encrypt's DNS check only for domains whose DNS is at Cloudflare (otherwise, the HTTP check, which needs port 80).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -306,7 +310,7 @@ ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ea41eed. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@15579dc. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -318,6 +322,8 @@ ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1
           <li><a href="#a-new-phoenix-app-step-by-step">A new Phoenix app, step by step</a></li>
           <li><a href="#the-config-file">The config file</a></li>
           <li><a href="#limits">Limits</a></li>
+          <li><a href="#the-log">The log</a></li>
+          <li><a href="#what-it-doesnt-do">What it doesn't do</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
