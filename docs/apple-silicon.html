@@ -109,6 +109,7 @@
           <li><a href="sound.html">Sound</a></li>
           <li><a href="media.html">Videos, music and radio</a></li>
           <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="printing.html">Printing</a></li>
           <li><a href="snes.html">SNES games</a></li>
           <li><a href="images.html">Editing images</a></li>
@@ -195,12 +196,12 @@
 <li>Press Ctrl+X (or F10) to start.</li>
 </ol>
 <p>That lasts for this start only. Please report the name too, so Lepton can leave that driver alone for everyone.</p>
-<p>On a Mac, Lepton never loads the drivers for the camera (<code>apple_isp</code>), the Secure Enclave (<code>sep</code>) and the always-on processor (<code>aop</code>). It uses none of them, and they are the riskiest to start blindly.</p>
+<p>On a Mac, Lepton doesn't load the drivers for the camera (<code>apple_isp</code>), the Secure Enclave (<code>sep</code>) and the always-on processor (<code>aop</code>) with the rest: they are the riskiest to start blindly. The always-on processor (which runs the internal microphones), the microphones and the camera start on their own, once the Mac's firmware is in place, and the <strong>Camera</strong> uses them (see <a href="camera.html">Camera and microphone</a>). <code>module_blacklist=apple_isp</code> (or <code>aop</code>) leaves them off. The Secure Enclave stays off.</p>
 <h2 id="testing-it-without-a-mac">Testing it without a Mac<a class="anchor" href="#testing-it-without-a-mac" aria-label="Link to this section">#</a></h2>
 <p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@d917b8e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@3cf70d8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
