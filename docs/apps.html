@@ -227,6 +227,11 @@ cargo run                            # builds and runs it
 </ul>
 <p>If Firefox hangs, or its window closes but it doesn't finish quitting, starting it again stops what was left behind (it would otherwise say it's already running) and opens a fresh window.</p>
 <p>Firefox plays sound on the <a href="sound.html">sound card</a> Lepton plays on, at the system volume. Set the volume with <code>volume</code>, the volume keys or the classic desktop's speaker.</p>
+<h2 id="video-calls-zoom-meet-teams">Video calls: Zoom, Meet, Teams<a class="anchor" href="#video-calls-zoom-meet-teams" aria-label="Link to this section">#</a></h2>
+<p>Calls work in Firefox, with your camera and microphone: Google Meet, Microsoft Teams, Jitsi and Zoom in the browser. Firefox asks the first time a site wants them; allow it. For <strong>Zoom</strong>, open the meeting link, and when Zoom offers to open its app, cancel and choose <strong>Join from your browser</strong>.</p>
+<p>Zoom's own Linux app (its download, and its Flatpak) is only for PCs (x86-64), not ARM64, so it doesn't run on Lepton; the browser is the way.</p>
+<p>The camera and microphone are the ones the <a href="camera.html">Camera</a> uses: a microphone plugged in (a USB one) first, else a Bluetooth headset's, else a Mac's own. The Camera can record while you're in a call: both hear the microphone. One plugged in during a call is there for the next call, or when the site asks again.</p>
+<p>Not yet: sharing your screen (Firefox shares it through PipeWire, which Lepton doesn't have), and the internal microphones of a MacBook Pro 13&quot; M1, which give silence: use a USB microphone or a headset.</p>
 <h2 id="spotify-netflix-and-other-drm-sites">Spotify, Netflix and other DRM sites<a class="anchor" href="#spotify-netflix-and-other-drm-sites" aria-label="Link to this section">#</a></h2>
 <p>Spotify's web player, Netflix, Disney+, Amazon Prime Video and other streaming sites play protected music and video, which needs Widevine, a DRM plugin from Google. Firefox downloads it by itself on x86-64 Linux, but Mozilla has no build of it for ARM64, so Lepton gets it for you:</p>
 <p>sudo widevine install</p>
@@ -242,7 +247,7 @@ cargo run                            # builds and runs it
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a5686c6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7cd8205. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -252,6 +257,7 @@ cargo run                            # builds and runs it
           <li><a href="#updates">Updates</a></li>
           <li><a href="#any-alpine-package">Any Alpine package</a></li>
           <li><a href="#whats-different-from-firefox-elsewhere">What's different from Firefox elsewhere</a></li>
+          <li><a href="#video-calls-zoom-meet-teams">Video calls: Zoom, Meet, Teams</a></li>
           <li><a href="#spotify-netflix-and-other-drm-sites">Spotify, Netflix and other DRM sites</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
