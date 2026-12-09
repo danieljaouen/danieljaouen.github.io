@@ -232,9 +232,18 @@ cargo run                            # builds and runs it
 <p>Zoom's own Linux app (its download, and its Flatpak) is only for PCs (x86-64), not ARM64, so it doesn't run on Lepton; the browser is the way.</p>
 <p>The camera and microphone are the ones the <a href="camera.html">Camera</a> uses: a microphone plugged in (a USB one) first, else a Bluetooth headset's, else a Mac's own. The Camera can record while you're in a call: both hear the microphone. One plugged in during a call is there for the next call, or when the site asks again.</p>
 <h3 id="sharing-your-screen">Sharing your screen<a class="anchor" href="#sharing-your-screen" aria-label="Link to this section">#</a></h3>
-<p><strong>Share screen</strong> (Meet's &quot;Present now&quot;, Zoom's &quot;Share Screen&quot;) shares the whole desktop: when Firefox asks what to share, pick the screen and <strong>Allow</strong>. A notice says your screen is being shared, and it stays shared until you stop sharing in the call (or close the tab, or Firefox). The call sees what you see, about ten times a second.</p>
+<p><strong>Share screen</strong> (Meet's &quot;Present now&quot;, Zoom's &quot;Share Screen&quot;): when Firefox asks, choose to share a window or the screen and <strong>Allow</strong>. Then the desktop asks what to share:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>To share</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td>one window</td><td>click it</td></tr>
+<tr><td>part of the screen</td><td>drag across it</td></tr>
+<tr><td>the whole screen</td><td>press Enter, or click the desktop</td></tr>
+<tr><td>nothing</td><td>press Esc</td></tr>
+</tbody></table></div>
+<p>A notice says what is being shared, and it stays shared until you stop sharing in the call (or close the tab, or Firefox). The call sees it about ten times a second, as you see it. A shared window follows the window when you move it, shows what is over it, and shows nothing while minimized. Change the screen's resolution, or resize a shared window, and the call goes on at the new size, a moment later. (A tab of Firefox's own, shared from Firefox's list, needs none of this.)</p>
 <p>Firefox reads a shared screen from PipeWire, as on other Linux desktops: Lepton runs PipeWire (it comes with Firefox) while the screen is shared, and Photon puts the screen into it. A Firefox installed before this gets PipeWire by itself: it's downloaded the next time you start Firefox, and in place the time after (or at once: <code>sudo app update firefox</code>, with Firefox closed). If sharing fails, the notice says why, and <code>~/.cache/lepton/screen-cast.log</code> has PipeWire's own words.</p>
-<p>Not yet: sharing one window rather than the whole screen, and the internal microphones of a MacBook Pro 13&quot; M1, which give silence: use a USB microphone or a headset.</p>
+<p>Not yet: the internal microphones of a MacBook Pro 13&quot; M1, which give silence: use a USB microphone or a headset.</p>
 <h2 id="spotify-netflix-and-other-drm-sites">Spotify, Netflix and other DRM sites<a class="anchor" href="#spotify-netflix-and-other-drm-sites" aria-label="Link to this section">#</a></h2>
 <p>Spotify's web player, Netflix, Disney+, Amazon Prime Video and other streaming sites play protected music and video, which needs Widevine, a DRM plugin from Google. Firefox downloads it by itself on x86-64 Linux, but Mozilla has no build of it for ARM64, so Lepton gets it for you:</p>
 <p>sudo widevine install</p>
@@ -250,7 +259,7 @@ cargo run                            # builds and runs it
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4fd99f9. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f475fa2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
