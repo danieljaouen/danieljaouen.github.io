@@ -152,7 +152,7 @@
 <p>Once Firefox is running, <code>firefox URL</code>, and <a href="desktop.html#opening-files"><code>open</code></a> for a page, image, PDF or folder, opens a new tab in it instead of starting another Firefox. Firefox passes these on over a D-Bus session bus, which Lepton starts with Firefox (at <code>$XDG_RUNTIME_DIR/bus</code>) and stops when it closes. A Firefox installed before the bus came with it gets <code>dbus</code> with its next update. If a Firefox started without the bus is still open, <code>firefox URL</code> says so: close it and start it again.</p>
 <p>Firefox runs as you: as your account's user ID, with its profile in your home (<code>~/.config/mozilla</code>). You don't need <code>sudo</code>, and Firefox refuses to run as root in your home anyway. <code>sudo firefox</code> runs it as root, with root's own profile in <code>/root</code>.</p>
 <h2 id="what-gets-installed">What gets installed<a class="anchor" href="#what-gets-installed" aria-label="Link to this section">#</a></h2>
-<p><code>app install firefox</code> reads the package index of <a href="https://alpinelinux.org/">Alpine Linux</a> 3.24, follows Firefox's dependencies (GTK, fonts, FFmpeg's video decoders, and so on: about 121 packages), downloads them over HTTPS (about 266 MB) and unpacks them into <code>/var/lib/lepton/apps/firefox</code> (about 572 MB). Then it does the setup the packages' install scripts would: GSettings schemas, the MIME database and image loaders. Nothing outside that directory changes, and <code>sudo app remove firefox</code> removes it all.</p>
+<p><code>app install firefox</code> reads the package index of <a href="https://alpinelinux.org/">Alpine Linux</a> 3.24, follows Firefox's dependencies (GTK, fonts, FFmpeg's video decoders, PipeWire for sharing the screen, and so on: about 147 packages), downloads them over HTTPS (about 262 MB) and unpacks them into <code>/var/lib/lepton/apps/firefox</code> (about 572 MB). Then it does the setup the packages' install scripts would: GSettings schemas, the MIME database and image loaders. Nothing outside that directory changes, and <code>sudo app remove firefox</code> removes it all.</p>
 <p>On an installed system the app is kept on the data partition. On the live ISO it is kept in memory and is gone after a reboot; give the VM at least 4 GB of memory to install and run Firefox there.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -231,7 +231,10 @@ cargo run                            # builds and runs it
 <p>Calls work in Firefox, with your camera and microphone: Google Meet, Microsoft Teams, Jitsi and Zoom in the browser. Firefox asks the first time a site wants them; allow it. For <strong>Zoom</strong>, open the meeting link, and when Zoom offers to open its app, cancel and choose <strong>Join from your browser</strong>.</p>
 <p>Zoom's own Linux app (its download, and its Flatpak) is only for PCs (x86-64), not ARM64, so it doesn't run on Lepton; the browser is the way.</p>
 <p>The camera and microphone are the ones the <a href="camera.html">Camera</a> uses: a microphone plugged in (a USB one) first, else a Bluetooth headset's, else a Mac's own. The Camera can record while you're in a call: both hear the microphone. One plugged in during a call is there for the next call, or when the site asks again.</p>
-<p>Not yet: sharing your screen (Firefox shares it through PipeWire, which Lepton doesn't have), and the internal microphones of a MacBook Pro 13&quot; M1, which give silence: use a USB microphone or a headset.</p>
+<h3 id="sharing-your-screen">Sharing your screen<a class="anchor" href="#sharing-your-screen" aria-label="Link to this section">#</a></h3>
+<p><strong>Share screen</strong> (Meet's &quot;Present now&quot;, Zoom's &quot;Share Screen&quot;) shares the whole desktop: when Firefox asks what to share, pick the screen and <strong>Allow</strong>. A notice says your screen is being shared, and it stays shared until you stop sharing in the call (or close the tab, or Firefox). The call sees what you see, about ten times a second.</p>
+<p>Firefox reads a shared screen from PipeWire, as on other Linux desktops: Lepton runs PipeWire (it comes with Firefox) while the screen is shared, and Photon puts the screen into it. A Firefox installed before this gets PipeWire by itself: it's downloaded the next time you start Firefox, and in place the time after (or at once: <code>sudo app update firefox</code>, with Firefox closed). If sharing fails, the notice says why, and <code>~/.cache/lepton/screen-cast.log</code> has PipeWire's own words.</p>
+<p>Not yet: sharing one window rather than the whole screen, and the internal microphones of a MacBook Pro 13&quot; M1, which give silence: use a USB microphone or a headset.</p>
 <h2 id="spotify-netflix-and-other-drm-sites">Spotify, Netflix and other DRM sites<a class="anchor" href="#spotify-netflix-and-other-drm-sites" aria-label="Link to this section">#</a></h2>
 <p>Spotify's web player, Netflix, Disney+, Amazon Prime Video and other streaming sites play protected music and video, which needs Widevine, a DRM plugin from Google. Firefox downloads it by itself on x86-64 Linux, but Mozilla has no build of it for ARM64, so Lepton gets it for you:</p>
 <p>sudo widevine install</p>
@@ -247,7 +250,7 @@ cargo run                            # builds and runs it
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7413ba2. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4fd99f9. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
