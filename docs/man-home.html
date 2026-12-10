@@ -151,8 +151,13 @@
 <p>With no arguments, <code>home</code> says whether your home is encrypted, and whether it is unlocked. root may run every subcommand for another user.</p>
 <p><code>home encrypt</code> :   Encrypt the home (you are asked for the password). The image's size</p>
 <pre><code class="language-sh">defaults to what the home holds and half the free space; it is
-sparse, so it takes room only as files are written to it. Close the
-programs using the home (Firefox) first.</code></pre>
+sparse, so it takes room only as files are written to it, and a file
+deleted gives its room back. Nothing keeps that room for it: `home`
+shows what the image takes on the disk and what is free outside it,
+and warns (as does a notification, checked every 10 minutes) when the
+free room can't hold what the image may still take. A full disk
+makes writing in the home fail with I/O errors. Close the programs
+using the home (Firefox) first.</code></pre>
 <p><code>home unlock</code> :   Unlock it with the password, or with the recovery key: after the</p>
 <pre><code class="language-sh">recovery key, you are asked for your account's password, which opens
 it from then on.</code></pre>
@@ -161,7 +166,11 @@ it from then on.</code></pre>
 <pre><code class="language-sh">key), and show it once. The old key no longer opens the home. The
 home may be locked or unlocked.</code></pre>
 <p><code>home decrypt</code> :   Copy the home out of the image into a plain folder again, and delete</p>
-<pre><code class="language-sh">the image and its keys. It must be unlocked.</code></pre>
+<pre><code class="language-sh">the image and its keys. It must be unlocked, and no program may be
+using it (Firefox, Claude Code, a terminal's native program in it):
+it says which are, before copying anything. If it stops half-way,
+the home stays encrypted as it was, and running it again starts
+over.</code></pre>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>--size SIZE</code>: the image's size, for <code>home encrypt</code>: <code>8G</code>, <code>500M</code> or a number of MiB. It can't grow later: <code>home decrypt</code>, then encrypt again.</li>
@@ -184,7 +193,7 @@ sudo home unlock bob</code></pre>
 <p><a href="man-passwd.html">passwd(1)</a>, <a href="man-useradd.html">useradd(1)</a>, sshd(8), <a href="man-su.html">su(1)</a>, <a href="https://trylepton.app/docs/users.html#encrypted-homes">https://trylepton.app/docs/users.html#encrypted-homes</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a0c39c1. <a href="https://github.com/danieljaouen/lepton/blob/main/man/home.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4d10594. <a href="https://github.com/danieljaouen/lepton/blob/main/man/home.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
