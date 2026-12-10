@@ -149,6 +149,7 @@
 <p><code>sudo dictate setup</code> installs what it needs (the <code>ffmpeg</code>, <code>dictation</code> and <code>speech</code> apps) and downloads a speech model, once. Everything runs on the machine: nothing you say leaves it.</p>
 <p>The language is the input source's in use (Super+Space changes both), unless one is set. While dictation is on, Lepton answers aloud: what it did, the title of each window that gets the focus. Ctrl stops it talking. <code>dictate commands</code> lists the commands; your own phrases, in any language, go in <code>~/.config/lepton/dictation</code>, a line each: <code>PHRASE = COMMAND</code>.</p>
 <p><code>dictate</code> alone (or <code>status</code>) says whether it is on, its language, model, spoken answers and microphone, and what it still needs.</p>
+<p>When the microphone gives only silence a few seconds after dictation turns on, dictation says so (aloud, and in a notice); <code>camera mic</code> tests it.</p>
 <h2 id="subcommands">SUBCOMMANDS<a class="anchor" href="#subcommands" aria-label="Link to this section">#</a></h2>
 <p><code>dictate on</code>, <code>dictate off</code> :   Turn dictation on or off (as Super+H).</p>
 <p><code>dictate setup [--model MODEL]</code> :   Install the apps and download the model (<code>base</code> unless named); root.</p>
@@ -173,10 +174,10 @@ sudo dictate language ko
 dictate commands
 dictate memo.wav</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-say.html">say(1)</a>, <a href="man-keyboard.html">keyboard(1)</a>, <a href="man-firefox.html">firefox(1)</a></p>
+<p><a href="man-say.html">say(1)</a>, <a href="man-camera.html">camera(1)</a>, <a href="man-keyboard.html">keyboard(1)</a>, <a href="man-firefox.html">firefox(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6999661. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dictate.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4eb9be8. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dictate.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

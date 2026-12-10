@@ -144,6 +144,7 @@
 <p>Set it up once, as root (it downloads about 200 MB):</p>
 <pre><code class="language-sh">sudo dictate setup</code></pre>
 <p>That installs three apps (FFmpeg, which reads the microphone; Whisper, which understands speech; espeak-ng, the voice) and Whisper's <code>base</code> model. Then <strong>Super+H</strong> (Cmd+H on a Mac keyboard, unless Alt and Cmd are swapped; a keyboard's microphone key works too) or a click on the <strong>microphone</strong> in the classic taskbar's tray turns dictation on, and again off. The microphone is grey when dictation is off, red while it listens, bright red while it hears you, and amber while it works out what you said.</p>
+<p>If the microphone gives nothing at all a few seconds after dictation turns on (it is muted or unplugged, or the kernel can't read it: some Macs' built-in microphones), dictation says so, aloud and in a notice, rather than listening to silence. <code>camera mic</code> shows which microphone Lepton uses and records a few seconds from it. A USB microphone behind a USB 3 hub may not appear at all (the hub's USB 2 half missing): plug it into the computer itself.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -224,7 +225,7 @@ say -o hello.wav Hello     # into a WAV file</code></pre>
 <p>Lepton isn't a screen reader: it doesn't describe what is on the screen, Firefox's buttons and menus, or where the keyboard is in a page. What it reads is text: pages, files, the clipboard, window titles.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6999661. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@4eb9be8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
