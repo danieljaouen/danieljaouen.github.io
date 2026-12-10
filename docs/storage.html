@@ -181,6 +181,9 @@ eject sdb             # by device: every partition of the drive</code></pre>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>Turn on <strong>Input → USB Sharing</strong> in the VM's settings, then click the <strong>USB</strong> icon in the toolbar while the VM runs and pick the drive or card reader. macOS lets go of it and Lepton mounts it. To give the drive back to the Mac, eject it in Lepton first, then pick it again in the USB menu. Eject it in the Finder first (without unplugging it), so macOS isn't using it. See <a href="usb.html">USB, hubs and displays</a>.</p>
 <p><strong>Fast USB SSDs</strong> (a Samsung T7, most USB 3 SSDs) normally use UAS, a protocol that doesn't survive UTM's USB passthrough: the drive drops out at once and UTM says it was rejected by the host. In UTM (QEMU) Lepton uses such drives with usb-storage instead, the protocol USB sticks use: a little slower, but they work. Nothing changes on a real machine.</p>
+<p>Some Macs' passthrough doesn't carry such a drive either way: Lepton sees it arrive (<code>usb</code> lists it), but it never answers, and the kernel resets it every 20 seconds or so (<code>dmesg</code>). In UTM's <strong>USB 2.0</strong> mode a drive plugged in at USB 3 is refused outright (&quot;Invalid ep0 maxpacket: 9&quot;), so that doesn't help either. Then let macOS have the drive and share it with Lepton instead.</p>
+<h3 id="shared-folders">Shared folders<a class="anchor" href="#shared-folders" aria-label="Link to this section">#</a></h3>
+<p>UTM's <strong>Sharing → Shared Directory</strong> (in VirtFS mode, the default for Linux VMs) gives Lepton a folder of the Mac's: a drive's volume (<code>/Volumes/T7</code>), or any other folder. Lepton mounts it at <code>/media/share</code> as the VM starts or as it is shared, and it appears on the desktop with the drives. <code>eject share</code> unmounts it until the VM starts again. Files keep the Mac's names, and what Lepton writes there is on the Mac at once.</p>
 <p>Lepton's own disk (where an installed Lepton keeps your files) is never mounted under <code>/media</code>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -194,7 +197,7 @@ eject sdb             # by device: every partition of the drive</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4b2e9e9. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@86efff9. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

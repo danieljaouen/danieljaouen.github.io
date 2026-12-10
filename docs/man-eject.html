@@ -146,16 +146,18 @@
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Unmount a USB drive or SD card, flushing everything written to it, so that it is safe to remove. Name it by its device (<code>sdb</code>, <code>/dev/sdb1</code>) or by its mount point or a directory in it (<code>/media/USB</code>). With no argument, eject the only removable drive that is mounted.</p>
 <p>All the mounted partitions of the drive are unmounted, and it isn't mounted again until it is plugged in again. A USB disk is also detached from the system; a card reader (removable media: an SD slot, a USB stick) is not, so a card taken out and put back, or another card, is mounted again at once.</p>
+<p>A virtual machine's shared folder (UTM's Shared Directory, mounted at <code>/media/share</code>) is unmounted too, named by its mount point or its tag (<code>eject share</code>); it isn't mounted again until the machine starts again.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 on success, 1 if nothing could be ejected (for example when several drives are mounted and none was named).</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">eject
-eject /media/SANDISK</code></pre>
+eject /media/SANDISK
+eject share</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-lsblk.html">lsblk(1)</a>, <a href="man-umount.html">umount(1)</a>, <a href="man-mount.html">mount(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4b2e9e9. <a href="https://github.com/danieljaouen/lepton/blob/main/man/eject.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@86efff9. <a href="https://github.com/danieljaouen/lepton/blob/main/man/eject.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
