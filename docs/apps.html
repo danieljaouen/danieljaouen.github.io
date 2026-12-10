@@ -228,6 +228,7 @@ cargo run                            # builds and runs it
 </ul>
 <p>If Firefox hangs, or its window closes but it doesn't finish quitting, starting it again stops what was left behind (it would otherwise say it's already running) and opens a fresh window.</p>
 <p>Firefox plays sound on the <a href="sound.html">sound card</a> Lepton plays on, at the system volume. Set the volume with <code>volume</code>, the volume keys or the classic desktop's speaker.</p>
+<p>Pages that make their sound with Web Audio (Google Translate's <strong>Listen</strong>, games, some players) work too. Without PulseAudio, which Lepton doesn't run, Firefox told such a page its sound output had no channels unless the tab had already played an ordinary sound, and the page stayed silent. So Lepton turns on one part of Firefox's fingerprinting protection, <code>AudioChannels</code>, which answers &quot;stereo&quot; itself (<code>privacy.fingerprintingProtection.overrides</code> is <code>-AllTargets,+AudioChannels</code>). The rest of fingerprinting protection is off: private windows and strict tracking protection, which turn its default parts on, get just this part instead. Change it in <code>about:config</code> if you prefer theirs.</p>
 <h2 id="video-calls-zoom-meet-teams">Video calls: Zoom, Meet, Teams<a class="anchor" href="#video-calls-zoom-meet-teams" aria-label="Link to this section">#</a></h2>
 <p>Calls work in Firefox, with your camera and microphone: Google Meet, Microsoft Teams, Jitsi and Zoom in the browser. Firefox asks the first time a site wants them; allow it. For <strong>Zoom</strong>, open the meeting link, and when Zoom offers to open its app, cancel and choose <strong>Join from your browser</strong>.</p>
 <p>Zoom's own Linux app (its download, and its Flatpak) is only for PCs (x86-64), not ARM64, so it doesn't run on Lepton; the browser is the way.</p>
@@ -260,7 +261,7 @@ cargo run                            # builds and runs it
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4eb9be8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@9423cf0. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
