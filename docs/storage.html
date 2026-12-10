@@ -149,7 +149,7 @@ eject /media/CAMERA       # ...then unplug it</code></pre>
 <p><strong>Several partitions</strong> on a drive are each mounted in their own folder. A drive with no partition table, as many sticks and cards are, is mounted whole.</p>
 <p><strong>On the classic desktop</strong>, each mounted drive gets an icon below the others. Double-click it to open a terminal in the drive's folder.</p>
 <h2 id="eject-before-you-unplug">Eject before you unplug<a class="anchor" href="#eject-before-you-unplug" aria-label="Link to this section">#</a></h2>
-<p>Lepton writes to drives in the background, so pulling one out too soon can lose what you just saved. <code>eject</code> writes everything out, unmounts the drive and, for a USB drive, detaches it, so it's safe to remove. It isn't mounted again until you plug it back in.</p>
+<p>Lepton writes to drives in the background, so pulling one out too soon can lose what you just saved. <code>eject</code> writes everything out and unmounts the drive, so it's safe to remove (a USB disk is also detached from the system), and it isn't mounted again until you plug it back in. An SD card ejected from a card reader (a Mac's SD slot, a USB hub's or dongle's reader) is mounted again as soon as you take it out and put it back, or put in another one: the reader stays.</p>
 <pre><code class="language-sh">eject                 # the only drive that is mounted
 eject /media/BACKUP   # by folder (or any folder inside it)
 eject sdb             # by device: every partition of the drive</code></pre>
@@ -194,7 +194,7 @@ eject sdb             # by device: every partition of the drive</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ea6be49. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@60361c1. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/storage.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
