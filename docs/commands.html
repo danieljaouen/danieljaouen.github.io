@@ -281,7 +281,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><span class="anchor-target" id="cmd-curl"></span><a href="man-curl.html"><code>curl</code></a></td><td>transfer a URL (HTTP/HTTPS)</td><td><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-x PROXY] URL</code></td></tr>
+<tr><td><span class="anchor-target" id="cmd-curl"></span><a href="man-curl.html"><code>curl</code></a></td><td>transfer a URL (HTTP/HTTPS)</td><td><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-H HEADER]... [-X METHOD] [-m SECONDS] [-x PROXY] URL</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dhclient"></span><a href="man-dhclient.html"><code>dhclient</code></a> · also <code>udhcpc</code>, <code>dhcpcd</code></td><td>configure an interface with DHCP (needs <a href="users.html">sudo</a>)</td><td><code>dhclient [IFACE]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dig"></span><a href="man-dig.html"><code>dig</code></a></td><td>ask a DNS server about a name and show its whole answer, as BIND's dig does</td><td><code>dig [@SERVER] [-p PORT] [-x ADDRESS] [-t TYPE] [-c CLASS] [NAME] [TYPE] [CLASS] [+short] [+tcp] [+norecurse] [+[no]all|answer|authority|additional|question|comments|stats|cmd] [+time=SECONDS]</code></td></tr>
 <tr><td><span class="anchor-target" id="cmd-dns"></span><a href="man-dns.html"><code>dns</code></a></td><td>the DNS servers the system asks: DHCP's, or your own (kept across reboots)</td><td><code>dns [set SERVER... | dhcp]</code></td></tr>
@@ -421,7 +421,7 @@
 <p>These run inside the shell itself (<a href="shell.html#builtins">the shell</a>, <a href="man-builtins.html">builtins(1)</a>): <code>cd</code> <code>pwd</code> <code>export</code> <code>unset</code> <code>alias</code> <code>unalias</code> <code>history</code> <code>exit</code> <code>logout</code> <code>source</code> <code>.</code> <code>jobs</code> <code>fg</code> <code>bg</code> <code>wait</code> <code>type</code> <code>which</code> <code>read</code> <code>eval</code> <code>shift</code> <code>set</code> <code>setopt</code> <code>unsetopt</code> <code>bindkey</code> <code>hash</code> <code>rehash</code> <code>umask</code> <code>local</code> <code>dirs</code> <code>pushd</code> <code>popd</code> <code>exec</code> <code>builtin</code> <code>command</code> <code>return</code> <code>break</code> <code>continue</code> <code>trap</code>.</p>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@f475fa2.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@93126ac.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
