@@ -142,22 +142,23 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>useradd</code>, <code>adduser</code> - create a user account (and its home)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>useradd [--sudo] [-c FULL_NAME] [--password-stdin] NAME</code></pre>
+<pre><code>useradd [--sudo] [--encrypt] [-c FULL_NAME] [--password-stdin] NAME</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Create the user account NAME with a home directory, <code>/home/NAME</code>, that starts with the system's dotfiles. You are asked for the account's password. Only root may add accounts: use <code>sudo</code>. <code>adduser</code> is the same command.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>--sudo</code>: let the account use <code>sudo</code> (add it to the <code>sudo</code> group).</li>
+<li><code>--encrypt</code>: keep its home encrypted, opened with its password at each login (see <a href="man-home.html">home(1)</a>); the recovery key is shown.</li>
 <li><code>-c FULL_NAME</code>: the account's full name.</li>
 <li><code>--password-stdin</code>: read the password from standard input.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo useradd --sudo -c &quot;Bob Smith&quot; bob</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-userdel.html">userdel(1)</a>, <a href="man-passwd.html">passwd(1)</a>, <a href="man-id.html">id(1)</a>, <a href="man-sudo.html">sudo(1)</a></p>
+<p><a href="man-userdel.html">userdel(1)</a>, <a href="man-passwd.html">passwd(1)</a>, <a href="man-home.html">home(1)</a>, <a href="man-id.html">id(1)</a>, <a href="man-sudo.html">sudo(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@d9ca1ff. <a href="https://github.com/danieljaouen/lepton/blob/main/man/useradd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@23b6dd3. <a href="https://github.com/danieljaouen/lepton/blob/main/man/useradd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

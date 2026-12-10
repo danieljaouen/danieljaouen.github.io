@@ -148,6 +148,7 @@
 <pre><code class="language-sh">sudo svc enable --now sshd    # start it now and at every boot
 sudo svc disable --now sshd   # stop it, and keep it off</code></pre>
 <p><strong>Keys only.</strong> <code>sshd</code> never accepts a password: it offers no password or keyboard-interactive login at all. You log in as one of Lepton's accounts with a key listed in that account's <code>~/.ssh/authorized_keys</code>, one public key per line, as OpenSSH writes them (<code>ssh-ed25519 AAAA... comment</code>). Root may log in the same way, with a key in <code>/root/.ssh/authorized_keys</code>. An <code>authorized_keys</code> file that group or others can write to is ignored.</p>
+<p><strong>Encrypted homes.</strong> A key can't open a home kept encrypted (<code>home encrypt</code>) while it is locked: a session with a terminal asks for the account's password first, which unlocks it, and a command or SFTP without one is refused until it is unlocked. The keys are read from the copy kept beside the image, <code>/var/lib/lepton/homes/NAME.authorized_keys</code>.</p>
 <p>To set it up, from the other computer, copy its public key over (with a USB drive, the clipboard, or <code>curl</code>), then on Lepton:</p>
 <pre><code class="language-sh">mkdir -p ~/.ssh
 cat id_ed25519.pub &gt;&gt; ~/.ssh/authorized_keys
@@ -165,6 +166,7 @@ svc logs sshd                 # the host key's fingerprint and the address to us
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>~/.ssh/authorized_keys</code>: the keys that may log in to an account.</li>
+<li><code>/var/lib/lepton/homes/NAME.authorized_keys</code>: its copy, read while an encrypted home is locked.</li>
 <li><code>/var/lib/lepton/ssh/ssh_host_ed25519_key</code>, <code>.pub</code>: the host key.</li>
 <li><code>/etc/lepton/services/sshd.service</code>: the service.</li>
 </ul>
@@ -173,10 +175,10 @@ svc logs sshd                 # the host key's fingerprint and the address to us
 svc logs sshd -f
 ssh-keygen -l -f /var/lib/lepton/ssh/ssh_host_ed25519_key.pub</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-rsync.html">rsync(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-useradd.html">useradd(1)</a>, <a href="https://trylepton.app/docs/ssh.html#logging-in-to-lepton">https://trylepton.app/docs/ssh.html#logging-in-to-lepton</a></p>
+<p><a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-rsync.html">rsync(1)</a>, <a href="man-svc.html">svc(1)</a>, <a href="man-useradd.html">useradd(1)</a>, <a href="man-home.html">home(1)</a>, <a href="https://trylepton.app/docs/ssh.html#logging-in-to-lepton">https://trylepton.app/docs/ssh.html#logging-in-to-lepton</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@d9ca1ff. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sshd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@23b6dd3. <a href="https://github.com/danieljaouen/lepton/blob/main/man/sshd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
