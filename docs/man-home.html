@@ -170,7 +170,8 @@ home may be locked or unlocked.</code></pre>
 using it (Firefox, Claude Code, a terminal's native program in it):
 it says which are, before copying anything. If it stops half-way,
 the home stays encrypted as it was, and running it again starts
-over.</code></pre>
+over. Files a program wrote in the home's folder while it was locked
+(hidden while it was open) are kept, in `/home/.USER.while-locked`.</code></pre>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>--size SIZE</code>: the image's size, for <code>home encrypt</code>: <code>8G</code>, <code>500M</code> or a number of MiB. It can't grow later: <code>home decrypt</code>, then encrypt again.</li>
@@ -193,7 +194,7 @@ sudo home unlock bob</code></pre>
 <p><a href="man-passwd.html">passwd(1)</a>, <a href="man-useradd.html">useradd(1)</a>, sshd(8), <a href="man-su.html">su(1)</a>, <a href="https://trylepton.app/docs/users.html#encrypted-homes">https://trylepton.app/docs/users.html#encrypted-homes</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@4d10594. <a href="https://github.com/danieljaouen/lepton/blob/main/man/home.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@3e8f688. <a href="https://github.com/danieljaouen/lepton/blob/main/man/home.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
