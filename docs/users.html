@@ -188,9 +188,10 @@ id                          # who you are and your groups</code></pre>
 home                        # encrypted? unlocked?
 home lock                   # lock it now (cd / first)
 home unlock                 # unlock it: the password, or the recovery key
+home recovery               # a new recovery key (the old one stops working)
 home decrypt                # back to a plain folder
 sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
-<p><code>home encrypt</code> copies your home into an encrypted disk image, <code>/var/lib/lepton/homes/NAME.img</code>, encrypted by the kernel's dm-crypt (AES-256-XTS). Its key is random, and kept only wrapped by your password and by a <strong>recovery key</strong> that <code>home encrypt</code> shows once: write it down, and keep it apart from the computer. Without the password or the recovery key, nobody can open the home: not even root can reset it.</p>
+<p><code>home encrypt</code> copies your home into an encrypted disk image, <code>/var/lib/lepton/homes/NAME.img</code>, encrypted by the kernel's dm-crypt (AES-256-XTS). Its key is random, and kept only wrapped by your password and by a <strong>recovery key</strong> that <code>home encrypt</code> shows once: write it down, and keep it apart from the computer. It has no characters that look like others (no B, 8, O, 0, I, L or 1), and case, dashes and spaces don't matter when you type it back. Without the password or the recovery key, nobody can open the home: not even root can reset it. Lost it, or want one without B/8 or O/0 (homes encrypted before 1.114)? <code>home recovery</code> makes a new one, after your password; the old one stops working.</p>
 <p>Logging in with your password unlocks the home: on the console, with <code>su</code>, or with <code>sudo</code>. It stays unlocked until <code>home lock</code>, or until the machine stops. Locked, your home is an empty folder that nobody may write to. <code>passwd</code> wraps the key with the new password; if root sets a new password while the home is locked, the home still opens with the old one (or the recovery key: <code>home unlock</code>).</p>
 <p><a href="ssh.html">SSH</a> logins are keys only, and a key can't open a locked home: a session with a terminal (<code>ssh alice@lepton</code>) asks for your password before the shell starts, and a command or SFTP without one is refused until the home is unlocked. The keys that may log in are read from a copy of <code>~/.ssh/authorized_keys</code> kept beside the image, made each time the home is unlocked or locked.</p>
 <p>The image is sparse: it takes room on the disk only as files are written to it, up to its size (by default, what your home holds and half the free space; <code>home encrypt --size 20G</code> chooses one). It can't grow later: <code>home decrypt</code> and encrypt it again. Root's home isn't encrypted (it holds what Lepton needs at boot).</p>
@@ -211,7 +212,7 @@ sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
 <tr><td><a href="commands.html#cmd-passwd"><code>passwd</code></a></td><td>change your password (root: anyone's)</td><td><code>passwd [--stdin] [USER]</code></td></tr>
 <tr><td><a href="commands.html#cmd-useradd"><code>useradd</code></a></td><td>create a user account (and its home) (needs <a href="users.html">sudo</a>)</td><td><code>useradd [--sudo] [--encrypt] [-c FULL_NAME] [--password-stdin] NAME</code></td></tr>
 <tr><td><a href="commands.html#cmd-userdel"><code>userdel</code></a></td><td>delete a user account (needs <a href="users.html">sudo</a>)</td><td><code>userdel [-r] NAME</code></td></tr>
-<tr><td><a href="commands.html#cmd-home"><code>home</code></a></td><td>encrypted homes: encrypt yours (it opens with your password when you log in), unlock, lock, decrypt</td><td><code>home [status] [USER] | encrypt [--size SIZE] [--password-stdin] [USER] | unlock [--password-stdin] [USER] | lock [USER] | decrypt [USER]</code></td></tr>
+<tr><td><a href="commands.html#cmd-home"><code>home</code></a></td><td>encrypted homes: encrypt yours (it opens with your password when you log in), unlock, lock, decrypt</td><td><code>home [status] [USER] | encrypt [--size SIZE] [--password-stdin] [USER] | unlock [--password-stdin] [USER] | lock [USER] | decrypt [USER] | recovery [--password-stdin] [USER]</code></td></tr>
 <tr><td><a href="commands.html#cmd-whoami"><code>whoami</code></a></td><td>print effective user name</td><td><code>whoami</code></td></tr>
 <tr><td><a href="commands.html#cmd-who"><code>who</code></a></td><td>show who is logged in: at the console or over SSH, since when, from where</td><td><code>who [-H] [-q] [-b] [-m | am i]</code></td></tr>
 <tr><td><a href="commands.html#cmd-id"><code>id</code></a></td><td>print user and group information</td><td><code>id [USER]</code></td></tr>
@@ -219,7 +220,7 @@ sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@86efff9. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@694969f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

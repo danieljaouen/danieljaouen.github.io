@@ -142,10 +142,10 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>home</code> - encrypted homes: encrypt yours (it opens with your password when you log in), unlock, lock, decrypt</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>home [status] [USER] | encrypt [--size SIZE] [--password-stdin] [USER] | unlock [--password-stdin] [USER] | lock [USER] | decrypt [USER]</code></pre>
+<pre><code>home [status] [USER] | encrypt [--size SIZE] [--password-stdin] [USER] | unlock [--password-stdin] [USER] | lock [USER] | decrypt [USER] | recovery [--password-stdin] [USER]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Keep a home encrypted. <code>home encrypt</code> copies your home into an encrypted disk image, <code>/var/lib/lepton/homes/NAME.img</code>, which opens with your password: logging in on the console, <code>su</code> and <code>sudo</code> with your password unlock it, and it stays unlocked until <code>home lock</code> or the machine stops. Locked, your home is an empty folder that nobody may write to; without your password or the recovery key, what is in the image can't be read, by root either.</p>
-<p>The image is an ext2 filesystem encrypted with the kernel's dm-crypt (AES-256-XTS). Its key is random, and stored only wrapped (AES-256-GCM) by a key derived from your password (PBKDF2-SHA512) and by a recovery key, which <code>home encrypt</code> shows once: write it down, and keep it apart from the computer. Changing your password with <code>passwd</code> wraps the key again; the image isn't rewritten.</p>
+<p>The image is an ext2 filesystem encrypted with the kernel's dm-crypt (AES-256-XTS). Its key is random, and stored only wrapped (AES-256-GCM) by a key derived from your password (PBKDF2-SHA512) and by a recovery key, which <code>home encrypt</code> shows once: write it down, and keep it apart from the computer. It is 32 letters and digits in groups of four, with none that look like another (no B, 8, O, 0, I, L or 1); typed back, case, dashes and spaces don't matter. Changing your password with <code>passwd</code> wraps the key again; the image isn't rewritten.</p>
 <p>SSH logins (keys only) can't open a locked home: a session with a terminal asks for your password first, and a command or SFTP without one is refused until the home is unlocked. The keys that may log in are read from a copy of <code>~/.ssh/authorized_keys</code> kept beside the image.</p>
 <p>With no arguments, <code>home</code> says whether your home is encrypted, and whether it is unlocked. root may run every subcommand for another user.</p>
 <p><code>home encrypt</code> :   Encrypt the home (you are asked for the password). The image's size</p>
@@ -156,6 +156,9 @@ programs using the home (Firefox) first.</code></pre>
 <pre><code class="language-sh">recovery key, you are asked for your account's password, which opens
 it from then on.</code></pre>
 <p><code>home lock</code> :   Unmount it now (nothing may be using it: <code>cd /</code> first).</p>
+<p><code>home recovery</code> :   Make a new recovery key, after the password (or the current recovery</p>
+<pre><code class="language-sh">key), and show it once. The old key no longer opens the home. The
+home may be locked or unlocked.</code></pre>
 <p><code>home decrypt</code> :   Copy the home out of the image into a plain folder again, and delete</p>
 <pre><code class="language-sh">the image and its keys. It must be unlocked.</code></pre>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
@@ -174,12 +177,13 @@ it from then on.</code></pre>
 home encrypt --size 20G
 home
 home lock
+home recovery
 sudo home unlock bob</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-passwd.html">passwd(1)</a>, <a href="man-useradd.html">useradd(1)</a>, sshd(8), <a href="man-su.html">su(1)</a>, <a href="https://trylepton.app/docs/users.html#encrypted-homes">https://trylepton.app/docs/users.html#encrypted-homes</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@86efff9. <a href="https://github.com/danieljaouen/lepton/blob/main/man/home.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@694969f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/home.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
