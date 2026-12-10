@@ -189,6 +189,13 @@ mix lepton.iso &amp;&amp; mix lepton.qemu --test &amp;&amp; mix lepton.publish</
 <li>Commits need your name and email: <code>GIT_AUTHOR_NAME</code>, <code>GIT_AUTHOR_EMAIL</code> (and <code>GIT_COMMITTER_...</code>), or <code>user.name</code> and <code>user.email</code> in <code>~/.gitconfig</code>.</li>
 <li>On the live ISO all of this is kept in memory: give the VM 6 GB or more.</li>
 </ul>
+<h3 id="a-newer-erlang-or-elixir">A newer Erlang or Elixir<a class="anchor" href="#a-newer-erlang-or-elixir" aria-label="Link to this section">#</a></h3>
+<p>Lepton's modules are compiled by the Erlang (OTP) and Elixir that run the build, and the image carries that same Elixir, so they must be the ones <code>versions.toml</code> names. On a Mac they are Homebrew's. In Lepton, the build fetches them: builds.hex.pm's OTP (the build Lepton itself runs on) and its Elixir compiled for that OTP, their checksums checked. So moving the next ISO to a newer OTP or Elixir is:</p>
+<pre><code class="language-sh">mix lepton.versions             # what is newer (builds.hex.pm's newest Elixir, and the newest OTP it is built for)
+mix lepton.versions --write     # record it in versions.toml
+mix lepton.toolchain test       # the tests, under the new OTP and Elixir
+mix lepton.iso &amp;&amp; mix lepton.qemu --test</code></pre>
+<p><code>mix lepton.iso</code> sees that the running OTP or Elixir isn't the one <code>versions.toml</code> names, fetches them into <code>_build/lepton/toolchain/</code> (<code>mix lepton.toolchain</code> on its own does just that), and runs itself again under them. Mix compiles there into a build directory of the toolchain's own, so <code>_build/</code> is left as it was. A Mac building after that needs the same versions: <code>brew upgrade erlang elixir</code>.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>No display: machines run on their serial consoles. Lepton as a guest works fully there; a desktop guest's screen isn't shown.</li>
@@ -203,7 +210,7 @@ mix lepton.iso &amp;&amp; mix lepton.qemu --test &amp;&amp; mix lepton.publish</
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f2538f6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/virtual-machines.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@eb23797. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/virtual-machines.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
