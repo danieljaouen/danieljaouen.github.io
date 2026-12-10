@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Languages and keyboards - Lepton OS docs</title>
-  <meta name="description" content="Type Japanese, Korean, Hebrew, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard or the taskbar's keyboard menu, switch with Super+Space, type romaji into kana and kanji and compose Hangul in Firefox, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
+  <meta name="description" content="Type Japanese, Korean, Hebrew, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard or the taskbar's keyboard menu, switch with Super+Space, type romaji into kana and kanji and compose Hangul in Firefox and terminal windows, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -141,7 +141,7 @@
 <h1 id="languages-and-keyboards">Languages and keyboards<a class="anchor" href="#languages-and-keyboards" aria-label="Link to this section">#</a></h1>
 <p>Accented letters (é ü ñ č) type everywhere with Alt, on the console as well as on the desktop: see <a href="accents.html">Typing accents</a>.</p>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
-<p>The Start menu's <strong>Settings</strong> (or <code>settings</code> in a terminal) shows the pointer's speed, scrolling, Caps Lock and the Alt/Cmd swap on one screen. Choose one with the arrow keys and change it with ←/→, Enter or a click (a click on the speed bar sets the speed there). Each change takes effect at once and is kept across reboots; the commands below set the same things.</p>
+<p>The Start menu's <strong>Settings</strong> (or <code>settings</code> in a terminal) shows the pointer's speed, scrolling, Caps Lock, the Alt/Cmd swap and the classic desktop's dark mode and wallpaper (see <a href="desktop.html#wallpaper-and-dark-mode">the desktop</a>) on one screen. Choose one with the arrow keys and change it with ←/→, Enter or a click (a click on the speed bar sets the speed there). Each change takes effect at once and is kept across reboots; the commands below set the same things.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -246,20 +246,19 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <p>Before converting: Return enters the kana as they are, Backspace takes back a letter, Esc throws the reading away, F7 makes it katakana (<code>konpyu-ta-</code> F7 is コンピューター).</p>
 <p>To type English without leaving Japanese, press <strong>Right Alt</strong> or <strong>Shift+Space</strong> (the taskbar shows <code>A</code>; again for Japanese), or on a Japanese keyboard <strong>英数</strong> (Eisū) for English and <strong>かな</strong> (Kana) for Japanese, as on a Mac; 半角/全角 switches too.</p>
 <h2 id="where-they-compose">Where they compose<a class="anchor" href="#where-they-compose" aria-label="Link to this section">#</a></h2>
-<p>Korean and Japanese compose in programs that take composed text: Firefox and other GTK programs, through Wayland's text-input protocol. In Lepton's own windows (terminal windows, <code>le</code>) the keys type English: they don't take composed text yet, though they show Korean and Japanese text. To show Korean and Japanese pages, Firefox comes with the fonts (see <a href="apps.html">Apps</a>).</p>
+<p>Korean and Japanese compose in programs that take composed text: Firefox and other GTK programs, through Wayland's text-input protocol, and Lepton's terminal windows, so the shell, <code>le</code> and every program in a terminal get Hangul, kana and kanji. A terminal window shows what is being composed at its cursor, on a lighter background (the word being converted reversed), and the Japanese candidates open under it; the program gets the text when it is entered. Shortcuts (Ctrl+C, Ctrl+X in <code>le</code>) go on to the program as always: what was composed is entered first. To show Korean and Japanese pages, Firefox comes with the fonts (see <a href="apps.html">Apps</a>).</p>
 <h2 id="in-leptons-own-windows">In Lepton's own windows<a class="anchor" href="#in-leptons-own-windows" aria-label="Link to this section">#</a></h2>
 <p>The layouts type in terminal windows too: the shell and <code>le</code> get the characters. Terminal windows, title bars and the taskbar draw with the built-in Terminus font, and with GNU Unifont's glyphs for what Terminus lacks: Chinese, Japanese and Korean, Thai, Devanagari, Hebrew, Arabic and the rest of Unicode's first 65,536 characters. They are bitmaps, one glyph per character. Terminal windows show scripts whose letters join or reorder (Devanagari, Arabic) one character at a time, left to right, not shaped as Firefox shows them. The taskbar and its menus do a little more, enough for a word: marks go on their letters, vowel signs written first come first, Arabic letters join, and Hebrew and Arabic run right to left.</p>
 <p>Chinese, Japanese and Korean characters take two columns, as in other terminals: the shell's line editor, <code>le</code>, <code>ls</code> and terminal windows count them so, and so do terminals you reach Lepton from over SSH.</p>
 <h2 id="not-yet">Not yet<a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Chinese input, which needs converting from pinyin with a dictionary.</li>
-<li>Japanese and Korean in Lepton's own windows (terminal windows, <code>le</code>).</li>
 <li>Layouts' AltGr (third level) characters and dead keys (the accents above work in every layout).</li>
 <li>Layouts on the text console (outside the desktop).</li>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@0997c40. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ea6be49. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
