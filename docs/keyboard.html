@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Languages and keyboards - Lepton OS docs</title>
-  <meta name="description" content="Type Korean, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard, switch with Super+Space, compose Hangul in Firefox, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
+  <meta name="description" content="Type Japanese, Korean, Hebrew, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard or the taskbar's keyboard menu, switch with Super+Space, type romaji into kana and kanji and compose Hangul in Firefox, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
@@ -168,19 +168,21 @@
 <p>On the desktop the Alt and Super keys trade places, left and right, for Photon's shortcuts and every program. The text console has no use for Super, so there the Super keys type as Alt too and Alt stays Alt. The setting is kept across reboots; <code>keyboard swap-alt off</code> puts the keys back, and <code>keyboard swap-alt</code> says which it is.</p>
 <p>macOS keeps some Cmd shortcuts for itself (Cmd+Tab, Cmd+Space) unless UTM has captured the keyboard; those never reach Lepton.</p>
 <h2 id="input-sources">Input sources<a class="anchor" href="#input-sources" aria-label="Link to this section">#</a></h2>
-<p>The desktop types US English until you add other input sources: a keyboard layout (Thai, Hindi, Arabic, ...) or Korean. Add them with <code>keyboard</code>:</p>
+<p>The desktop types US English until you add other input sources: a keyboard layout (Hebrew, Thai, Hindi, Arabic, ...), Korean or Japanese.</p>
+<p>The classic taskbar's <strong>keyboard</strong>, beside the clock, shows the one in use (EN, あ for Japanese, 한 for Korean, HE, TH, ...). Click it for the menu of sources, each by its name in its own language (English, 日本語, עברית, 한국어, ไทย, العربية, ...): yours first, the one in use highlighted, then the others, greyed. Click one to type with it; one that isn't yours yet is added first.</p>
+<p>Or add them with <code>keyboard</code>:</p>
 <p>keyboard add ko th keyboard</p>
 <pre><code>* us  English (US)
   ko  Korean (Hangul, 2-set)
   th  Thai
 Super+Space: the next one.
 Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and English.</code></pre>
-<p>With more than one, <strong>Super+Space</strong> moves to the next source, and the classic taskbar shows the one in use (EN, KO, TH, ...) beside the clock: click it to move to the next. The choice is the system's, and is kept across reboots.</p>
+<p>With more than one, <strong>Super+Space</strong> moves to the next source. The choice is the system's, and is kept across reboots.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, ...) and Korean; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
+<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Hebrew, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
 </tbody></table></div>
 <h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -188,6 +190,7 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <tbody>
 <tr><td><code>us</code></td><td>English (US)</td></tr>
 <tr><td><code>ko</code></td><td>Korean: the 2-set (Dubeolsik) keyboard, composed into Hangul</td></tr>
+<tr><td><code>ja</code></td><td>Japanese: romaji typed into kana, converted to kanji</td></tr>
 <tr><td><code>th</code></td><td>Thai (Kedmanee)</td></tr>
 <tr><td><code>hi</code></td><td>Hindi (InScript)</td></tr>
 <tr><td><code>bn</code></td><td>Bengali</td></tr>
@@ -199,7 +202,9 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <tr><td><code>he</code></td><td>Hebrew</td></tr>
 <tr><td><code>vi</code></td><td>Vietnamese</td></tr>
 </tbody></table></div>
-<p>The layouts are xkeyboard-config's, the ones other Linux desktops use, with their plain and Shift characters. You can have up to three besides English. English stays the first layout, so shortcuts (Ctrl+C, Ctrl+T in Firefox) are where they always are, whatever you type with.</p>
+<p>The layouts are xkeyboard-config's, the ones other Linux desktops use, with their plain and Shift characters. You can have up to three besides English (Korean and Japanese don't count: they type with the US keys). English stays the first layout, so shortcuts (Ctrl+C, Ctrl+T in Firefox) are where they always are, whatever you type with.</p>
+<h2 id="hebrew">Hebrew<a class="anchor" href="#hebrew" aria-label="Link to this section">#</a></h2>
+<p>Hebrew (<code>he</code>) is the standard Israeli layout, as printed on Hebrew keyboards: <code>t</code> is א, <code>c</code> is ב, <code>d</code> is ג, <code>a</code> is ש, and so on; the number row stays. It types in every window, Firefox and terminal windows alike. Firefox lays Hebrew out right to left; terminal windows show the letters in the order typed (left to right), as most terminals do.</p>
 <h2 id="korean">Korean<a class="anchor" href="#korean" aria-label="Link to this section">#</a></h2>
 <p>Korean uses the US keys, with the 2-set layout printed on Korean keyboards: <code>r</code> is ㄱ, <code>k</code> is ㅏ, and Shift gives the doubled consonants (<code>R</code> is ㄲ) and ㅒ ㅖ. As you type, the jamo compose into a syllable, shown underlined while it can still change:</p>
 <div class="table-wrap"><table>
@@ -210,20 +215,51 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <tr><td><code>dkssudgktpdy</code></td><td>안녕하세요</td></tr>
 </tbody></table></div>
 <p>A vowel after a final consonant takes the consonant into the next syllable, as on any Korean keyboard (<code>ekfr</code> is 닭, <code>ekfrk</code> is 달가). Backspace takes back one jamo at a time. Space, Return, punctuation, a click or another window finish the syllable.</p>
-<p>To type English without leaving Korean, press the <strong>Hangul</strong> key, <strong>Right Alt</strong> (where a Korean keyboard has its 한/영 key) or <strong>Shift+Space</strong>; the indicator shows <code>A</code>. Press it again for Hangul.</p>
-<p>Hangul is composed in programs that take composed text: Firefox and other GTK programs, through Wayland's text-input protocol. In Lepton's own windows (terminal windows, <code>le</code>) the keys type English: they don't take composed text yet, though they show Korean text. To show Korean pages, Firefox comes with the fonts (see <a href="apps.html">Apps</a>).</p>
+<p>To type English without leaving Korean, press the <strong>Hangul</strong> key, <strong>Right Alt</strong> (where a Korean keyboard has its 한/영 key) or <strong>Shift+Space</strong>; the taskbar shows <code>A</code>. Press it again for Hangul.</p>
+<h2 id="japanese">Japanese<a class="anchor" href="#japanese" aria-label="Link to this section">#</a></h2>
+<p>Japanese types romaji, as Japanese input methods do: the kana show underlined as you type (<code>nihongo</code> is にほんご), and <strong>Space</strong> converts them to kanji (日本語). Return enters the text.</p>
+<p>keyboard add ja</p>
+<p>The first time, <code>keyboard add ja</code> (or picking 日本語 in the taskbar's menu) downloads the dictionary conversion uses: SKK-JISYO.L, the SKK project's large dictionary (about 10 MB; GPL), kept in Lepton's state directory. Until it is there (offline, say) Japanese types kana, and Space offers hiragana or katakana.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>Kana</th><th>Space</th></tr></thead>
+<tbody>
+<tr><td><code>nihongo</code></td><td>にほんご</td><td>日本語</td></tr>
+<tr><td><code>kanji</code></td><td>かんじ</td><td>漢字</td></tr>
+<tr><td><code>watashihagakuseidesu</code></td><td>わたしはがくせいです</td><td>私は学生です</td></tr>
+<tr><td><code>toukyouniikimasu</code></td><td>とうきょうにいきます</td><td>東京に行きます</td></tr>
+</tbody></table></div>
+<p>Romaji as usual: <code>shi</code> or <code>si</code> し, <code>chi</code> or <code>ti</code> ち, <code>tsu</code> or <code>tu</code> つ, <code>fu</code> ふ, <code>ja</code> じゃ, <code>kya</code> きゃ; a doubled consonant is っ (<code>kitte</code> きって); <code>n</code> before a consonant is ん (<code>kanji</code>), and <code>nn</code> or <code>n'</code> ん before a vowel or <code>y</code> (<code>konnnichiha</code> こんにちは, <code>kin'en</code> きんえん); <code>xa</code> or <code>la</code> small ぁ, <code>xtu</code> っ. <code>-</code> is ー, <code>.</code> 。, <code>,</code> 、, <code>[</code> and <code>]</code> 「」, <code>/</code> ・.</p>
+<p><strong>Converting.</strong> Space splits the reading into words and converts each, leaving particles and endings in kana (は, を, です, ます), the word being changed highlighted. Then:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>Space or ↓</td><td>the word's next candidate; the second time, the list of them, under the text cursor</td></tr>
+<tr><td>Shift+Space or ↑</td><td>the candidate before</td></tr>
+<tr><td>1 to 9</td><td>the candidate with that number in the list</td></tr>
+<tr><td>← →</td><td>the word before or after</td></tr>
+<tr><td>Shift+← Shift+→</td><td>the word one kana shorter or longer (the rest is split again)</td></tr>
+<tr><td>F7, F6</td><td>the word in katakana, in hiragana</td></tr>
+<tr><td>Return</td><td>enters it all</td></tr>
+<tr><td>Backspace or Esc</td><td>back to the kana</td></tr>
+</tbody></table></div>
+<p>Typing on enters what is converted and starts anew. The words you choose are remembered and come first next time.</p>
+<p>Before converting: Return enters the kana as they are, Backspace takes back a letter, Esc throws the reading away, F7 makes it katakana (<code>konpyu-ta-</code> F7 is コンピューター).</p>
+<p>To type English without leaving Japanese, press <strong>Right Alt</strong> or <strong>Shift+Space</strong> (the taskbar shows <code>A</code>; again for Japanese), or on a Japanese keyboard <strong>英数</strong> (Eisū) for English and <strong>かな</strong> (Kana) for Japanese, as on a Mac; 半角/全角 switches too.</p>
+<h2 id="where-they-compose">Where they compose<a class="anchor" href="#where-they-compose" aria-label="Link to this section">#</a></h2>
+<p>Korean and Japanese compose in programs that take composed text: Firefox and other GTK programs, through Wayland's text-input protocol. In Lepton's own windows (terminal windows, <code>le</code>) the keys type English: they don't take composed text yet, though they show Korean and Japanese text. To show Korean and Japanese pages, Firefox comes with the fonts (see <a href="apps.html">Apps</a>).</p>
 <h2 id="in-leptons-own-windows">In Lepton's own windows<a class="anchor" href="#in-leptons-own-windows" aria-label="Link to this section">#</a></h2>
-<p>The layouts type in terminal windows too: the shell and <code>le</code> get the characters. Terminal windows, title bars and the taskbar draw with the built-in Terminus font, and with GNU Unifont's glyphs for what Terminus lacks: Chinese, Japanese and Korean, Thai, Devanagari, Arabic and the rest of Unicode's first 65,536 characters. They are bitmaps, one glyph per character: scripts whose letters join or reorder (Devanagari, Arabic) show their characters one by one, not shaped as Firefox shows them.</p>
+<p>The layouts type in terminal windows too: the shell and <code>le</code> get the characters. Terminal windows, title bars and the taskbar draw with the built-in Terminus font, and with GNU Unifont's glyphs for what Terminus lacks: Chinese, Japanese and Korean, Thai, Devanagari, Hebrew, Arabic and the rest of Unicode's first 65,536 characters. They are bitmaps, one glyph per character. Terminal windows show scripts whose letters join or reorder (Devanagari, Arabic) one character at a time, left to right, not shaped as Firefox shows them. The taskbar and its menus do a little more, enough for a word: marks go on their letters, vowel signs written first come first, Arabic letters join, and Hebrew and Arabic run right to left.</p>
 <p>Chinese, Japanese and Korean characters take two columns, as in other terminals: the shell's line editor, <code>le</code>, <code>ls</code> and terminal windows count them so, and so do terminals you reach Lepton from over SSH.</p>
 <h2 id="not-yet">Not yet<a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>Japanese and Chinese input, which needs converting from kana or pinyin with a dictionary.</li>
+<li>Chinese input, which needs converting from pinyin with a dictionary.</li>
+<li>Japanese and Korean in Lepton's own windows (terminal windows, <code>le</code>).</li>
 <li>Layouts' AltGr (third level) characters and dead keys (the accents above work in every layout).</li>
 <li>Layouts on the text console (outside the desktop).</li>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bac9fe5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@0997c40. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -237,7 +273,10 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
           <li><a href="#input-sources">Input sources</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#sources">Sources</a></li>
+          <li><a href="#hebrew">Hebrew</a></li>
           <li><a href="#korean">Korean</a></li>
+          <li><a href="#japanese">Japanese</a></li>
+          <li><a href="#where-they-compose">Where they compose</a></li>
           <li><a href="#in-leptons-own-windows">In Lepton's own windows</a></li>
           <li><a href="#not-yet">Not yet</a></li>
         </ul>
