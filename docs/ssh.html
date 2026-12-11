@@ -243,6 +243,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 <ul>
 <li>You log in as one of Lepton's <a href="users.html">accounts</a>, with a key in that account's <code>~/.ssh/authorized_keys</code> (one OpenSSH public key per line; options before the key are allowed and ignored). Root can log in the same way, with <code>/root/.ssh/authorized_keys</code>, which is how to reach the live ISO. An <code>authorized_keys</code> that group or others may write to is ignored.</li>
 <li>An <a href="users.html#encrypted-homes">encrypted home</a> that is locked opens only with the password: a login with a terminal asks for it before the shell starts, and a command or SFTP without one is refused until the home is unlocked.</li>
+<li>A Lepton whose <a href="getting-started.html#encrypting-the-data-partition">data partition is encrypted</a> starts nothing, sshd included, until its disk password is typed: <code>sudo data ssh on</code> lets you type it over SSH too, on port 2222 (<code>ssh -p 2222 alice@HOST</code>), with the keys of <code>~/.ssh/authorized_keys</code>.</li>
 <li>A login gets its own terminal, which follows your window's size: <code>le</code>, <code>tmux</code>, <code>top</code> and <code>sudo</code> work as on the console. Closing the connection ends everything the session started.</li>
 <li><code>svc logs sshd</code> shows every login and every refused key; <code>who</code> shows who is logged in now, on which terminal (<code>pts/0</code>, <code>pts/1</code>...) and from which address (<code>SSH_CLIENT</code> and <code>SSH_CONNECTION</code> say it too, as OpenSSH's do).</li>
 <li>To copy files, use <a href="rsync.html">rsync</a>, <code>scp</code> or <code>sftp</code> from the other computer: <code>rsync -av dir/ alice@192.168.1.23:dir/</code>. Lepton's server speaks SFTP, so a Mac's <code>sshfs</code> can mount your Lepton home too. Each account sees only its home over SFTP (root sees everything).</li>
@@ -268,7 +269,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@5898815. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c63d596. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

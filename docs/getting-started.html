@@ -187,12 +187,22 @@ Disk password: ********</code></pre>
 <p>The disk password is your account's password: the one the installer asked for, and the one <code>passwd</code> sets from then on. If your <a href="users.html#encrypted-homes">home is encrypted</a> too, the same password opens it at the same time. The installer shows a <strong>recovery key</strong> once, when it is done: write it down and keep it apart from the computer. Typed at the same prompt, it opens the disk if the password is lost. Without the password or the recovery key, nobody can read the disk: not you, not root.</p>
 <p>What it means:</p>
 <ul>
-<li>Nothing starts until the password is typed: no network, no SSH, no services. A machine you reach only over SSH (a VM on another computer) needs someone at its console at every start.</li>
+<li>Nothing starts until the password is typed: no network, no SSH, no services, unless unlocking over SSH is on (below).</li>
 <li>It protects a disk that is lost or stolen, not one someone alters and gives back: the OS partition (GRUB, the kernel, the initramfs) isn't encrypted, so it could be changed to capture the password.</li>
 <li>The data is encrypted with the kernel's dm-crypt (AES-256-XTS, which Apple silicon does in hardware). Its key is random, and stored at the start of <code>LEPTON-DATA</code> only wrapped by your password (PBKDF2-SHA512, AES-256-GCM) and by the recovery key.</li>
-<li>Only a new install can encrypt; an installed Lepton can't be encrypted where it is yet. Upgrades keep it encrypted.</li>
-<li>The account made at install is the one whose password opens the disk. Accounts added later log in as usual, after the disk is open.</li>
+<li>Upgrades keep it encrypted.</li>
+<li>The account made at install is the one whose password opens the disk; <code>sudo data add bob</code> lets another's open it too (<code>data remove</code>, <code>userdel</code>: no longer). <code>sudo data recovery</code> makes a new recovery key. <code>data</code> says how it stands.</li>
 </ul>
+<h4 id="encrypting-an-installed-lepton">Encrypting an installed Lepton<a class="anchor" href="#encrypting-an-installed-lepton" aria-label="Link to this section">#</a></h4>
+<p><code>sudo data encrypt</code> encrypts the data partition of a Lepton that is installed already, keeping everything on it. It asks for your password and shows the recovery key, and does it at the next start (<code>sudo reboot</code>): after the disk password, Lepton makes 16 MiB of room at the end of the file system for the header, then rewrites the whole partition encrypted, saying how far it got. That takes a few minutes for every 10 GB. A chunk is never overwritten before its encrypted copy is safely written, so a power cut half-way loses nothing: the next start asks for the password and carries on. It needs 64 MiB free. Copy what you can't lose somewhere else first all the same; <code>sudo data cancel</code> changes your mind before the restart.</p>
+<p>On an SSD, copies of the old, unencrypted data may stay in the drive's spare blocks for a while, out of Lepton's reach. A new install with <code>--encrypt</code> never writes them.</p>
+<h4 id="unlocking-over-ssh">Unlocking over SSH<a class="anchor" href="#unlocking-over-ssh" aria-label="Link to this section">#</a></h4>
+<p>A machine nobody sits at, such as a VM on another computer, can be unlocked over the network: <code>sudo data ssh on</code>. At every start, while the consoles wait for the disk password, a small SSH server listens on port <strong>2222</strong>:</p>
+<pre><code>$ ssh -p 2222 alice@lepton
+Lepton OS 1.121.0 on lepton: the data on its disk is encrypted.
+Disk password: ********
+Unlocked: Lepton is starting. Log in as usual in a moment (ssh, port 22).</code></pre>
+<p>Only keys log in, and only those of the accounts that open the disk: their <code>~/.ssh/authorized_keys</code>, copied into the partition's header (the files themselves are encrypted), and again at every start. Its host key is its own, kept unencrypted beside them, since it is needed before the disk opens: someone with the disk could read it and pretend to be this unlock server (never your sshd, whose key stays encrypted on port 22). It needs a wired network (DHCP): Wi-Fi's passwords are on the encrypted partition. <code>sudo data ssh on --port 2200</code> chooses another port; <code>sudo data ssh off</code> turns it off.</p>
 <h3 id="alongside-other-systems">Alongside other systems<a class="anchor" href="#alongside-other-systems" aria-label="Link to this section">#</a></h3>
 <p>A disk that already has partitions (macOS's, say, with room made for Lepton) keeps them. <code>lepton-install</code> lists what is on it and offers the places where Lepton fits without touching anything else:</p>
 <pre><code class="language-text">/dev/vda (64 GiB) has:
@@ -252,6 +262,7 @@ Where should Lepton go?
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-lepton-install"><code>lepton-install</code></a></td><td>install Lepton from the ISO onto a disk, or upgrade it there (keeping your files) (needs <a href="users.html">sudo</a>)</td><td><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [--encrypt] [/dev/DISK | /dev/PARTITION]</code></td></tr>
+<tr><td><a href="commands.html#cmd-data"><code>data</code></a></td><td>the data partition: encrypt it where it is, who opens it, unlocking it over SSH at boot</td><td><code>data [status] | encrypt [--password-stdin] [USER] | cancel | add [--password-stdin] USER | remove USER | recovery | ssh on [--port PORT] | ssh off</code></td></tr>
 </tbody></table></div>
 <h2 id="shut-down">Shut down<a class="anchor" href="#shut-down" aria-label="Link to this section">#</a></h2>
 <p>Type <code>sudo poweroff</code> (just <code>poweroff</code> on the live ISO, where you are root), or use UTM's power button → <strong>Request power down</strong>. Lepton hears the virtual power button, warns the consoles, stops running services, unmounts USB drives and sshfs mounts, flushes the data partition and remounts it read-only, so the next start is a clean boot through GRUB. &quot;Force shut down&quot; and closing the VM window pull the plug and can't be intercepted.</p>
@@ -277,7 +288,7 @@ Where should Lepton go?
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@5898815. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c63d596. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
