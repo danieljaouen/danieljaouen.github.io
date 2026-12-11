@@ -147,16 +147,16 @@
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Change your password: you are asked for the current one, then for the new one twice. root may set anyone's password (<code>sudo passwd USER</code>) without the current one. Passwords are stored only as salted PBKDF2-SHA512 hashes.</p>
 <p>An encrypted home's key (<a href="man-home.html">home(1)</a>) is wrapped with the new password too. When root sets the password of someone whose encrypted home is locked, it can't be: the home still opens with the old password, or the recovery key (<code>home unlock</code>).</p>
-<p>On a Lepton whose data partition is encrypted (<code>lepton-install --encrypt</code>), the disk's key is wrapped with the new password as well, so the password asked for at every start is the new one.</p>
+<p>On a Lepton whose data partition is encrypted (<code>lepton-install --encrypt</code>), the disk's key is wrapped with the new password as well, so the password asked for at every start is the new one. The same goes for one that <code>data encrypt</code> is to encrypt at the next start. If the key can't be wrapped again, <code>passwd</code> says so, and how to put it right, and exits with status 1: your login password has changed, the disk's hasn't.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>--stdin</code>: read the new password from standard input (root only, for scripts).</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-useradd.html">useradd(1)</a>, <a href="man-home.html">home(1)</a>, <a href="man-sudo.html">sudo(1)</a>, <a href="man-su.html">su(1)</a>, <a href="man-lepton-install.html">lepton-install(1)</a></p>
+<p><a href="man-useradd.html">useradd(1)</a>, <a href="man-home.html">home(1)</a>, <a href="man-sudo.html">sudo(1)</a>, <a href="man-su.html">su(1)</a>, <a href="man-data.html">data(1)</a>, <a href="man-lepton-install.html">lepton-install(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@c63d596. <a href="https://github.com/danieljaouen/lepton/blob/main/man/passwd.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d490274. <a href="https://github.com/danieljaouen/lepton/blob/main/man/passwd.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

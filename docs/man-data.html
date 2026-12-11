@@ -155,7 +155,9 @@ the disk password, makes 16 MiB of room at the end of the file
 system (`resize2fs`), and rewrites the whole partition encrypted: a
 few minutes for every 10 GB. If it stops (a power cut), the next
 start asks for the password again and carries on. It needs 64 MiB
-free. Copy what you can't lose somewhere else first.</code></pre>
+free. Copy what you can't lose somewhere else first. If USER's
+password changes before the restart (`passwd`), the new one opens
+the disk.</code></pre>
 <p><code>data cancel</code> :   Don't encrypt it at the next start after all.</p>
 <p><code>data add USER</code> :   USER's password opens the disk too (you are asked for it).</p>
 <p><code>data remove USER</code> :   USER's password no longer opens it (<code>userdel</code> does this too). Not</p>
@@ -187,7 +189,7 @@ ssh -p 2222 alice@lepton</code></pre>
 <p><a href="man-lepton-install.html">lepton-install(1)</a>, <a href="man-home.html">home(1)</a>, <a href="man-passwd.html">passwd(1)</a>, sshd(8), <a href="https://trylepton.app/docs/getting-started.html#encrypting-the-data-partition">https://trylepton.app/docs/getting-started.html#encrypting-the-data-partition</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@c63d596. <a href="https://github.com/danieljaouen/lepton/blob/main/man/data.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d490274. <a href="https://github.com/danieljaouen/lepton/blob/main/man/data.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
