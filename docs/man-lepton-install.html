@@ -143,12 +143,14 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>lepton-install</code> - install Lepton from the ISO onto a disk, or upgrade it there (keeping your files)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [/dev/DISK | /dev/PARTITION]</code></pre>
+<pre><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [--encrypt] [/dev/DISK | /dev/PARTITION]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Install Lepton from the running ISO onto a disk, so that your files, apps and accounts are kept, or upgrade an installed Lepton to the release you booted. Only root may install: on the live ISO you are root; on an installed system use <code>sudo</code>.</p>
 <p><code>lepton-install</code> asks which disk to use (unless DISK is named), shows what is on it, and asks you to confirm. On a disk without Lepton it installs, then asks you to create your user account (a name and a password), which may use <code>sudo</code>. On a disk that has Lepton it asks whether to upgrade (replace Lepton, keeping everything else) or erase it and install from scratch.</p>
 <p>A disk that has other systems on it keeps them: Lepton goes into an empty partition or free space, never into EFI, Apple or Microsoft system partitions or one with files in it. Name a PARTITION to choose the place yourself.</p>
 <p>On a Mac with Apple silicon (booted with the Asahi kernel) Lepton goes into free space on the Mac's SSD (left by Asahi's installer) or on an external drive. The SSD is never erased (<code>--erase</code> is refused there), and its own partitions are never offered. Installed on the SSD, Lepton's boot loader goes in the EFI partition Asahi's installer made, so the Mac starts Lepton from there.</p>
+<h2 id="encryption">ENCRYPTION<a class="anchor" href="#encryption" aria-label="Link to this section">#</a></h2>
+<p>A new install can encrypt its data partition, <code>LEPTON-DATA</code>: the installer asks, after your account (<code>--encrypt</code> answers yes; <code>-y</code> alone means no). Everything on it (homes, accounts, Wi-Fi passwords, apps, logs) is then encrypted with dm-crypt (AES-256-XTS), and at every start each console asks for the disk password, before anything else starts. It is your account's password (<code>passwd</code> changes both); it opens your encrypted home too, if you have one. A recovery key, shown once when the install is done, opens the disk if the password is lost: write it down. The key is stored at the start of the partition, only wrapped by the password and by the recovery key. An installed Lepton can't be encrypted in place; upgrades keep the encryption.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-y</code>, <code>--yes</code>: do not ask: install, or upgrade an existing Lepton.</li>
@@ -157,17 +159,19 @@
 <li><code>--iso FILE</code>: install or upgrade from a downloaded ISO file instead of the booted ISO. On an installed system this is how to upgrade: then <code>sudo reboot</code>.</li>
 <li><code>-u NAME</code>: the user account to create.</li>
 <li><code>--password-stdin</code>: read the account's password from standard input.</li>
+<li><code>--encrypt</code>: encrypt the data partition, without asking (see ENCRYPTION).</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">lepton-install
 echo PASSWORD | lepton-install -y -u alice --password-stdin /dev/vda
+echo PASSWORD | lepton-install -y -u alice --password-stdin --encrypt /dev/vda
 lepton-install /dev/vda3
 sudo lepton-install --iso ~/Downloads/lepton.iso</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-lsblk.html">lsblk(1)</a>, <a href="man-useradd.html">useradd(1)</a>, <a href="man-sudo.html">sudo(1)</a>, <a href="https://trylepton.app/docs/getting-started.html">https://trylepton.app/docs/getting-started.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@5a804c0. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton-install.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@5898815. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton-install.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -175,6 +179,7 @@ sudo lepton-install --iso ~/Downloads/lepton.iso</code></pre>
           <li><a href="#name">NAME</a></li>
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#encryption">ENCRYPTION</a></li>
           <li><a href="#options">OPTIONS</a></li>
           <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>

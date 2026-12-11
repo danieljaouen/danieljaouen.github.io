@@ -179,6 +179,20 @@ shasum -a 256 lepton.iso      # compare with the SHA-256 on trylepton.app</code>
 <li>Log in with your user name and password.</li>
 </ol>
 <p>For an unattended install, <code>echo PASSWORD | lepton-install -y -u NAME --password-stdin /dev/vda</code> skips every question.</p>
+<h3 id="encrypting-the-data-partition">Encrypting the data partition<a class="anchor" href="#encrypting-the-data-partition" aria-label="Link to this section">#</a></h3>
+<p><code>lepton-install</code> also asks whether to <strong>encrypt the data partition</strong> (<code>--encrypt</code> says yes without asking). Then everything on it, meaning your files, the accounts and their password hashes, Wi-Fi passwords, SSH keys, apps, Docker images and logs, can't be read from the disk without your password: a stolen laptop or a copied VM disk shows only noise.</p>
+<p>At every start, before anything else, each console asks for it:</p>
+<pre><code>Lepton OS 1.120.0: the data on this disk is encrypted.
+Disk password: ********</code></pre>
+<p>The disk password is your account's password: the one the installer asked for, and the one <code>passwd</code> sets from then on. If your <a href="users.html#encrypted-homes">home is encrypted</a> too, the same password opens it at the same time. The installer shows a <strong>recovery key</strong> once, when it is done: write it down and keep it apart from the computer. Typed at the same prompt, it opens the disk if the password is lost. Without the password or the recovery key, nobody can read the disk: not you, not root.</p>
+<p>What it means:</p>
+<ul>
+<li>Nothing starts until the password is typed: no network, no SSH, no services. A machine you reach only over SSH (a VM on another computer) needs someone at its console at every start.</li>
+<li>It protects a disk that is lost or stolen, not one someone alters and gives back: the OS partition (GRUB, the kernel, the initramfs) isn't encrypted, so it could be changed to capture the password.</li>
+<li>The data is encrypted with the kernel's dm-crypt (AES-256-XTS, which Apple silicon does in hardware). Its key is random, and stored at the start of <code>LEPTON-DATA</code> only wrapped by your password (PBKDF2-SHA512, AES-256-GCM) and by the recovery key.</li>
+<li>Only a new install can encrypt; an installed Lepton can't be encrypted where it is yet. Upgrades keep it encrypted.</li>
+<li>The account made at install is the one whose password opens the disk. Accounts added later log in as usual, after the disk is open.</li>
+</ul>
 <h3 id="alongside-other-systems">Alongside other systems<a class="anchor" href="#alongside-other-systems" aria-label="Link to this section">#</a></h3>
 <p>A disk that already has partitions (macOS's, say, with room made for Lepton) keeps them. <code>lepton-install</code> lists what is on it and offers the places where Lepton fits without touching anything else:</p>
 <pre><code class="language-text">/dev/vda (64 GiB) has:
@@ -209,7 +223,7 @@ Where should Lepton go?
 </ol>
 <p>It grows when <code>LEPTON-DATA</code> is the last partition on the disk (as the installer makes it); a disk shared with another system, whose partitions come after Lepton's, is left as it is. The boot option <code>lepton.nogrow=1</code> skips growing.</p>
 <p>Before that, at every start, <code>LEPTON-DATA</code>'s file system is checked if it wasn't left cleanly (Lepton crashed, or the VM was stopped from outside) or the kernel once found something wrong with it: <code>e2fsck</code> repairs it, before anything uses it. (A file system marked with errors can't grow until it has been checked.) What it found is in <code>/var/log/messages</code>.</p>
-<p>With QEMU: <code>qemu-img create -f qcow2 disk.qcow2 8G</code>, then <code>mix lepton.qemu --disk disk.qcow2</code> to install and <code>mix lepton.qemu --no-cd --disk disk.qcow2</code> to boot the installed system (add <code>--login NAME:PASSWORD</code> with <code>--run</code> to script it).</p>
+<p>With QEMU: <code>qemu-img create -f qcow2 disk.qcow2 8G</code>, then <code>mix lepton.qemu --disk disk.qcow2</code> to install and <code>mix lepton.qemu --no-cd --disk disk.qcow2</code> to boot the installed system (add <code>--login NAME:PASSWORD</code> with <code>--run</code> to script it, and <code>--disk-password PASSWORD</code> for an encrypted data partition).</p>
 <h2 id="upgrade-to-a-new-release">Upgrade to a new release<a class="anchor" href="#upgrade-to-a-new-release" aria-label="Link to this section">#</a></h2>
 <p>Because Lepton and your data are on separate partitions, a new release replaces only Lepton. <a href="updating.html">Updating Lepton</a> has the steps in full, for UTM, QEMU and from inside Lepton; in short:</p>
 <ol>
@@ -228,6 +242,7 @@ Where should Lepton go?
 <tr><td><code>lepton-install /dev/vda3</code></td><td>install into that partition, leaving the disk's other partitions alone</td></tr>
 <tr><td>boot menu: <strong>live: leave installed disks alone</strong></td><td>start the ISO without your disk's files, accounts and settings (to erase that disk, say)</td></tr>
 <tr><td><code>lepton-install --iso FILE</code></td><td>install or upgrade from a downloaded ISO file</td></tr>
+<tr><td><code>lepton-install --encrypt</code></td><td>install with the data partition encrypted (asked otherwise)</td></tr>
 </tbody></table></div>
 <p>Started from an ISO that is using your disk, <code>lepton-install</code> can only upgrade it; to erase the disk and start over, choose <strong>live: leave installed disks alone</strong> in the ISO's boot menu (it shows for three seconds as the VM starts) and run <code>lepton-install --erase</code>.</p>
 <p>The installer says which release you had and which you have now, as builds: an identifier of the kernel and initramfs (a disk installed before builds were recorded says so). Disks installed before the <code>LEPTON-OS</code> partition existed have a 200 MiB &quot;EFI System&quot; partition in its place. They upgrade the same way for as long as a release fits; one that doesn't is refused without writing anything, and the installer says so.</p>
@@ -236,7 +251,7 @@ Where should Lepton go?
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-lepton-install"><code>lepton-install</code></a></td><td>install Lepton from the ISO onto a disk, or upgrade it there (keeping your files) (needs <a href="users.html">sudo</a>)</td><td><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [/dev/DISK | /dev/PARTITION]</code></td></tr>
+<tr><td><a href="commands.html#cmd-lepton-install"><code>lepton-install</code></a></td><td>install Lepton from the ISO onto a disk, or upgrade it there (keeping your files) (needs <a href="users.html">sudo</a>)</td><td><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [--encrypt] [/dev/DISK | /dev/PARTITION]</code></td></tr>
 </tbody></table></div>
 <h2 id="shut-down">Shut down<a class="anchor" href="#shut-down" aria-label="Link to this section">#</a></h2>
 <p>Type <code>sudo poweroff</code> (just <code>poweroff</code> on the live ISO, where you are root), or use UTM's power button → <strong>Request power down</strong>. Lepton hears the virtual power button, warns the consoles, stops running services, unmounts USB drives and sshfs mounts, flushes the data partition and remounts it read-only, so the next start is a clean boot through GRUB. &quot;Force shut down&quot; and closing the VM window pull the plug and can't be intercepted.</p>
@@ -262,7 +277,7 @@ Where should Lepton go?
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@5a804c0. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@5898815. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
