@@ -248,7 +248,7 @@ sudo svc enable --now myapp httpd</code></pre>
 <li>Restart the app: <code>sudo svc restart myapp</code>. <code>httpd</code> picks the new certificate by its name, and renews it from then on.</li>
 </ol>
 <h2 id="the-config-file">The config file<a class="anchor" href="#the-config-file" aria-label="Link to this section">#</a></h2>
-<p>Several sites, by name, are set in a TOML file (<code>httpd -f FILE</code>). Each <code>[site.NAME]</code> has a <code>host</code> (<code>*</code> for any name; <code>*.example.com</code> for its subdomains) and either <code>root</code> (files) or <code>proxy</code> (an app); <code>cert</code> and <code>key</code> give its certificate instead of the one kept for its name.</p>
+<p>Several sites, by name, are set in a TOML file (<code>httpd -f FILE</code>). Each <code>[site.NAME]</code> has a <code>host</code> (<code>*</code> for any name; <code>*.example.com</code> for its subdomains) and either <code>root</code> (files), <code>proxy</code> (an app) or <code>redirect</code> (another address, below); <code>cert</code> and <code>key</code> give its certificate instead of the one kept for its name.</p>
 <pre><code class="language-toml">port = 80
 tls_port = 443
 redirect_https = true
@@ -263,6 +263,10 @@ ban_for = &quot;1h&quot;           # how long a ban lasts
 host = &quot;myapp.example.com&quot;
 proxy = &quot;http://127.0.0.1:4000&quot;
 
+[site.myapp-www]
+host = &quot;www.myapp.example.com&quot;
+redirect = &quot;https://myapp.example.com&quot;
+
 [site.blog]
 host = &quot;blog.example.com&quot;
 root = &quot;/srv/blog&quot;
@@ -272,6 +276,9 @@ host = &quot;*&quot;
 root = &quot;/srv/www&quot;</code></pre>
 <p>Numbers may be written with <code>_</code> between digits, as TOML allows (<code>1_000_000</code>). A value <code>httpd</code> can't read (<code>rate_limit_max = &quot;10k&quot;</code>, <code>max_body = &quot;lots&quot;</code>) stops it with a message naming the key, rather than being guessed at.</p>
 <p>Options on the command line add a site for any name, after these.</p>
+<h3 id="redirecting-a-name-www">Redirecting a name (www)<a class="anchor" href="#redirecting-a-name-www" aria-label="Link to this section">#</a></h3>
+<p>A site with <code>redirect</code> sends every request on to another address, keeping its path and query: with <code>redirect = &quot;https://myapp.example.com&quot;</code>, <code>http://www.myapp.example.com/about?x=1</code> goes to <code>https://myapp.example.com/about?x=1</code>, with a <code>301</code> (moved for good, so browsers and search engines remember the one address). A plain HTTP request goes there in one step, even with <code>redirect_https</code>. The address may have a path (<code>https://example.com/blog</code>: put before the request's), but no query or <code>#fragment</code>; a site has <code>redirect</code>, <code>root</code> or <code>proxy</code>, not two of them.</p>
+<p>The www name still answers Let's Encrypt (<code>sudo cert letsencrypt ... www.myapp.example.com</code>), and visitors sent on aren't counted as failed requests (see <a href="#bans">Bans</a>). Behind a tunnel, as Cloudflare's, route the www name to <code>httpd</code> like the other.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
 <p>Request sizes: the URL (its path and query) and each header line up to 64 KiB, and 256 KiB of headers in all; beyond, <code>httpd</code> answers <code>414 URI Too Long</code> or <code>431 Request Header Fields Too Large</code> (and <code>400 Bad Request</code> to what isn't HTTP), and says so in its log. Nothing is cut short. A request's body (an upload) is passed on to the app as it comes, never kept by <code>httpd</code>; <code>-b 100M</code> (<code>max_body =</code>) sets the largest it passes on (beyond: <code>413 Content Too Large</code>), and the app may have its own limit (Phoenix's <code>Plug.Parsers</code> takes 8 MB unless its <code>:length</code> says otherwise). File sites take no uploads (<code>405</code>).</p>
 <p>Against abuse: a body that two servers could read two ways (both <code>Content-Length</code> and chunked, two lengths, an unknown <code>Transfer-Encoding</code>: how requests are smuggled past a proxy) is refused (<code>400</code>), or, with chunks, passed on without its <code>Content-Length</code>. Chunks are read as RFC 9112 writes them and nothing looser (a size of up to 16 hex digits, lines ending in CR LF, trailer fields within the limits on headers and the 30 seconds), and passed on rewritten the same way, so the app reads them as <code>httpd</code> does; anything else is <code>400</code>. A request names a path (or a full URL, whose path is taken: the <code>Host</code> header picks the site), else <code>400</code>. A client has 20 seconds for a request's headers (beyond: <code>408</code>) and 30 for each piece of its body, and at most <code>max_connections</code> (1024) are open at once (beyond: <code>503</code>).</p>
@@ -313,7 +320,7 @@ ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@d490274. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@df2b0f0. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
