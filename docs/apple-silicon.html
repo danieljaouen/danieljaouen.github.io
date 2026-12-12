@@ -15,6 +15,8 @@
   <meta name="description" content="Run Lepton on a Mac with Apple silicon itself, not in a VM, with the Asahi kernel. Set the Mac up with Asahi's installer, then boot the ISO from a USB drive.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/docs.css">
   <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
@@ -203,7 +205,7 @@
 <p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f5b0dff. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@45619a8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
