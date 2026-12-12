@@ -95,6 +95,7 @@
           <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
           <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
           <li><a href="proxy.html" aria-current="page">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
@@ -160,7 +161,7 @@ sudo proxy off                                      # back to connecting directl
 <p>Any of them may carry <code>user:password@</code> before the host. The passwords are kept in <code>/var/lib/lepton/proxy</code>, readable only by root, and <code>proxy</code> shows them as <code>***</code>.</p>
 <h2 id="what-goes-through-it">What goes through it<a class="anchor" href="#what-goes-through-it" aria-label="Link to this section">#</a></h2>
 <p>Everything Lepton connects to: <code>curl</code>, <code>www</code>, <code>git</code> and <code>gh</code>, <code>lpm</code>, <code>app install</code>, the time zone lookup, <a href="apps.html">Firefox</a>, <a href="ssh.html">SSH</a> (so also git and rsync over SSH), <a href="media.html">Radio</a> (its station search and the stations' streams) and <a href="torrents.html">Torrents</a> (peers, and HTTP and HTTPS trackers).</p>
-<p>What speaks UDP can't go through a proxy. The NTP time servers are reached directly; Torrents' UDP trackers and the DHT aren't used at all while a proxy is set, since reaching them directly would give your address away (see <a href="torrents.html#through-a-proxy">Torrents through a proxy</a>).</p>
+<p>What speaks UDP can't go through a proxy, so it's reached directly: the NTP time servers, and Torrents' UDP trackers and DHT (see <a href="torrents.html#through-a-proxy">Torrents through a proxy</a>). To send everything through, UDP included, use a <a href="vpn.html">VPN</a> instead (or as well).</p>
 <p>Some hosts are always reached directly: by default <code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code> and names ending in <code>.local</code>. Change the list with <code>sudo proxy no-proxy localhost,127.0.0.1,.corp.example.com</code> (a name starting with <code>.</code> covers a whole domain; <code>*</code> means everything).</p>
 <h2 id="for-one-command">For one command<a class="anchor" href="#for-one-command" aria-label="Link to this section">#</a></h2>
 <p>The usual variables override the setting for one command:</p>
@@ -190,7 +191,7 @@ ssh -o ProxyCommand='nc -X connect -x proxy:3128 %h %p' server.example.com</code
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@df2b0f0. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/proxy.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f5b0dff. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/proxy.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

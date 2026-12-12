@@ -95,6 +95,7 @@
           <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
           <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
@@ -146,6 +147,7 @@
 <pre><code>dns [set SERVER... | dhcp]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Show or choose the DNS servers the system asks. By default they are the ones DHCP gives when a network comes up (Ethernet or Wi-Fi): usually your router. <code>dns set</code> puts servers of your own in their place, for every program: Lepton's own commands (<code>curl</code>, <code>ssh</code>, <code>git</code>, <code>ping</code>...) through Erlang's resolver, and native programs (Firefox, nmap...), <code>dig</code> and <code>nslookup</code> through <code>/etc/resolv.conf</code>. They are kept (in <code>/var/lib/lepton/dns</code>) across reboots and reconnects, until <code>dns dhcp</code> goes back to DHCP's. The search domain DHCP gives is kept either way.</p>
+<p>While a VPN that names DNS servers is connected (<a href="man-vpn.html">vpn(1)</a>), its servers are used instead, through the tunnel; <code>vpn down</code> brings back these.</p>
 <p>Names in <code>/etc/hosts</code> are looked up first, before any server.</p>
 <p>Showing is for everyone; changing takes <code>sudo</code>.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
@@ -160,10 +162,10 @@ sudo dns set 1.1.1.1 1.0.0.1
 sudo dns set 9.9.9.9 2620:fe::fe
 sudo dns dhcp</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-dig.html">dig(1)</a>, <a href="man-nslookup.html">nslookup(1)</a>, <a href="man-dhclient.html">dhclient(1)</a>, <a href="man-wifi.html">wifi(1)</a></p>
+<p><a href="man-dig.html">dig(1)</a>, <a href="man-nslookup.html">nslookup(1)</a>, <a href="man-dhclient.html">dhclient(1)</a>, <a href="man-wifi.html">wifi(1)</a>, <a href="man-vpn.html">vpn(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@df2b0f0. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dns.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f5b0dff. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dns.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

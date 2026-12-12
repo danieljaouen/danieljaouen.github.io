@@ -95,6 +95,7 @@
           <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
           <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
           <li><a href="torrents.html">Torrents</a></li>
           <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
@@ -183,6 +184,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 <h3 id="on-the-classic-desktop">On the classic desktop<a class="anchor" href="#on-the-classic-desktop" aria-label="Link to this section">#</a></h3>
 <p>With Wi-Fi hardware, the <a href="desktop.html#the-classic-desktop">classic desktop</a>'s taskbar shows the signal next to the volume: dark bars when connected (more of them for a stronger signal), grey ones when not. Click it for the networks in range, with their signal and a padlock on the ones that need a passphrase. The network you're on is highlighted, and the line below the list says where you are connected and your address.</p>
 <p>Click a network to join it. A small terminal window opens and runs <code>wifi connect</code> for you: it asks for the passphrase (none for an open network or one you've saved), and for your password if you aren't root, since joining changes the saved networks. It closes itself once you're connected. <strong>Refresh</strong> looks for networks again; opening the list does too.</p>
+<p>Below the networks, the <strong>VPN</strong> list has your saved <a href="vpn.html">VPNs</a>: click one to connect it, the connected one to disconnect, or <strong>Add VPN...</strong> for your provider's WireGuard file (see <a href="vpn.html#on-the-classic-desktop">VPN on the classic desktop</a>).</p>
 <h3 id="hardware">Hardware<a class="anchor" href="#hardware" aria-label="Link to this section">#</a></h3>
 <p>Virtual machines have no Wi-Fi of their own: their network is virtio ethernet, configured automatically. To use Wi-Fi in UTM, plug a USB Wi-Fi adapter into the Mac and pass it to the VM. Check that <strong>Input → USB Sharing</strong> is on in the VM's settings, then click the <strong>USB</strong> icon in the VM's toolbar while it runs and pick the adapter. Lepton loads the driver as soon as it appears, with no restart. Drivers are included for common USB adapters:</p>
 <ul>
@@ -217,7 +219,7 @@ sudo wifi forget MyNetwork      # (or `sudo wifi forget` for all)</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@df2b0f0. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f5b0dff. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/networking.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
