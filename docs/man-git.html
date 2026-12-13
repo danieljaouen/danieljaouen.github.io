@@ -187,6 +187,8 @@
 </ul>
 <h2 id="authentication">AUTHENTICATION<a class="anchor" href="#authentication" aria-label="Link to this section">#</a></h2>
 <p>Over HTTPS, git uses the token stored by <code>gh auth login</code> (or <code>GH_TOKEN</code>). Over SSH it uses your keys in <code>~/.ssh</code> (see <code>ssh</code>).</p>
+<h2 id="downloads">DOWNLOADS<a class="anchor" href="#downloads" aria-label="Link to this section">#</a></h2>
+<p><code>clone</code>, <code>fetch</code> and <code>pull</code> over HTTPS take as long as a big repository takes to come, however slow the connection, as long as it keeps coming: one that sends nothing for 60 seconds is given up (&quot;nothing received for 60 seconds&quot;). In a terminal, a line shows how much has come once it's past 1 MiB (<code>Receiving objects: 12.5 MiB</code>); <code>-q</code> hides it.</p>
 <h2 id="bugs">BUGS<a class="anchor" href="#bugs" aria-label="Link to this section">#</a></h2>
 <p><code>merge</code> and <code>pull</code> only fast-forward: branches that have diverged (each with commits the other lacks) can't be merged; there's no three-way merge. <code>rebase</code> (and <code>pull --rebase</code>) moves commits only when they don't change files the other side changed: no conflicts to resolve, no <code>-i</code>, <code>--continue</code> or <code>--abort</code>. <code>cherry-pick</code> and <code>revert</code> aren't available. Otherwise merge on GitHub (<code>gh pr create</code>, <code>gh pr merge</code>), or put your commits back on top by hand: <code>reset --soft HEAD~N</code>, <code>stash</code>, <code>pull</code>, <code>stash pop</code>, <code>commit</code>.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
@@ -197,7 +199,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@93ee63c. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@be788b2. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -208,6 +210,7 @@ git log --oneline -n 10</code></pre>
           <li><a href="#global-options">GLOBAL OPTIONS</a></li>
           <li><a href="#commands">COMMANDS</a></li>
           <li><a href="#authentication">AUTHENTICATION</a></li>
+          <li><a href="#downloads">DOWNLOADS</a></li>
           <li><a href="#bugs">BUGS</a></li>
           <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
