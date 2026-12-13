@@ -172,7 +172,7 @@
 <li><code>branch [-a | -r] [-v]</code>: list branches; <code>branch NAME [START]</code> creates one; <code>branch -d NAME</code> deletes one.</li>
 <li><code>checkout BRANCH</code>, <code>switch BRANCH</code>: switch branches; <code>-b NAME</code> (or <code>switch -c NAME</code>) creates it first. <code>checkout PATH...</code> (or <code>checkout -- PATH...</code>) discards changes to PATHs, as <code>restore</code> does: <code>git checkout .</code> returns the current directory to its committed state.</li>
 <li><code>merge REV</code>: fast-forward to REV (only: see BUGS).</li>
-<li><code>stash [push] [-m MESSAGE]</code>: put the changes to tracked files (staged or not) aside, returning to HEAD. Stashes stack up: <code>stash list</code> shows them, newest first, as <code>stash@{0}</code>, <code>stash@{1}</code>, ...; <code>stash show [STASH]</code> lists a stash's files.</li>
+<li><code>stash [push] [-m MESSAGE] [[--] PATH...]</code>: put the changes to tracked files (staged or not) aside, returning to HEAD; with PATHs (files or folders, from where you are), just theirs, the other changes left as they are. Stashes stack up: <code>stash list</code> shows them, newest first, as <code>stash@{0}</code>, <code>stash@{1}</code>, ...; <code>stash show [STASH]</code> lists a stash's files.</li>
 <li><code>stash pop [-q] [STASH]</code>: bring a stash's changes back (staged new files staged again) and drop it; <code>stash apply</code> keeps it, <code>stash drop</code> drops it (<code>-q</code>: without saying so). Changes made since (a pull, say) are merged with it line by line; where both changed the same lines, the file gets <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> conflict markers and the stash is kept. A file with local changes the stash would touch is refused.</li>
 <li><code>tag [NAME [REV]]</code>: list tags or create a lightweight tag.</li>
 <li><code>submodule [status]</code>: the submodules, each with the commit recorded for it (<code>-</code>: not checked out; <code>+</code>: checked out at another commit).</li>
@@ -197,7 +197,7 @@ git log --oneline -n 10</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f2c75ec. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c99472d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

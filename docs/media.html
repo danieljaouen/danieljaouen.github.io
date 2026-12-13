@@ -158,6 +158,8 @@ play --start 1:30 talk.webm</code></pre>
 <p><strong>Choosing several.</strong> To play just the files you choose, mark them first: Space (or Insert, or a right click) marks the file selected and moves to the next; <code>a</code> marks all of a folder's files (again: unmarks them); Esc unmarks them all. A ✓ shows each, and the bottom line how many. Marks stay as you go into other folders (Enter on a folder still opens it), so a playlist can come from several. Enter on a file then plays the marked ones, in the order you marked them.</p>
 <p><strong>Adding while it plays.</strong> <code>a</code>, while something plays, opens the same folder view, at the folder of the file playing, and the music (or video) plays on. Enter adds the file selected at the end of the playlist (mark several first to add those); <code>q</code> goes back without adding. The status line shows the longer list (<code>[1/5]</code>), and <code>n</code> goes on to what you added.</p>
 <p><strong>The playlist.</strong> <code>e</code> shows the whole list, ▶ at the file playing. Enter (or a double click) plays the one selected; <code>d</code> (or Delete) removes it from the list (the one playing: it stops, and the next plays); <code>a</code> adds files, as above; <code>q</code>, Esc or <code>e</code> goes back. What plays goes on while you're there (if it ends meanwhile, the next starts once you're back).</p>
+<p><strong>Saving and opening playlists.</strong> In the playlist (<code>e</code>), <code>s</code> saves it: type a name (the one it was opened as is there already, to save it again) and Enter; it's kept as <code>~/Playlists/NAME.m3u8</code>. <code>o</code> opens a saved one in place of the list playing, from its first file. In the folder view, <code>p</code> goes to <code>~/Playlists</code>, where Enter on a playlist plays it; from the command line, <code>play ~/Playlists/NAME.m3u8</code>.</p>
+<p>The files are M3U playlists, the kind most players read and write: a file's full path a line. Other players' playlists (<code>.m3u</code>, <code>.m3u8</code>, <code>.pls</code>) open the same way, wherever they are, paths in them taken from the playlist's folder. (An HLS stream's <code>.m3u8</code>, and a playlist at an address, are streams: they play as one, through FFmpeg.)</p>
 <p>With a video in front, click the Media Player's window (the terminal) first to use <code>a</code> and <code>e</code>: the keys there are the playlist's.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -175,7 +177,7 @@ play --start 1:30 talk.webm</code></pre>
 <tr><td><code>9</code>, <code>0</code></td><td>the volume down or up (<code>m</code> mutes)</td></tr>
 <tr><td><code>n</code>, <code>p</code></td><td>the next or previous file (terminal)</td></tr>
 <tr><td><code>a</code></td><td>add files at the end of the playlist (terminal)</td></tr>
-<tr><td><code>e</code></td><td>the playlist: play another, remove files (terminal)</td></tr>
+<tr><td><code>e</code></td><td>the playlist: play another, remove files, save it, open a saved one (terminal)</td></tr>
 <tr><td><code>r</code></td><td>repeat: the list, then this file, then off again</td></tr>
 <tr><td><code>f</code>, double click</td><td>fill the screen (window; Esc returns)</td></tr>
 <tr><td><code>q</code>, Esc</td><td>stop (in the window: close it)</td></tr>
@@ -209,7 +211,7 @@ radio list</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f2c75ec. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@c99472d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
