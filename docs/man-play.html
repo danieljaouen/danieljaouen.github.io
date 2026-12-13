@@ -150,7 +150,8 @@
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Play videos and music: files, folders, playlists (<code>.m3u</code>, <code>.pls</code>) and addresses (<code>https://...</code>, HLS streams). On the desktop, a video opens in a window of its own; in a terminal, a line shows what plays and where it is. Several files play one after another (a folder: the media in it).</p>
 <p>FFmpeg decodes (it's an app: <code>sudo app install ffmpeg</code> installs it, about 47 MB). WAV files need no FFmpeg: when every file is one, Lepton plays them itself, one after another, at the current volume (Ctrl-C stops). Lepton plays the sound itself, on the sound card <code>volume</code> sets (the system volume applies), and draws the pictures itself. Nearly any format plays: MP4, MKV, WebM, MOV, AVI; MP3, AAC, FLAC, Ogg, Opus, WAV.</p>
-<p>With no files and a terminal, <code>play</code> lists the folders and media in the current folder (or <code>~/Videos</code>, or <code>~/Music</code>) to choose from: Enter (or a double click) plays a file and those after it, or opens a folder; Backspace goes up; a click selects and the wheel scrolls. <code>/</code> finds media in every folder below by typing parts of the name (<a href="man-fzf.html">fzf(1)</a>); Tab there marks several to play just those. This is the desktop's Media Player.</p>
+<p>With no files and a terminal, <code>play</code> lists the folders and media in the current folder (or <code>~/Videos</code>, or <code>~/Music</code>) to choose from: Enter (or a double click) plays a file and those after it, or opens a folder; Backspace goes up; a click selects and the wheel scrolls. To play several of your choosing, mark them: Space (or Insert, or a right click) marks the file selected, here and in other folders, <code>a</code> all of this folder's, Esc unmarks them all; Enter on a file then plays just the marked ones, in the order you marked them. <code>/</code> finds media in every folder below by typing parts of the name (<a href="man-fzf.html">fzf(1)</a>); Tab there marks several to play just those. This is the desktop's Media Player.</p>
+<p>While a file plays in a terminal, <code>a</code> adds more to the playlist: the same folder view opens (where the file playing is), and Enter adds the file selected, or the ones marked, at the end of the list. <code>e</code> shows the playlist, ▶ at the file playing: Enter (or a double click) plays the one selected, <code>d</code> (or Delete) removes it (the one playing: the next plays), <code>a</code> adds files; <code>q</code>, Esc or <code>e</code> goes back. What plays goes on meanwhile; the next file starts once you're back.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>--no-video</code> (<code>-n</code>): the sound only, no window.</li>
@@ -165,6 +166,8 @@
 <li>Left, Right: 5 seconds back or on; Up, Down: a minute.</li>
 <li><code>9</code>, <code>0</code> (or <code>-</code>, <code>+</code>): the volume (the system's); <code>m</code>: mute.</li>
 <li><code>n</code>, <code>p</code>: the next or previous file (terminal).</li>
+<li><code>a</code>: add files at the end of the playlist (terminal).</li>
+<li><code>e</code>: the playlist, to play another file or remove files (terminal).</li>
 <li><code>r</code>: repeat the list (<code>[repeat]</code>), then the file playing (<code>[repeat one]</code>), then off again.</li>
 <li><code>q</code>, Esc: stop (in the window: close it).</li>
 </ul>
@@ -187,7 +190,7 @@ play https://example.com/stream.m3u8</code></pre>
 <p><a href="man-radio.html">radio(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-volume.html">volume(1)</a>, <a href="man-beep.html">beep(1)</a>, <a href="man-sound.html">sound(1)</a>, <a href="man-app.html">app(1)</a>, <a href="https://trylepton.app/docs/media.html">https://trylepton.app/docs/media.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@80465b6. <a href="https://github.com/danieljaouen/lepton/blob/main/man/play.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f2c75ec. <a href="https://github.com/danieljaouen/lepton/blob/main/man/play.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

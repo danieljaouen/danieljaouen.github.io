@@ -155,6 +155,10 @@ play --start 1:30 talk.webm</code></pre>
 <p>On the desktop, a video opens in a window, with a bar under it: the position, a progress line to click, the volume. In a terminal (or for music), a line shows what plays:</p>
 <pre><code>▶ [2/12] Nina Simone - Feeling Good  1:12 / 2:57 [========------------] vol 60%</code></pre>
 <p>Several files play one after another; a folder plays the media in it. <code>play</code> alone, in a terminal, lists the folders and media files where you are (or in <code>~/Videos</code>, or <code>~/Music</code>): Enter (or a double click) plays one and those after it, a click selects, the wheel scrolls. <code>/</code> finds media in every folder below by typing parts of a name, as <a href="fzf.html">fzf</a> does; Tab there marks several to play. That's what the Start menu's Media Player opens.</p>
+<p><strong>Choosing several.</strong> To play just the files you choose, mark them first: Space (or Insert, or a right click) marks the file selected and moves to the next; <code>a</code> marks all of a folder's files (again: unmarks them); Esc unmarks them all. A ✓ shows each, and the bottom line how many. Marks stay as you go into other folders (Enter on a folder still opens it), so a playlist can come from several. Enter on a file then plays the marked ones, in the order you marked them.</p>
+<p><strong>Adding while it plays.</strong> <code>a</code>, while something plays, opens the same folder view, at the folder of the file playing, and the music (or video) plays on. Enter adds the file selected at the end of the playlist (mark several first to add those); <code>q</code> goes back without adding. The status line shows the longer list (<code>[1/5]</code>), and <code>n</code> goes on to what you added.</p>
+<p><strong>The playlist.</strong> <code>e</code> shows the whole list, ▶ at the file playing. Enter (or a double click) plays the one selected; <code>d</code> (or Delete) removes it from the list (the one playing: it stops, and the next plays); <code>a</code> adds files, as above; <code>q</code>, Esc or <code>e</code> goes back. What plays goes on while you're there (if it ends meanwhile, the next starts once you're back).</p>
+<p>With a video in front, click the Media Player's window (the terminal) first to use <code>a</code> and <code>e</code>: the keys there are the playlist's.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -170,6 +174,8 @@ play --start 1:30 talk.webm</code></pre>
 <tr><td>Up, Down</td><td>a minute on or back</td></tr>
 <tr><td><code>9</code>, <code>0</code></td><td>the volume down or up (<code>m</code> mutes)</td></tr>
 <tr><td><code>n</code>, <code>p</code></td><td>the next or previous file (terminal)</td></tr>
+<tr><td><code>a</code></td><td>add files at the end of the playlist (terminal)</td></tr>
+<tr><td><code>e</code></td><td>the playlist: play another, remove files (terminal)</td></tr>
 <tr><td><code>r</code></td><td>repeat: the list, then this file, then off again</td></tr>
 <tr><td><code>f</code>, double click</td><td>fill the screen (window; Esc returns)</td></tr>
 <tr><td><code>q</code>, Esc</td><td>stop (in the window: close it)</td></tr>
@@ -203,7 +209,7 @@ radio list</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@80465b6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f2c75ec. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
