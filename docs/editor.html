@@ -243,6 +243,14 @@ le ~/fruit.txt</code></pre>
 <p>Word completion in a big file looks at the two megabytes around the cursor, nearest first, rather than at the whole file.</p>
 <h2 id="typst">Typst<a class="anchor" href="#typst" aria-label="Link to this section">#</a></h2>
 <p><code>.typ</code> files open in Typst mode: headings, <code>*strong*</code>, <code>_emphasis_</code>, <code>#code</code>, <code>$math$</code> and comments are coloured, and with <a href="typst.html">Typst</a> installed, saving compiles the file into a PDF beside it. <code>SPC m c</code> compiles (an error: the cursor goes to it), <code>SPC m p</code> compiles and opens the PDF, <code>SPC m w</code> turns compiling on save off and on. <code>le --typst</code> (the desktop's Typst Editor) starts a new document in <code>~/Documents</code>.</p>
+<h2 id="unit-files-systemd-mode">Unit files: systemd mode<a class="anchor" href="#unit-files-systemd-mode" aria-label="Link to this section">#</a></h2>
+<p>Unit files (<code>.service</code>, <code>.timer</code>, <code>.socket</code>, <code>.target</code>, ...) open in systemd mode, after Spacemacs' <code>systemd</code> layer. <code>svc edit NAME</code> opens one. In this mode:</p>
+<ul>
+<li><strong>Highlighting:</strong> <code>[Section]</code> headings, comments (<code>#</code> and <code>;</code>), <code>%</code> specifiers and <code>$VARIABLES</code> are coloured. The directives Lepton reads are coloured apart from systemd's others, which Lepton ignores.</li>
+<li><strong>Completion:</strong> typing at a line's start offers the directives of the section the cursor is in, with <code>=</code> after them. After <code>[</code>, it offers the sections. After <code>Restart=</code>, it offers its values, and after <code>After=</code>, <code>Requires=</code> and <code>Wants=</code>, the names of services.</li>
+<li><strong>Help:</strong> <code>SPC m h o</code> says what the directive under the cursor does; <code>SPC m h d</code> lists all the directives Lepton reads in a buffer.</li>
+<li><strong>Checking on save:</strong> each save checks the file as <code>svc</code> will read it. The echo area says <code>OK</code>, or which line is wrong (<code>Restart=</code> must be <code>no</code>, <code>on-failure</code> or <code>always</code>, say), and which lines Lepton ignores.</li>
+</ul>
 <h2 id="org-mode-folding">Org mode: folding<a class="anchor" href="#org-mode-folding" aria-label="Link to this section">#</a></h2>
 <p>In <code>.org</code> files, headings (<code>* </code>, <code>** </code>, ...) fold as in Spacemacs:</p>
 <div class="table-wrap"><table>
@@ -298,7 +306,7 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7cbad1a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -309,6 +317,7 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
           <li><a href="#the-g-commands">The g commands</a></li>
           <li><a href="#big-files-and-many-buffers">Big files and many buffers</a></li>
           <li><a href="#typst">Typst</a></li>
+          <li><a href="#unit-files-systemd-mode">Unit files: systemd mode</a></li>
           <li><a href="#org-mode-folding">Org mode: folding</a></li>
           <li><a href="#folders-dired">Folders: dired</a></li>
           <li><a href="#git-from-the-editor">Git from the editor</a></li>

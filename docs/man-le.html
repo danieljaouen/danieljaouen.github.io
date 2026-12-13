@@ -182,6 +182,14 @@
 <li><code>SPC m c</code> compiles; on an error, the cursor goes to it, the echo area says what it is, and typst's whole report is in the <code>*typst*</code> buffer;</li>
 <li><code>SPC m p</code> compiles and opens the PDF (in Firefox, on the desktop).</li>
 </ul>
+<h2 id="systemd">SYSTEMD<a class="anchor" href="#systemd" aria-label="Link to this section">#</a></h2>
+<p>Unit files (<code>.service</code>, <code>.timer</code>, <code>.socket</code>, <code>.target</code> and the other systemd unit types; <code>svc edit NAME</code> opens one) are in systemd mode:</p>
+<ul>
+<li>sections, comments, <code>%</code> specifiers and <code>$VARIABLES</code> are highlighted, and the directives Lepton reads apart from systemd's others, which it ignores;</li>
+<li>completion offers the directives of the current section at a line's start, the sections after <code>[</code>, <code>Restart=</code>'s values, and the names of services after <code>After=</code>, <code>Requires=</code> and <code>Wants=</code>;</li>
+<li><code>SPC m h o</code> says what the directive under the cursor does, and <code>SPC m h d</code> lists the directives Lepton reads;</li>
+<li>saving checks the file as <a href="man-svc.html">svc(1)</a> reads it: the echo area says <code>OK</code>, or which line is wrong, and which lines Lepton ignores.</li>
+</ul>
 <h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>~/.spacemacs</code>, <code>~/.spacemacs.d/*.el</code>: configuration.</li>
@@ -192,7 +200,7 @@
 <p><a href="man-keys.html">keys(1)</a>, <a href="man-git.html">git(1)</a>, <a href="man-tmux.html">tmux(1)</a>, <a href="https://trylepton.app/docs/editor.html">https://trylepton.app/docs/editor.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7cbad1a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/le.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/man/le.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -203,6 +211,7 @@
           <li><a href="#keys">KEYS</a></li>
           <li><a href="#options">OPTIONS</a></li>
           <li><a href="#typst">TYPST</a></li>
+          <li><a href="#systemd">SYSTEMD</a></li>
           <li><a href="#files">FILES</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
         </ul>

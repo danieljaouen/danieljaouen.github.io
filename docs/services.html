@@ -163,7 +163,7 @@ sudo svc enable --now clock      # start now and at every boot</code></pre>
 <tr><td><code>svc logs NAME [-n N] [-f]</code></td><td>the log; <code>-f</code> follows it until <code>C-c</code></td></tr>
 <tr><td><code>svc cat NAME</code></td><td>show the unit file</td></tr>
 <tr><td><code>svc new NAME COMMAND…</code></td><td>create <code>~/.config/lepton/services/NAME.service</code> (root's: <code>/root/.config/…</code>)</td></tr>
-<tr><td><code>svc edit NAME</code></td><td>edit a unit in <code>le</code>; editing a shipped unit makes your own copy</td></tr>
+<tr><td><code>svc edit NAME</code></td><td>edit a unit in <code>le</code> (in <a href="editor.html#unit-files-systemd-mode">systemd mode</a>: completion, help, a check on save); editing a shipped unit makes your own copy</td></tr>
 <tr><td><code>svc is-active / is-enabled NAME</code></td><td>for scripts: exit status 0 means yes</td></tr>
 <tr><td><code>journalctl -u NAME [-n N] [-f]</code></td><td>the same log, systemd-style</td></tr>
 </tbody></table></div>
@@ -237,7 +237,7 @@ curl http://localhost:8080/</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7cbad1a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

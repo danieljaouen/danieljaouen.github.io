@@ -159,7 +159,7 @@
 <li><code>logs NAME [-n N] [-f]</code>: the log (its last N lines); <code>-f</code> follows it until Ctrl-C.</li>
 <li><code>cat NAME</code>: print the unit file.</li>
 <li><code>new NAME COMMAND...</code>: create a unit that runs COMMAND.</li>
-<li><code>edit NAME</code>: edit a unit in <code>le</code> (editing a shipped unit makes your own copy).</li>
+<li><code>edit NAME</code>: edit a unit in <code>le</code>, in its systemd mode (completion, <code>SPC m h o</code> for what a directive does, a check on each save; see <a href="man-le.html">le(1)</a>). Editing a shipped unit makes your own copy.</li>
 <li><code>is-active NAME</code>, <code>is-enabled NAME</code>: for scripts: exit status 0 means yes.</li>
 </ul>
 <h2 id="unit-files">UNIT FILES<a class="anchor" href="#unit-files" aria-label="Link to this section">#</a></h2>
@@ -184,7 +184,7 @@ sudo svc enable --now clock</code></pre>
 <p><a href="man-journalctl.html">journalctl(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-sshd.html">sshd(1)</a>, <a href="man-crond.html">crond(1)</a>, <a href="man-ps.html">ps(1)</a>, <a href="https://trylepton.app/docs/services.html">https://trylepton.app/docs/services.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@7cbad1a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/svc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/man/svc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
