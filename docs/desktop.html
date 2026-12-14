@@ -214,7 +214,7 @@ photon stats                # how fast the screen is being drawn
 photon display mirror       # with two displays: mirror them (or extend)
 photon stop                 # quit</code></pre>
 <h2 id="how-the-screen-is-drawn">How the screen is drawn<a class="anchor" href="#how-the-screen-is-drawn" aria-label="Link to this section">#</a></h2>
-<p>Photon composes the screen itself, with the CPU, and redraws only what changed, at most 60 times a second. It hands each display the changed rectangles of a frame through DRM/KMS (the kernel's display interface) in one go: a frame never shows half drawn, and in a virtual machine (UTM, QEMU's virtio-gpu) the host gets exactly what changed rather than a box around it. A display without a DRM driver behind it (a plain firmware framebuffer) gets its rows through its framebuffer device instead; <code>photon display</code> says which each one uses.</p>
+<p>Photon composes the screen itself, with the CPU, and redraws only what changed, at most 60 times a second: as soon as something changes, unless the last frame began less than 16 ms before. Windows are opaque, so for each part of the screen it takes only the window on top there: windows hidden under others, or under a video filling the screen, cost nothing. It hands each display the changed rectangles of a frame through DRM/KMS (the kernel's display interface) in one go: a frame never shows half drawn, and in a virtual machine (UTM, QEMU's virtio-gpu) the host gets exactly what changed rather than a box around it. A display without a DRM driver behind it (a plain firmware framebuffer) gets its rows through its framebuffer device instead; <code>photon display</code> says which each one uses.</p>
 <p><code>photon stats</code> shows the last ten seconds: how many frames were drawn, how long composing them and writing them to the displays took, and how many pixels changed. Drag a window around or play a video, then run it in a terminal:</p>
 <pre><code>Photon, the last 10 s: 412 frames (41.2 a second)
   composing:        3.1 ms on average, 7.6 ms at most
@@ -323,7 +323,7 @@ notifications                                  # the ones shown lately</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ac30a22. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/desktop.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

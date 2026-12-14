@@ -160,12 +160,12 @@ play --start 1:30 talk.webm</code></pre>
 <p><strong>The playlist.</strong> <code>e</code> shows the whole list, ▶ at the file playing. Enter (or a double click) plays the one selected; <code>d</code> (or Delete) removes it from the list (the one playing: it stops, and the next plays); <code>a</code> adds files, as above; <code>q</code>, Esc or <code>e</code> goes back. What plays goes on while you're there (if it ends meanwhile, the next starts once you're back).</p>
 <p><strong>Saving and opening playlists.</strong> In the playlist (<code>e</code>), <code>s</code> saves it: type a name (the one it was opened as is there already, to save it again) and Enter; it's kept as <code>~/Playlists/NAME.m3u8</code>. <code>o</code> opens a saved one in place of the list playing, from its first file. In the folder view, <code>p</code> goes to <code>~/Playlists</code>, where Enter on a playlist plays it; from the command line, <code>play ~/Playlists/NAME.m3u8</code>, or <code>open ~/Playlists/NAME.m3u8</code> (on the desktop: in a Media Player window of its own).</p>
 <p>The files are M3U playlists, the kind most players read and write: a file's full path a line. Other players' playlists (<code>.m3u</code>, <code>.m3u8</code>, <code>.pls</code>) open the same way, wherever they are, paths in them taken from the playlist's folder. (An HLS stream's <code>.m3u8</code>, and a playlist at an address, are streams: they play as one, through FFmpeg.)</p>
-<p>With a video in front, click the Media Player's window (the terminal) first to use <code>a</code> and <code>e</code>: the keys there are the playlist's.</p>
+<p>With a video in front, click the Media Player's window (the terminal) first to use <code>a</code>, <code>e</code> and <code>t</code>: the keys there are the playlist's.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-play"><code>play</code></a></td><td>the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</td><td><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [FILE|URL...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-play"><code>play</code></a></td><td>the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</td><td><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [--subtitles FILE] [FILE|URL...]</code></td></tr>
 </tbody></table></div>
 <p>The keys, in the terminal and in the window:</p>
 <div class="table-wrap"><table>
@@ -179,11 +179,21 @@ play --start 1:30 talk.webm</code></pre>
 <tr><td><code>a</code></td><td>add files at the end of the playlist (terminal)</td></tr>
 <tr><td><code>e</code></td><td>the playlist: play another, remove files, save it, open a saved one (terminal)</td></tr>
 <tr><td><code>r</code></td><td>repeat: the list, then this file, then off again</td></tr>
+<tr><td><code>t</code></td><td>subtitles for the video playing, chosen in the folder view (terminal)</td></tr>
+<tr><td><code>v</code></td><td>hide the subtitles, or show them again (window)</td></tr>
 <tr><td><code>f</code>, double click</td><td>fill the screen (window; Esc returns)</td></tr>
 <tr><td><code>q</code>, Esc</td><td>stop (in the window: close it)</td></tr>
 </tbody></table></div>
 <p>A click on the picture pauses; a click on the progress line goes there. A video fills its window, or the screen. (In a virtual machine whose desktop doesn't draw through KMS, <code>PHOTON_KMS=0</code>, it is at most 768 pixels wide and 672 tall, black around it: UTM's display stopped showing a bigger moving picture drawn that way. See <a href="desktop.html#how-the-screen-is-drawn">How the screen is drawn</a>.) When a video ends, its window stays, on its last picture: Space (or a click) plays it again; closing the window ends it, and <code>play</code> goes on to the next file. <code>open video.mp4</code> opens a video (or music) in the Media Player too.</p>
 <p><strong>Repeat.</strong> <code>r</code> repeats the list (<code>[repeat]</code> on the status line, <code>repeat</code> in a video's bar): after the last file, the first plays again (a single file: it again and again; a video goes on without waiting for its window to be closed). <code>r</code> again repeats the one file playing (<code>[repeat one]</code>): from its start each time it ends, a video in the same window. <code>r</code> once more turns it off. To start that way: <code>play --repeat FILES...</code> or <code>play --repeat-one FILE</code>. Internet radio isn't repeated.</p>
+<p><strong>Subtitles.</strong> A video's subtitles are shown in its window, drawn into the picture (by FFmpeg, with libass):</p>
+<ul>
+<li><strong>Found beside it:</strong> <code>movie.srt</code> for <code>movie.mp4</code>, else one such as <code>movie.en.srt</code>. <code>.ass</code>, <code>.ssa</code> and <code>.vtt</code> files work too.</li>
+<li><strong>Named:</strong> <code>play --subtitles FILE VIDEO</code> uses FILE instead.</li>
+<li><strong>Chosen while it plays:</strong> <code>t</code> in the Media Player's window (the terminal) opens the folder view at the video's folder; Enter shows the file chosen, from where the video is.</li>
+</ul>
+<p><code>v</code> in the video's window hides them and shows them again; its bar says <code>CC</code> while they're shown. A file not in UTF-8 is read as Windows-1252, the encoding of most older <code>.srt</code> files.</p>
+<p><strong>Smooth pictures.</strong> FFmpeg gives a video's pictures in bursts, some close together and some far apart. The window shows each one at its time in the video, at the video's frame rate, so it moves evenly.</p>
 <h2 id="internet-radio-radio">Internet radio: radio<a class="anchor" href="#internet-radio-radio" aria-label="Link to this section">#</a></h2>
 <p><code>radio</code>, in a terminal (or Radio, on the Start menu), shows your stations; a few listener-supported ones are there to begin with. Enter plays one; the song playing shows at the bottom, and changes as the next starts. Space stops it, and plays again.</p>
 <p><code>/</code> searches <a href="https://www.radio-browser.info">Radio Browser</a>'s directory of about 50,000 stations, by name and by genre: try <code>jazz</code>, <code>bbc</code> or <code>lofi</code>. Tab switches between your stations and what was found; <code>a</code> adds the one chosen to yours, <code>d</code> removes one of yours. The mouse works too: a click selects a station, a double click plays it, the wheel scrolls, and a click on a tab shows it. What happened shows on the bottom line for a few seconds, then the keys are back.</p>
@@ -211,7 +221,7 @@ radio list</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ac30a22. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

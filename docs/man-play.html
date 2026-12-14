@@ -146,19 +146,21 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>play</code> - the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [FILE|URL...]</code></pre>
+<pre><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [--subtitles FILE] [FILE|URL...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Play videos and music: files, folders, playlists (<code>.m3u</code>, <code>.pls</code>) and addresses (<code>https://...</code>, HLS streams). On the desktop, a video opens in a window of its own; in a terminal, a line shows what plays and where it is. Several files play one after another (a folder: the media in it).</p>
-<p>FFmpeg decodes (it's an app: <code>sudo app install ffmpeg</code> installs it, about 47 MB). WAV files need no FFmpeg: when every file is one, Lepton plays them itself, one after another, at the current volume (Ctrl-C stops). Lepton plays the sound itself, on the sound card <code>volume</code> sets (the system volume applies), and draws the pictures itself. Nearly any format plays: MP4, MKV, WebM, MOV, AVI; MP3, AAC, FLAC, Ogg, Opus, WAV.</p>
+<p>FFmpeg decodes (it's an app: <code>sudo app install ffmpeg</code> installs it, about 48 MB). WAV files need no FFmpeg: when every file is one, Lepton plays them itself, one after another, at the current volume (Ctrl-C stops). Lepton plays the sound itself, on the sound card <code>volume</code> sets (the system volume applies), and draws the pictures itself. Nearly any format plays: MP4, MKV, WebM, MOV, AVI; MP3, AAC, FLAC, Ogg, Opus, WAV.</p>
 <p>With no files and a terminal, <code>play</code> lists the folders and media in the current folder (or <code>~/Videos</code>, or <code>~/Music</code>) to choose from: Enter (or a double click) plays a file and those after it, or opens a folder; Backspace goes up; a click selects and the wheel scrolls. To play several of your choosing, mark them: Space (or Insert, or a right click) marks the file selected, here and in other folders, <code>a</code> all of this folder's, Esc unmarks them all; Enter on a file then plays just the marked ones, in the order you marked them. <code>/</code> finds media in every folder below by typing parts of the name (<a href="man-fzf.html">fzf(1)</a>); Tab there marks several to play just those. This is the desktop's Media Player.</p>
 <p>While a file plays in a terminal, <code>a</code> adds more to the playlist: the same folder view opens (where the file playing is), and Enter adds the file selected, or the ones marked, at the end of the list. <code>e</code> shows the playlist, ▶ at the file playing: Enter (or a double click) plays the one selected, <code>d</code> (or Delete) removes it (the one playing: the next plays), <code>a</code> adds files, <code>s</code> saves the playlist (by a name you type, in <code>~/Playlists</code>), <code>o</code> opens a saved one in its place; <code>q</code>, Esc or <code>e</code> goes back. What plays goes on meanwhile; the next file starts once you're back. In the folder view, <code>p</code> goes to <code>~/Playlists</code>: Enter on a playlist plays it.</p>
 <p>Playlists (<code>.m3u</code>, <code>.m3u8</code>, <code>.pls</code>: other players' too) play what they list, as <code>play FILE.m3u8</code> does; paths in them are relative to the playlist's folder. An HLS stream's <code>.m3u8</code>, or a playlist at an address, goes to FFmpeg as one stream.</p>
+<p>A video's subtitles show in its window: those beside it (<code>movie.srt</code> for <code>movie.mp4</code>, else one such as <code>movie.en.srt</code>; <code>.ass</code>, <code>.ssa</code> and <code>.vtt</code> files too), those <code>--subtitles</code> names, or those <code>t</code> chooses while it plays. <code>v</code> in the window hides them and shows them again (<code>CC</code> in its bar when shown). A file not in UTF-8 is read as Windows-1252, as most older <code>.srt</code> files are.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>--no-video</code> (<code>-n</code>): the sound only, no window.</li>
 <li><code>--start TIME</code> (<code>-s</code>): start TIME into the first file: seconds, <code>M:SS</code> or <code>H:MM:SS</code>.</li>
 <li><code>--repeat</code> (<code>-r</code>): repeat the list: after the last file, the first again (a single file: again and again), until <code>q</code>.</li>
 <li><code>--repeat-one</code>: repeat each file: it plays from its start again when it ends, until <code>n</code>, <code>p</code> or <code>q</code>.</li>
+<li><code>--subtitles FILE</code> (<code>--sub</code>): subtitles for the first file (in place of those beside it).</li>
 </ul>
 <h2 id="keys">KEYS<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
 <p>In the terminal and in the window:</p>
@@ -169,15 +171,17 @@
 <li><code>n</code>, <code>p</code>: the next or previous file (terminal).</li>
 <li><code>a</code>: add files at the end of the playlist (terminal).</li>
 <li><code>e</code>: the playlist, to play another file, remove files, save it or open a saved one (terminal).</li>
+<li><code>t</code>: subtitles for the video playing, chosen in the folder view (terminal).</li>
 <li><code>r</code>: repeat the list (<code>[repeat]</code>), then the file playing (<code>[repeat one]</code>), then off again.</li>
 <li><code>q</code>, Esc: stop (in the window: close it).</li>
 </ul>
-<p>In the window, also: <code>f</code> or a double click fills the screen (Esc returns); a click on the picture pauses; a click on the bar's progress line goes there. (In a virtual machine whose desktop doesn't draw through KMS, <code>PHOTON_KMS=0</code>, the picture is at most 768x672, black around it.)</p>
+<p>In the window, also: <code>f</code> or a double click fills the screen (Esc returns); <code>v</code> hides the subtitles, or shows them again; a click on the picture pauses; a click on the bar's progress line goes there. Each picture is shown at its time in the video, at its frame rate, however unevenly FFmpeg gives them. (In a virtual machine whose desktop doesn't draw through KMS, <code>PHOTON_KMS=0</code>, the picture is at most 768x672, black around it.)</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">play movie.mp4
 play ~/Music/album
 play ~/Playlists/road-trip.m3u8
 play --start 1:30 talk.webm
+play --subtitles movie.en.srt movie.mkv
 play --no-video concert.mkv
 play --repeat ~/Music/album
 play --repeat-one lullaby.mp3
@@ -193,7 +197,7 @@ play https://example.com/stream.m3u8</code></pre>
 <p><a href="man-radio.html">radio(1)</a>, <a href="man-fzf.html">fzf(1)</a>, <a href="man-volume.html">volume(1)</a>, <a href="man-beep.html">beep(1)</a>, <a href="man-sound.html">sound(1)</a>, <a href="man-app.html">app(1)</a>, <a href="https://trylepton.app/docs/media.html">https://trylepton.app/docs/media.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@90b6d93. <a href="https://github.com/danieljaouen/lepton/blob/main/man/play.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ac30a22. <a href="https://github.com/danieljaouen/lepton/blob/main/man/play.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
