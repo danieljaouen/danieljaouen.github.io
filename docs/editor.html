@@ -198,6 +198,9 @@ le ~/fruit.txt</code></pre>
 <p><code>&quot;ayy</code> copies the line into register a; <code>j&quot;byy</code> copies the next one into b. Now <code>G&quot;ap</code> and <code>&quot;bp</code> paste them at the end, each from its own register, whatever you copied or deleted in between. <code>:reg</code> lists them; <code>&quot;A</code> adds to a, <code>&quot;_dd</code> deletes a line without keeping it, and <code>&quot;+p</code> pastes the clipboard.</p>
 <h3 id="come-back-marks">Come back: marks<a class="anchor" href="#come-back-marks" aria-label="Link to this section">#</a></h3>
 <p>On <code>banana</code>, <code>ma</code> marks the place. <code>G</code> goes to the end; <code>'a</code> comes back to the line (<code>`a</code> to the very spot), and <code>''</code> returns to where you jumped from. Marks work as motions too: from the last line, <code>d'a</code> deletes up to banana's line. <code>mA</code> (a capital) marks a place in this file that <code>'A</code> finds from any other file; <code>:marks</code> lists them.</p>
+<h3 id="undo-even-after-closing-the-file">Undo, even after closing the file<a class="anchor" href="#undo-even-after-closing-the-file" aria-label="Link to this section">#</a></h3>
+<p><code>u</code> undoes and <code>C-r</code> redoes up to 200 steps, and they outlast the session: saving a file keeps its history in <code>~/.local/state/le/undo/</code> (<code>$XDG_STATE_HOME/le/undo/</code>), as Vim's <code>undofile</code> and Spacemacs' undo-tree do, so the next time you open it, in a new <code>le</code> or after a reboot, <code>u</code> goes back through what you did before. That holds only while the file is as <code>le</code> last saved it: if another program (or <code>git checkout</code>) changed it since, it opens with no history, since the old steps no longer fit.</p>
+<p>The history holds text you deleted, so its files are readable by you alone. To keep none, put <code>(setq undo-tree-auto-save-history nil)</code> in your Spacemacs settings (<code>dotspacemacs/user-config</code>).</p>
 <h3 id="find-and-replace">Find and replace<a class="anchor" href="#find-and-replace" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>In this file: <code>:%s/a/A/g</code> replaces every <code>a</code>.</li>
@@ -306,7 +309,7 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8775faa. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@0825287. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

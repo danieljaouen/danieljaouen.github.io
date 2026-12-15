@@ -195,12 +195,13 @@
 <li><code>~/.spacemacs</code>, <code>~/.spacemacs.d/*.el</code>: configuration.</li>
 <li><code>~/.emacs.d/snippets</code>: yasnippet snippets.</li>
 <li><code>~/.local/state/le/macros</code> (<code>$XDG_STATE_HOME/le/macros</code>): keyboard macros, saved when recorded and loaded at start; one a line, a register and its keys (<code>a [&quot;I&quot;, &quot;-&quot;, &quot; &quot;, &quot;ESC&quot;, &quot;j&quot;]</code>; a newline in a key is written <code>\n</code>, so each macro stays on its line). Edit it to change or remove one.</li>
+<li><code>~/.local/state/le/undo/</code> (<code>$XDG_STATE_HOME/le/undo/</code>): each saved file's undo history (200 steps), so <code>u</code> works after the file was closed and opened again, while the file is unchanged since; private to you (mode 600). <code>(setq undo-tree-auto-save-history nil)</code> keeps none.</li>
 </ul>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-keys.html">keys(1)</a>, <a href="man-git.html">git(1)</a>, <a href="man-tmux.html">tmux(1)</a>, <a href="https://trylepton.app/docs/editor.html">https://trylepton.app/docs/editor.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8775faa. <a href="https://github.com/danieljaouen/lepton/blob/main/man/le.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@0825287. <a href="https://github.com/danieljaouen/lepton/blob/main/man/le.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
