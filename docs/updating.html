@@ -154,6 +154,11 @@
 </tbody></table></div>
 <p>A bigger disk is something else again: see <a href="getting-started.html#more-room-later">More room later</a>.</p>
 <p>The live ISO keeps nothing between starts, so there is nothing to update: just start the new ISO.</p>
+<h2 id="something-doesnt-work-update-first">Something doesn't work? Update first<a class="anchor" href="#something-doesnt-work-update-first" aria-label="Link to this section">#</a></h2>
+<p>Lepton changes quickly: new releases come out often, and each one fixes bugs and adds features. <strong>If a feature doesn't work on your Lepton, or works differently from what these pages say, update to the latest ISO first.</strong> These pages describe the latest release, and what you're missing may simply be newer than your Lepton.</p>
+<p>To see which release you have:</p>
+<pre><code class="language-sh">uname -a      # ... Lepton 1.135.0 (Elixir ..., OTP ...) aarch64 Lepton</code></pre>
+<p>The latest is on the <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">release page</a>. If yours is older, update as below (your files, apps and settings are kept), then try again. If it still doesn't work on the latest release, that's a bug worth reporting.</p>
 <h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
 <ol>
 <li><strong>Shut down</strong> with <code>sudo poweroff</code>, so that everything is saved.</li>
@@ -206,11 +211,12 @@ rm lepton.iso                         # after the restart: it's no longer needed
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@9dc1dea. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@aded96a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#something-doesnt-work-update-first">Something doesn't work? Update first</a></li>
           <li><a href="#before-you-start">Before you start</a></li>
           <li><a href="#get-the-latest-iso">Get the latest ISO</a></li>
           <li><a href="#update-in-utm">Update in UTM</a></li>
