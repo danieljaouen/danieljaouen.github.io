@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>backup(1) - Lepton OS docs</title>
+  <meta name="description" content="back up the data partition and the installed release to a drive, and roll either back">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="speech.html">Dictation and speech</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="backup1">backup(1)<a class="anchor" href="#backup1" aria-label="Link to this section">#</a></h1>
+<h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
+<p><code>backup</code> - back up the data partition and the installed release to a drive, and roll either back</p>
+<h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
+<pre><code>backup [now] [-q] | init [DIR] | on [DIR] | off | status | list | restore DATE|RELEASE|SNAPSHOT [-y] | restore SNAPSHOT PATH... [-t DIR] | os [RELEASE] [-y] | undo | cancel | prune   (all: [-r DIR] [--password-stdin])</code></pre>
+<h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
+<p>Back up an installed Lepton to a drive, and roll it back: the data partition (homes, accounts, apps, settings: everything kept between starts) to the backup of an earlier date, or the OS partition to an earlier release of Lepton. Only root may run it: use <code>sudo</code>.</p>
+<p>Backups are <strong>off by default</strong>: nothing is backed up until you run <code>backup</code>, or turn them on with <code>backup on</code> to have one made every day.</p>
+<p>A drive becomes a backup drive with <code>backup init</code>, which makes a folder, <code>lepton-backups</code>, at its top. Any drive will do, a USB drive's exFAT as well: owners, modes and symbolic links are kept in the backups, not in the drive's own files. Everything in that folder is encrypted (AES-256-GCM), file names included, with a random key wrapped by the backups' password and by a recovery key <code>backup init</code> shows once. The password, or the recovery key, opens them on any machine; on the one that made them the key is also kept on the data partition, so <code>backup</code> never asks there.</p>
+<p>A backup stores only what changed since the one before: files are kept in pieces, each once, however many backups hold it, and a file whose size and time haven't changed isn't read again. Each backup is whole all the same: any one restores everything as it was then. <code>backup</code> forgets old ones as it goes, keeping all of the last 24 hours, then the last of each of 7 days, 5 weeks and 12 months, and the last 10 releases.</p>
+<p>What a backup of the data partition holds: everything on it, but not encrypted homes' images. An encrypted home is backed up as its files, while it is unlocked (its owner logged in, or <code>home unlock</code>); a locked one is left out, and <code>backup</code> says so. Files are read while Lepton runs, each as it is when it is read.</p>
+<p><code>backup</code> (or <code>backup now</code>) :   Back up the data partition, and the release installed (once per</p>
+<pre><code class="language-sh">release), to the backup drive plugged in.</code></pre>
+<p><code>backup init [DIR]</code> :   Make DIR (by default the one drive plugged in) a backup drive: you</p>
+<pre><code class="language-sh">choose a password; the recovery key is shown.</code></pre>
+<p><code>backup on [DIR]</code>, <code>backup off</code> :   Turn backups on (to the backup drive plugged in, or DIR) or off. On,</p>
+<pre><code class="language-sh">one is made every day while the drive is plugged in (the system
+crontab checks every hour, so a machine that's often off still makes
+one), and before each upgrade `lepton-install` keeps the release it
+replaces. Off, backups are made only when you run `backup`; those
+made are kept.</code></pre>
+<p><code>backup status</code> :   Whether backups are on, when the last one was made, and whether a</p>
+<pre><code class="language-sh">rollback waits for the next start.</code></pre>
+<p><code>backup list</code> :   The backups on the drive, numbered: data partition backups (their</p>
+<pre><code class="language-sh">files and size) and releases.</code></pre>
+<p><code>backup restore DATE|RELEASE|SNAPSHOT</code> :   With a release (<code>1.133.1</code>), put that release of Lepton back, as</p>
+<pre><code class="language-sh">`backup os RELEASE` does. Otherwise roll the data partition back to
+that backup (a date, `2026-12-16`, is that day's last). Its files are written to
+the partition now (there must be room for them), beside yours;
+nothing in use changes until the next start, when they are swapped
+in, before anything uses the partition. What it replaced is kept, so
+`backup undo` can swap it back. Encrypted homes' images and keys,
+and the backups' own settings, stay as they are; an encrypted home's
+files are rolled back when it is next unlocked (it must be unlocked
+when you run this). SNAPSHOT is a number from `backup list`, a date
+(`2026-12-16`: that day's last), `latest`, or the start of a
+backup's name.</code></pre>
+<p><code>backup restore SNAPSHOT PATH... [-t DIR]</code> :   Copy files and folders out of a backup, as they were, into DIR</p>
+<pre><code class="language-sh">(default `./restored`), under their paths in the backup
+(`home/alice/notes`). PATH is where they are now (`~/notes`,
+`/etc/hosts`) or as the backup names them.</code></pre>
+<p><code>backup os [RELEASE]</code> :   The releases of Lepton kept: on the backup drive, and on the data</p>
+<pre><code class="language-sh">partition (where an upgrade keeps the one it replaces when no backup
+drive is plugged in). With RELEASE (`1.133.1`, a build, or a number
+from the list), put that release back on the OS partition, as an
+upgrade would; the release there now is kept first. It starts at the
+next start. Your files aren't touched.</code></pre>
+<p><code>backup undo</code> :   Undo the last rollback, at the next start.</p>
+<p><code>backup cancel</code> :   Cancel a rollback waiting for the next start.</p>
+<p><code>backup prune</code> :   Forget old backups, as <code>backup</code> does, and free the room they took.</p>
+<h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>-r DIR</code>, <code>--repo DIR</code>: the backup drive (its top, or its <code>lepton-backups</code> folder), instead of the one plugged in.</li>
+<li><code>-t DIR</code>, <code>--to DIR</code>: where <code>backup restore SNAPSHOT PATH...</code> copies to.</li>
+<li><code>-y</code>: roll back without asking.</li>
+<li><code>-q</code>: say nothing unless something goes wrong.</li>
+<li><code>--password-stdin</code>: read the password from standard input (<code>backup init</code>, or a backup drive this machine has no key for).</li>
+</ul>
+<h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>lepton-backups/</code> on the backup drive: <code>config</code> (the key, wrapped), <code>data/</code> (the encrypted pieces), <code>snapshots/</code> (the backups).</li>
+<li><code>/var/lib/lepton/backup/</code>: the backup drives' keys, whether backups are on, and the releases kept on the data partition. Never backed up.</li>
+<li><code>/persist/.lepton-restore/</code>: a rollback waiting for the next start; <code>/persist/.lepton-rollback/</code>: what the last one replaced.</li>
+</ul>
+<h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">sudo backup init /media/BACKUP
+sudo backup on
+sudo backup
+sudo backup list
+sudo backup restore 2026-12-14 ~/notes -t /tmp/old
+sudo backup restore 2026-12-14 &amp;&amp; sudo reboot
+sudo backup undo &amp;&amp; sudo reboot
+sudo backup os 1.133.1 &amp;&amp; sudo reboot</code></pre>
+<h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<p><a href="man-lepton-install.html">lepton-install(1)</a>, <a href="man-home.html">home(1)</a>, <a href="man-rsync.html">rsync(1)</a>, <a href="man-crontab.html">crontab(1)</a>, <a href="https://trylepton.app/docs/backups.html">https://trylepton.app/docs/backups.html</a></p>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@1c3aa7a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/backup.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#name">NAME</a></li>
+          <li><a href="#synopsis">SYNOPSIS</a></li>
+          <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#options">OPTIONS</a></li>
+          <li><a href="#files">FILES</a></li>
+          <li><a href="#examples">EXAMPLES</a></li>
+          <li><a href="#see-also">SEE ALSO</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

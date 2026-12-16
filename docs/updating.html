@@ -85,6 +85,7 @@
           <li><a href="time.html">Time and time zones</a></li>
           <li><a href="docker.html">Docker</a></li>
           <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
           </ul>
         </details>
@@ -157,6 +158,7 @@
 <ol>
 <li><strong>Shut down</strong> with <code>sudo poweroff</code>, so that everything is saved.</li>
 <li>In UTM you can also take a copy of the VM first, to go back to if you want: right-click it in UTM's list → <strong>Clone</strong>.</li>
+<li>On any machine, <a href="backups.html">backups</a> can take you back: with them on (<code>sudo backup on</code>), an upgrade keeps the release it replaces, and <code>sudo backup os RELEASE</code> puts it back. Run <code>sudo backup</code> first to have your files from just before, too.</li>
 </ol>
 <h2 id="get-the-latest-iso">Get the latest ISO<a class="anchor" href="#get-the-latest-iso" aria-label="Link to this section">#</a></h2>
 <p>On your Mac, download it from the <a href="../#download">home page</a> or the <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">release page</a>, or in Terminal:</p>
@@ -193,6 +195,7 @@ rm lepton.iso                         # after the restart: it's no longer needed
 <li><strong>&quot;Lepton isn't installed on /dev/vda&quot;</strong>: the VM has no installed Lepton (you've been running the live ISO). Install it instead: see <a href="getting-started.html#install-to-a-disk">Install to a disk</a>.</li>
 <li><strong>&quot;this release (…) doesn't fit in /dev/vda's OS partition&quot;</strong>: disks installed before <code>LEPTON-OS</code> existed have a smaller (200 MiB) partition in its place. Nothing was written: your installed Lepton still starts as before. Copy your files off (to a USB drive, say, or with <code>git push</code>), then install again from scratch with the new ISO.</li>
 <li><strong>You want to start over instead</strong>: start the ISO, choose <strong>live: leave installed disks alone</strong> in the boot menu (it shows for three seconds as the VM starts) and run <code>sudo lepton-install --erase</code>. This erases the disk.</li>
+<li><strong>The new release misbehaves</strong>: <code>sudo backup os</code> lists the releases kept, and <code>sudo backup os RELEASE</code>, then a restart, goes back to one (see <a href="backups.html#roll-back-lepton">Backups and rollback</a>).</li>
 <li><strong>The VM still starts the old release</strong>: the update didn't finish, or the VM is starting an old ISO that is still attached. Attach the new ISO and run <code>sudo lepton-install</code> again.</li>
 </ul>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
@@ -203,7 +206,7 @@ rm lepton.iso                         # after the restart: it's no longer needed
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@016cedb. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1c3aa7a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

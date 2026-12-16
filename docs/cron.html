@@ -85,6 +85,7 @@
           <li><a href="time.html">Time and time zones</a></li>
           <li><a href="docker.html">Docker</a></li>
           <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
           </ul>
         </details>
@@ -199,7 +200,7 @@ running: rsync -a ~/notes/ /media/BACKUP/notes/</code></pre>
 <p><code>/etc/crontab</code> holds the system's own jobs, and its lines name the user each runs as, after the schedule:</p>
 <pre><code class="language-text">17 * * * * root logrotate /etc/logrotate.conf
 @reboot root logrotate /etc/logrotate.conf</code></pre>
-<p>Lepton's runs <a href="system.html#logs">logrotate</a> hourly and at boot. Add your own lines there (<code>sudo le /etc/crontab</code>; on an installed system your changes to <code>/etc</code> are kept), or use your crontab.</p>
+<p>Lepton's runs <a href="system.html#logs">logrotate</a> hourly and at boot, and <code>backup --scheduled</code> hourly, which makes a <a href="backups.html">backup</a> when backups are on and one is due (and does nothing otherwise). Add your own lines there (<code>sudo le /etc/crontab</code>; on an installed system your changes to <code>/etc</code> are kept), or use your crontab.</p>
 <p>To keep a job from running twice at once (one that may take longer than its interval), run it under <code>flock</code>:</p>
 <pre><code class="language-text">*/5 * * * * flock -n /tmp/sync.lock rsync -a ~/notes/ backup:/notes/</code></pre>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
@@ -211,7 +212,7 @@ running: rsync -a ~/notes/ /media/BACKUP/notes/</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@016cedb. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1c3aa7a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/cron.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
