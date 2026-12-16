@@ -178,7 +178,7 @@
 <tr><td>zoom in, zoom out, normal size</td><td>the page's size</td></tr>
 <tr><td>address bar</td><td>to the address bar</td></tr>
 <tr><td>next window, close window, maximize</td><td>the desktop's windows</td></tr>
-<tr><td>open <em>app</em>, switch to <em>window</em></td><td>open an app (the classic desktop's search finds it), or go to a window by its title</td></tr>
+<tr><td>open <em>app</em>, launch <em>app</em>, switch to <em>window</em></td><td>open one of the desktop's apps (below), or go to a window by its title</td></tr>
 <tr><td>start menu</td><td>the Start menu</td></tr>
 <tr><td>where am I, list windows, what time is it</td><td>answered aloud</td></tr>
 <tr><td>new line, new paragraph, backspace, press <em>key</em></td><td>keys (enter, tab, escape, space, the arrows, page up, page down, home, end, delete, F5)</td></tr>
@@ -188,6 +188,8 @@
 <tr><td>what can I say</td><td>a short list, aloud</td></tr>
 </tbody></table></div>
 <p><code>dictate commands</code> lists every phrase.</p>
+<h3 id="opening-apps">Opening apps<a class="anchor" href="#opening-apps" aria-label="Link to this section">#</a></h3>
+<p>&quot;Open&quot; (or &quot;launch&quot;) and an app's name opens any app on the desktop: the ones in the Start menu and on the desktop, and its drives (a window that's already open gets the focus instead). Say it as you would: &quot;open Firefox&quot;, &quot;open the terminal&quot;, &quot;open the text editor app&quot;. The everyday names work too: &quot;open the web browser&quot; or &quot;the internet&quot; (Firefox), &quot;the command line&quot; (Terminal), &quot;task manager&quot; (System Monitor), &quot;the music player&quot; (Media Player), &quot;password manager&quot; (Passwords), &quot;system preferences&quot; (Settings), &quot;Super Nintendo&quot; (SNES). &quot;Open&quot; and a website's address goes there: &quot;open example dot com&quot;.</p>
 <h3 id="commands-in-your-language">Commands in your language<a class="anchor" href="#commands-in-your-language" aria-label="Link to this section">#</a></h3>
 <p>The commands are English: in another language, Whisper writes them in that language and they would be typed. Give them your own words in <code>~/.config/lepton/dictation</code>, one a line, <code>PHRASE = COMMAND</code>:</p>
 <pre><code># Korean
@@ -221,7 +223,7 @@ say -o hello.wav Hello     # into a WAV file</code></pre>
 <h2 id="without-seeing-the-screen">Without seeing the screen<a class="anchor" href="#without-seeing-the-screen" aria-label="Link to this section">#</a></h2>
 <p>A way to work, by voice and keyboard:</p>
 <ol>
-<li>Log in, and start the desktop (<code>desktop</code>). Super+H: &quot;Dictation on&quot;.</li>
+<li>Log in, and start the desktop (<code>classic</code>). Super+H: &quot;Dictation on&quot;.</li>
 <li>&quot;Open Firefox&quot;: its title is said as it gets the focus. &quot;Search for the news&quot;. Firefox doesn't say where you are in a page, so go to what you know is there: &quot;click <em>words</em>&quot; follows the link with those words, &quot;find <em>words</em>&quot; goes to them. &quot;Reader view&quot;, then &quot;read page&quot;, for an article; &quot;go back&quot; to return.</li>
 <li>&quot;Next window&quot; says each window's title as you go; &quot;list windows&quot; says them all.</li>
 <li>In a terminal, what you dictate is typed at the prompt; &quot;press enter&quot; runs it; <code>say -c</code> or a pipe into <code>say</code> reads results aloud (<code>ls | say</code>).</li>
@@ -229,7 +231,7 @@ say -o hello.wav Hello     # into a WAV file</code></pre>
 <p>Lepton isn't a screen reader: it doesn't describe what is on the screen, Firefox's buttons and menus, or where the keyboard is in a page. What it reads is text: pages, files, the clipboard, window titles.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@aded96a. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b1463d7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

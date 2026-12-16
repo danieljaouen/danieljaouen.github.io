@@ -149,7 +149,7 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>dictate [status] | on | off | setup [--model MODEL] | model [MODEL] | language [LANG|keyboard|auto] | speak [on|off] | commands | FILE.wav</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>Dictation: what you say is typed into the window that has the focus, or done when it is a command (&quot;new tab&quot;, &quot;go back&quot;, &quot;search for the news&quot;, &quot;next window&quot;, &quot;read page&quot;), on the desktop. <strong>Super+H</strong>, a keyboard's microphone key, or the classic taskbar's microphone turns it on and off.</p>
+<p>Dictation: what you say is typed into the window that has the focus, or done when it is a command (&quot;new tab&quot;, &quot;go back&quot;, &quot;search for the news&quot;, &quot;next window&quot;, &quot;read page&quot;, &quot;open the terminal&quot;: any app on the desktop, by the name you'd call it), on the desktop. <strong>Super+H</strong>, a keyboard's microphone key, or the classic taskbar's microphone turns it on and off.</p>
 <p><code>sudo dictate setup</code> installs what it needs (the <code>ffmpeg</code>, <code>dictation</code> and <code>speech</code> apps) and downloads a speech model, once. Everything runs on the machine: nothing you say leaves it.</p>
 <p>The language is the input source's in use (Super+Space changes both), unless one is set. While dictation is on, Lepton answers aloud: what it did, the title of each window that gets the focus. Ctrl stops it talking. <code>dictate commands</code> lists the commands; your own phrases, in any language, go in <code>~/.config/lepton/dictation</code>, a line each: <code>PHRASE = COMMAND</code>.</p>
 <p><code>dictate</code> alone (or <code>status</code>) says whether it is on, its language, model, spoken answers and microphone, and what it still needs.</p>
@@ -181,7 +181,7 @@ dictate memo.wav</code></pre>
 <p><a href="man-say.html">say(1)</a>, <a href="man-camera.html">camera(1)</a>, <a href="man-keyboard.html">keyboard(1)</a>, <a href="man-firefox.html">firefox(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@aded96a. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dictate.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@b1463d7. <a href="https://github.com/danieljaouen/lepton/blob/main/man/dictate.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
