@@ -154,7 +154,7 @@ git clone git@github.com:you/private-repo.git</code></pre>
 <p>On the live ISO your key disappears at shutdown, so add it to GitHub only from an <a href="getting-started.html#install-to-a-disk">installed</a> system, which keeps <code>/root/.ssh</code>. Give Lepton its own key rather than copying the one from your Mac. You can then remove it from GitHub on its own.</p>
 <h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
 <p><code>ssh-keygen</code> creates an ed25519 key pair in OpenSSH format: the private key is mode 600 and the public key goes next to it with a <code>.pub</code> suffix.</p>
-<pre><code class="language-sh">ssh-keygen -C &quot;me@lepton&quot;           # comment (default root@HOSTNAME)
+<pre><code class="language-sh">ssh-keygen -C &quot;me@lepton&quot;           # comment (default USER@HOSTNAME)
 ssh-keygen -f ~/.ssh/work_ed25519   # another file
 ssh-keygen -l -f ~/.ssh/id_ed25519  # fingerprint
 ssh-keygen -y -f ~/.ssh/id_ed25519  # print the public key</code></pre>
@@ -272,7 +272,7 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@e7ccd91. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@016cedb. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
