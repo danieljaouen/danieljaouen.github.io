@@ -193,6 +193,7 @@ sudo app remove htop</code></pre>
 yt-dlp -x --audio-format mp3 URL   # with the FFmpeg it brings</code></pre>
 <p>Alpine's programs run as they are, and not all of them work on Lepton: command-line programs mostly do, graphical (GUI) apps often don't (they expect an X11 or a full Wayland desktop). <code>app install</code> says so. A graphical package (one built with Qt or GTK) gets fonts (DejaVu) with it, which Alpine's leave to the system; Qt programs find their plugins in the app's folder and draw on Photon's desktop with Photon's title bar.</p>
 <p>A package's settings files (its <code>/etc</code>, such as <code>/etc/nginx/nginx.conf</code>) are put in <code>/etc</code> when it's installed, where its programs look for them, unless a file is already there; on an installed system your edits to them are kept (see <a href="system.html#storage-and-persistence">Storage and persistence</a>).</p>
+<p>Its data (its <code>/usr/share</code>: <code>fortune</code>'s fortunes, a dictionary, a game's levels) stays in the app's folder, and is linked into <code>/usr/share</code>, where its programs were built to look: <code>sudo app install fortune</code>, then <code>fortune</code> (or <code>fortune | say</code>) works. What <code>/usr/share</code> already has, Lepton's or another app's, is left as it is.</p>
 <p>What doesn't come along is what a package's install scripts would do on Alpine: users and groups it creates, files they would generate, and its service (OpenRC). Command-line programs (<code>htop</code>, <code>jq</code>, <code>nmap</code>, <code>ripgrep</code>, <code>python3</code>, <code>nodejs</code>, <code>vim</code>...) mostly just work; a daemon has to be started by hand, and graphical programs vary (GTK ones are the likeliest to run on the desktop). The index is downloaded once a day and kept, so searching is quick and works offline from the last copy.</p>
 <h3 id="network-tools-nmap-and-wireshark">Network tools: nmap and Wireshark<a class="anchor" href="#network-tools-nmap-and-wireshark" aria-label="Link to this section">#</a></h3>
 <p>Both install as packages, with the parts Alpine splits off that they need: nmap's scripting engine (<code>nmap-nselibs</code> and <code>nmap-scripts</code>, for <code>-sV</code>, <code>-sC</code> and <code>-A</code>) and Wireshark's command-line <code>tshark</code>. Scans that send raw packets and capturing packets need root, so run them with <code>sudo</code>:</p>
@@ -266,7 +267,7 @@ cargo run                            # builds and runs it
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b1463d7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f139ae4. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

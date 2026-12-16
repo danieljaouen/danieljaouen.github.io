@@ -162,7 +162,7 @@
 <li><code>reinstall NAME</code>: download and set up all of an app's packages again, for an app that is broken or won't start. Close the app first. Your settings (Firefox's profile, in your home) are kept.</li>
 <li><code>remove NAME</code>: remove an app (a package, its commands too).</li>
 </ul>
-<p>A package's programs run as you, with its libraries: on a terminal under util-linux's <code>script</code> (full-screen programs work), in a pipe as a plain process. Its install scripts don't run (users it would create, files in <code>/etc</code>, services): command-line programs mostly just work, a daemon has to be started by hand. The package index is kept for a day.</p>
+<p>A package's programs run as you, with its libraries: on a terminal under util-linux's <code>script</code> (full-screen programs work), in a pipe as a plain process. Its install scripts don't run (users it would create, files in <code>/etc</code>, services): command-line programs mostly just work, a daemon has to be started by hand. The package index is kept for a day. A package's data (its <code>/usr/share</code>) is linked into <code>/usr/share</code>, where its programs look for it, unless something is there already.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">app
 app search json processor
@@ -180,7 +180,7 @@ sudo app reinstall firefox</code></pre>
 <p><a href="man-firefox.html">firefox(1)</a>, <a href="man-typst.html">typst(1)</a>, <a href="man-play.html">play(1)</a>, <a href="man-snes.html">snes(1)</a>, <a href="man-magick.html">magick(1)</a>, <a href="man-bluetooth.html">bluetooth(1)</a>, <a href="man-lpm.html">lpm(1)</a>, <a href="https://trylepton.app/docs/apps.html">https://trylepton.app/docs/apps.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@b1463d7. <a href="https://github.com/danieljaouen/lepton/blob/main/man/app.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@f139ae4. <a href="https://github.com/danieljaouen/lepton/blob/main/man/app.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
