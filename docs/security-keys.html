@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Security keys - Lepton OS docs</title>
-  <meta name="description" content="Log in, answer sudo and unlock your passwords with a touch of a YubiKey or another FIDO2 security key.">
+  <meta name="description" content="Log in, answer sudo, unlock your passwords and sign in to websites in Firefox with a touch of a YubiKey or another FIDO2 security key.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -148,7 +148,8 @@
 <p>A security key is a small USB device, such as a YubiKey, that proves it's you when you touch it. Lepton can use one in place of typing a password:</p>
 <ul>
 <li>to log in at a console, and to answer <code>sudo</code> and <code>su</code>;</li>
-<li>to unlock your <a href="passwords.html">password vault</a>, in the shell and in the <strong>Passwords</strong> window.</li>
+<li>to unlock your <a href="passwords.html">password vault</a>, in the shell and in the <strong>Passwords</strong> window;</li>
+<li>to sign in to <a href="#websites-in-firefox">websites in Firefox</a>, as a passkey or for two-step verification.</li>
 </ul>
 <p>Your password and your master password still work as before. The key is another way in, not the only one. Any FIDO2 key that supports the hmac-secret extension works, which includes every YubiKey 5 and most recent keys. <code>security-key info</code> says what a key can do. Older keys that speak only U2F (FIDO 1) can't be used.</p>
 <h2 id="logging-in-with-a-key">Logging in with a key<a class="anchor" href="#logging-in-with-a-key" aria-label="Link to this section">#</a></h2>
@@ -189,6 +190,16 @@ vault key rm &quot;Yubico YubiKey&quot;</code></pre>
 </ul>
 <p>The key doesn't simply vouch for you here. The vault's key is wrapped with a secret that only your key can make (FIDO2's hmac-secret), so the key opens the vault in the same way the master password does. Neither a copy of the vault file nor the computer is enough without it. The key slots are kept next to the vault, in <code>~/.vault/vault.keys</code>. Copy that file along with the vault if you want the key to unlock the copy too.</p>
 <p>A key you add for the vault is separate from the one for logging in, even when it's the same YubiKey, so add it to both if you want both.</p>
+<h2 id="websites-in-firefox">Websites in Firefox<a class="anchor" href="#websites-in-firefox" aria-label="Link to this section">#</a></h2>
+<p>Firefox uses the key for websites too: as a passkey, or as a &quot;security key&quot; for two-step verification, wherever a site offers one (GitHub, Google, Microsoft, Cloudflare and many others). You don't need to add the key to Lepton for this. Add it in the site's account settings, and the site keeps its own credential on the key.</p>
+<p>When Firefox starts, Lepton makes the keys plugged in yours, so that Firefox, which runs as you, can open them. Keys plugged in later are made yours as well, so you can plug the key in while Firefox is open. Lepton has no udev to do this for it, as other Linux systems do.</p>
+<p>Firefox also has Lepton's own passkeys, which are kept in your <a href="passwords.html#passkeys">vault</a>, and it sees them as a second security key. When both are there, Firefox asks you to choose one before every request, and the <strong>Passwords</strong> window opens to ask:</p>
+<ul>
+<li><strong>Return</strong> (or <strong>Use Passwords</strong>) uses a passkey from your vault;</li>
+<li>touching the YubiKey uses the YubiKey, and the window closes;</li>
+<li><strong>Escape</strong> leaves it to the YubiKey, which keeps blinking until you touch it.</li>
+</ul>
+<p>The site then asks the key you chose. With the YubiKey, touch it again when it blinks, and type its PIN if Firefox asks for one (sites that want &quot;user verification&quot; ask). Without the YubiKey plugged in, Firefox goes straight to your vault's passkeys, as before.</p>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
 <p>Lepton talks to the key with FIDO2's CTAP2, over USB, as browsers do.</p>
 <ul>
@@ -201,7 +212,6 @@ vault key rm &quot;Yubico YubiKey&quot;</code></pre>
 <ul>
 <li>The key works at the console's login prompt and in terminals. It doesn't replace the disk password asked for at startup when the <a href="getting-started.html#encrypting-the-data-partition">data partition is encrypted</a>, or the password that SSH sessions ask for to open an encrypted home.</li>
 <li><code>sudo</code> in an SSH session offers the key plugged into the Lepton machine, not the one at your end, so type the password there.</li>
-<li>Firefox uses Lepton's own passkeys, kept in your vault (see <a href="passwords.html#passkeys">Passkeys</a>), not a key you plug in.</li>
 </ul>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -211,13 +221,14 @@ vault key rm &quot;Yubico YubiKey&quot;</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ed7678d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/security-keys.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@66ff204. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/security-keys.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#logging-in-with-a-key">Logging in with a key</a></li>
           <li><a href="#unlocking-your-passwords-with-a-key">Unlocking your passwords with a key</a></li>
+          <li><a href="#websites-in-firefox">Websites in Firefox</a></li>
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
