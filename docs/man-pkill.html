@@ -149,7 +149,7 @@
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>pkill PATTERN</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>End (send TERM to) every process whose command line contains PATTERN (a plain string), except init and <code>pkill</code> itself: Lepton's, and the Linux processes (programs, daemons) you may signal, your own, or any as root, never Lepton's virtual machine or kernel threads.</p>
+<p>End (send TERM to) every process whose command line contains PATTERN (a plain string), except init and <code>pkill</code> itself: Lepton's that you may signal (your own, those on your terminal, or any as root), and the Linux processes (programs, daemons) you may signal, your own, or any as root, never Lepton's virtual machine or kernel threads.</p>
 <p>PATTERN is looked for in whole command lines, including programs that merely mention it in their arguments: make it specific.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 if a process matched, 1 otherwise.</p>
@@ -160,7 +160,7 @@ pkill 'sleep 60'</code></pre>
 <p><a href="man-pgrep.html">pgrep(1)</a>, <a href="man-kill.html">kill(1)</a>, <a href="man-ps.html">ps(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f139ae4. <a href="https://github.com/danieljaouen/lepton/blob/main/man/pkill.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8afae6b. <a href="https://github.com/danieljaouen/lepton/blob/main/man/pkill.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

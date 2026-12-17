@@ -145,16 +145,26 @@
       <article class="prose">
 <h1 id="system">System<a class="anchor" href="#system" aria-label="Link to this section">#</a></h1>
 <h2 id="processes-and-jobs">Processes and jobs<a class="anchor" href="#processes-and-jobs" aria-label="Link to this section">#</a></h2>
-<p>Every Lepton program is a BEAM process with a Unix-style PID, a parent, a terminal and a state. PID 1 is Lepton itself.</p>
+<p>Every Lepton program is a BEAM process with a Unix-style PID, a parent, a terminal, a user and a state. PID 1 is Lepton itself.</p>
 <ul>
 <li><code>ps</code> lists them, <code>top</code> shows them live (<code>q</code> quits), and <code>pgrep</code> / <code>pkill</code> find or signal them by name;</li>
-<li><code>kill PID</code> terminates a process, <code>kill -9</code> kills it, and <code>kill -STOP</code> / <code>kill -CONT</code> suspend and resume it;</li>
+<li><code>kill PID</code> terminates a process, <code>kill -9</code> kills it, and <code>kill -STOP</code> / <code>kill -CONT</code> suspend and resume it: your own processes (and those on your terminal), anyone's as root;</li>
 <li>in the shell, <code>C-c</code> interrupts the foreground job, <code>C-z</code> suspends it, and <code>jobs</code>, <code>fg</code>, <code>bg</code> and <code>wait</code> manage background jobs.</li>
 </ul>
 <p>Underneath run Linux processes too: the programs Lepton starts (Firefox, daemons such as <code>wpa_supplicant</code> or <code>speakersafetyd</code>) and the kernel's threads. <code>ps -e</code> lists them after Lepton's, with their PIDs written <code>kPID</code>, and <code>pgrep</code> and <code>pkill</code> find them by command line as well. <code>kill kPID</code> signals one: your own as yourself, any of them as root (with <code>sudo</code>), except Lepton itself and kernel threads.</p>
 <pre><code class="language-sh">ps -e | grep speakersafetyd       # k289  k98 ?  S  - /usr/libexec/lepton/speakersafetyd ...
 sudo kill k289                    # ends it (Lepton starts it again)
 pgrep firefox                     # Lepton's processes, then Linux ones: k1058</code></pre>
+<h3 id="open-files-lsof">Open files: lsof<a class="anchor" href="#open-files-lsof" aria-label="Link to this section">#</a></h3>
+<p><code>lsof</code> lists which processes have which files open: Lepton's programs by their PIDs, and the Linux ones as <code>kPID</code>, as <code>ps -e</code> does, so that what it prints is what <code>kill</code> takes. (A Linux lsof sees all of Lepton's programs as one process, the virtual machine they run in: Lepton's own traces each of its files to the program holding it.)</p>
+<pre><code class="language-sh">lsof ~/log.txt                    # who has it open
+lsof -i :22                       # who listens on, or is connected to, port 22
+sudo lsof +D /media/sdb1          # what keeps a drive busy, before unplugging it
+kill $(lsof -t ~/log.txt)         # end them</code></pre>
+<pre><code class="language-text">COMMAND   PID USER    FD  TYPE DEVICE SIZE/OFF  NODE NAME
+tail      412 alice   12r REG   252,1     5120 81234 /home/alice/log.txt
+firefox k8811 alice   41u REG   252,1    98304 90122 /home/alice/.mozilla/firefox/places.sqlite</code></pre>
+<p>A file shows only while it is open: most programs, <code>le</code> included, read a file and close it, and open it again only to save it, so a file being edited isn't listed. Without <code>sudo</code>, you see your own processes only. See <a href="man-lsof.html">lsof(1)</a> for its options.</p>
 <p>For long-running apps that should survive logouts and restart when they fail, use <a href="services.html">services</a>.</p>
 <h2 id="storage-and-persistence">Storage and persistence<a class="anchor" href="#storage-and-persistence" aria-label="Link to this section">#</a></h2>
 <p>The live ISO runs entirely from RAM: nothing you do is kept. An <a href="getting-started.html#install-to-a-disk">installed</a> system keeps <code>/home</code> (your files), <code>/root</code>, <code>/srv</code> (what you serve: web apps, sites), <code>/var/www</code> (the <code>www-data</code> account's home) and <code>/var/lib/lepton</code> (accounts, packages, services, logs and settings) on its data partition, and <code>/var/log</code> (see <a href="#logs">logs</a>); everything else resets at boot (before 1.96.1, <code>/srv</code> and <code>/var/www</code> did too).</p>
@@ -241,6 +251,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 <tr><td><a href="commands.html#cmd-kill"><code>kill</code></a></td><td>send a signal to a process</td><td><code>kill [-9|-STOP|-CONT|-TERM] PID...</code></td></tr>
 <tr><td><a href="commands.html#cmd-pgrep"><code>pgrep</code></a></td><td>look up processes by name (Lepton's, and Linux ones as kPID)</td><td><code>pgrep PATTERN</code></td></tr>
 <tr><td><a href="commands.html#cmd-pkill"><code>pkill</code></a></td><td>signal processes by name (Lepton's, and Linux ones you may signal)</td><td><code>pkill PATTERN</code></td></tr>
+<tr><td><a href="commands.html#cmd-lsof"><code>lsof</code></a></td><td>list open files: which of Lepton's processes (and Linux ones, as kPID) has what open</td><td><code>lsof [-atnPlw] [-p PID,...] [-u USER,...] [-c NAME] [-i [46][PROTO][@HOST][:PORT]] [+D DIR] [+d DIR] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-df"><code>df</code></a></td><td>report file system space usage</td><td><code>df [-h] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-du"><code>du</code></a></td><td>estimate file space usage</td><td><code>du [-sh] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ncdu"><code>ncdu</code></a></td><td>browse disk usage: what takes the space, largest first (q to quit)</td><td><code>ncdu [-x] [DIR]</code></td></tr>
@@ -267,7 +278,7 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f139ae4. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8afae6b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
