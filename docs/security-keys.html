@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Security keys - Lepton OS docs</title>
+  <meta name="description" content="Log in, answer sudo and unlock your passwords with a touch of a YubiKey or another FIDO2 security key.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="security-keys.html" aria-current="page">Security keys</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="speech.html">Dictation and speech</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="security-keys">Security keys<a class="anchor" href="#security-keys" aria-label="Link to this section">#</a></h1>
+<p>A security key is a small USB device, such as a YubiKey, that proves it's you when you touch it. Lepton can use one in place of typing a password:</p>
+<ul>
+<li>to log in at a console, and to answer <code>sudo</code> and <code>su</code>;</li>
+<li>to unlock your <a href="passwords.html">password vault</a>, in the shell and in the <strong>Passwords</strong> window.</li>
+</ul>
+<p>Your password and your master password still work as before. The key is another way in, not the only one. Any FIDO2 key that supports the hmac-secret extension works, which includes every YubiKey 5 and most recent keys. <code>security-key info</code> says what a key can do. Older keys that speak only U2F (FIDO 1) can't be used.</p>
+<h2 id="logging-in-with-a-key">Logging in with a key<a class="anchor" href="#logging-in-with-a-key" aria-label="Link to this section">#</a></h2>
+<p>Plug the key in, then add it to your account:</p>
+<pre><code class="language-sh">security-key add</code></pre>
+<p><code>security-key add</code> asks for your password, then asks you to touch the key twice: once to make the key's credential for your account, and once to check it. If the key has a FIDO2 PIN, Lepton asks for the PIN too, before the first touch. Give the key a name if you have several, for example <code>security-key add Spare</code>. It's named after the device otherwise, such as &quot;Yubico YubiKey&quot;.</p>
+<p>From then on, while the key is plugged in, the password prompts let you touch it instead:</p>
+<pre><code>lepton login: alice
+Password (or touch your security key): 
+
+$ sudo poweroff
+[sudo] password for alice (or touch your security key): </code></pre>
+<p>The key blinks while it waits. Touch it, or type your password as usual. When the key isn't plugged in, or is someone else's, the prompt is the usual one and asks only for the password. <code>sudo</code> still remembers you for 5 minutes on that terminal, whichever you used.</p>
+<p><code>su USER</code> takes a touch of USER's key in the same way. <code>sudo -S</code> reads a password from standard input, so it never waits for a key.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>security-key</code></td><td>your keys, and the keys plugged in</td></tr>
+<tr><td><code>security-key add [NAME]</code></td><td>add the key that is plugged in</td></tr>
+<tr><td><code>security-key remove NAME</code></td><td>the key no longer logs you in</td></tr>
+<tr><td><code>security-key test</code></td><td>touch a key to see which of yours it is</td></tr>
+<tr><td><code>security-key info</code></td><td>what the keys plugged in can do, and whether a PIN is set</td></tr>
+</tbody></table></div>
+<p>Add a second key as a spare, and keep it somewhere safe. If you lose a key, remove it with <code>security-key remove NAME</code>, and log in with your password meanwhile. root may list everyone's keys (<code>sudo security-key</code>) and remove a key from any account (<code>sudo security-key remove -u USER NAME</code>).</p>
+<p>Anyone who has both your key and your computer can log in as you with a touch, as anyone who knows your password can. So don't leave the key plugged in, or with the computer, when you're away from it.</p>
+<h3 id="encrypted-homes">Encrypted homes<a class="anchor" href="#encrypted-homes" aria-label="Link to this section">#</a></h3>
+<p>If your home is <a href="users.html#encrypted-homes">encrypted</a>, a key you add opens it as well, as your password does. Lepton wraps the home's key with a secret that only that key can make. So a touch at the login prompt logs you in and opens your home, and nobody can open the home without the key itself.</p>
+<p>That's set up when you add the key. If you encrypt your home after adding a key, the key still logs you in, but your home stays locked until you type <code>home unlock</code> (with your password). To make the key open the home too, remove the key and add it again. <code>security-key</code> says which of your keys open your encrypted home.</p>
+<h2 id="unlocking-your-passwords-with-a-key">Unlocking your passwords with a key<a class="anchor" href="#unlocking-your-passwords-with-a-key" aria-label="Link to this section">#</a></h2>
+<p>The vault has keys of its own, which you add with <code>vault key add</code>:</p>
+<pre><code class="language-sh">vault key add             # the key plugged in now unlocks the vault
+vault key                 # the keys that unlock it
+vault key rm &quot;Yubico YubiKey&quot;</code></pre>
+<p><code>vault key add</code> unlocks the vault first, then asks for two touches. Then, while the key is plugged in:</p>
+<ul>
+<li><code>vault</code> asks for <code>Master password (or touch your security key):</code>;</li>
+<li>the <strong>Passwords</strong> window says &quot;Or touch your security key.&quot; on its locked screen, and unlocks when you touch the key. It also does this when it opens for a passkey.</li>
+</ul>
+<p>The key doesn't simply vouch for you here. The vault's key is wrapped with a secret that only your key can make (FIDO2's hmac-secret), so the key opens the vault in the same way the master password does. Neither a copy of the vault file nor the computer is enough without it. The key slots are kept next to the vault, in <code>~/.vault/vault.keys</code>. Copy that file along with the vault if you want the key to unlock the copy too.</p>
+<p>A key you add for the vault is separate from the one for logging in, even when it's the same YubiKey, so add it to both if you want both.</p>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
+<p>Lepton talks to the key with FIDO2's CTAP2, over USB, as browsers do.</p>
+<ul>
+<li>Each key you add gets a credential that the key itself keeps secret. To log you in, Lepton sends a fresh random challenge, and the key signs it when you touch it. Lepton checks the signature with the public key it kept when you added the key, and checks that the key's signature counter went up, which a cloned key's wouldn't.</li>
+<li>The credential's hmac-secret is 32 bytes that only that key can make, from a salt Lepton keeps. Lepton uses it to wrap the key of your encrypted home and of your vault (AES-256-GCM). The salt and the secret travel to and from the key encrypted, under a key the two agree on for each use (ECDH, FIDO's PIN/UV protocol 2, or 1 on older keys).</li>
+<li>The registrations for logging in are kept in <code>/var/lib/lepton/security-keys</code>, which only root can read.</li>
+<li>A touch is enough: Lepton doesn't ask for the key's PIN except when you add a key that wants it. A key set to always ask for its PIN (YubiKey's &quot;always UV&quot;) isn't supported.</li>
+</ul>
+<p>Some limits:</p>
+<ul>
+<li>The key works at the console's login prompt and in terminals. It doesn't replace the disk password asked for at startup when the <a href="getting-started.html#encrypting-the-data-partition">data partition is encrypted</a>, or the password that SSH sessions ask for to open an encrypted home.</li>
+<li><code>sudo</code> in an SSH session offers the key plugged into the Lepton machine, not the one at your end, so type the password there.</li>
+<li>Firefox uses Lepton's own passkeys, kept in your vault (see <a href="passwords.html#passkeys">Passkeys</a>), not a key you plug in.</li>
+</ul>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-security-key"><code>security-key</code></a></td><td>security keys (YubiKeys...) that log you in, and answer sudo and su, with a touch</td><td><code>security-key [list] [-u USER] | add [NAME] | remove [-u USER] NAME | test | info</code></td></tr>
+</tbody></table></div>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@ed7678d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/security-keys.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#logging-in-with-a-key">Logging in with a key</a></li>
+          <li><a href="#unlocking-your-passwords-with-a-key">Unlocking your passwords with a key</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

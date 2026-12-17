@@ -80,6 +80,7 @@
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
           <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
           <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="users.html" aria-current="page">Users and sudo</a></li>
           <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
@@ -147,6 +148,7 @@
 <p>An installed Lepton has your own account. <code>lepton-install</code> asks for a user name and a password, and every console then starts at a login prompt:</p>
 <pre><code>lepton login: alice
 Password: ********</code></pre>
+<p>A YubiKey or another security key can stand in for the password: see <a href="security-keys.html">Security keys</a>.</p>
 <p>You log in to your home, <code>/home/NAME</code>, which starts with the image's dotfiles. Your files are yours to change; the rest of the system needs root. The live ISO has no accounts and logs <code>root</code> in automatically, as before.</p>
 <h2 id="sudo">sudo<a class="anchor" href="#sudo" aria-label="Link to this section">#</a></h2>
 <p>Administrative commands run as root through <code>sudo</code>, which asks for <strong>your</strong> password:</p>
@@ -156,6 +158,7 @@ sudo lpm install jason
 sudo le /etc/hosts
 [sudo] password for alice:</code></pre>
 <p>After you've typed it, <code>sudo</code> remembers it for 5 minutes on that terminal.</p>
+<p>With a <a href="security-keys.html">security key</a> such as a YubiKey, a touch does instead of typing your password: at the login prompt, for <code>sudo</code>, and for <code>su</code>. Add one with <code>security-key add</code>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -231,7 +234,7 @@ sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@8afae6b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ed7678d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
