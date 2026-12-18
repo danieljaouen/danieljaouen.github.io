@@ -113,6 +113,7 @@
           <li><a href="keyboard.html">Languages and keyboards</a></li>
           <li><a href="sound.html">Sound</a></li>
           <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
           <li><a href="apps.html">Firefox and other apps</a></li>
           <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="printing.html">Printing</a></li>
@@ -146,7 +147,7 @@
       <article class="prose">
 <h1 id="editing-images">Editing images<a class="anchor" href="#editing-images" aria-label="Link to this section">#</a></h1>
 <p>Lepton edits images with <a href="https://imagemagick.org">ImageMagick</a> 7: <code>magick</code>, and its tools as commands of their own (<code>convert</code>, <code>identify</code>, <code>mogrify</code>, <code>composite</code>, <code>montage</code>, <code>compare</code>). It's the <code>imagemagick</code> app, installed the first time you use one of them (it asks), or with <code>sudo app install imagemagick</code> (about 46 MB to download, 140 MB installed, 60 MB of it Ghostscript, for PDF).</p>
-<p>It reads and writes PNG, JPEG, GIF, WebP, TIFF, BMP, JPEG XL, JPEG 2000, PDF, PostScript and dozens more, and reads SVG and HEIC (iPhone photos). To look at the result, <code>open</code> it (Firefox shows images and PDFs). (Installed before SVG and PDF came in? The next <code>magick</code> fetches them for the one after; <code>sudo app update imagemagick</code> brings them now.)</p>
+<p>It reads and writes PNG, JPEG, GIF, WebP, TIFF, BMP, JPEG XL, JPEG 2000, PDF, PostScript and dozens more, and reads SVG and HEIC (iPhone photos). To look at the result, <code>open</code> it (Firefox shows images, and the <a href="reader.html">Reader</a> PDFs). (Installed before SVG and PDF came in? The next <code>magick</code> fetches them for the one after; <code>sudo app update imagemagick</code> brings them now.)</p>
 <h2 id="crop">Crop<a class="anchor" href="#crop" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">magick photo.jpg -crop 800x600+100+50 +repage cropped.jpg   # 800x600, from 100 across and 50 down
 magick photo.jpg -gravity center -crop 1:1 +repage square.jpg  # the middle square
@@ -199,7 +200,7 @@ compare -metric AE a.png b.png diff.png           # the number of pixels that di
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@66ff204. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/images.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e59e2ee. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/images.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

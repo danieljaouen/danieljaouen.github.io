@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>open(1) - Lepton OS docs</title>
-  <meta name="description" content="open files, folders and web addresses in the right app: text in le; images, PDFs, folders and pages in Firefox">
+  <meta name="description" content="open files, folders and web addresses in the right app: text in le; books and PDFs in the Reader; images, folders and pages in Firefox">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -113,6 +113,7 @@
           <li><a href="keyboard.html">Languages and keyboards</a></li>
           <li><a href="sound.html">Sound</a></li>
           <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
           <li><a href="apps.html">Firefox and other apps</a></li>
           <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="printing.html">Printing</a></li>
@@ -146,25 +147,27 @@
       <article class="prose">
 <h1 id="open1">open(1)<a class="anchor" href="#open1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>open</code>, <code>xdg-open</code> - open files, folders and web addresses in the right app: text in le; images, PDFs, folders and pages in Firefox</p>
+<p><code>open</code>, <code>xdg-open</code> - open files, folders and web addresses in the right app: text in le; books and PDFs in the Reader; images, folders and pages in Firefox</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>open FILE|DIR|URL...</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Open files, folders and web addresses in the app for them:</p>
 <ul>
 <li>text (by its name, or any file that is UTF-8 text): <code>le</code>, in this terminal. Without a terminal, on the desktop, <code>le</code> opens in a terminal window of its own.</li>
-<li>images (PNG, JPEG, GIF, WebP, SVG, BMP, ICO, AVIF) and PDFs: Firefox. (To change an image, crop or resize it: <a href="man-magick.html">magick(1)</a>.)</li>
+<li>books (EPUB) and PDFs, and comic books (CBZ): the Reader, a window of its own on the desktop (<a href="man-reader.html">reader(1)</a>).</li>
+<li>images (PNG, JPEG, GIF, WebP, SVG, BMP, ICO, AVIF): Firefox. (To change an image, crop or resize it: <a href="man-magick.html">magick(1)</a>.)</li>
 <li>a folder: Firefox, which lists its files.</li>
 <li>a web address (<code>http:</code>, <code>https:</code>, <code>file:</code>, <code>ftp:</code>): Firefox.</li>
 <li>videos and music (MP4, MKV, WebM, MPEG, MP3, FLAC, ...), and playlists (<code>.m3u</code>, <code>.m3u8</code>, <code>.pls</code>: what they list plays): the Media Player, in a window of its own on the desktop (<code>play</code>, the video in its window); without the desktop, <code>play</code> in this terminal. (To edit a playlist as text: <a href="man-le.html">le(1)</a>.)</li>
 <li><code>.torrent</code> files and <code>magnet:</code> links: Torrents (<code>torrent open</code>: added, and the Torrents window opened on the desktop).</li>
 <li>SNES games (<code>.sfc</code>, <code>.smc</code>): the SNES emulator (<code>snes</code>), from a terminal window of its own on the desktop.</li>
 </ul>
-<p>A file is recognised by its contents as well as its name, so an image without an extension still opens in Firefox. With several arguments, the text files open together in one <code>le</code>, and everything else opens in Firefox. Firefox needs the desktop (<code>photon</code> or <code>classic</code>), and is installed the first time, as with <code>firefox</code>. If Firefox is already running, everything opens in new tabs of it, <code>open .</code> included.</p>
+<p>A file is recognised by its contents as well as its name, so an image without an extension still opens in Firefox, and a PDF in the Reader. With several arguments, the text files open together in one <code>le</code>, each book in a Reader window of its own, and everything else in Firefox. Firefox needs the desktop (<code>photon</code> or <code>classic</code>), and is installed the first time, as with <code>firefox</code>. If Firefox is already running, everything opens in new tabs of it, <code>open .</code> included.</p>
 <p><code>xdg-open</code> is the same command, as Linux and the dotfiles call it.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">open notes.txt
-open photo.jpg paper.pdf
+open photo.jpg
+open paper.pdf novel.epub
 open holiday.mp4
 open ubuntu.iso.torrent
 open game.sfc
@@ -173,10 +176,10 @@ xdg-open https://trylepton.app</code></pre>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 if everything was opened. 1 if a file doesn't exist, isn't a kind <code>open</code> knows, or its app couldn't start. 2 without arguments.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-le.html">le(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-play.html">play(1)</a>, <a href="man-torrent.html">torrent(1)</a>, <a href="man-snes.html">snes(1)</a>, <a href="https://trylepton.app/docs/desktop.html#opening-files">https://trylepton.app/docs/desktop.html#opening-files</a></p>
+<p><a href="man-le.html">le(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-reader.html">reader(1)</a>, <a href="man-play.html">play(1)</a>, <a href="man-torrent.html">torrent(1)</a>, <a href="man-snes.html">snes(1)</a>, <a href="https://trylepton.app/docs/desktop.html#opening-files">https://trylepton.app/docs/desktop.html#opening-files</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@66ff204. <a href="https://github.com/danieljaouen/lepton/blob/main/man/open.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e59e2ee. <a href="https://github.com/danieljaouen/lepton/blob/main/man/open.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
