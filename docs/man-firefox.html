@@ -154,7 +154,7 @@
 <pre><code>firefox [--tor] [URL...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Start the Firefox web browser on the desktop, opening each URL. Run it from a terminal window in <code>photon</code> or <code>classic</code>, or from the classic desktop's icon or Start menu. The first time, Firefox is installed (which takes <code>sudo</code> unless you are root); when updates are due, they are installed before it starts.</p>
-<p>Its fonts cover Chinese, Japanese and Korean (Noto CJK), and Thai, Hindi, Bengali, Tamil, Khmer, Lao, Myanmar, Arabic and Hebrew, besides Latin, Greek and Cyrillic. An install from before these fonts came with Firefox downloads them on its next start and uses them from the start after that; <code>sudo app update firefox</code>, with Firefox closed, does it at once.</p>
+<p>Its fonts cover Chinese, Japanese and Korean (Noto CJK), and Thai, Hindi, Bengali, Tamil, Khmer, Lao, Myanmar, Arabic (and Persian, Urdu and Pashto) and Hebrew, besides Latin, Greek and Cyrillic. An install from before these fonts came with Firefox downloads them on its next start and uses them from the start after that; <code>sudo app update firefox</code>, with Firefox closed, does it at once.</p>
 <p>Firefox is not tied to the terminal it was started from: it keeps running when that window is closed.</p>
 <p>Passkeys are kept in your vault: Firefox sees Lepton as a security key, and the Passwords window asks before a site makes or uses one (<a href="man-vault.html">vault(1)</a>). A real security key you plug in, such as a YubiKey, works for websites too: Lepton makes it yours when Firefox starts, or when you plug it in (<a href="man-security-key.html">security-key(1)</a>). With both, the Passwords window asks which to use.</p>
 <p>Firefox opens the windows and tabs you had open last time, whether you quit it or powered off or rebooted with it open (it saves them every 5 seconds). Settings &gt; General &gt; &quot;Open previous windows and tabs&quot; turns this off.</p>
@@ -180,7 +180,7 @@ firefox --tor https://check.torproject.org/</code></pre>
 <p><a href="man-app.html">app(1)</a>, <a href="man-camera.html">camera(1)</a>, <a href="man-widevine.html">widevine(1)</a>, <a href="man-tor.html">tor(1)</a>, <a href="man-photon.html">photon(1)</a>, <a href="man-classic.html">classic(1)</a>, <a href="man-www.html">www(1)</a>, <a href="man-vault.html">vault(1)</a>, <a href="man-security-key.html">security-key(1)</a>, <a href="https://trylepton.app/docs/apps.html">https://trylepton.app/docs/apps.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fb7bd8d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firefox.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8783e12. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firefox.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

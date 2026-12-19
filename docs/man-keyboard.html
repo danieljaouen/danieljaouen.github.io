@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>keyboard(1) - Lepton OS docs</title>
-  <meta name="description" content="input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Hebrew, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped">
+  <meta name="description" content="input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -149,7 +149,7 @@
       <article class="prose">
 <h1 id="keyboard1">keyboard(1)<a class="anchor" href="#keyboard1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>keyboard</code> - input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Hebrew, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</p>
+<p><code>keyboard</code> - input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
@@ -159,7 +159,7 @@
 <li><code>us</code>: English (US), always the first XKB group, so shortcuts such as Ctrl+C keep their keys in every layout.</li>
 <li><code>ko</code>: Korean, the standard 2-set (Dubeolsik) keyboard. Letters compose into Hangul syllables as you type, shown underlined until each one is done; Backspace takes back one jamo. The Hangul key, Right Alt (a Korean keyboard's 한/영 key) or Shift+Space switch between Hangul and English (the taskbar shows <code>A</code>).</li>
 <li><code>ja</code>: Japanese. Romaji type kana, shown underlined (<code>nihongo</code> にほんご); Space converts them to kanji (日本語), split into words, and again shows the next candidate and their list (1 to 9 picks one, ← and → move between words, Shift+← and Shift+→ resize one, F7 katakana, F6 hiragana); Return enters the text, Backspace or Esc goes back to the kana. Choices are remembered. Right Alt, Shift+Space, 半角/全角, or a Japanese keyboard's 英数 and かな keys switch between Japanese and English. Adding it downloads the dictionary conversion uses (SKK-JISYO.L, about 10 MB; without it, kana only).</li>
-<li><code>th</code> Thai, <code>hi</code> Hindi (InScript), <code>bn</code> Bengali, <code>ta</code> Tamil (InScript), <code>km</code> Khmer, <code>lo</code> Lao, <code>my</code> Burmese, <code>ar</code> Arabic, <code>he</code> Hebrew, <code>vi</code> Vietnamese: the layouts of xkeyboard-config, as on other Linux desktops. At most three besides English (Korean and Japanese don't count).</li>
+<li><code>th</code> Thai, <code>hi</code> Hindi (InScript), <code>bn</code> Bengali, <code>ta</code> Tamil (InScript), <code>km</code> Khmer, <code>lo</code> Lao, <code>my</code> Burmese, <code>ar</code> Arabic, <code>ps</code> Pashto, <code>he</code> Hebrew, <code>vi</code> Vietnamese, <code>ru</code> Russian, <code>uk</code> Ukrainian: the layouts of xkeyboard-config, as on other Linux desktops. At most three besides English (Korean and Japanese don't count).</li>
 </ul>
 <p>Korean and Japanese compose in programs that take composed text (Firefox and other GTK programs, through Wayland's text-input protocol) and in Lepton's terminal windows, which show what is being composed at the cursor (so the shell and <code>le</code> get Hangul, kana and kanji). The other layouts type in every window, and terminal windows show their text (Unifont's glyphs, where Terminus has none), Hebrew and Arabic right to left. <code>le</code>'s commands are the same keys in every layout: with Hebrew, ן is <code>i</code> in normal mode.</p>
 <p>Caps Lock can be another Ctrl (<code>keyboard caps ctrl</code>), on the desktop and on the text console (the kernel's keymap, as <code>loadkeys</code> would set it). Kept across reboots. In a VM or over SSH the key comes from the other computer, so make it Ctrl there as well (on a Mac: System Settings, Keyboard, Keyboard Shortcuts, Modifier Keys).</p>
@@ -185,6 +185,8 @@
 keyboard add ko
 keyboard set us ko th
 keyboard use ko
+keyboard add ps
+keyboard add ru uk
 keyboard list
 keyboard accents
 keyboard accents off
@@ -194,7 +196,7 @@ keyboard swap-alt on</code></pre>
 <p><a href="man-photon.html">photon(1)</a>, <a href="man-classic.html">classic(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="https://trylepton.app/docs/accents.html">https://trylepton.app/docs/accents.html</a>, <a href="https://trylepton.app/docs/keyboard.html">https://trylepton.app/docs/keyboard.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fb7bd8d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8783e12. <a href="https://github.com/danieljaouen/lepton/blob/main/man/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

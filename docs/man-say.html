@@ -154,10 +154,10 @@
 <pre><code>say [-v LANG] [-r WPM] [-o FILE.wav] [-f FILE | -c | TEXT...] | --voices | --stop</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Speak text aloud: the words given, a file (<code>-f</code>), standard input when nothing else is given (a pipe, or what you type until Ctrl+D), or the clipboard (<code>-c</code>). The voice is espeak-ng, the <code>speech</code> app (<code>sudo app install speech</code>; <code>say</code> offers to install it). The sound goes where Lepton's other sounds go, at the system's volume.</p>
-<p>The language is the text's own when its script names it (Hangul is Korean, kana Japanese, Thai, Devanagari Hindi, Arabic, Hebrew...), else the input source's in use (<code>keyboard</code>), else English. Long text is read a sentence or so at a time: the first is heard at once, and Ctrl+C stops it within a sentence.</p>
+<p>The language is the text's own when its script names it (Hangul is Korean, kana Japanese, Thai, Devanagari Hindi, Arabic, Hebrew; Arabic script with Pashto's own letters is Pashto, Cyrillic is Russian or, with і, ї, є or ґ, Ukrainian...), else the input source's in use (<code>keyboard</code>), else English. Long text is read a sentence or so at a time: the first is heard at once, and Ctrl+C stops it within a sentence.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>-v LANG</code> (<code>--voice</code>): the language: one of <code>say --voices</code> (the input sources' languages: <code>en</code>, <code>ko</code>, <code>ja</code>, <code>th</code>, <code>hi</code>, <code>bn</code>, <code>ta</code>, <code>my</code>, <code>ar</code>, <code>he</code>, <code>vi</code>), or another of espeak-ng's voices (<code>fr</code>, <code>de</code>, <code>es</code>, <code>en-gb</code>...). There is no Khmer or Lao voice.</li>
+<li><code>-v LANG</code> (<code>--voice</code>): the language: one of <code>say --voices</code> (the input sources' languages: <code>en</code>, <code>ko</code>, <code>ja</code>, <code>th</code>, <code>hi</code>, <code>bn</code>, <code>ta</code>, <code>my</code>, <code>ar</code>, <code>he</code>, <code>vi</code>, <code>ru</code>, <code>uk</code>), or another of espeak-ng's voices (<code>fr</code>, <code>de</code>, <code>es</code>, <code>en-gb</code>...). There is no Khmer, Lao or Pashto voice: <code>say</code> says so and stops.</li>
 <li><code>-r WPM</code> (<code>--rate</code>): words a minute, 80 to 500 (175 is the usual).</li>
 <li><code>-f FILE</code> (<code>--input-file</code>): read FILE (<code>-</code>: standard input).</li>
 <li><code>-c</code> (<code>--clipboard</code>): read the clipboard.</li>
@@ -179,7 +179,7 @@ say -o hello.wav Hello</code></pre>
 <p><a href="man-dictate.html">dictate(1)</a>, <a href="man-play.html">play(1)</a>, <a href="man-volume.html">volume(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fb7bd8d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/say.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8783e12. <a href="https://github.com/danieljaouen/lepton/blob/main/man/say.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

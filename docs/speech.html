@@ -162,7 +162,7 @@
 </tbody></table></div>
 <h2 id="dictating">Dictating<a class="anchor" href="#dictating" aria-label="Link to this section">#</a></h2>
 <p>Speak, and pause: what you said is typed into the window that has the focus (a Firefox text field, a terminal, the editor) when you pause. Whisper adds the capitals and the punctuation. If no text field has the focus, the text goes to the clipboard instead, to paste.</p>
-<p><strong>The language</strong> is your input source's (see <a href="keyboard.html">Languages and keyboards</a>): switch with Super+Space and dictation switches too. Every language Lepton has a keyboard for can be dictated: English, Korean, Japanese, Thai, Hindi, Bengali, Tamil, Khmer, Lao, Burmese, Arabic, Hebrew and Vietnamese. To dictate another language all the time, set it (<code>sudo dictate language fr</code>), or let Whisper guess from what it hears (<code>sudo dictate language auto</code>; slower, and wrong more often on short phrases). <code>sudo dictate language keyboard</code> goes back to following the input source.</p>
+<p><strong>The language</strong> is your input source's (see <a href="keyboard.html">Languages and keyboards</a>): switch with Super+Space and dictation switches too. Every language Lepton has a keyboard for can be dictated: English, Korean, Japanese, Thai, Hindi, Bengali, Tamil, Khmer, Lao, Burmese, Arabic, Pashto, Hebrew, Vietnamese, Russian and Ukrainian. Whisper knows some of them less well than others, Pashto among them: expect to correct more, and use a larger model (below). To dictate another language all the time, set it (<code>sudo dictate language fr</code>), or let Whisper guess from what it hears (<code>sudo dictate language auto</code>; slower, and wrong more often on short phrases). <code>sudo dictate language keyboard</code> goes back to following the input source.</p>
 <p><strong>The model</strong> decides how well Whisper understands you. <code>base</code> (142 MB) is good for English and the major languages; <code>small</code> (466 MB) is much better at Korean, Japanese, Thai and the other languages, and takes about three times as long (on an M1, about two seconds for a sentence). Get another with <code>sudo dictate setup --model small</code>; <code>dictate model</code> lists them and <code>sudo dictate model NAME</code> chooses among those downloaded.</p>
 <h2 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <p>A phrase that is a command on its own is done rather than typed. Say <code>type</code> before one to have it typed (&quot;type new tab&quot;).</p>
@@ -216,7 +216,7 @@ say -c                     # the clipboard
 say -v ko 안녕하세요         # Korean
 say -r 260 -f chapter.txt  # faster: words a minute (175 is the usual)
 say -o hello.wav Hello     # into a WAV file</code></pre>
-<p>The language comes from the text's own script (Hangul is Korean, kana Japanese, Thai, Devanagari, Arabic, Hebrew...); Latin letters are read in your input source's language. <code>-v</code> chooses: a language of <code>say --voices</code>, or one of espeak-ng's other voices (<code>-v fr</code>, <code>-v de</code>, <code>-v en-gb</code>). espeak-ng has no Khmer or Lao voice. Ctrl+C stops <code>say</code>; it reads long text a sentence or so at a time, so it starts at once.</p>
+<p>The language comes from the text's own script (Hangul is Korean, kana Japanese, Thai, Devanagari, Arabic, Hebrew, Cyrillic as Russian or Ukrainian by its letters...); Latin letters are read in your input source's language. <code>-v</code> chooses: a language of <code>say --voices</code>, or one of espeak-ng's other voices (<code>-v fr</code>, <code>-v de</code>, <code>-v en-gb</code>). espeak-ng has no Khmer, Lao or Pashto voice, and <code>say</code> tells you so (Arabic script is taken for Pashto when it has one of Pashto's own letters, such as ښ or ځ). Ctrl+C stops <code>say</code>; it reads long text a sentence or so at a time, so it starts at once.</p>
 <p>On the desktop, with dictation on:</p>
 <ul>
 <li><strong>read page</strong>: Lepton selects the page (Ctrl+A), copies it and reads it; in <strong>reader view</strong> first, that's the article alone.</li>
@@ -235,7 +235,7 @@ say -o hello.wav Hello     # into a WAV file</code></pre>
 <p>Lepton isn't a screen reader: it doesn't describe what is on the screen, Firefox's buttons and menus, or where the keyboard is in a page. What it reads is text: pages, files, the clipboard, window titles.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fb7bd8d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8783e12. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

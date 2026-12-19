@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Languages and keyboards - Lepton OS docs</title>
-  <meta name="description" content="Type Japanese, Korean, Hebrew, Thai, Hindi, Arabic and other languages on the desktop. Choose input sources with keyboard or the taskbar's keyboard menu, switch with Super+Space, type romaji into kana and kanji and compose Hangul in Firefox and terminal windows, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
+  <meta name="description" content="Type Japanese, Korean, Hebrew, Thai, Hindi, Arabic, Pashto, Russian, Ukrainian and other languages on the desktop. Choose input sources with keyboard or the taskbar's keyboard menu, switch with Super+Space, type romaji into kana and kanji and compose Hangul in Firefox and terminal windows, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -177,7 +177,7 @@
 <p>On the desktop the Alt and Super keys trade places, left and right, for Photon's shortcuts and every program. The text console has no use for Super, so there the Super keys type as Alt too and Alt stays Alt. The setting is kept across reboots; <code>keyboard swap-alt off</code> puts the keys back, and <code>keyboard swap-alt</code> says which it is.</p>
 <p>macOS keeps some Cmd shortcuts for itself (Cmd+Tab, Cmd+Space) unless UTM has captured the keyboard; those never reach Lepton.</p>
 <h2 id="input-sources">Input sources<a class="anchor" href="#input-sources" aria-label="Link to this section">#</a></h2>
-<p>The desktop types US English until you add other input sources: a keyboard layout (Hebrew, Thai, Hindi, Arabic, ...), Korean or Japanese.</p>
+<p>The desktop types US English until you add other input sources: a keyboard layout (Hebrew, Thai, Hindi, Arabic, Pashto, Russian, Ukrainian, ...), Korean or Japanese.</p>
 <p>The classic taskbar's <strong>keyboard</strong>, beside the clock, shows the one in use (EN, あ for Japanese, 한 for Korean, HE, TH, ...). Click it for the menu of sources, each by its name in its own language (English, 日本語, עברית, 한국어, ไทย, العربية, ...): yours first, the one in use highlighted, then the others, greyed. Click one to type with it; one that isn't yours yet is added first.</p>
 <p>Or add them with <code>keyboard</code>:</p>
 <p>keyboard add ko th keyboard</p>
@@ -191,7 +191,7 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Hebrew, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
+<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
 </tbody></table></div>
 <h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -208,17 +208,29 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <tr><td><code>lo</code></td><td>Lao</td></tr>
 <tr><td><code>my</code></td><td>Burmese</td></tr>
 <tr><td><code>ar</code></td><td>Arabic</td></tr>
+<tr><td><code>ps</code></td><td>Pashto</td></tr>
 <tr><td><code>he</code></td><td>Hebrew</td></tr>
 <tr><td><code>vi</code></td><td>Vietnamese</td></tr>
+<tr><td><code>ru</code></td><td>Russian</td></tr>
+<tr><td><code>uk</code></td><td>Ukrainian</td></tr>
 </tbody></table></div>
 <p>The layouts are xkeyboard-config's, the ones other Linux desktops use, with their plain and Shift characters. You can have up to three besides English (Korean and Japanese don't count: they type with the US keys). English stays the first layout, so shortcuts (Ctrl+C, Ctrl+T in Firefox) are where they always are, whatever you type with.</p>
 <h2 id="hebrew">Hebrew<a class="anchor" href="#hebrew" aria-label="Link to this section">#</a></h2>
 <p>Hebrew (<code>he</code>) is the standard Israeli layout, as printed on Hebrew keyboards: <code>t</code> is א, <code>c</code> is ב, <code>d</code> is ג, <code>a</code> is ש, and so on; the number row stays. It types in every window, Firefox and terminal windows alike, and runs right to left in both.</p>
+<h2 id="pashto">Pashto<a class="anchor" href="#pashto" aria-label="Link to this section">#</a></h2>
+<p>keyboard add ps</p>
+<p>Pashto (<code>ps</code>, پښتو) is Afghanistan's standard layout. Letters that share a shape mostly share a key, with Shift for the second: <code>a</code> is ش and <code>A</code> ښ, <code>j</code> ت and <code>J</code> ټ, <code>n</code> د and <code>N</code> ډ, <code>k</code> ن and <code>K</code> ڼ, <code>o</code> خ and <code>O</code> ځ, <code>p</code> ح and <code>P</code> څ, <code>f</code> ب and <code>F</code> پ, <code>d</code> ی and <code>D</code> ي. Pashto's others have keys of their own: <code>m</code> ړ, <code>.</code> ږ, <code>'</code> ګ, <code>x</code> ې, <code>z</code> ۍ. The number row types ۱ to ۰.</p>
+<p><code>B</code> (Shift and the ذ key) types the zero-width non-joiner, which keeps two letters of a word apart without a space.</p>
+<p>It types in every window, right to left, and its letters join in terminal windows, the Text Editor and the taskbar as in Firefox, with their rings and dots. <a href="speech.html">Dictation</a> takes Pashto too. Lepton's own menus and messages are in English.</p>
+<h2 id="russian-and-ukrainian">Russian and Ukrainian<a class="anchor" href="#russian-and-ukrainian" aria-label="Link to this section">#</a></h2>
+<p>keyboard add ru uk</p>
+<p>Russian (<code>ru</code>, Русский) and Ukrainian (<code>uk</code>, Українська) are the standard ЙЦУКЕН layouts, as printed on keyboards and as on Windows and other Linux desktops. In Russian ё is the key left of <code>1</code>. In Ukrainian that key is the apostrophe, і is on <code>s</code>, ї on <code>]</code>, є on <code>'</code> and ґ on <code>\</code>. Full stop and comma are the key left of the right Shift, plain and with Shift. Caps Lock types capitals.</p>
+<p><a href="speech.html">Dictation</a> takes both, and <code>say</code> reads both aloud.</p>
 <h2 id="right-to-left">Right to left<a class="anchor" href="#right-to-left" aria-label="Link to this section">#</a></h2>
-<p>Terminal windows draw Hebrew and Arabic (Persian and Urdu too) right to left, in the shell, in <code>le</code>, in <code>tmux</code> and in what programs print:</p>
+<p>Terminal windows draw Hebrew and Arabic (Persian, Urdu and Pashto too) right to left, in the shell, in <code>le</code>, in <code>tmux</code> and in what programs print:</p>
 <ul>
 <li>A row of the terminal starts at the left, as always, and the Hebrew in it is turned round in place: <code>echo</code> stays where it is and the words after it read from right to left. Numbers and English inside them run left to right, and brackets face the right way.</li>
-<li>Arabic letters join, each in its own column.</li>
+<li>Arabic letters join, each in its own column. A zero-width non-joiner between two keeps them apart, as in Persian's می‌خواهم.</li>
 <li>The words of a table, or of <code>ls</code>'s columns, stay in their columns.</li>
 <li>The text itself is in the order you typed it: in files, when you select and copy, and to every program. The cursor, a click and a selection are where the text is, so selecting a Hebrew word goes from right to left. In the shell, ← and → go back and on through the text.</li>
 </ul>
@@ -279,7 +291,7 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@fb7bd8d. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@8783e12. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -294,6 +306,8 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#sources">Sources</a></li>
           <li><a href="#hebrew">Hebrew</a></li>
+          <li><a href="#pashto">Pashto</a></li>
+          <li><a href="#russian-and-ukrainian">Russian and Ukrainian</a></li>
           <li><a href="#right-to-left">Right to left</a></li>
           <li><a href="#commands-in-le-whatever-the-layout">Commands in le, whatever the layout</a></li>
           <li><a href="#korean">Korean</a></li>
