@@ -239,7 +239,8 @@
 <li><code>push [-u] [-f] [REMOTE [BRANCH]]</code>: send commits; <code>-u</code> sets the upstream, <code>-f</code> forces. Without <code>-f</code>, a push is refused when the remote has commits your branch lacks (pull first: <code>git pull --rebase</code>).</li>
 <li><code>remote -v</code>, <code>remote add NAME URL</code>, <code>remote set-url NAME URL</code>: manage remotes.</li>
 <li><code>config [--global] KEY [VALUE]</code>, <code>config -l</code>: read or set configuration.</li>
-<li><code>ls-remote URL</code>, <code>ls-files [-o]</code>, <code>rev-parse [--short[=N]] [--verify] [-q] REV</code> (<code>--short</code>: 7 characters, as <code>log</code>'s <code>%h</code>; <code>-q</code>: exit 1, silently, for a revision that doesn't exist), <code>cat-file -t|-s|-p OBJECT</code>, <code>hash-object [-w] FILE</code>: plumbing.</li>
+<li><code>ls-remote [--branches] [--tags] [REMOTE|URL [PATTERN...]]</code>: the branches and tags a remote has (by default your branch's remote). <code>--refs</code> leaves out <code>HEAD</code> and peeled tags, <code>-q</code> the &quot;From&quot; line; <code>--exit-code</code> exits 2 when nothing matches; <code>--get-url</code> prints the address.</li>
+<li><code>ls-files [-o]</code>, <code>rev-parse [--short[=N]] [--verify] [-q] REV</code> (<code>--short</code>: 7 characters, as <code>log</code>'s <code>%h</code>; <code>-q</code>: exit 1, silently, for a revision that doesn't exist), <code>cat-file -t|-s|-p OBJECT</code>, <code>hash-object [-w] FILE</code>: plumbing.</li>
 <li><code>version</code>: print the version.</li>
 </ul>
 <h2 id="authentication">AUTHENTICATION<a class="anchor" href="#authentication" aria-label="Link to this section">#</a></h2>
@@ -257,7 +258,7 @@ git log --oneline -- docs</code></pre>
 <p><a href="man-gh.html">gh(1)</a>, <a href="man-ssh.html">ssh(1)</a>, <a href="man-ssh-keygen.html">ssh-keygen(1)</a>, <a href="man-le.html">le(1)</a>, <a href="man-diff.html">diff(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@7293de3. <a href="https://github.com/danieljaouen/lepton/blob/main/man/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
