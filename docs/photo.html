@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Pictures and QR codes (Photo) - Lepton OS docs</title>
+  <meta name="description" content="Photo: your pictures in a window on the desktop, with zoom, the next and previous, and the links in their QR codes to click.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="photo.html" aria-current="page">Pictures and QR codes (Photo)</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="pictures-and-qr-codes-photo">Pictures and QR codes (Photo)<a class="anchor" href="#pictures-and-qr-codes-photo" aria-label="Link to this section">#</a></h1>
+<p>Photo shows your pictures in a window on the desktop, and reads the QR codes in them: a link is there to click. Open it from the Start menu or the <strong>Photo</strong> icon on the <a href="desktop.html#the-classic-desktop">classic desktop</a>, or from a terminal window on the desktop:</p>
+<pre><code class="language-sh">photo                     # your Pictures folder
+photo IMG_0042.HEIC       # a picture (and the others of its folder)
+photo ~/Downloads         # a folder
+open photo.jpg            # open sends pictures here too</code></pre>
+<p>It shows PNG, JPEG, GIF (moving ones too), WebP, HEIC (iPhone photos), AVIF, TIFF, BMP, ICO, SVG, JPEG XL, JPEG 2000, QOI and PPM, the way up the camera was held.</p>
+<p><a href="images.html">ImageMagick</a> decodes them. It's an app, installed the first time (<code>sudo app install imagemagick</code>, about 46 MB to download, 140 MB installed): from the Start menu or the icon, a terminal window does it and opens Photo; <code>photo</code> and <code>open</code> ask first. It runs as you, with limits on the memory and the time it may take.</p>
+<h2 id="qr-codes">QR codes<a class="anchor" href="#qr-codes" aria-label="Link to this section">#</a></h2>
+<p>Open a picture with a QR code in it (a photo of a poster, a screenshot) and Photo finds it by itself: a green frame goes around the code, and what it says is written under the picture.</p>
+<ul>
+<li><strong>A link</strong> (a web address) is shown in full, with the site it goes to. Click it, or <strong>Open in Firefox</strong>, or the code itself, or press Return, and it opens in <a href="apps.html">Firefox</a>. Nothing opens by itself: look at where a link goes first, as anyone can print a QR code.</li>
+<li><strong>A Wi-Fi network</strong>: its name and password, with <strong>Copy the password</strong>.</li>
+<li><strong>Anything else</strong> is shown as text, with <strong>Copy</strong>. Copied text goes to <a href="desktop.html#the-clipboard">the clipboard</a>.</li>
+</ul>
+<p>Several codes in a picture are each told; Tab goes from one to the next. Codes read turned, tilted, seen from the side, in shadow, light on dark and partly covered. One that's blurred, or very small in its photo, may not be found: a closer picture helps. The codes are read on your machine, and nothing is sent anywhere. Other bar codes aren't read, and Japanese packed as kanji shows as <code>〓</code>.</p>
+<h2 id="a-picture">A picture<a class="anchor" href="#a-picture" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Right, Space, Page Down; Left, Backspace, Page Up</td><td>the next picture of the folder, the previous one</td></tr>
+<tr><td>Home, End</td><td>the first, the last</td></tr>
+<tr><td><code>+</code>, <code>-</code>, the mouse wheel</td><td>bigger, smaller (the wheel: around the pointer)</td></tr>
+<tr><td><code>0</code>, <code>1</code></td><td>as big as fits; a pixel for a pixel</td></tr>
+<tr><td>a drag, or the arrows</td><td>move a picture bigger than the window</td></tr>
+<tr><td><code>r</code>, <code>R</code></td><td>turn it right, left (the file stays as it is)</td></tr>
+<tr><td>Return, <code>o</code></td><td>open the QR code's link</td></tr>
+<tr><td><code>c</code></td><td>copy what the QR code says</td></tr>
+<tr><td>Tab</td><td>the next QR code</td></tr>
+<tr><td>Esc, <code>q</code></td><td>the folder</td></tr>
+<tr><td>Ctrl+W</td><td>close the window</td></tr>
+</tbody></table></div>
+<p>The toolbar has the same as buttons; at the right are the picture's place in the folder, its size in pixels and how big it's drawn. With several files (<code>photo a.png b.png</code>), next and previous go through those.</p>
+<p>Pictures of more than 24 million pixels are made smaller to be shown. To crop, resize or convert one, see <a href="images.html">Editing images</a>.</p>
+<h2 id="a-folder">A folder<a class="anchor" href="#a-folder" aria-label="Link to this section">#</a></h2>
+<p>Photo opens on <code>~/Pictures</code> (or your home, without one), where the <a href="camera.html">Camera</a> keeps its photos. Folders come first, then the pictures, by name. The arrows, Page Up, Page Down, Home and End choose one, Return or a click opens it, Backspace (<strong>Up</strong>) goes to the folder above, and Esc goes back to the picture you had open.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-photo"><code>photo</code></a></td><td>show pictures in a window on the desktop, and what the QR codes in them say: your Pictures folder, or FILE (needs the imagemagick app)</td><td><code>photo [FILE...|DIR]</code></td></tr>
+</tbody></table></div>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@9789389. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/photo.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#qr-codes">QR codes</a></li>
+          <li><a href="#a-picture">A picture</a></li>
+          <li><a href="#a-folder">A folder</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
