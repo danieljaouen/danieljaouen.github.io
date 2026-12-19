@@ -215,6 +215,24 @@ le ~/fruit.txt</code></pre>
 </ul>
 <h3 id="mouse-and-pasting">Mouse and pasting<a class="anchor" href="#mouse-and-pasting" aria-label="Link to this section">#</a></h3>
 <p>In a terminal window (or tmux, or over SSH from your Mac) a click puts the cursor where you click, a drag selects, and the wheel scrolls. Ctrl+Shift+V (Cmd-V over SSH) pastes text exactly as you copied it, indentation and all, and one <code>u</code> takes it back.</p>
+<h2 id="other-keyboards">Other keyboards<a class="anchor" href="#other-keyboards" aria-label="Link to this section">#</a></h2>
+<p>Commands go by the key, not by what it types. With a Hebrew, Arabic, Thai, Hindi or any other <a href="keyboard.html#input-sources">input source</a>, normal, visual and visual block mode, the <code>SPC</code> leader, dired and magit take the keys where they are on a US keyboard:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>With Hebrew</th><th>is</th><th>and does</th></tr></thead>
+<tbody>
+<tr><td>ן</td><td><code>i</code></td><td>insert</td></tr>
+<tr><td>ה, Ctrl+V</td><td><code>v</code>, <code>C-v</code></td><td>visual, visual block</td></tr>
+<tr><td>גג</td><td><code>dd</code></td><td>delete the line</td></tr>
+<tr><td>ח ל</td><td><code>j</code> <code>k</code></td><td>down, up</td></tr>
+<tr><td><code>.</code> (the key with <code>/</code>)</td><td><code>/</code></td><td>search</td></tr>
+<tr><td><code>:</code> <code>'</code></td><td><code>:w</code></td><td>save</td></tr>
+</tbody></table></div>
+<p>What you type as text stays as you type it: insert mode, a search, the character after <code>f</code>, <code>t</code> and <code>r</code>, and what follows a command's name (<code>:e</code> and a file, the words in <code>:s/אחד/שתיים/</code>). <code>jk</code> leaves insert mode only as the letters <code>jk</code>, since the same keys are letters in other words; Esc always does.</p>
+<p>With Korean and Japanese, the letters compose only where <code>le</code> takes text. In normal mode ㅑ is <code>i</code> at once, and after <code>i</code> you type Hangul.</p>
+<p>Over SSH, the letters come from the other computer, and <code>le</code> tells the layout from them. Characters that are on two keys (Hebrew's <code>/</code> is where <code>q</code> is) go by the letters you typed last.</p>
+<h2 id="hebrew-and-arabic">Hebrew and Arabic<a class="anchor" href="#hebrew-and-arabic" aria-label="Link to this section">#</a></h2>
+<p>In a terminal window, and in the Text Editor, Hebrew and Arabic run <a href="keyboard.html#right-to-left">right to left</a>. In prose (text, Markdown, Org, Typst and commit messages) each line has its own direction, by its first letter: one that begins in Hebrew starts at the right edge, with its full stop at the left, and an empty line goes on as the one before. Code always starts at the left, as in Emacs, with Hebrew turned round inside it.</p>
+<p>On a right-to-left line, <code>h</code> and <code>l</code> and the arrow keys go the way they point: <code>h</code> and ← go on through the text. The others follow the text: <code>w</code> is the next word, <code>0</code> the line's start (at the right) and <code>$</code> its end.</p>
 <h2 id="the-g-commands">The g commands<a class="anchor" href="#the-g-commands" aria-label="Link to this section">#</a></h2>
 <p>Vim's <code>g</code> commands work as they do there (lines don't wrap in <code>le</code>, so <code>gj</code>, <code>gk</code>, <code>g^</code> and <code>g0</code> act on the whole line):</p>
 <div class="table-wrap"><table>
@@ -314,7 +332,7 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d6bb3de. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -322,6 +340,8 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
           <li><a href="#read-from-your-configuration">Read from your configuration</a></li>
           <li><a href="#spacemacs-defaults">Spacemacs defaults</a></li>
           <li><a href="#a-tour-beyond-the-basics">A tour: beyond the basics</a></li>
+          <li><a href="#other-keyboards">Other keyboards</a></li>
+          <li><a href="#hebrew-and-arabic">Hebrew and Arabic</a></li>
           <li><a href="#the-g-commands">The g commands</a></li>
           <li><a href="#big-files-and-many-buffers">Big files and many buffers</a></li>
           <li><a href="#typst">Typst</a></li>

@@ -213,7 +213,19 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 </tbody></table></div>
 <p>The layouts are xkeyboard-config's, the ones other Linux desktops use, with their plain and Shift characters. You can have up to three besides English (Korean and Japanese don't count: they type with the US keys). English stays the first layout, so shortcuts (Ctrl+C, Ctrl+T in Firefox) are where they always are, whatever you type with.</p>
 <h2 id="hebrew">Hebrew<a class="anchor" href="#hebrew" aria-label="Link to this section">#</a></h2>
-<p>Hebrew (<code>he</code>) is the standard Israeli layout, as printed on Hebrew keyboards: <code>t</code> is א, <code>c</code> is ב, <code>d</code> is ג, <code>a</code> is ש, and so on; the number row stays. It types in every window, Firefox and terminal windows alike. Firefox lays Hebrew out right to left; terminal windows show the letters in the order typed (left to right), as most terminals do.</p>
+<p>Hebrew (<code>he</code>) is the standard Israeli layout, as printed on Hebrew keyboards: <code>t</code> is א, <code>c</code> is ב, <code>d</code> is ג, <code>a</code> is ש, and so on; the number row stays. It types in every window, Firefox and terminal windows alike, and runs right to left in both.</p>
+<h2 id="right-to-left">Right to left<a class="anchor" href="#right-to-left" aria-label="Link to this section">#</a></h2>
+<p>Terminal windows draw Hebrew and Arabic (Persian and Urdu too) right to left, in the shell, in <code>le</code>, in <code>tmux</code> and in what programs print:</p>
+<ul>
+<li>A row of the terminal starts at the left, as always, and the Hebrew in it is turned round in place: <code>echo</code> stays where it is and the words after it read from right to left. Numbers and English inside them run left to right, and brackets face the right way.</li>
+<li>Arabic letters join, each in its own column.</li>
+<li>The words of a table, or of <code>ls</code>'s columns, stay in their columns.</li>
+<li>The text itself is in the order you typed it: in files, when you select and copy, and to every program. The cursor, a click and a selection are where the text is, so selecting a Hebrew word goes from right to left. In the shell, ← and → go back and on through the text.</li>
+</ul>
+<p>In <code>le</code>, a line of prose that begins with a Hebrew or Arabic letter starts at the right edge (see <a href="editor.html#hebrew-and-arabic">the editor</a>).</p>
+<p>A program that turns the text round itself can say so, as in other terminals that do this (<code>ESC [ 8 l</code>; <code>ESC [ 8 $ p</code> asks).</p>
+<h2 id="commands-in-le-whatever-the-layout">Commands in <code>le</code>, whatever the layout<a class="anchor" href="#commands-in-le-whatever-the-layout" aria-label="Link to this section">#</a></h2>
+<p>In normal, visual and visual block mode, <code>le</code>'s commands are the keys where they are on a US keyboard, so you don't have to switch back to English to use them: with Hebrew, the <code>i</code> key types ן, and ן inserts. It works with every source above, Korean and Japanese included. See <a href="editor.html#other-keyboards">the editor</a>.</p>
 <h2 id="korean">Korean<a class="anchor" href="#korean" aria-label="Link to this section">#</a></h2>
 <p>Korean uses the US keys, with the 2-set layout printed on Korean keyboards: <code>r</code> is ㄱ, <code>k</code> is ㅏ, and Shift gives the doubled consonants (<code>R</code> is ㄲ) and ㅒ ㅖ. As you type, the jamo compose into a syllable, shown underlined while it can still change:</p>
 <div class="table-wrap"><table>
@@ -257,7 +269,7 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 <h2 id="where-they-compose">Where they compose<a class="anchor" href="#where-they-compose" aria-label="Link to this section">#</a></h2>
 <p>Korean and Japanese compose in programs that take composed text: Firefox and other GTK programs, through Wayland's text-input protocol, and Lepton's terminal windows, so the shell, <code>le</code> and every program in a terminal get Hangul, kana and kanji. A terminal window shows what is being composed at its cursor, on a lighter background (the word being converted reversed), and the Japanese candidates open under it; the program gets the text when it is entered. Shortcuts (Ctrl+C, Ctrl+X in <code>le</code>) go on to the program as always: what was composed is entered first. To show Korean and Japanese pages, Firefox comes with the fonts (see <a href="apps.html">Apps</a>).</p>
 <h2 id="in-leptons-own-windows">In Lepton's own windows<a class="anchor" href="#in-leptons-own-windows" aria-label="Link to this section">#</a></h2>
-<p>The layouts type in terminal windows too: the shell and <code>le</code> get the characters. Terminal windows, title bars and the taskbar draw with the built-in Terminus font, and with GNU Unifont's glyphs for what Terminus lacks: Chinese, Japanese and Korean, Thai, Devanagari, Hebrew, Arabic and the rest of Unicode's first 65,536 characters. They are bitmaps, one glyph per character. Terminal windows show scripts whose letters join or reorder (Devanagari, Arabic) one character at a time, left to right, not shaped as Firefox shows them. The taskbar and its menus do a little more, enough for a word: marks go on their letters, vowel signs written first come first, Arabic letters join, and Hebrew and Arabic run right to left.</p>
+<p>The layouts type in terminal windows too: the shell and <code>le</code> get the characters. Terminal windows, title bars and the taskbar draw with the built-in Terminus font, and with GNU Unifont's glyphs for what Terminus lacks: Chinese, Japanese and Korean, Thai, Devanagari, Hebrew, Arabic and the rest of Unicode's first 65,536 characters. They are bitmaps, one glyph per character. Hebrew and Arabic run right to left and Arabic letters join, in terminal windows, the taskbar and its menus. Indian and Burmese scripts and Khmer, whose letters combine, are simpler than in Firefox: a terminal window draws each letter narrow enough for one column, its signs over it, and the taskbar puts vowel signs written first before their letter.</p>
 <p>Chinese, Japanese and Korean characters take two columns, as in other terminals: the shell's line editor, <code>le</code>, <code>ls</code> and terminal windows count them so, and so do terminals you reach Lepton from over SSH.</p>
 <h2 id="not-yet">Not yet<a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -267,7 +279,7 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d6bb3de. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -282,6 +294,8 @@ Korean: the Hangul key, Right Alt or Shift+Space switch between Hangul and Engli
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#sources">Sources</a></li>
           <li><a href="#hebrew">Hebrew</a></li>
+          <li><a href="#right-to-left">Right to left</a></li>
+          <li><a href="#commands-in-le-whatever-the-layout">Commands in le, whatever the layout</a></li>
           <li><a href="#korean">Korean</a></li>
           <li><a href="#japanese">Japanese</a></li>
           <li><a href="#where-they-compose">Where they compose</a></li>
