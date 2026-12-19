@@ -172,11 +172,11 @@ git stash pop                # your changes again, merged with the remote's
 git commit -am &quot;...&quot;         # and commit them on top</code></pre>
 <p><code>git stash pop</code> merges line by line: where you and the remote changed the same lines, the file gets <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> conflict markers to sort out, and the stash is kept until you <code>git stash drop</code> it. <code>git stash list</code> shows the stashes, newest first (<code>stash@{0}</code>).</p>
 <p>To throw your commits away instead, <code>git reset --hard HEAD~1</code> (or <code>git reset --hard origin/main</code>: everything the remote doesn't have); <code>git reset --hard ORIG_HEAD</code> undoes it.</p>
-<h3 id="not-available-git-merge-of-diverged-branches-and-git-rebase">Not available: git merge (of diverged branches) and git rebase<a class="anchor" href="#not-available-git-merge-of-diverged-branches-and-git-rebase" aria-label="Link to this section">#</a></h3>
-<p>Lepton's git has no three-way merge and no rebase:</p>
+<h3 id="limited-git-merge-of-diverged-branches-and-git-rebase">Limited: git merge (of diverged branches) and git rebase<a class="anchor" href="#limited-git-merge-of-diverged-branches-and-git-rebase" aria-label="Link to this section">#</a></h3>
+<p>Lepton's git has no three-way merge:</p>
 <ul>
 <li><code>git merge</code> only fast-forwards: it moves your branch up to one that already contains it. Branches that have diverged (each with commits the other lacks) can't be merged; <code>git pull</code> likewise only fast-forwards.</li>
-<li><code>git rebase</code> (and <code>cherry-pick</code> and <code>revert</code>) isn't available.</li>
+<li><code>git rebase</code> and <code>git pull --rebase</code> move your commits only when they don't change files the other side changed (no <code>-i</code>, no conflict resolution). <code>cherry-pick</code> and <code>revert</code> aren't available.</li>
 </ul>
 <p>What to do instead: merge on GitHub (<code>gh pr create</code>, then <code>gh pr merge</code>, with <code>--squash</code> or <code>--rebase</code> if you like; see <a href="#pull-requests">Pull requests</a>), or put your commits back on top of the remote's by hand, as in <a href="#when-the-remote-is-ahead-of-you">When the remote is ahead of you</a>. Both git commands say so when they can't.</p>
 <h2 id="ssh-remotes">SSH remotes<a class="anchor" href="#ssh-remotes" aria-label="Link to this section">#</a></h2>
@@ -209,7 +209,7 @@ gh api /user</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@d6bb3de. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@efb764c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/git.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
