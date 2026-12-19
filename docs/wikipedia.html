@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Wikipedia, offline - Lepton OS docs</title>
+  <meta name="description" content="The whole of Wikipedia on a drive of yours, read in Firefox without the internet: one file to download, then the Start menu's Wikipedia finds it and opens it.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="wikipedia.html" aria-current="page">Wikipedia, offline</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="wikipedia-offline">Wikipedia, offline<a class="anchor" href="#wikipedia-offline" aria-label="Link to this section">#</a></h1>
+<p>Wikipedia fits on a drive: every article, with its pictures, in one file. <strong>Wikipedia</strong>, in the Start menu of the <a href="desktop.html#the-classic-desktop">classic desktop</a>, finds that file on a drive you plugged in, or in your home, and opens it in Firefox, with its search. No internet needed. Or, from a terminal:</p>
+<pre><code class="language-sh">wikipedia            # find it, and open it in Firefox
+wikipedia list       # the files it found
+wikipedia stop       # stop serving it (it stops by itself at power-off)</code></pre>
+<p><a href="https://kiwix.org">Kiwix</a> reads the file. It's an app, installed the first time (<code>sudo app install kiwix-tools</code>); the terminal window that opens offers to do it.</p>
+<h2 id="getting-the-file">Getting the file<a class="anchor" href="#getting-the-file" aria-label="Link to this section">#</a></h2>
+<p>Kiwix makes these files, called ZIM files, from Wikipedia every few months, in many languages. They're listed at <a href="https://download.kiwix.org/zim/wikipedia/">download.kiwix.org/zim/wikipedia</a>. In English (sizes of late 2026):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Name starts with</th><th>What's in it</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>wikipedia_en_all_maxi</code></td><td>every article, with pictures</td><td>119 GB</td></tr>
+<tr><td><code>wikipedia_en_all_nopic</code></td><td>every article, without pictures</td><td>49 GB</td></tr>
+<tr><td><code>wikipedia_en_all_mini</code></td><td>every article's introduction</td><td>13 GB</td></tr>
+<tr><td><code>wikipedia_en_top_maxi</code></td><td>the most read articles, with pictures</td><td>7 GB</td></tr>
+</tbody></table></div>
+<p>The pictures are smaller than on the website, and there are no videos. Download the one you chose, with its date, to the drive:</p>
+<pre><code class="language-sh">cd /media/BACKUP
+wget -c https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim</code></pre>
+<p>It says how much it has and how long is left; all of it takes hours. If it's cut off, or you stop it with Ctrl-C, the same line goes on from where it was (that's what <code>-c</code> is for). <code>wikipedia list</code> says whether a file is complete. To check every byte of it against Kiwix's checksum:</p>
+<pre><code class="language-sh">curl -sL https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim.sha256 | shasum -c</code></pre>
+<p>The drive can be exFAT, ext4 or NTFS. FAT32 can't hold a file over 4 GB (<a href="storage.html">formatting a drive</a>).</p>
+<h2 id="where-it-looks">Where it looks<a class="anchor" href="#where-it-looks" aria-label="Link to this section">#</a></h2>
+<p>On every mounted drive, and in its folders (not in the folders inside those); and in your home folder, <code>~/Downloads</code>, <code>~/Documents</code>, <code>~/Wikipedia</code> and <code>~/zim</code>. One file opens at its front page. With several, the page that opens lists them all: Kiwix has Wiktionary, Wikivoyage, Project Gutenberg's books and <a href="https://download.kiwix.org/zim/">much more</a> as ZIM files too, and any of them works here.</p>
+<p>To update, download the newer file and delete the old one.</p>
+<h2 id="while-it-runs">While it runs<a class="anchor" href="#while-it-runs" aria-label="Link to this section">#</a></h2>
+<p>Kiwix runs as you, and answers only on this computer (<code>http://127.0.0.1:8484/</code>, or another port if that one is taken), so bookmarks in it keep working while it runs. It goes on after you close Firefox; <code>wikipedia stop</code> ends it.</p>
+<p><a href="storage.html">Ejecting</a> the drive stops it first, so the drive isn't &quot;in use&quot;. If you pull the drive out, it stops by itself.</p>
+<p>Links to other websites in the articles still need the internet.</p>
+<p>To let your phone or another computer read it, run Kiwix's server yourself, on every address:</p>
+<pre><code class="language-sh">kiwix-serve -p 8080 /media/BACKUP/wikipedia_en_all_maxi_2026-08.zim</code></pre>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-wikipedia"><code>wikipedia</code></a></td><td>read Wikipedia offline, in Firefox, from a ZIM file on a drive or in your home (needs the kiwix-tools app)</td><td><code>wikipedia [open] | list | stop</code></td></tr>
+</tbody></table></div>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/wikipedia.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#getting-the-file">Getting the file</a></li>
+          <li><a href="#where-it-looks">Where it looks</a></li>
+          <li><a href="#while-it-runs">While it runs</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

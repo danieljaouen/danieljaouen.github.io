@@ -122,6 +122,7 @@
           <li><a href="images.html">Editing images</a></li>
           <li><a href="passwords.html">Passwords</a></li>
           <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -150,16 +151,25 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>stat</code> - display file status</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>stat FILE...</code></pre>
+<pre><code>stat [-L] [-c FORMAT] FILE...</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Print details of each FILE: its size, type, number of links, permissions (octal and symbolic), inode number and modification time. Symbolic links are described themselves, not their targets.</p>
+<h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>-c FORMAT</code>, <code>--format=FORMAT</code>: print FORMAT for each FILE instead, with <code>%s</code> (its size in bytes), <code>%n</code> (its name), <code>%a</code> and <code>%A</code> (permissions, octal and symbolic), <code>%f</code> (the raw mode, in hexadecimal), <code>%u</code> and <code>%U</code> (owner, number and name), <code>%g</code> and <code>%G</code> (group), <code>%F</code> (type), <code>%h</code> (links), <code>%i</code> (inode), <code>%X</code> (last read) and <code>%Y</code> (modified), in seconds since 1970, <code>%y</code> (modified, as a date) and <code>%%</code> (a <code>%</code>).</li>
+<li><code>-L</code>, <code>--dereference</code>: describe what a symbolic link points to.</li>
+</ul>
+<h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">stat notes.txt
+stat -c %s lepton.iso
+stat -c &quot;%a %U %n&quot; *</code></pre>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 on success, 1 if some FILE could not be found.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-ls.html">ls(1)</a>, <a href="man-du.html">du(1)</a>, <a href="man-chmod.html">chmod(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@9109895. <a href="https://github.com/danieljaouen/lepton/blob/main/man/stat.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/man/stat.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -167,6 +177,8 @@
           <li><a href="#name">NAME</a></li>
           <li><a href="#synopsis">SYNOPSIS</a></li>
           <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#options">OPTIONS</a></li>
+          <li><a href="#examples">EXAMPLES</a></li>
           <li><a href="#exit-status">EXIT STATUS</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
         </ul>

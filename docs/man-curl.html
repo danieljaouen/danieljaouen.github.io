@@ -122,6 +122,7 @@
           <li><a href="images.html">Editing images</a></li>
           <li><a href="passwords.html">Passwords</a></li>
           <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -150,16 +151,17 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>curl</code> - transfer a URL (HTTP/HTTPS)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>curl [-L] [-o FILE | -O] [-I] [-s] [-k] [-d DATA] [-H HEADER]... [-X METHOD] [-m SECONDS] [-x PROXY] [-w FORMAT] URL</code></pre>
+<pre><code>curl [-L] [-o FILE | -O] [-C -] [-I] [-s] [-k] [-d DATA] [-H HEADER]... [-X METHOD] [-m SECONDS] [-x PROXY] [-w FORMAT] URL</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Fetch URL over HTTP or HTTPS and write the response body to standard output (or to a file). Redirects are followed with <code>-L</code>, as curl does (without it, a redirect's own answer is shown). A URL without a scheme gets <code>http://</code>. HTTPS certificates are verified against the system's certificate authorities, and Lepton's own (the one <code>cert local</code> and <code>httpd</code> sign with).</p>
 <p>Over TLS 1.3 the key exchange is post-quantum, <code>X25519MLKEM768</code> (ML-KEM-768 with X25519, as current browsers offer it), with a server that supports it, and X25519 with one that doesn't; <code>-k</code> changes only the certificate check.</p>
-<p>A download is written to its file as it arrives, so a large one (an ISO) needn't fit in memory, and it may take as long as it needs. Binary output (a NUL byte, or bytes that aren't UTF-8) is not printed on a terminal, where it would garble the screen or end a <code>tmux</code> session: save it with <code>-o</code> or <code>-O</code>, or print it anyway with <code>-o -</code>. Through a pipe or into a file, it is written as it is.</p>
+<p>A download is written to its file as it arrives, so a large one (an ISO) needn't fit in memory, and it may take as long as it needs; so it is through a pipe. On a terminal, one that takes more than a moment says how much it has, its speed and how long is left (<code>-s</code>: it doesn't). A file that is there already is replaced. Binary output (a NUL byte, or bytes that aren't UTF-8) is not printed on a terminal, where it would garble the screen or end a <code>tmux</code> session: save it with <code>-o</code> or <code>-O</code>, or print it anyway with <code>-o -</code>. Through a pipe or into a file, it is written as it is.</p>
 <p>To save to a file by default, use <code>wget</code>.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-o FILE</code>, <code>--output=FILE</code>: write the body to FILE (<code>-o -</code>: standard output, binary too).</li>
 <li><code>-O</code>, <code>--remote-name</code>: write the body to a file named after the last part of the URL's path, in the current folder.</li>
+<li><code>-C -</code>, <code>--continue-at=-</code>: go on with the file <code>-o</code> or <code>-O</code> names from where it ends (from the start, if there is none), as after a connection that was cut. Nothing is downloaded if it's complete. <code>-C BYTES</code>: from that byte on. If the server can't do this (status 33), or answers with an error, the file stays as it is.</li>
 <li><code>-I</code>: send a HEAD request and print the status line and headers.</li>
 <li><code>-d DATA</code>: send DATA as a form POST (with <code>-H &quot;Content-Type: ...&quot;</code>, as that type).</li>
 <li><code>-H HEADER</code>, <code>--header=HEADER</code>: send HEADER (<code>&quot;Name: value&quot;</code>) with the request; give it again for more. Yours win over curl's own (<code>User-Agent</code>).</li>
@@ -176,13 +178,14 @@
 <h2 id="proxies">PROXIES<a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h2>
 <p>Requests go through the system's proxy, if one is set (see <code>proxy</code>), or through <code>https_proxy</code>, <code>http_proxy</code> or <code>all_proxy</code> when set.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 23 if the output couldn't be written (binary refused on a terminal, or <code>-O</code> with no file name in the URL). A failed request says why, as curl does, with curl's status: 6 the name couldn't be resolved, 7 the connection failed (refused, no route), 28 it timed out, 35 the TLS handshake failed, 60 the server's certificate isn't trusted (<code>-k</code> connects anyway), 52 the server sent nothing, 56 receiving failed.</p>
+<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 23 if the output couldn't be written (binary refused on a terminal, <code>-O</code> with no file name in the URL, no space, or not yours to write). A failed request says why, as curl does, with curl's status: 6 the name couldn't be resolved, 7 the connection failed (refused, no route), 28 it timed out, 35 the TLS handshake failed, 60 the server's certificate isn't trusted (<code>-k</code> connects anyway), 52 the server sent nothing, 18 the connection ended before all of it came (go on with <code>-C -</code>), 33 the server can't send the rest of a file, 56 receiving failed.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">curl https://trylepton.app/
 curl -o page.html https://example.com/
 curl -I https://github.com/
 curl -s -o /dev/null -w &quot;%{http_code}\n&quot; https://trylepton.app/
 curl -LO https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
+curl -C - -LO https://example.com/large-file.zim
 curl -sL https://example.com/file.tar.gz | tar xz
 curl -X PUT -H &quot;Content-Type: application/json&quot; -d '{&quot;on&quot;:true}' http://127.0.0.1:8080/api
 curl -m 5 -o sample.bin -H &quot;Icy-MetaData: 1&quot; http://radio.example/stream</code></pre>
@@ -190,7 +193,7 @@ curl -m 5 -o sample.bin -H &quot;Icy-MetaData: 1&quot; http://radio.example/stre
 <p><a href="man-wget.html">wget(1)</a>, <a href="man-www.html">www(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="man-gh.html">gh(1)</a>, <a href="man-proxy.html">proxy(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@9109895. <a href="https://github.com/danieljaouen/lepton/blob/main/man/curl.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/man/curl.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

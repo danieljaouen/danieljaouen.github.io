@@ -122,6 +122,7 @@
           <li><a href="images.html">Editing images</a></li>
           <li><a href="passwords.html">Passwords</a></li>
           <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -150,27 +151,30 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>wget</code>, <code>fetch</code> - download a URL to a file (HTTP/HTTPS)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>wget [-O FILE] [-q] [-k] URL...</code></pre>
+<pre><code>wget [-c] [-O FILE] [-q] [-k] URL...</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Download each URL over HTTP or HTTPS to a file in the current folder, named after the last part of the URL's path (<code>index.html</code> when it ends in a folder), as GNU wget does. Redirects are followed, and the file is written as it arrives, so a large download needn't fit in memory. A URL without a scheme gets <code>http://</code>. HTTPS certificates are verified against the system's certificate authorities.</p>
 <p><code>fetch</code> is the same command (as BSD's, it saves to a file). It shares <code>curl</code>'s proxies and messages.</p>
+<p>On a terminal, a download that takes more than a moment says how much it has, its speed and how long is left.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
+<li><code>-c</code>, <code>--continue</code>: go on with a file that was cut off, from where it ends (from the start, if there is none). Nothing is downloaded if it's complete. If the server can't do this, the file stays as it is.</li>
 <li><code>-O FILE</code>, <code>--output-document=FILE</code>: save to FILE instead (<code>-O -</code>: print to standard output).</li>
 <li><code>-q</code>, <code>--quiet</code>: do not report where the file was saved.</li>
 <li><code>-k</code>, <code>--no-check-certificate</code>: do not verify the server's certificate.</li>
 </ul>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 6 if a request failed.</p>
+<p>0 on success, 22 if the server answered with an HTTP error (400 or above), 23 if the file can't be written, 33 if the server can't go on with a file (<code>-c</code>), 18 if the connection ended early, and <a href="man-curl.html">curl(1)</a>'s others.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">wget https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
+wget -c https://example.com/large-file.zim
 wget -O page.html https://example.com/
 wget -qO - https://example.com/ | grep title</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-curl.html">curl(1)</a>, <a href="man-www.html">www(1)</a>, <a href="man-proxy.html">proxy(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@9109895. <a href="https://github.com/danieljaouen/lepton/blob/main/man/wget.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/man/wget.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

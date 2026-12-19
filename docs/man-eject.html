@@ -122,6 +122,7 @@
           <li><a href="images.html">Editing images</a></li>
           <li><a href="passwords.html">Passwords</a></li>
           <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -153,7 +154,7 @@
 <pre><code>eject [DEVICE|DIR]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Unmount a USB drive or SD card, flushing everything written to it, so that it is safe to remove. Name it by its device (<code>sdb</code>, <code>/dev/sdb1</code>) or by its mount point or a directory in it (<code>/media/USB</code>). With no argument, eject the only removable drive that is mounted.</p>
-<p>All the mounted partitions of the drive are unmounted, and it isn't mounted again until it is plugged in again. A USB disk is also detached from the system; a card reader (removable media: an SD slot, a USB stick) is not, so a card taken out and put back, or another card, is mounted again at once.</p>
+<p>All the mounted partitions of the drive are unmounted, and it isn't mounted again until it is plugged in again. A USB disk is also detached from the system; a card reader (removable media: an SD slot, a USB stick) is not, so a card taken out and put back, or another card, is mounted again at once. Wikipedia, if it's read from the drive (<a href="man-wikipedia.html">wikipedia(1)</a>), is stopped first.</p>
 <p>A virtual machine's shared folder (UTM's Shared Directory, mounted at <code>/media/share</code>) is unmounted too, named by its mount point or its tag (<code>eject share</code>); it isn't mounted again until the machine starts again.</p>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
 <p>0 on success, 1 if nothing could be ejected (for example when several drives are mounted and none was named).</p>
@@ -165,7 +166,7 @@ eject share</code></pre>
 <p><a href="man-lsblk.html">lsblk(1)</a>, <a href="man-umount.html">umount(1)</a>, <a href="man-mount.html">mount(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@9109895. <a href="https://github.com/danieljaouen/lepton/blob/main/man/eject.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@a9c2f45. <a href="https://github.com/danieljaouen/lepton/blob/main/man/eject.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
