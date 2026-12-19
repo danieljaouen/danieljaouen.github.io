@@ -156,6 +156,8 @@ camera photo                 # a photo into ~/Pictures
 camera record 10 clip.mp4    # ten seconds of video, with sound
 camera mic                   # five seconds from the microphone: how loud?</code></pre>
 <p><code>camera mic</code> is the quick test that a microphone works: it records into <code>~/mic-test.wav</code> and says how loud that was. Make some noise while it records. &quot;That's silence&quot; means the microphone gave nothing.</p>
+<h2 id="how-loud">How loud<a class="anchor" href="#how-loud" aria-label="Link to this section">#</a></h2>
+<p>A video's sound is brought to a normal level by itself: a quiet microphone's speech is made up to 25 dB louder, pauses less so. If it's still too quiet, or noisy, come closer to the microphone, or have it hear louder: <code>volume mic 90</code> (see <a href="sound.html#the-microphone">Sound</a>). <code>camera mic</code> records the sound as it comes, so it shows what the microphone itself gives.</p>
 <h2 id="which-camera-which-microphone">Which camera, which microphone<a class="anchor" href="#which-camera-which-microphone" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>A Mac's camera</strong> (the FaceTime HD camera, with the Asahi kernel): Lepton starts it once the Mac's firmware is in place (see <a href="apple-silicon.html">Macs with Apple silicon</a>). It gives 1280x720.</li>
@@ -191,12 +193,13 @@ camera mic                   # five seconds from the microphone: how loud?</code
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@efb764c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/camera.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e0be89e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/camera.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#from-a-terminal">From a terminal</a></li>
+          <li><a href="#how-loud">How loud</a></li>
           <li><a href="#which-camera-which-microphone">Which camera, which microphone</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#when-something-goes-wrong">When something goes wrong</a></li>

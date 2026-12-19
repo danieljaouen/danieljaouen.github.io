@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Sound - Lepton OS docs</title>
-  <meta name="description" content="Sound cards, the volume (volume, the volume keys, the classic desktop's speaker), and playing sounds.">
+  <meta name="description" content="Sound cards, the volume (volume, the volume keys, the classic desktop's speaker), the microphone's level, and playing sounds.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -158,6 +158,10 @@ play song.wav       # play a WAV file (C-c stops it)
 beep 440 500        # a 440 Hz tone for half a second</code></pre>
 <p>MP3, FLAC, Ogg and the rest, videos and internet radio: see <a href="media.html">Videos, music and radio</a> (<code>play</code> and <code>radio</code>, with FFmpeg).</p>
 <p>The volume and mute are remembered, on an installed system across restarts too.</p>
+<h2 id="the-microphone">The microphone<a class="anchor" href="#the-microphone" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">volume mic          # Microphone: 74% on AK5370
+volume mic 90       # it hears louder (0 to 100, +N, -N, up, down)</code></pre>
+<p>This is the level of the microphone the <a href="camera.html">Camera</a>, <a href="speech.html">dictation</a> and Firefox's calls use, for all of them at once; Lepton remembers it for each microphone. <code>camera mic</code> records five seconds and says how loud they were: a peak (&quot;at most&quot;) of -20 to -6 dB while you speak is good, and at 0 dB the sound is distorted. A Mac's internal microphones and Bluetooth ones have no level of their own.</p>
 <h2 id="on-the-desktop">On the desktop<a class="anchor" href="#on-the-desktop" aria-label="Link to this section">#</a></h2>
 <p>The volume keys on a keyboard (mute, volume down, volume up) work on the desktop, in <a href="desktop.html">Photon</a> and the classic desktop.</p>
 <p>On the <strong>classic desktop</strong> a speaker sits next to the clock. Click it for the volume control: click the slider to set the volume, and tick <strong>Mute</strong> to silence everything. The speaker shows a red cross while sound is muted. Click anywhere else to close the control.</p>
@@ -187,18 +191,19 @@ The Mac's speakers are on (speakersafetyd keeps them from overheating).</code></
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-volume"><code>volume</code></a></td><td>the sound volume: show it, set it (0-100, +N, -N), mute or unmute</td><td><code>volume [N | +N | -N | up | down | mute | unmute | toggle]</code></td></tr>
+<tr><td><a href="commands.html#cmd-volume"><code>volume</code></a></td><td>the sound volume: show it, set it (0-100, +N, -N), mute or unmute; the microphone's level (volume mic)</td><td><code>volume [N | +N | -N | up | down | mute | unmute | toggle] | mic [N | +N | -N | up | down]</code></td></tr>
 <tr><td><a href="commands.html#cmd-sound"><code>sound</code></a></td><td>sound cards: list them, choose where sound plays, play a test tone</td><td><code>sound [list] | use N | use bluetooth | use auto | test</code></td></tr>
 <tr><td><a href="commands.html#cmd-play"><code>play</code></a></td><td>the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</td><td><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [--subtitles FILE] [FILE|URL...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-beep"><code>beep</code></a></td><td>play a tone (default 880 Hz for 150 ms)</td><td><code>beep [HZ [MS]]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@efb764c. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e0be89e. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#the-microphone">The microphone</a></li>
           <li><a href="#on-the-desktop">On the desktop</a></li>
           <li><a href="#sound-cards">Sound cards</a></li>
           <li><a href="#in-utm">In UTM</a></li>
