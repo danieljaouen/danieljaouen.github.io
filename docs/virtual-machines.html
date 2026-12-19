@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Virtual machines (vm) - Lepton OS docs</title>
-  <meta name="description" content="Run arm64 virtual machines inside Lepton with QEMU, at full speed with nested virtualization, and test Lepton inside Lepton.">
+  <meta name="description" content="Run arm64 virtual machines inside Lepton with QEMU, at full speed with nested virtualization.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html" aria-current="page">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html" aria-current="page">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,68 +200,32 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="virtual-machines">Virtual machines<a class="anchor" href="#virtual-machines" aria-label="Link to this section">#</a></h1>
-<p>Lepton runs virtual machines with <strong>QEMU</strong>, Alpine's build, installed on demand. Machines are arm64 guests (Lepton itself, or any arm64 Linux), run headless on their serial consoles, much as UTM runs them on a Mac.</p>
-<pre><code class="language-sh">sudo app install qemu                     # QEMU, qemu-img, UEFI firmware (about 31 MB)
-vm create test -i ~/lepton.iso            # a machine booting Lepton's ISO
-vm start test -c                          # start it, and attach its console</code></pre>
-<h2 id="at-full-speed-nested-virtualization">At full speed: nested virtualization<a class="anchor" href="#at-full-speed-nested-virtualization" aria-label="Link to this section">#</a></h2>
-<p>A machine runs at the CPU's speed when Lepton has <strong>KVM</strong> (<code>/dev/kvm</code>). Lepton's kernel has KVM, but it needs the CPU's virtualization mode, which Lepton only gets when it runs in a VM that passes it on: <em>nested virtualization</em>. Macs with an M3 or later chip have it, on macOS 15 or later.</p>
-<ul>
-<li>With <code>mix lepton.qemu</code>, add <code>--nested</code>. It boots Lepton's kernel directly, because the UEFI firmware hangs in that mode under macOS's Hypervisor.framework. The clock is then set by <code>ntpd</code> a few seconds after the network comes up.</li>
-<li>In UTM, nested virtualization needs the QEMU machine option <code>virtualization=on</code> and booting from the kernel image (<code>vmlinuz</code>, <code>initrd.img</code>, and the command line in <code>grub.cfg</code>, all on the ISO).</li>
-</ul>
-<p>Without KVM, QEMU emulates the CPU: machines still run, many times slower. <code>vm info NAME</code> says which.</p>
-<h2 id="managing-machines">Managing machines<a class="anchor" href="#managing-machines" aria-label="Link to this section">#</a></h2>
+<p><code>vm</code> runs arm64 guests (Lepton itself, or any arm64 Linux) with QEMU. They have no display: you use their serial console, or SSH.</p>
+<pre><code class="language-sh">sudo app install qemu                     # QEMU (about 31 MB)
+vm create test -i ~/lepton.iso            # a machine that starts Lepton's ISO
+vm start test -c                          # start it, with its console</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>vm</code></td><td>list your machines</td></tr>
-<tr><td><code>vm create NAME [-m MB] [-c CPUS] [-s SIZE] [-i ISO] [-f HOST:GUEST]</code></td><td>make one (2048 MB, 2 CPUs, a 16G disk by default)</td></tr>
-<tr><td><code>vm start NAME [-c]</code></td><td>start it (<code>-c</code>: attach its console)</td></tr>
-<tr><td><code>vm console NAME</code></td><td>its serial console; <code>C-]</code> detaches, the machine keeps running</td></tr>
+<tr><td><code>vm create NAME [-m MB] [-c CPUS] [-s SIZE] [-i ISO] [-f HOST:GUEST]</code></td><td>make one (by default 2048 MB, 2 CPUs, a 16G disk)</td></tr>
+<tr><td><code>vm start NAME [-c]</code></td><td>start it (<code>-c</code>: with its console)</td></tr>
+<tr><td><code>vm console NAME</code></td><td>its console; <code>C-]</code> leaves it running</td></tr>
 <tr><td><code>vm log NAME</code></td><td>what its console printed lately</td></tr>
 <tr><td><code>vm stop NAME [-f]</code></td><td>press its power button (<code>-f</code>: end it at once)</td></tr>
 <tr><td><code>vm set NAME KEY=VALUE...</code></td><td>change <code>memory</code>, <code>cpus</code>, <code>iso</code>, <code>forward</code></td></tr>
-<tr><td><code>vm info NAME</code> / <code>vm delete NAME</code></td><td>settings and state / remove it</td></tr>
+<tr><td><code>vm info NAME</code>, <code>vm delete NAME</code></td><td>show its settings, remove it</td></tr>
 </tbody></table></div>
-<p>A machine is a directory, <code>~/VMs/NAME</code>, with its settings in <code>vm.toml</code> and its disk in <code>disk.qcow2</code>. The disk grows as the guest writes to it. Machines run as you, and keep running after the terminal that started them closes.</p>
-<p>Each machine gets UEFI firmware, a virtio disk, the CD (booted first, while <code>iso</code> is set: <code>vm set NAME iso=</code> takes it out after installing), user-mode networking, and a serial console. The guest reaches the network, and this machine at 10.0.2.2. To reach the guest, forward a port: with <code>vm set test forward=2222:22</code>, <code>ssh -p 2222 root@localhost</code> reaches the guest's <code>sshd</code>.</p>
-<h2 id="testing-lepton-inside-lepton">Testing Lepton inside Lepton<a class="anchor" href="#testing-lepton-inside-lepton" aria-label="Link to this section">#</a></h2>
-<p>With QEMU installed, <code>mix lepton.qemu</code> works in a checkout of Lepton's source, in Lepton. It finds QEMU on the path of Lepton's <code>mix</code>, and of <a href="claude-code.html">Claude Code</a>'s bash:</p>
-<pre><code class="language-sh">git clone https://github.com/danieljaouen/lepton &amp;&amp; cd lepton
-mkdir -p out &amp;&amp; curl -o out/lepton.iso https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
-mix compile
-mix lepton.qemu --test          # the self-test suite, in a VM inside Lepton</code></pre>
-<p>With KVM, the suite takes about as long as it does on the Mac.</p>
-<h2 id="building-and-publishing-lepton-from-lepton">Building and publishing Lepton from Lepton<a class="anchor" href="#building-and-publishing-lepton-from-lepton" aria-label="Link to this section">#</a></h2>
-<p>The whole cycle works inside Lepton, with <code>sudo app install qemu mix-tools</code> (mix-tools brings git, and tar, xz and zstd for the build's sources). Lay the repositories out as on the Mac, side by side:</p>
-<pre><code class="language-sh">cd ~/src
-git clone --recurse-submodules https://github.com/danieljaouen/lepton.git
-git clone https://github.com/danieljaouen/danieljaouen.github.io.git
-git clone https://github.com/danieljaouen/lepton.iso.git
-cd lepton
-mix lepton.iso &amp;&amp; mix lepton.qemu --test &amp;&amp; mix lepton.publish</code></pre>
-<p>That builds the ISO from its sources (about 1 GB to download the first time), runs its self-tests in a VM, and only if they pass, publishes the release and the site. Mix runs in a VM of its own, which Lepton treats as a program, not as the OS: Lepton's application started there (to generate the docs) runs as it does on a Mac, without a second copy of the system's services.</p>
+<p>A machine is a folder, <code>~/VMs/NAME</code>. It runs as you, and goes on after you close the terminal. After installing from an ISO, <code>vm set NAME iso=</code> takes the ISO out.</p>
+<p>The guest reaches the network by itself, and Lepton at 10.0.2.2. To reach the guest, forward a port: with <code>vm set test forward=2222:22</code>, <code>ssh -p 2222 root@localhost</code> goes to its SSH server.</p>
+<h2 id="at-full-speed-nested-virtualization">At full speed: nested virtualization<a class="anchor" href="#at-full-speed-nested-virtualization" aria-label="Link to this section">#</a></h2>
+<p>Machines run at full speed when Lepton has KVM (<code>/dev/kvm</code>). Without it they work, many times slower. <code>vm info NAME</code> says which.</p>
+<p>When Lepton is itself a VM, that takes <strong>nested virtualization</strong>: a Mac with an M3 or later chip, on macOS 15 or later.</p>
 <ul>
-<li>The ISO installs a dotfiles repository into <code>/root</code>: the one on GitHub (danieljaouen/dotfiles, fetched at each build, so a build here matches one on the Mac), or a local checkout that <code>LEPTON_DOTFILES</code> names.</li>
-<li>Publishing needs a GitHub token that may push to the three repositories: log in with <code>gh auth login</code> (Lepton's <code>gh</code>), or set <code>GH_TOKEN</code>. Publishing creates the release with it, and git pushes with it over HTTPS: it's handed to git through the environment, never written to disk.</li>
-<li><code>--recurse-submodules</code> sets up <code>site/</code>; if it's missing, publishing sets it up (<code>git submodule update --init site</code>) before using it.</li>
-<li>Commits need your name and email: <code>GIT_AUTHOR_NAME</code>, <code>GIT_AUTHOR_EMAIL</code> (and <code>GIT_COMMITTER_...</code>), or <code>user.name</code> and <code>user.email</code> in <code>~/.gitconfig</code>.</li>
-<li>On the live ISO all of this is kept in memory: give the VM 6 GB or more.</li>
+<li>With <code>mix lepton.qemu</code>, add <code>--nested</code>.</li>
+<li>In UTM, set the QEMU machine option <code>virtualization=on</code>, and boot from the kernel image (<code>vmlinuz</code>, <code>initrd.img</code>, and the command line in <code>grub.cfg</code>, all on the ISO).</li>
 </ul>
-<h3 id="a-newer-erlang-or-elixir">A newer Erlang or Elixir<a class="anchor" href="#a-newer-erlang-or-elixir" aria-label="Link to this section">#</a></h3>
-<p>Lepton's modules are compiled by the Erlang (OTP) and Elixir that run the build, and the image carries that same Elixir, so they must be the ones <code>versions.toml</code> names. On a Mac they are Homebrew's. In Lepton, the build fetches them: builds.hex.pm's OTP (the build Lepton itself runs on) and its Elixir compiled for that OTP, their checksums checked. So moving the next ISO to a newer OTP or Elixir is:</p>
-<pre><code class="language-sh">mix lepton.versions             # what is newer (builds.hex.pm's newest Elixir, and the newest OTP it is built for)
-mix lepton.versions --write     # record it in versions.toml
-mix lepton.toolchain test       # the tests, under the new OTP and Elixir
-mix lepton.iso &amp;&amp; mix lepton.qemu --test</code></pre>
-<p><code>mix lepton.iso</code> sees that the running OTP or Elixir isn't the one <code>versions.toml</code> names, fetches them into <code>_build/lepton/toolchain/</code> (<code>mix lepton.toolchain</code> on its own does just that), and runs itself again under them. Mix compiles there into a build directory of the toolchain's own, so <code>_build/</code> is left as it was. A Mac building after that needs the same versions: <code>brew upgrade erlang elixir</code>.</p>
-<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
-<ul>
-<li>No display: machines run on their serial consoles. Lepton as a guest works fully there; a desktop guest's screen isn't shown.</li>
-<li>arm64 guests only (<code>qemu-system-aarch64</code>).</li>
-<li><code>vm</code> is Lepton's own command: native programs, Claude Code's bash among them, run it as <code>lepton vm ...</code>; <code>vm console</code> needs a terminal.</li>
-</ul>
+<p>To build and test Lepton in a machine like this, see <a href="building.html">Building Lepton on Lepton</a>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -219,16 +234,12 @@ mix lepton.iso &amp;&amp; mix lepton.qemu --test</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/virtual-machines.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/virtual-machines.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#at-full-speed-nested-virtualization">At full speed: nested virtualization</a></li>
-          <li><a href="#managing-machines">Managing machines</a></li>
-          <li><a href="#testing-lepton-inside-lepton">Testing Lepton inside Lepton</a></li>
-          <li><a href="#building-and-publishing-lepton-from-lepton">Building and publishing Lepton from Lepton</a></li>
-          <li><a href="#limits">Limits</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

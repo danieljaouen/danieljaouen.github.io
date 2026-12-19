@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>System - Lepton OS docs</title>
-  <meta name="description" content="Processes and jobs, storage and persistence, running out of memory, logs, power, the clipboard, Elixir and the self-tests.">
+  <title>Processes, memory and power - Lepton OS docs</title>
+  <meta name="description" content="See and stop what runs, find open files, what happens when memory runs out, disk space, and power.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html" aria-current="page">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html" aria-current="page">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,105 +199,42 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="system">System<a class="anchor" href="#system" aria-label="Link to this section">#</a></h1>
-<h2 id="processes-and-jobs">Processes and jobs<a class="anchor" href="#processes-and-jobs" aria-label="Link to this section">#</a></h2>
-<p>Every Lepton program is a BEAM process with a Unix-style PID, a parent, a terminal, a user and a state. PID 1 is Lepton itself.</p>
-<ul>
-<li><code>ps</code> lists them, <code>top</code> shows them live (<code>q</code> quits), and <code>pgrep</code> / <code>pkill</code> find or signal them by name;</li>
-<li><code>kill PID</code> terminates a process, <code>kill -9</code> kills it, and <code>kill -STOP</code> / <code>kill -CONT</code> suspend and resume it: your own processes (and those on your terminal), anyone's as root;</li>
-<li>in the shell, <code>C-c</code> interrupts the foreground job, <code>C-z</code> suspends it, and <code>jobs</code>, <code>fg</code>, <code>bg</code> and <code>wait</code> manage background jobs.</li>
-</ul>
-<p>Underneath run Linux processes too: the programs Lepton starts (Firefox, daemons such as <code>wpa_supplicant</code> or <code>speakersafetyd</code>) and the kernel's threads. <code>ps -e</code> lists them after Lepton's, with their PIDs written <code>kPID</code>, and <code>pgrep</code> and <code>pkill</code> find them by command line as well. <code>kill kPID</code> signals one: your own as yourself, any of them as root (with <code>sudo</code>), except Lepton itself and kernel threads.</p>
-<pre><code class="language-sh">ps -e | grep speakersafetyd       # k289  k98 ?  S  - /usr/libexec/lepton/speakersafetyd ...
-sudo kill k289                    # ends it (Lepton starts it again)
-pgrep firefox                     # Lepton's processes, then Linux ones: k1058</code></pre>
-<h3 id="open-files-lsof">Open files: lsof<a class="anchor" href="#open-files-lsof" aria-label="Link to this section">#</a></h3>
-<p><code>lsof</code> lists which processes have which files open: Lepton's programs by their PIDs, and the Linux ones as <code>kPID</code>, as <code>ps -e</code> does, so that what it prints is what <code>kill</code> takes. (A Linux lsof sees all of Lepton's programs as one process, the virtual machine they run in: Lepton's own traces each of its files to the program holding it.)</p>
+<h1 id="processes-memory-and-power">Processes, memory and power<a class="anchor" href="#processes-memory-and-power" aria-label="Link to this section">#</a></h1>
+<h2 id="processes">Processes<a class="anchor" href="#processes" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">ps                   # Lepton's processes
+ps -e                # and the Linux ones: Firefox, daemons, kernel threads
+top                  # live; q quits
+pgrep firefox        # find by name
+kill 412             # end one (kill -9: at once)
+pkill firefox        # by name</code></pre>
+<p>Lepton's programs have plain PIDs (<code>412</code>). Linux programs' PIDs start with a <code>k</code> (<code>k1058</code>), and <code>kill</code> takes those too. You can stop your own processes; anyone else's take <code>sudo</code>.</p>
+<p>For jobs in the shell, see <a href="shell.html#pipelines-redirection-and-jobs">Pipelines, redirection and jobs</a>. To keep a program running after you log out, make it a <a href="services.html">service</a>.</p>
+<h2 id="open-files-lsof">Open files: lsof<a class="anchor" href="#open-files-lsof" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">lsof ~/log.txt                    # who has it open
 lsof -i :22                       # who listens on, or is connected to, port 22
-sudo lsof +D /media/sdb1          # what keeps a drive busy, before unplugging it
+sudo lsof +D /media/sdb1          # what keeps a drive busy
 kill $(lsof -t ~/log.txt)         # end them</code></pre>
-<pre><code class="language-text">COMMAND   PID USER    FD  TYPE DEVICE SIZE/OFF  NODE NAME
-tail      412 alice   12r REG   252,1     5120 81234 /home/alice/log.txt
-firefox k8811 alice   41u REG   252,1    98304 90122 /home/alice/.mozilla/firefox/places.sqlite</code></pre>
-<p>A file shows only while it is open: most programs, <code>le</code> included, read a file and close it, and open it again only to save it, so a file being edited isn't listed. Without <code>sudo</code>, you see your own processes only. See <a href="man-lsof.html">lsof(1)</a> for its options.</p>
-<p>For long-running apps that should survive logouts and restart when they fail, use <a href="services.html">services</a>.</p>
-<h2 id="storage-and-persistence">Storage and persistence<a class="anchor" href="#storage-and-persistence" aria-label="Link to this section">#</a></h2>
-<p>The live ISO runs entirely from RAM: nothing you do is kept. An <a href="getting-started.html#install-to-a-disk">installed</a> system keeps <code>/home</code> (your files), <code>/root</code>, <code>/srv</code> (what you serve: web apps, sites), <code>/var/www</code> (the <code>www-data</code> account's home) and <code>/var/lib/lepton</code> (accounts, packages, services, logs and settings) on its data partition, and <code>/var/log</code> (see <a href="#logs">logs</a>); everything else resets at boot (before 1.96.1, <code>/srv</code> and <code>/var/www</code> did too).</p>
-<p><code>/etc</code> is both: the release's, with your changes over it. A file you edit or add there (<code>/etc/nginx/nginx.conf</code>, a package's settings) is kept across restarts, and a file you delete stays deleted, while the files you never touched are the release's and change with it (an overlay file system; your changes are kept in <code>/persist/etc</code>). Lepton's own (<code>passwd</code>, <code>group</code>, <code>resolv.conf</code>, <code>localtime</code>) are written again at every boot, from what it keeps.</p>
-<pre><code class="language-sh">etc                     # are changes kept, and how many files differ
-etc diff                # which: M changed, A added, D deleted
-etc diff hosts          # how /etc/hosts differs from the release's
-sudo etc reset hosts    # back to the release's</code></pre>
-<p>The boot option <code>lepton.etc=reset</code> starts once with the release's <code>/etc</code> alone (your changes stay on the disk for the next boot). On the live ISO, <code>/etc</code> is in memory like everything else.</p>
-<p><code>df</code> shows each file system's size and free space (<code>df -h ~</code>: the disk your files are on), <code>du</code> what files take, <code>ncdu</code> lets you browse that, largest first, and delete what you don't need, <code>cloc</code> counts lines of code by language (as cloc does: <code>cloc --vcs=git .</code>), <code>free</code> the memory and <code>mount</code> what is mounted.</p>
+<p>Without <code>sudo</code> you see only your own processes. A file in an editor isn't listed: <code>le</code> and most programs read a file and close it.</p>
+<h2 id="disk-space">Disk space<a class="anchor" href="#disk-space" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">df -h ~              # free space on the disk your files are on
+ncdu                 # browse what takes space, largest first
+du -sh ~/Downloads</code></pre>
 <h2 id="when-memory-runs-out">When memory runs out<a class="anchor" href="#when-memory-runs-out" aria-label="Link to this section">#</a></h2>
-<p>Lepton has no swap, so the memory the VM has is all there is. Firefox uses most of it: each tab is a program of its own. When memory runs short:</p>
+<p>Lepton has no swap, and Firefox uses most of the memory. When it runs short:</p>
 <ol>
-<li>At 10% left, Firefox unloads tabs you haven't looked at for a while. They stay in the tab bar and load again when you go back to them.</li>
-<li>At 5% left (and at least 160 MiB), Lepton stops the largest of Firefox's tabs. That tab shows <strong>Gah. Your tab just crashed.</strong>, and <strong>Reload Tab</strong> brings it back. If there is no tab to stop, Lepton stops the largest app program instead.</li>
+<li>At 10% left, Firefox unloads tabs you haven't used for a while. They load again when you go back to them.</li>
+<li>At 5% left, Lepton stops Firefox's largest tab (&quot;Gah. Your tab just crashed.&quot;; <strong>Reload Tab</strong> brings it back), or else the largest app.</li>
 </ol>
-<p>Without step 2 the whole system would freeze: Linux keeps going until almost nothing is left, and before that it spends all its time reading programs back from the disk. Lepton's own processes are never stopped.</p>
-<p>Each time Lepton stops a program, <code>dmesg</code> shows it (<code>lepton: memory: ... stopping process ...</code>). <code>free -h</code> shows how much memory is available. If this happens often, give the VM more memory (in UTM: the VM's settings → <strong>System</strong> → <strong>Memory</strong>), or keep fewer tabs open.</p>
-<h2 id="logs">Logs<a class="anchor" href="#logs" aria-label="Link to this section">#</a></h2>
-<p>Lepton logs what its services do to <code>/var/log/messages</code>, with the kernel's messages among them (<code>kernel: ...</code>). <code>dmesg</code> shows the kernel's log alone, and <code>less /var/log/messages</code> the whole log. Its times are UTC, whatever the <a href="time.html">time zone</a>; the services' own logs (<code>svc logs</code>) are in local time.</p>
-<p>The live ISO keeps the log in memory, so a restart erases it. An installed system keeps <code>/var/log</code> on its data partition:</p>
-<ul>
-<li>at each boot, the last boot's log moves to <code>/var/log/messages.previous</code>, so after a crash it shows what led up to it; the four boots before are <code>messages.previous.2</code> (two boots ago) to <code>messages.previous.5</code>, so a problem a few restarts back can still be looked into;</li>
-<li>if Lepton itself stops, its crash dump goes to <code>/var/log/erl_crash.dump</code>.</li>
-</ul>
-<p>When the log reaches 4 MiB, it moves to <code>messages.0</code> (replacing the one there) and a new one starts.</p>
-<p><code>logrotate</code> keeps the logs from growing: once a week (or at 2 MiB, for <code>messages</code>) it moves each to a dated, compressed copy (<code>messages-20261129.gz</code>) and keeps the last four. It runs hourly and at boot (<code>/etc/crontab</code>, from <a href="cron.html">cron</a>) and decides what's due itself, from when each log was last rotated, so a machine that's often off still rotates. Its settings are Linux's: <code>/etc/logrotate.conf</code>, and a file for each set of logs in <code>/etc/logrotate.d/</code> (Lepton's own are in <code>/etc/logrotate.d/lepton</code>). For your own logs, add a file there:</p>
-<pre><code class="language-text">/home/me/app/*.log {
-    daily
-    rotate 7
-    compress
-    missingok
-    notifempty
-    postrotate
-        svc restart myapp
-    endscript
-}</code></pre>
-<pre><code class="language-sh">sudo logrotate -d /etc/logrotate.conf   # what it would do, changing nothing
-sudo logrotate -f /etc/logrotate.conf   # rotate everything now</code></pre>
-<h2 id="other-linux-systems-chroot">Other Linux systems: chroot<a class="anchor" href="#other-linux-systems-chroot" aria-label="Link to this section">#</a></h2>
-<p><code>chroot</code> runs a program with another folder as its <code>/</code>: a Linux root file system, such as Alpine's, where the programs are that system's own (Lepton isn't inside it). <code>--alpine</code> makes one in a new folder, from Alpine Linux's minimal root file system (about 3 MB to download, its SHA-256 checked), and <code>apk</code> inside installs what you like:</p>
-<pre><code class="language-sh">sudo chroot -m --alpine ~/alpine          # make it, then its shell (exit leaves)
-sudo chroot -m ~/alpine apk add python3   # run a command in it
-sudo chroot -m ~/alpine python3 --version
-sudo chroot ~/alpine /bin/sh -c 'cat /etc/os-release'</code></pre>
-<p>Without a command it runs the root's <code>/bin/sh</code>. <code>-m</code> binds <code>/proc</code>, <code>/sys</code>, <code>/dev</code> and <code>/etc/resolv.conf</code> into the root while the command runs, and takes them out after: most programs (and <code>apk</code>, for the network) need them. On a terminal the program gets one of its own, so shells and full-screen programs work; in a pipe it reads and writes as any command. <code>chroot</code> needs root (<code>sudo</code>), and what runs inside runs as root. Kept under your home on an installed system, the root stays from one boot to the next.</p>
+<p><code>dmesg</code> shows each program Lepton stopped, and <code>free -h</code> the memory left. If it happens often, give the VM more memory (in UTM: <strong>System</strong> → <strong>Memory</strong>).</p>
 <h2 id="power">Power<a class="anchor" href="#power" aria-label="Link to this section">#</a></h2>
-<p><code>poweroff</code> (also <code>halt</code>, <code>shutdown</code>) and <code>reboot</code> stop services, flush the data partition and remount it read-only first, then have the kernel shut every driver down before the machine restarts or powers off (on a Mac, through its SMC: a full reset, the Wi-Fi chip's included). They need root: <code>sudo poweroff</code>. UTM's <strong>Request power down</strong> does the same through the virtual power button, as a laptop's power key does.</p>
-<p>On a laptop (a Mac with Apple silicon, say), <code>battery</code> shows the charge and the time left, and Lepton warns when it runs low (10%, then 5%). <code>power</code> shows the battery and what the power key and the lid do; closing the lid turns the screen off until it opens, and <code>sudo power lid poweroff</code> (or <code>nothing</code>) changes that.</p>
+<pre><code class="language-sh">sudo poweroff        # save everything and switch off
+sudo reboot
+battery              # on a laptop: the charge and the time left
+power                # what the power key and the lid do
+sudo power lid poweroff      # change it (or: nothing)</code></pre>
+<p>Lepton warns when the battery is at 10% and 5%. In UTM, <strong>Request power down</strong> is the same as <code>poweroff</code>.</p>
 <h2 id="terminals">Terminals<a class="anchor" href="#terminals" aria-label="Link to this section">#</a></h2>
-<p>Each console runs a login session as <code>root</code>. On a serial console, full-screen programs (<code>le</code>, <code>tmux</code>, <code>less</code>, <code>top</code>) follow the terminal window's size as you resize it; <code>resize</code> sets the size by hand. Colours follow your terminal; <code>NO_COLOR=1</code> turns them off.</p>
-<h2 id="clipboard">Clipboard<a class="anchor" href="#clipboard" aria-label="Link to this section">#</a></h2>
-<p><code>pbcopy</code> and <code>pbpaste</code> (also <code>xclip</code>, <code>xsel</code>, <code>wl-copy</code>, <code>wl-paste</code>) share one clipboard with tmux copy mode, editor yanks and the programs on the <a href="desktop.html#the-clipboard">desktop</a>, such as Firefox.</p>
-<h3 id="sharing-it-with-your-mac-utm">Sharing it with your Mac (UTM)<a class="anchor" href="#sharing-it-with-your-mac-utm" aria-label="Link to this section">#</a></h3>
-<p>In UTM, Lepton's clipboard and your Mac's are one: copy on the Mac and <code>pbpaste</code> has it, so a public key copied on the Mac goes straight in:</p>
-<pre><code class="language-sh">pbpaste &gt;&gt; ~/.ssh/authorized_keys</code></pre>
-<p>and what you copy in Lepton (<code>pbcopy</code>, tmux, the editor, Firefox) can be pasted on the Mac with Cmd-V. This is UTM's <strong>Clipboard Sharing</strong> (VM settings → <strong>Sharing</strong>), which is on by default; Lepton speaks the SPICE guest agent's protocol to it, as <code>spice-vdagent</code> does on other Linux systems. Only text is shared. If <code>pbpaste</code> still has nothing after you copy on the Mac, check that setting is on and restart the VM (the setting adds a device). Other SPICE clients (virt-manager, <code>remote-viewer</code>) work the same way.</p>
-<p>Copies are also sent to your computer's terminal with OSC 52, so they can land in the Mac clipboard over a serial console or SSH too.</p>
-<h2 id="elixir-and-erlang">Elixir and Erlang<a class="anchor" href="#elixir-and-erlang" aria-label="Link to this section">#</a></h2>
-<ul>
-<li><code>iex</code> is interactive Elixir, and <code>elixir -e CODE</code> or <code>elixir FILE.exs</code> runs Elixir code; executable <code>*.exs</code> files on the path run as Elixir scripts. For you they run as on any other system: in an Erlang VM of their own, as you, so they can do what you can and no more (they can't write the system's files or read other people's). <code>~/.iex.exs</code> is loaded, <code>iex -S mix</code> works, and the packages <code>lpm</code> installed (Jason, say) are there. Run by root (<code>sudo iex</code>), they run inside Lepton's own VM, where Lepton's modules can be called (<code>Lepton.Proc.list()</code>) and <code>sh &quot;ls&quot;</code> and <code>~x(ls -la)</code> from <code>~/.iex.exs</code> run commands in <code>lsh</code>.</li>
-<li><code>mix</code> runs in the project in the current directory, in an Erlang VM of its own (not Lepton's), as you: Hex, archives and <a href="phoenix.html">Phoenix</a> work as elsewhere, and so does <code>iex -S mix</code>.</li>
-<li>Commands can be added at runtime with <code>Lepton.Commands.register/2</code>, or by <a href="packages.html#packages-that-add-commands">packages</a>.</li>
-</ul>
-<h2 id="help-and-information">Help and information<a class="anchor" href="#help-and-information" aria-label="Link to this section">#</a></h2>
-<p><code>help</code> lists every command, and <code>help CMD</code> gives one's usage in a line or two. <code>man CMD</code> shows its manual page: what it does, every option, and examples. Every command has one, and so does each shell builtin (<code>man cd</code>, or <code>man builtins</code> for them all).</p>
-<p>To find the page for something when you don't know the command, <code>apropos</code> searches the pages' names and summaries, and with <code>-t</code> their whole text:</p>
-<pre><code class="language-sh">man ls              # the manual page, in the pager: Space, /search, q to quit
-apropos usb         # pages whose name or summary mentions usb (man -k usb)
-apropos -t &quot;caps lock&quot;  # ... or whose text does, with the words around it
-apropos -a disk usb # pages that mention both
-whatis grep         # grep's one-line summary (man -f grep)
-man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
-<p><code>MANWIDTH</code> sets the width pages are laid out at (by default the terminal's, up to 80 columns). The same pages are on this site: <a href="man.html">manual pages</a>.</p>
-<p><code>keys</code> shows the bindings loaded from your dotfiles, <code>neofetch</code> summarises the system, and <code>credits</code> says who made Lepton. The login message and <code>help</code> point here, to <a href="https://trylepton.app/docs/">https://trylepton.app/docs/</a>.</p>
-<h2 id="self-tests">Self-tests<a class="anchor" href="#self-tests" aria-label="Link to this section">#</a></h2>
-<p><code>lepton-test</code> runs Lepton's ExUnit test suite inside the running system: mounts, drivers, DHCP, the shell, editor, multiplexer, git, packages and services. <code>--only TAG</code> and file arguments pick tests.</p>
+<p>Full-screen programs follow your terminal window's size. On a serial console, <code>resize</code> sets it by hand. <code>NO_COLOR=1</code> turns colours off.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -260,7 +248,6 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 <tr><td><a href="commands.html#cmd-df"><code>df</code></a></td><td>report file system space usage</td><td><code>df [-h] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-du"><code>du</code></a></td><td>estimate file space usage</td><td><code>du [-sh] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ncdu"><code>ncdu</code></a></td><td>browse disk usage: what takes the space, largest first (q to quit)</td><td><code>ncdu [-x] [DIR]</code></td></tr>
-<tr><td><a href="commands.html#cmd-cloc"><code>cloc</code></a></td><td>count lines of code: blank, comment and code lines by language, as cloc counts them</td><td><code>cloc [--by-file] [--json | --csv | --md] [--include-lang=L,...] [--exclude-dir=D,...] [--vcs=git] [-q] PATH...</code></td></tr>
 <tr><td><a href="commands.html#cmd-free"><code>free</code></a></td><td>display amount of free and used memory</td><td><code>free [-h] [-m]</code></td></tr>
 <tr><td><a href="commands.html#cmd-mount"><code>mount</code></a></td><td>mount a filesystem / list mounts</td><td><code>mount [-t TYPE] [-o OPTS] SOURCE DIR</code></td></tr>
 <tr><td><a href="commands.html#cmd-poweroff"><code>poweroff</code></a></td><td>power off the machine (flushes the disk first) (needs <a href="users.html">sudo</a>)</td><td><code>poweroff</code></td></tr>
@@ -268,38 +255,32 @@ man ls | grep -- -h # plain text when it isn't a terminal</code></pre>
 <tr><td><a href="commands.html#cmd-battery"><code>battery</code></a></td><td>the battery: how full, charging or not, and how long it lasts</td><td><code>battery [-s]</code></td></tr>
 <tr><td><a href="commands.html#cmd-power"><code>power</code></a></td><td>the battery, sleep, and what the power key and closing the lid do (lid: sleep, the screen off, power off, or nothing)</td><td><code>power [status] | suspend | lid [suspend | display-off | poweroff | nothing]</code></td></tr>
 <tr><td><a href="commands.html#cmd-resize"><code>resize</code></a></td><td>set the terminal size from the terminal emulator's window</td><td><code>resize</code></td></tr>
-<tr><td><a href="commands.html#cmd-pbcopy"><code>pbcopy</code></a></td><td>copy standard input to the clipboard</td><td><code>pbcopy [-o]</code></td></tr>
-<tr><td><a href="commands.html#cmd-pbpaste"><code>pbpaste</code></a></td><td>paste the clipboard to standard output</td><td><code>pbpaste</code></td></tr>
-<tr><td><a href="commands.html#cmd-iex"><code>iex</code></a></td><td>interactive Elixir (loads ~/.iex.exs)</td><td><code>iex</code></td></tr>
-<tr><td><a href="commands.html#cmd-elixir"><code>elixir</code></a></td><td>run Elixir code</td><td><code>elixir [-e CODE] [FILE.exs] [ARGS...]</code></td></tr>
-<tr><td><a href="commands.html#cmd-mix"><code>mix</code></a></td><td>Elixir's build tool, in a VM of its own: projects, Hex, Phoenix (mix phx.new, mix phx.server)</td><td><code>mix [TASK [ARGS...]]</code></td></tr>
-<tr><td><a href="commands.html#cmd-help"><code>help</code></a></td><td>list available commands</td><td><code>help [COMMAND]</code></td></tr>
-<tr><td><a href="commands.html#cmd-man"><code>man</code></a></td><td>show the manual page for a command</td><td><code>man [-k KEYWORD | -f NAME] [1] NAME</code></td></tr>
-<tr><td><a href="commands.html#cmd-apropos"><code>apropos</code></a></td><td>search the manual pages' names and summaries (-t: their text too)</td><td><code>apropos [-a] [-t] KEYWORD...</code></td></tr>
-<tr><td><a href="commands.html#cmd-whatis"><code>whatis</code></a></td><td>the one-line summary of a manual page</td><td><code>whatis NAME...</code></td></tr>
-<tr><td><a href="commands.html#cmd-keys"><code>keys</code></a></td><td>show keybindings loaded from the dotfiles</td><td><code>keys [editor|tmux|shell|git]</code></td></tr>
-<tr><td><a href="commands.html#cmd-neofetch"><code>neofetch</code></a></td><td>show system information</td><td><code>neofetch</code></td></tr>
-<tr><td><a href="commands.html#cmd-lepton-test"><code>lepton-test</code></a></td><td>run the Lepton self-test suite (ExUnit, inside the OS)</td><td><code>lepton-test [--only TAG] [FILE...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-cloc"><code>cloc</code></a></td><td>count lines of code: blank, comment and code lines by language, as cloc counts them</td><td><code>cloc [--by-file] [--json | --csv | --md] [--include-lang=L,...] [--exclude-dir=D,...] [--vcs=git] [-q] PATH...</code></td></tr>
 </tbody></table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="persistence.html">What is kept, and /etc</a> <span class="anchor-target" id="storage-and-persistence"></span></li>
+<li><a href="logs.html">Logs</a> <span class="anchor-target" id="logs"></span></li>
+<li><a href="clipboard.html">The clipboard</a> <span class="anchor-target" id="clipboard"></span></li>
+<li><a href="chroot.html">Other Linux systems: chroot</a> <span class="anchor-target" id="other-linux-systems-chroot"></span></li>
+<li><a href="elixir.html">Elixir and Erlang</a> <span class="anchor-target" id="elixir-and-erlang"></span></li>
+<li><a href="help.html">Finding help</a> <span class="anchor-target" id="help-and-information"></span></li>
+</ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/system.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#processes-and-jobs">Processes and jobs</a></li>
-          <li><a href="#storage-and-persistence">Storage and persistence</a></li>
+          <li><a href="#processes">Processes</a></li>
+          <li><a href="#open-files-lsof">Open files: lsof</a></li>
+          <li><a href="#disk-space">Disk space</a></li>
           <li><a href="#when-memory-runs-out">When memory runs out</a></li>
-          <li><a href="#logs">Logs</a></li>
-          <li><a href="#other-linux-systems-chroot">Other Linux systems: chroot</a></li>
           <li><a href="#power">Power</a></li>
           <li><a href="#terminals">Terminals</a></li>
-          <li><a href="#clipboard">Clipboard</a></li>
-          <li><a href="#elixir-and-erlang">Elixir and Erlang</a></li>
-          <li><a href="#help-and-information">Help and information</a></li>
-          <li><a href="#self-tests">Self-tests</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#see-also">See also</a></li>
         </ul>
       </nav>
   </div>

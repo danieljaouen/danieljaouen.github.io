@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Printing - Lepton OS docs</title>
-  <meta name="description" content="Print to network printers (AirPrint, IPP Everywhere) from the shell and from Firefox, with CUPS's commands.">
+  <meta name="description" content="Print to network printers from the shell and from Firefox.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Desktop and apps</summary>
+          <summary>The desktop</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html" aria-current="page">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,27 +200,22 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="printing">Printing<a class="anchor" href="#printing" aria-label="Link to this section">#</a></h1>
-<p>Lepton prints to <strong>network printers</strong> that speak IPP, the driverless way: AirPrint and IPP Everywhere printers, which is most printers made in the last ten years. Printers on your network are found by themselves; there is nothing to install.</p>
+<p>Lepton prints to network printers: AirPrint and IPP Everywhere ones, which is most of those made in the last ten years. It finds them by itself.</p>
 <pre><code class="language-sh">printers                     # the printers, and choose your default
-lp notes.txt                 # print (to your default printer)
-lp -d office -n 2 report.pdf # to a given printer, two copies
+lp notes.txt                 # print
+lp -d office -n 2 report.pdf # on a given printer, two copies
 lpstat -p -o                 # printers, and the jobs waiting
 cancel office-3              # cancel a job</code></pre>
-<p>On the <a href="desktop.html#the-classic-desktop">classic desktop</a>, <strong>Start → Printers</strong> lists them and lets you choose your default. Firefox's <strong>Print</strong> dialog lists the same printers, and prints to the one you choose.</p>
-<h2 id="what-can-be-printed">What can be printed<a class="anchor" href="#what-can-be-printed" aria-label="Link to this section">#</a></h2>
-<p>PDF files, JPEG pictures and plain text (which Lepton lays out as a PDF, in Courier, on the printer's paper size: A4 or US Letter). The printer must take PDF (or JPEG, for pictures): most do. Firefox prints web pages as PDF.</p>
-<h2 id="printers">Printers<a class="anchor" href="#printers" aria-label="Link to this section">#</a></h2>
-<p>Printers found on the network (by mDNS, as AirPrint finds them) appear by themselves, named after the printer (<code>Office_Laser</code>), and can be used without adding them. <code>lpinfo -v</code> lists what is found right now.</p>
-<p>A printer that can't be found that way (on another network, say) is added by its address, with sudo:</p>
-<pre><code class="language-sh">sudo lpadmin -p office -v ipp://192.168.1.50/ipp/print -D &quot;Office laser&quot; -L &quot;2nd floor&quot;
+<p>On the desktop, <strong>Start → Printers</strong> chooses your default, and Firefox's <strong>Print</strong> lists the same printers.</p>
+<p>You can print PDF files, JPEG pictures and plain text.</p>
+<h2 id="adding-a-printer-by-hand">Adding a printer by hand<a class="anchor" href="#adding-a-printer-by-hand" aria-label="Link to this section">#</a></h2>
+<p>For a printer on another network:</p>
+<pre><code class="language-sh">sudo lpadmin -p office -v ipp://192.168.1.50/ipp/print -D &quot;Office laser&quot;
 sudo lpadmin -d office      # the system's default
 sudo lpadmin -x office      # remove it</code></pre>
-<p>The address is usually <code>ipp://ADDRESS/ipp/print</code> (<code>ipps://</code> for an encrypted connection); the printer's web page or manual has it.</p>
-<p>Your default printer is yours: <code>printers</code> or <code>lpoptions -d NAME</code> keeps it in <code>~/.cups/lpoptions</code>, where Firefox (CUPS's library) reads it too. Without one, the system's default is used, or the only printer there is.</p>
-<h2 id="the-print-service">The print service<a class="anchor" href="#the-print-service" aria-label="Link to this section">#</a></h2>
-<p><code>cupsd</code>, run by the <code>cups</code> service (on by default), keeps the queue and sends each job on to its printer. Like CUPS, it speaks IPP on <code>127.0.0.1:631</code>, only to this machine, which is how <code>lp</code> and Firefox reach it. <a href="http://localhost:631/">http://localhost:631/</a> shows the printers and jobs (in Firefox), and <code>svc logs cups</code> what was printed or why not.</p>
-<h2 id="not-supported">Not supported<a class="anchor" href="#not-supported" aria-label="Link to this section">#</a></h2>
-<p>USB printers, printers that take only raster images (<code>image/pwg-raster</code>, <code>image/urf</code>, no PDF), PostScript and PCL drivers, and sharing Lepton's printers with other computers.</p>
+<h2 id="when-nothing-prints">When nothing prints<a class="anchor" href="#when-nothing-prints" aria-label="Link to this section">#</a></h2>
+<p><code>lpinfo -v</code> lists the printers found right now, and <code>svc logs cups</code> says why a job failed. <a href="http://localhost:631/">http://localhost:631/</a> shows the jobs in Firefox.</p>
+<p>USB printers, printers that take neither PDF nor JPEG, and sharing printers with other computers aren't supported.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -186,15 +232,13 @@ sudo lpadmin -x office      # remove it</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/printing.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/printing.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#what-can-be-printed">What can be printed</a></li>
-          <li><a href="#printers">Printers</a></li>
-          <li><a href="#the-print-service">The print service</a></li>
-          <li><a href="#not-supported">Not supported</a></li>
+          <li><a href="#adding-a-printer-by-hand">Adding a printer by hand</a></li>
+          <li><a href="#when-nothing-prints">When nothing prints</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

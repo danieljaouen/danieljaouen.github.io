@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -193,7 +244,7 @@ le todo.txt                 # the editor</code></pre>
 <pre><code class="language-sh">grep -n line todo.txt
 wc -l todo.txt
 cp todo.txt done.txt &amp;&amp; ls</code></pre>
-<p>More: <a href="editor.html">The editor</a>, <a href="system.html">System</a>.</p>
+<p>More: <a href="editor.html">The editor</a>.</p>
 <h2 id="5-more-of-the-editor">5. More of the editor<a class="anchor" href="#5-more-of-the-editor" aria-label="Link to this section">#</a></h2>
 <p><code>le</code> does what Vim does, and a few things Spacemacs does:</p>
 <ul>
@@ -206,7 +257,7 @@ cp todo.txt done.txt &amp;&amp; ls</code></pre>
 </ul>
 <pre><code class="language-sh">printf 'apple one\nbanana two\ncherry three\n' &gt; ~/fruit.txt
 le ~/fruit.txt              # then try: gg C-v jj I# Esc</code></pre>
-<p>More: <a href="editor.html#a-tour-beyond-the-basics">A tour of le</a>.</p>
+<p>More: <a href="editing.html">Editing in le</a>.</p>
 <h2 id="6-tmux">6. tmux<a class="anchor" href="#6-tmux" aria-label="Link to this section">#</a></h2>
 <p><code>tmux</code> splits your screen into windows and panes, with your <code>~/.tmux.conf</code>. The prefix is <strong>C-t</strong>.</p>
 <pre><code class="language-sh">tmux</code></pre>
@@ -222,7 +273,7 @@ www example.com             # a text web browser</code></pre>
 <pre><code class="language-sh">wifi scan
 sudo wifi connect MyNetwork     # asks for the passphrase
 wifi</code></pre>
-<p>More: <a href="networking.html">Networking</a>.</p>
+<p>More: <a href="networking.html">Networking</a>, <a href="wifi.html">Wi-Fi</a>.</p>
 <h2 id="8-git-github-and-ssh">8. git, GitHub and SSH<a class="anchor" href="#8-git-github-and-ssh" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">ssh-keygen                      # your key, ~/.ssh/id_ed25519
 gh auth login                   # a GitHub token
@@ -240,7 +291,7 @@ elixir -e 'IO.puts Enum.sum(1..100)'
 lpm search json
 sudo lpm install jason
 elixir -e 'IO.puts Jason.encode!(%{hello: &quot;lepton&quot;})'</code></pre>
-<p>More: <a href="packages.html">Packages</a>.</p>
+<p>More: <a href="elixir.html">Elixir</a>, <a href="packages.html">Packages</a>.</p>
 <h2 id="10-services">10. Services<a class="anchor" href="#10-services" aria-label="Link to this section">#</a></h2>
 <p><code>svc</code> keeps programs running in the background and starts them at boot.</p>
 <pre><code class="language-sh">sudo svc new clock 'while true; do date; sleep 60; done'
@@ -265,10 +316,10 @@ input                       # keyboards, mice, tablets</code></pre>
 ls /media
 cp ~/notes/todo.txt /media/MYSTICK/
 eject /media/MYSTICK        # then unplug it</code></pre>
-<p>More: <a href="usb.html">USB, hubs and displays</a>, <a href="storage.html">USB drives and SD cards</a>.</p>
+<p>More: <a href="usb.html">USB devices</a>, <a href="storage.html">Drives and SD cards</a>.</p>
 <h2 id="13-more-displays">13. More displays<a class="anchor" href="#13-more-displays" aria-label="Link to this section">#</a></h2>
-<p>Give the VM a second display (UTM: add a <strong>Display</strong> whose card is <code>virtio-gpu-pci</code>, not <code>virtio-ramfb</code>; see <a href="usb.html#displays">displays</a>). The desktop spreads across both. There, in a terminal window, <code>photon display</code> lists them, <code>photon display mirror</code> shows the same picture on both and <code>photon display extend</code> makes them one desktop again. <strong>Alt+Shift+Right</strong> moves a window to the next display.</p>
-<p>More: <a href="usb.html#displays">USB, hubs and displays</a>.</p>
+<p>Give the VM a second display (UTM: add a <strong>Display</strong> whose card is <code>virtio-gpu-pci</code>, not <code>virtio-ramfb</code>; see <a href="displays.html">displays</a>). The desktop spreads across both. There, in a terminal window, <code>photon display</code> lists them, <code>photon display mirror</code> shows the same picture on both and <code>photon display extend</code> makes them one desktop again. <strong>Alt+Shift+Right</strong> moves a window to the next display.</p>
+<p>More: <a href="displays.html">More than one display</a>.</p>
 <h2 id="14-sound">14. Sound<a class="anchor" href="#14-sound" aria-label="Link to this section">#</a></h2>
 <p>Give the VM a sound device (UTM: <strong>Sound</strong>), then:</p>
 <pre><code class="language-sh">sound test                  # three notes
@@ -302,10 +353,10 @@ keys tmux</code></pre>
 <p>Only <code>LEPTON-OS</code> is replaced: your files, apps, accounts and settings stay. You can also upgrade from inside Lepton with a downloaded ISO: <code>sudo lepton-install --iso lepton.iso</code>, then <code>sudo reboot</code>.</p>
 <p>More: <a href="updating.html">Updating Lepton</a>.</p>
 <h2 id="18-firefox">18. Firefox<a class="anchor" href="#18-firefox" aria-label="Link to this section">#</a></h2>
-<p>Firefox runs on the desktop. Install it now (about 266 MB), so it's ready when you get there:</p>
+<p>Firefox runs on the desktop. Install it now (about 277 MB), so it's ready when you get there:</p>
 <pre><code class="language-sh">sudo app install firefox</code></pre>
 <p>Give the VM 4 GB of memory for it. It plays video and sound too.</p>
-<p>More: <a href="apps.html">Firefox and other apps</a>.</p>
+<p>More: <a href="firefox.html">Firefox</a>, <a href="apps.html">other apps</a>.</p>
 <h2 id="19-the-desktop">19. The desktop<a class="anchor" href="#19-the-desktop" aria-label="Link to this section">#</a></h2>
 <p>The last step: Lepton's graphical desktop, with a taskbar, icons and a Start menu. Once you're there:</p>
 <ul>
@@ -326,7 +377,7 @@ keys tmux</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tutorial.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tutorial.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

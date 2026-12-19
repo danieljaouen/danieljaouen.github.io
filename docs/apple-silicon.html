@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>Macs with Apple silicon - Lepton OS docs</title>
-  <meta name="description" content="Run Lepton on a Mac with Apple silicon itself, not in a VM, with the Asahi kernel. Set the Mac up with Asahi's installer, then boot the ISO from a USB drive.">
+  <title>Installing on a Mac - Lepton OS docs</title>
+  <meta name="description" content="Run Lepton on an M1 or M2 Mac itself, beside macOS, instead of in a VM.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html" aria-current="page">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html" aria-current="page">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,80 +199,52 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="macs-with-apple-silicon">Macs with Apple silicon<a class="anchor" href="#macs-with-apple-silicon" aria-label="Link to this section">#</a></h1>
-<p>Lepton can run on a Mac with Apple silicon itself (M1, M2 and their Pro, Max and Ultra versions), not only in UTM. The ISO carries two Linux kernels:</p>
-<ul>
-<li><strong>Alpine's <code>linux-lts</code></strong>, for virtual machines (UTM, QEMU) and PCs.</li>
-<li><strong>The Asahi kernel</strong>, for Apple silicon Macs: the <a href="https://asahilinux.org">Asahi Linux</a> project's drivers for the Mac's disk, keyboard and trackpad, display, USB-C ports, Wi-Fi, Bluetooth and sound, as <a href="https://postmarketos.org">postmarketOS</a> builds it for the Alpine release Lepton uses.</li>
-</ul>
-<p>GRUB chooses for you. On a Mac set up as below, the entries &quot;on a Mac with Apple silicon&quot; come first, and anywhere else <code>linux-lts</code> does. You can also pick either one from the menu.</p>
-<p>This is new and hasn't been tried on many Macs yet. Keep a USB drive with the ISO at hand, and your Mac's data backed up, as you would before trying any other system on it.</p>
-<h2 id="set-up-the-mac">Set up the Mac<a class="anchor" href="#set-up-the-mac" aria-label="Link to this section">#</a></h2>
-<p>A Mac only starts systems its own firmware knows. Asahi's installer, run from macOS, adds one: a small boot partition with m1n1 and U-Boot, which start other systems the way a PC's firmware does (UEFI). macOS stays as it is.</p>
+<h1 id="installing-on-a-mac-with-apple-silicon">Installing on a Mac with Apple silicon<a class="anchor" href="#installing-on-a-mac-with-apple-silicon" aria-label="Link to this section">#</a></h1>
+<p>Lepton can run on an M1 or M2 Mac itself, with the kernel of the <a href="https://asahilinux.org">Asahi Linux</a> project. macOS stays as it is, and you choose between them at startup.</p>
+<p>This is new, and hasn't been tried on many Macs. Back up your data first. <a href="apple-silicon-hardware.html">What works on a Mac</a> lists what to expect. <span class="anchor-target" id="what-works-and-what-doesnt-yet"></span></p>
+<h2 id="1-prepare-the-mac">1. Prepare the Mac<a class="anchor" href="#1-prepare-the-mac" aria-label="Link to this section">#</a></h2>
+<p>Asahi's installer adds a small system that can start Lepton. In macOS's Terminal:</p>
+<pre><code class="language-sh">curl https://alx.sh | sh</code></pre>
 <ol>
-<li>In macOS, open Terminal and run Asahi's installer:<pre><code class="language-sh">curl https://alx.sh | sh</code></pre>
-</li>
+<li>Choose <strong>UEFI environment only (m1n1 + U-Boot + ESP)</strong>.</li>
+<li>To install Lepton on the Mac's SSD later, leave 10 GB or more of free space. To run it from USB drives only, a few hundred megabytes is enough.</li>
+<li>Follow its steps to the end. They include holding the power button as the Mac starts.</li>
 </ol>
+<h2 id="2-start-lepton-from-a-usb-drive">2. Start Lepton from a USB drive<a class="anchor" href="#2-start-lepton-from-a-usb-drive" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>When it asks what to install, choose <strong>UEFI environment only (m1n1 + U-Boot + ESP)</strong>. It makes room next to macOS, and copies the Mac's own firmware for Wi-Fi and Bluetooth to the new EFI partition (<code>vendorfw/firmware.cpio</code>), which Lepton reads at boot. To install Lepton on the Mac's SSD later, give it room for that too: 10 GB or more (it leaves what it doesn't use as free space). To run Lepton from USB drives only, a few hundred megabytes is enough.</li>
-<li>Follow its steps to the end. They include shutting down, starting again while holding the power button, and confirming the new system in the startup options. This is Apple's way of letting another system start, and it's needed only once.</li>
+<li><a href="burn.html">Write the ISO to a USB drive</a>, or use balenaEtcher on the Mac.</li>
+<li>Plug it in, start the Mac holding the power button, and choose the new system.</li>
 </ol>
-<h2 id="boot-lepton-from-a-usb-drive">Boot Lepton from a USB drive<a class="anchor" href="#boot-lepton-from-a-usb-drive" aria-label="Link to this section">#</a></h2>
-<ol>
-<li>Write the ISO to a USB drive or SSD: with <code>burn</code> in Lepton (in UTM, with the drive passed to the VM; see <a href="storage.html#writing-an-iso-to-a-usb-drive">Writing an ISO to a USB drive</a>), or with balenaEtcher or <code>dd</code> on the Mac.</li>
-<li>Plug it into the Mac, start the Mac holding the power button, and choose the new system's icon. U-Boot finds nothing to start on its own partition and starts the USB drive instead.</li>
-<li>GRUB starts Lepton with the Asahi kernel. The live system runs in RAM, as it does in UTM.</li>
-</ol>
-<h2 id="install-lepton">Install Lepton<a class="anchor" href="#install-lepton" aria-label="Link to this section">#</a></h2>
-<p>To keep your files, start Lepton from the USB drive and run <code>lepton-install</code>. It offers two kinds of place:</p>
+<p>Lepton now runs from memory, as the live system does in a VM.</p>
+<h2 id="3-install-lepton">3. Install Lepton<a class="anchor" href="#3-install-lepton" aria-label="Link to this section">#</a></h2>
+<p>Run <code>lepton-install</code>. It offers two kinds of place:</p>
 <ul>
-<li><strong>The Mac's SSD</strong>, in the free space Asahi's installer left next to macOS (1 GiB or more). Lepton makes its two partitions there and puts its boot loader in the EFI partition Asahi's installer made, so from then on the Mac starts Lepton when you choose that system at startup. macOS and every other partition stay as they are, and Lepton never offers to erase the SSD.</li>
-<li><strong>An external drive</strong> (a USB drive or SSD, the one you booted from or another one), started from as above.</li>
+<li><strong>the Mac's SSD</strong>, in the free space you left;</li>
+<li><strong>an external drive</strong>, which then starts on a Mac and in a VM alike.</li>
 </ul>
-<p>(The Asahi kernel can't mount the ISO's filesystem, ISO 9660, so on a Mac <code>lepton-install</code> reads the files it needs from the USB drive itself and copies them to memory first; that takes a moment longer.) An installed Lepton carries both kernels, so an external drive starts on a Mac and in a VM alike, and upgrades (<code>lepton-install --upgrade</code>) replace both. Other partitions, macOS's included, are left as they are.</p>
-<p>To upgrade Lepton on the SSD, start the new release's USB drive: with it plugged in, a short menu at startup offers &quot;Lepton from the USB drive&quot;. Or run <code>lepton-install --iso lepton.iso</code> with the downloaded ISO from the installed system.</p>
-<p>A drive Lepton was installed on before mid-November 2026 has a smaller OS partition (200 MiB, named &quot;EFI System&quot; rather than <code>LEPTON-OS</code>) with no room for the Asahi kernel. Upgrades there leave it out and say so, so that drive starts in a VM but not on a Mac. To start one on a Mac, install it afresh.</p>
-<p>On a Mac, <code>lepton-install</code> never erases the SSD, and refuses <code>--erase</code> there. macOS lives on it, and a Mac whose SSD was erased starts nothing until it is restored from another Mac. Its partitions (iBoot's, macOS's, recovery's and Asahi's) are never offered either. If another system's boot loader is already in Asahi's EFI partition (Asahi Linux, say), Lepton leaves it there and says so.</p>
-<h2 id="what-works-and-what-doesnt-yet">What works, and what doesn't yet<a class="anchor" href="#what-works-and-what-doesnt-yet" aria-label="Link to this section">#</a></h2>
-<p>What the Asahi kernel drives, Lepton uses: the internal display (through KMS), the keyboard and trackpad, USB, Wi-Fi and Bluetooth (with the Mac's firmware). A few things are different:</p>
-<ul>
-<li><strong>The battery and the lid.</strong> The kernel saves power by itself: the CPU slows down when there's little to do, idle cores sleep, and parts of the chip nothing uses are switched off. <code>battery</code> shows the charge and the time left (the classic desktop's taskbar does too), and Lepton warns at 10% and 5%. The power key powers off cleanly. Closing the lid puts the Mac to sleep (suspend-to-idle, the kind Apple silicon has); opening it, or pressing a key, wakes it, the desktop drawn again and Wi-Fi reconnected. If it wakes with the lid still closed (plugging the charger in, say), it goes back to sleep. <code>sudo power suspend</code> sleeps now; <code>sudo power lid display-off</code> (or <code>poweroff</code>, <code>nothing</code>) changes what the lid does.</li>
-</ul>
-<ul>
-<li><strong>16 KB memory pages.</strong> The Asahi kernel uses 16 KB pages where <code>linux-lts</code> uses 4 KB. Lepton itself doesn't mind. A few native programs that assume 4 KB pages can crash. Firefox is fine, but some <a href="apps.html">apps</a> may not be. Those need fixes from their makers, not a reinstall.</li>
-<li><strong>The speakers play, kept safe by <code>speakersafetyd</code>.</strong> A MacBook's speakers can be driven hot enough to break, so the kernel keeps their volume locked down until Asahi's speaker safety daemon runs: it watches what each speaker draws (the amplifiers' sense data) and turns them down before they overheat. Lepton runs it (and starts it again if it stops) on the Macs Asahi turns it on for: the MacBook Airs and Pros, the Mac minis and the Mac Studios with M1 and M2 chips. Like Asahi, Lepton plays on the speakers through the sound card's second device, in stereo across all of them (left on the left ones, right on the right). <code>sound</code> says whether they're on. They sound plainer than in macOS (or Asahi Linux, which adds Apple-tuned equalization with PipeWire), and the headphone jack isn't switched on yet: use Bluetooth or USB headphones. Tried on a 13-inch MacBook Pro (M1); tell us how other Macs sound.</li>
-<li><strong>External displays: not yet.</strong> The M1 and M2 MacBooks have no HDMI port, and the Asahi kernel Lepton uses doesn't drive displays through the USB-C ports (DisplayPort Alternate Mode, so USB-C to HDMI adapters and docks too): that's still experimental in Asahi Linux's own kernel, which Lepton doesn't carry. Macs with an HDMI port (the 14-inch and 16-inch MacBook Pros, the Mac mini, the Mac Studio) are untried. The kernel has the driver for DisplayLink's USB 2.0 display adapters (<a href="usb.html">USB, hubs and displays</a>), untried on a Mac.</li>
-<li><strong>The GPU, with the <code>mesa</code> app.</strong> The Asahi kernel's GPU driver loads at boot. Programs draw with it once Mesa is installed: <code>sudo app install mesa</code> (Alpine's Mesa, with Asahi's driver: OpenGL, OpenGL ES and Vulkan, about 300 MB with LLVM). Firefox then renders pages with the GPU, and <code>eglinfo</code>, <code>vulkaninfo</code> and <code>vkcube</code> show it working. Photon itself still puts the windows on the screen with the CPU, copying each frame a program drew; without the <code>mesa</code> app (and in a VM) programs draw with the CPU, as before.</li>
-<li><strong>The Touch Bar: brightness, volume and the function keys</strong> (MacBook Pros that have one). Lepton draws the screen's brightness on the left of the strip and the volume on the right: tap the small or the large sun for dimmer or brighter, the speakers for quieter or louder (hold to keep going), the crossed-out speaker to mute (it turns red), or touch a slider to set the level where your finger is. The strip dims after a minute untouched and goes dark after five (it's an OLED panel); a touch lights it again. The same levels are the <code>brightness</code> and <code>volume</code> commands. Its touchscreen needs the Mac's firmware, as the Wi-Fi does (below).  <strong>fn</strong>, in the middle of the strip, opens the function keys: <strong>esc</strong> and <strong>F1</strong> to <strong>F12</strong>, which stay until you tap <strong>×</strong> (on the left) to close them and get the brightness and volume back. They type like a keyboard's keys, in Photon's windows, Firefox and the text console alike (Lepton makes a keyboard for them, &quot;Lepton Touch Bar keys&quot;, with the kernel's <code>uinput</code>): a key is pressed while your finger is on it, so holding one repeats. Ctrl+[ is still Esc in terminal windows, the shell and <code>le</code>, without opening them.</li>
-<li><strong>The keyboard:</strong> Cmd is Super. To use it as Alt, run <code>keyboard swap-alt on</code> (<a href="keyboard.html#alt-and-super-cmd-swapped">Languages and keyboards</a>).</li>
-<li><strong>Wi-Fi: use the Mac's own.</strong> Its firmware is on the SSD, where Asahi's installer copied it; Lepton looks for it for up to 45 seconds after starting (the SSD comes up a little after the rest) and then starts the Wi-Fi and Bluetooth chips with it. Without it they don't work. <strong>USB Wi-Fi adapters mostly don't work on a Mac yet</strong>: the Asahi kernel Lepton uses leaves out their drivers (Realtek, MediaTek, Ralink, Atheros), though the same adapter works in UTM. When there's no Wi-Fi, <code>wifi</code> says why: whether the Mac's firmware was found, any USB device without a driver (its ID), and what the kernel said.</li>
-</ul>
-<p>To see what the kernel found, start the &quot;verbose boot&quot; entry for Macs, and look at <code>dmesg</code> and <code>lsmod</code> once Lepton runs.</p>
+<p>It leaves macOS and every other partition as they are, and refuses to erase the SSD. <span class="anchor-target" id="install-lepton"></span></p>
+<h2 id="updating">Updating<a class="anchor" href="#updating" aria-label="Link to this section">#</a></h2>
+<p>Run <code>sudo lepton-install --iso lepton.iso</code> with the new ISO, as on <a href="updating.html#update-from-inside-lepton">any other machine</a>. Or start from a USB drive with the new release.</p>
 <h2 id="if-it-stops-while-starting">If it stops while starting<a class="anchor" href="#if-it-stops-while-starting" aria-label="Link to this section">#</a></h2>
-<p>Until the Mac's display driver (<code>appledrm</code>) runs, the screen shows only the kernel's early messages. Lepton writes its own there too, as lines starting with <code>lepton:</code>. It loads the display driver first, so the screen is normally in its hands within a few seconds.</p>
-<p>If the Mac stops with nothing more to show, start the <strong>&quot;on a Mac with Apple silicon (verbose boot)&quot;</strong> entry. It shows each driver's name (<code>lepton: loading NAME</code>) just before loading it, so when the Mac stops, the last name on the screen is the driver that stopped it. To start without that driver:</p>
+<p>Start the <strong>verbose boot</strong> entry for Macs in GRUB's menu. It names each driver before loading it, so the last name on the screen is the one that stopped it. To start without that driver:</p>
 <ol>
-<li>In GRUB's menu, select the Mac entry you use and press <code>e</code>.</li>
-<li>On the line starting with <code>linux /boot/asahi</code>, add <code>module_blacklist=NAME</code> before the <code>--</code> (several names separated by commas: <code>module_blacklist=sep,aop</code>).</li>
-<li>Press Ctrl+X (or F10) to start.</li>
+<li>In GRUB's menu, select the Mac's entry and press <code>e</code>.</li>
+<li>On the line that starts with <code>linux /boot/asahi</code>, add <code>module_blacklist=NAME</code> before the <code>--</code>.</li>
+<li>Press Ctrl+X.</li>
 </ol>
-<p>That lasts for this start only. Please report the name too, so Lepton can leave that driver alone for everyone.</p>
-<p>On a Mac, Lepton doesn't load the drivers for the camera (<code>apple_isp</code>), the Secure Enclave (<code>sep</code>) and the always-on processor (<code>aop</code>) with the rest: they are the riskiest to start blindly. The always-on processor (which runs the internal microphones), the microphones and the camera start on their own, once the Mac's firmware is in place, and the <strong>Camera</strong> uses them (see <a href="camera.html">Camera and microphone</a>). <code>module_blacklist=apple_isp</code> (or <code>aop</code>) leaves them off. The Secure Enclave stays off.</p>
-<h2 id="testing-it-without-a-mac">Testing it without a Mac<a class="anchor" href="#testing-it-without-a-mac" aria-label="Link to this section">#</a></h2>
-<p><code>mix lepton.qemu --kernel asahi --test</code> boots the ISO's Asahi kernel in QEMU (an emulated CPU with 16 KB pages) and runs the self-tests, which checks Lepton itself on that kernel. A handful of tests can't pass there: the kernel has no driver for QEMU's display or sound card, nor the simulated Wi-Fi radios and Bluetooth adapter the self-tests use, and some drivers that are modules in <code>linux-lts</code> are built in.</p>
+<p>This lasts for one start. Please report the name, so that Lepton can leave the driver alone for everyone.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apple-silicon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#set-up-the-mac">Set up the Mac</a></li>
-          <li><a href="#boot-lepton-from-a-usb-drive">Boot Lepton from a USB drive</a></li>
-          <li><a href="#install-lepton">Install Lepton</a></li>
-          <li><a href="#what-works-and-what-doesnt-yet">What works, and what doesn't yet</a></li>
+          <li><a href="#1-prepare-the-mac">1. Prepare the Mac</a></li>
+          <li><a href="#2-start-lepton-from-a-usb-drive">2. Start Lepton from a USB drive</a></li>
+          <li><a href="#3-install-lepton">3. Install Lepton</a></li>
+          <li><a href="#updating">Updating</a></li>
           <li><a href="#if-it-stops-while-starting">If it stops while starting</a></li>
-          <li><a href="#testing-it-without-a-mac">Testing it without a Mac</a></li>
         </ul>
       </nav>
   </div>

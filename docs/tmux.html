@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>The multiplexer (tmux) - Lepton OS docs</title>
-  <meta name="description" content="tmux sessions, windows and panes, driven by your ~/.tmux.conf.">
+  <meta name="description" content="tmux sessions, windows and panes, driven by your ~/.tmux.conf, that come back after a reboot.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec" open>
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html" aria-current="page">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,62 +200,58 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="the-multiplexer-tmux">The multiplexer: tmux<a class="anchor" href="#the-multiplexer-tmux" aria-label="Link to this section">#</a></h1>
-<p><code>tmux</code> interprets your <code>~/.tmux.conf</code>:</p>
-<ul>
-<li><code>set -g prefix C-t</code> (your prefix) and every <code>bind</code> / <code>unbind</code>, including <code>-r</code> (repeat), <code>-n</code> (root table) and <code>-T copy-mode-vi</code>;</li>
-<li><code>\;</code> command chains;</li>
-<li><code>mode-keys vi</code>, <code>history-limit 100000</code>, <code>monitor-activity</code> and <code>set-titles</code>;</li>
-<li><code>if-shell &quot;uname | grep -q Linux&quot; &quot;source-file ~/.tmux.linux.conf&quot;</code>. The test runs in <code>lsh</code>, so the Linux branch is taken and <code>Y</code> in copy mode pipes to <code>xclip</code>.</li>
-</ul>
-<p>Your zoom hack (<code>+</code>/<code>-</code>, built on <code>new-window -d -n tmux-zoom</code> and cross-window <code>swap-pane</code>) works as written. <code>@themepack powerline/default/cyan</code> sets the status line colours. TPM isn't run: what tmux-resurrect and tmux-continuum do is built in (below).</p>
-<h2 id="the-status-line">The status line<a class="anchor" href="#the-status-line" aria-label="Link to this section">#</a></h2>
-<p>With nothing set, the status line looks as tmux-themepack's powerline theme does: the session and the windows on the left; on the right the battery's charge (on a laptop), the time, the date and the host.</p>
-<p>Your own <code>status-left</code> and <code>status-right</code> replace it, as in tmux, with <code>status-style</code> (or <code>status-bg</code> and <code>status-fg</code>), <code>status-left-length</code> and <code>status-right-length</code>, <code>window-status-format</code>, <code>window-status-current-format</code>, their styles and <code>window-status-separator</code>. In them:</p>
-<ul>
-<li><code>#S</code>, <code>#W</code>, <code>#I</code>, <code>#P</code>, <code>#H</code>, <code>#h</code>, <code>#T</code>, <code>#F</code> (and <code>##</code> for a <code>#</code>);</li>
-<li><code>#{session_name}</code>, <code>#{window_name}</code>, <code>#{window_index}</code>, <code>#{pane_index}</code>, <code>#{host}</code>, <code>#{host_short}</code>, <code>#{pane_title}</code>, <code>#{window_flags}</code>, <code>#{client_prefix}</code> and <code>#{battery_percentage}</code>; <code>#{?client_prefix,PREFIX,}</code> (one or the other), <code>#{=21:pane_title}</code> (the first 21 characters);</li>
-<li><code>#(command)</code>: the first line it prints, run by <code>lsh</code> as you every <code>status-interval</code> seconds (15 unless set): <code>#(battery -s)</code>, say;</li>
-<li><code>#[fg=colour235,bg=colour252,bold]</code>: colours (names, <code>colour0</code> to <code>colour255</code>, <code>#rrggbb</code>, <code>default</code>) and <code>bold</code>, <code>dim</code>, <code>underscore</code>, <code>italics</code>, <code>reverse</code>, <code>none</code>;</li>
-<li><code>%H:%M</code> and the rest of <code>strftime</code>.</li>
-</ul>
-<p>For example:</p>
-<p>set -g status-style &quot;bg=colour235,fg=colour250&quot; set -g status-left &quot;#[fg=colour148,bold] #S #[default]&quot; set -g status-right &quot;#{battery_percentage} #[fg=colour136]%H:%M %d-%b-%y&quot;</p>
+<p><code>tmux</code> splits a terminal into windows and panes, and keeps them running when you leave. It reads your <code>~/.tmux.conf</code>. With Lepton's <a href="dotfiles.html">dotfiles</a> the prefix is <code>C-t</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+<tbody>
+<tr><td><code>C-t c</code>, <code>C-t n</code>, <code>C-t ,</code></td><td>a new window, the next one, rename it</td></tr>
+<tr><td><code>C-t v</code>, <code>C-t s</code></td><td>split the pane side by side, or top and bottom</td></tr>
+<tr><td><code>C-h</code> <code>C-j</code> <code>C-k</code> <code>C-l</code></td><td>move between panes, and <a href="editor.html">le</a>'s windows</td></tr>
+<tr><td><code>C-t [</code></td><td><a href="#copy-mode">copy mode</a></td></tr>
+<tr><td><code>C-t d</code></td><td>detach</td></tr>
+</tbody></table></div>
+<p>The <a href="keybindings.html#tmux">key bindings page</a> has the rest.</p>
 <h2 id="sessions">Sessions<a class="anchor" href="#sessions" aria-label="Link to this section">#</a></h2>
-<p>Sessions keep running after you detach with <code>prefix d</code>. Reattach with <code>tmux attach</code> (or <code>tmux attach -t NAME</code>); <code>tmux ls</code> lists them.</p>
-<p><code>kill-pane</code> ends the pane's shell and everything running in it, background jobs too; <code>kill-session</code> does that for every pane.</p>
-<p>Inside a session, <code>tmux</code> won't start another one in the same terminal (&quot;sessions should be nested with care&quot;), as tmux won't. To nest one on purpose, run <code>TMUX= tmux</code> (or <code>unset TMUX</code> first); <code>tmux new -d</code> (in the background) is always allowed. With the same prefix at both levels, press it twice for the inner session (<code>C-t C-t c</code>), when your <code>~/.tmux.conf</code> binds the prefix to <code>send-prefix</code>.</p>
+<pre><code class="language-sh">tmux                 # start, or go back to the session you used last
+tmux ls              # list them
+tmux attach -t NAME  # go back to one
+tmux kill-session    # end one, and everything running in it</code></pre>
+<p>To run a session inside another on purpose, use <code>TMUX= tmux</code>. Press the prefix twice for the inner one.</p>
 <h2 id="sessions-come-back-after-a-reboot">Sessions come back after a reboot<a class="anchor" href="#sessions-come-back-after-a-reboot" aria-label="Link to this section">#</a></h2>
-<p>What tmux-resurrect and tmux-continuum do, Lepton's tmux does by itself. Each session saves itself in <code>~/.local/share/tmux/resurrect/</code> (one <code>NAME.json</code> per session) when its windows or panes change, every minute when something else did, and at <code>poweroff</code> and <code>reboot</code>. After a reboot (or a crash), the next <code>tmux</code> command brings the sessions back:</p>
-<ul>
-<li><code>tmux</code> attaches to the session you used last (it starts a new one only when there was nothing to bring back); <code>tmux attach</code> does the same, and <code>tmux ls</code> lists them;</li>
-<li>each comes back with its windows (names, numbers, the active one), its panes in the same layout, and each pane's shell in the folder it was in;</li>
-<li>each pane shows what it showed (its last 2000 lines), with a new prompt below. <code>set -g @resurrect-capture-pane-contents 'off'</code> leaves that out;</li>
-<li>a pane whose shell was running <code>le</code>, <code>vi</code>, <code>vim</code>, <code>emacs</code>, <code>man</code>, <code>less</code>, <code>more</code>, <code>tail</code>, <code>top</code>, <code>htop</code>, <code>irc</code>, <code>irssi</code>, <code>weechat</code> or <code>mutt</code> runs it again, as tmux-resurrect does (quit it and you're at its shell). <code>set -g @resurrect-processes 'ssh psql'</code> adds programs, <code>':all:'</code> runs whatever was running and <code>'false'</code> none. A pane started with a command (<code>tmux new 'le notes.org'</code>) runs its command again.</li>
-</ul>
-<p>Ending a session on purpose (<code>exit</code> in its last pane, <code>kill-session</code>, <code>kill-server</code>) forgets it. <code>set -g @continuum-restore 'off'</code> stops the automatic restore; then <code>prefix C-r</code> (or <code>tmux resurrect restore</code>) brings the sessions back when you want them. <code>prefix C-s</code> (or <code>tmux resurrect save</code>) saves at once, and <code>tmux resurrect ls</code> lists what's saved.</p>
+<p>Lepton's tmux does by itself what tmux-resurrect and tmux-continuum do. After a reboot or a crash, the next <code>tmux</code> brings your sessions back: their windows and layout, each pane's folder, and what it showed.</p>
+<p>Panes that ran <code>le</code>, <code>vi</code>, <code>vim</code>, <code>emacs</code>, <code>man</code>, <code>less</code>, <code>more</code>, <code>tail</code>, <code>top</code>, <code>htop</code>, <code>irc</code>, <code>irssi</code>, <code>weechat</code> or <code>mutt</code> run them again, and so do panes you started with a command. Ending a session on purpose forgets it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>In <code>~/.tmux.conf</code></th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>set -g @resurrect-processes 'ssh psql'</code></td><td>run these again too (<code>':all:'</code>: everything; <code>'false'</code>: nothing)</td></tr>
+<tr><td><code>set -g @resurrect-capture-pane-contents 'off'</code></td><td>don't bring back what panes showed</td></tr>
+<tr><td><code>set -g @continuum-restore 'off'</code></td><td>restore only when you ask, with <code>C-t C-r</code></td></tr>
+</tbody></table></div>
+<p><code>C-t C-s</code> saves at once, and <code>tmux resurrect ls</code> lists what is saved.</p>
 <h2 id="copy-mode">Copy mode<a class="anchor" href="#copy-mode" aria-label="Link to this section">#</a></h2>
-<p><code>prefix [</code> enters vi copy mode: move with the vi keys, <code>v</code> starts a selection and <code>y</code> copies it to the clipboard shared with the editor, <code>pbcopy</code> and <code>pbpaste</code> (and with your computer's clipboard over OSC 52). The motions are vi's, with or without a selection:</p>
+<p><code>C-t [</code> enters copy mode. Move with the vi keys, press <code>v</code> to start a selection, and <code>y</code> to copy it to the <a href="clipboard.html">clipboard</a>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Keys</th><th>Move</th></tr></thead>
 <tbody>
 <tr><td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>a character or line</td></tr>
-<tr><td><code>w</code> <code>b</code> <code>e</code></td><td>to the next word, back a word, to a word's end (a word is letters, digits and <code>_</code>, or a run of other characters such as <code>.(</code>), across lines</td></tr>
-<tr><td><code>W</code> <code>B</code> <code>E</code></td><td>the same by WORDS, separated by blanks (<code>foo.bar(baz)</code> is one)</td></tr>
-<tr><td><code>0</code> <code>^</code> <code>$</code></td><td>the line's start, its first non-blank, its end</td></tr>
-<tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + a character</td><td>to it on the line, forward or back (<code>t</code> and <code>T</code>: next to it); <code>;</code> and <code>,</code> again, the same or the other way</td></tr>
-<tr><td><code>%</code></td><td>the matching bracket: <code>()</code> <code>[]</code> <code>{}</code></td></tr>
-<tr><td><code>{</code> <code>}</code></td><td>the blank line before or after the paragraph</td></tr>
-<tr><td><code>g</code> <code>G</code>, <code>H</code> <code>M</code> <code>L</code></td><td>the history's top or bottom; the view's top, middle or bottom</td></tr>
+<tr><td><code>w</code> <code>b</code> <code>e</code>, <code>W</code> <code>B</code> <code>E</code></td><td>by words, by words between blanks</td></tr>
+<tr><td><code>0</code> <code>^</code> <code>$</code></td><td>the line's start, first non-blank, end</td></tr>
+<tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code>, then <code>;</code> <code>,</code></td><td>to a character on the line, and again</td></tr>
+<tr><td><code>%</code>, <code>{</code> <code>}</code></td><td>the matching bracket, the paragraph before or after</td></tr>
+<tr><td><code>g</code> <code>G</code>, <code>H</code> <code>M</code> <code>L</code></td><td>top or bottom of the history, of the view</td></tr>
 <tr><td><code>C-u</code> <code>C-d</code>, <code>C-b</code> <code>C-f</code></td><td>half a page, a page</td></tr>
-<tr><td><code>C-e</code> <code>C-y</code> (<code>J</code> <code>K</code>)</td><td>the view a line down or up</td></tr>
-<tr><td><code>/</code> <code>?</code>, <code>n</code> <code>N</code></td><td>search down or up, again</td></tr>
+<tr><td><code>/</code> <code>?</code>, <code>n</code> <code>N</code></td><td>search, again</td></tr>
 </tbody></table></div>
-<p>A count first repeats a motion: <code>3w</code>, <code>2e</code>. <code>V</code> selects whole lines, <code>o</code> goes to the selection's other end, and <code>D</code> copies from the cursor to the line's end.</p>
+<p>A count repeats a motion (<code>3w</code>). <code>V</code> selects whole lines, <code>o</code> goes to the selection's other end, and <code>D</code> copies to the line's end.</p>
 <h2 id="the-mouse">The mouse<a class="anchor" href="#the-mouse" aria-label="Link to this section">#</a></h2>
-<p>With <code>set -g mouse on</code> (as in your tmux.conf), a click selects the pane under it, and programs that ask for the mouse, such as <code>le</code>, get clicks, drags and the wheel in their pane. Over a pane whose program doesn't (a shell at its prompt), the wheel scrolls back through the pane's history, in copy mode, as tmux does: scrolling back down to the bottom leaves it (so does <code>q</code>), and copy mode's keys work meanwhile, to select and copy. A click there enters copy mode with the cursor where you clicked, and a drag selects: letting go copies the selection to the clipboard and leaves copy mode. In the status line, a click on a window's name (<code>0:zsh</code>, <code>1:notes*</code> ...) switches to that window, and the wheel there goes to the next or previous one: open a window with <code>prefix c</code>, name it with <code>prefix ,</code>, and click the other to go back.</p>
-<h2 id="moving-between-the-editor-and-panes">Moving between the editor and panes<a class="anchor" href="#moving-between-the-editor-and-panes" aria-label="Link to this section">#</a></h2>
-<p>With the Spacemacs <strong>tmux layer</strong> enabled, <code>C-h/j/k/l</code> in <code>le</code> moves between editor windows and, at an edge, on to the neighbouring tmux pane.</p>
-<p>Every binding loaded from your configuration is on the <a href="keybindings.html#tmux">key bindings page</a>.</p>
+<p>With <code>set -g mouse on</code>, a click selects a pane or, in the status line, a window. The wheel scrolls back through a pane's history, and a drag copies what you select. Programs that use the mouse, such as <code>le</code>, get it instead; hold Shift to select text there.</p>
+<h2 id="the-status-line">The status line<a class="anchor" href="#the-status-line" aria-label="Link to this section">#</a></h2>
+<p>Without settings of your own, it looks like tmux-themepack's powerline theme, with the battery's charge, the time, the date and the host. <code>status-left</code>, <code>status-right</code> and the <code>window-status</code> options change it, as in tmux:</p>
+<pre><code>set -g status-style &quot;bg=colour235,fg=colour250&quot;
+set -g status-left &quot;#[fg=colour148,bold] #S #[default]&quot;
+set -g status-right &quot;#{battery_percentage} #[fg=colour136]%H:%M %d-%b-%y&quot;</code></pre>
+<p>They take tmux's short forms (<code>#S</code>, <code>#W</code>, <code>#H</code>), <code>#{...}</code> names, <code>#(command)</code>, <code>#[style]</code> and the time (<code>%H:%M</code>). <code>man tmux</code> lists them.</p>
+<p>tmux plugins (TPM) aren't run.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -213,17 +260,16 @@
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tmux.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#the-status-line">The status line</a></li>
           <li><a href="#sessions">Sessions</a></li>
           <li><a href="#sessions-come-back-after-a-reboot">Sessions come back after a reboot</a></li>
           <li><a href="#copy-mode">Copy mode</a></li>
           <li><a href="#the-mouse">The mouse</a></li>
-          <li><a href="#moving-between-the-editor-and-panes">Moving between the editor and panes</a></li>
+          <li><a href="#the-status-line">The status line</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

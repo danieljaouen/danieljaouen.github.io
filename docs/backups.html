@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Backups and rollback - Lepton OS docs</title>
-  <meta name="description" content="Back up an installed Lepton to a drive, encrypted, and roll your files back to an earlier day or Lepton back to an earlier release.">
+  <meta name="description" content="Back up Lepton to a drive, encrypted, and bring back a file, a day, or an earlier release.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html" aria-current="page">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,55 +200,42 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="backups-and-rollback">Backups and rollback<a class="anchor" href="#backups-and-rollback" aria-label="Link to this section">#</a></h1>
-<p><code>backup</code> keeps copies of an installed Lepton on a drive (a USB drive or SSD), so that you can go back:</p>
-<ul>
-<li><strong>your files and settings</strong>, everything on the data partition (homes, accounts, apps, Wi-Fi networks, services), to how they were on an earlier day, all of them or just a file;</li>
-<li><strong>Lepton itself</strong>, the OS partition, to an earlier release, after an upgrade you'd rather not have had.</li>
-</ul>
-<p>Backups are <strong>off by default</strong>: nothing is copied anywhere until you ask. Run <code>backup</code> whenever you like, or turn them on to have one made every day.</p>
-<h2 id="set-up-a-backup-drive">Set up a backup drive<a class="anchor" href="#set-up-a-backup-drive" aria-label="Link to this section">#</a></h2>
-<p>Plug in a drive (it's mounted on <code>/media</code>: see <a href="storage.html">USB drives</a>), then make it a backup drive:</p>
-<pre><code class="language-sh">sudo backup init /media/BACKUP</code></pre>
-<p>You choose a password for the backups, and <code>backup init</code> shows a <strong>recovery key</strong>: write it down and keep it apart from the drive. The password, or the recovery key, opens the backups on any machine: after the Mac's SSD fails, say. On this machine you're never asked: the key is kept on the data partition (encrypted with it, when it is).</p>
-<p>Any drive will do, as it comes: exFAT, FAT, ext4. Backups live in a folder, <code>lepton-backups</code>, at its top, and leave the rest of the drive alone. Owners, modes and links are kept in the backups themselves, so an exFAT drive loses none of them.</p>
-<p>Everything in that folder is <strong>encrypted</strong> (AES-256-GCM), the names of your files too: a drive that's lost or stolen gives nothing away.</p>
+<p><code>backup</code> keeps encrypted copies of an installed Lepton on a drive: your files and settings, and Lepton itself. It is off until you set it up.</p>
+<h2 id="set-it-up">Set it up<a class="anchor" href="#set-it-up" aria-label="Link to this section">#</a></h2>
+<p>Plug in a <a href="storage.html">drive</a>, then:</p>
+<pre><code class="language-sh">sudo backup init /media/BACKUP
+sudo backup on              # a backup every day the drive is plugged in</code></pre>
+<p>You choose a password, and <code>backup init</code> shows a <strong>recovery key</strong>. Write it down and keep it apart from the drive: either one opens the backups on another machine. On this one, you're never asked.</p>
+<p>Any drive will do, exFAT included. The backups are in a folder, <code>lepton-backups</code>, and leave the rest of the drive alone.</p>
 <h2 id="back-up">Back up<a class="anchor" href="#back-up" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-sh">sudo backup                 # now: your files, and the release installed
-sudo backup on              # one every day from now on
+<pre><code class="language-sh">sudo backup                 # now
+sudo backup list
 sudo backup status          # on or off, and when the last one was made
-sudo backup off             # none on their own any more (they're kept)</code></pre>
-<p>On, a backup is made each day while the drive is plugged in (the system <a href="cron.html#the-systems-jobs">crontab</a> checks every hour, so a laptop that's off at night still gets one), and an upgrade keeps the release it replaces first.</p>
-<p>The first backup copies everything; after that only what changed is stored: files are kept in pieces, each piece once, and a file whose size and time haven't changed isn't even read. Each backup is whole all the same. Old ones are forgotten as it goes: all of the last 24 hours are kept, then one for each of the last 7 days, 5 weeks and 12 months.</p>
-<pre><code class="language-sh">sudo backup list</code></pre>
+sudo backup off             # no more daily ones; those made are kept</code></pre>
 <pre><code class="language-text">Backups in /media/BACKUP/lepton-backups:
    1  2026-12-14 03:47  data  412093 files and folders, 18.9 GiB (18.1 GiB new)
    2  2026-12-14 03:47  OS    Lepton 1.133.1 (build 0f9e8d7c6b5a)
-   3  2026-12-15 03:47  data  412377 files and folders, 18.9 GiB (212 MiB new)
-   4  2026-12-16 03:47  data  412405 files and folders, 19.0 GiB (95 MiB new)
-   5  2026-12-16 03:47  OS    Lepton 1.134.0 (build 5d1e0a9b77c2), running now</code></pre>
-<p>An <a href="users.html#encrypted-homes">encrypted home</a> is backed up as its files while it is unlocked (you're logged in): its backup is as encrypted as everything else. A locked one is left out, and <code>backup</code> says so.</p>
+   3  2026-12-15 03:47  data  412377 files and folders, 18.9 GiB (212 MiB new)</code></pre>
+<p>The first backup copies everything, and later ones only what changed. Lepton keeps all of the last 24 hours', then one a day for 7 days, one a week for 5 weeks, and one a month for 12 months.</p>
+<p>An <a href="home-encryption.html">encrypted home</a> is backed up only while it is unlocked.</p>
 <h2 id="get-a-file-back">Get a file back<a class="anchor" href="#get-a-file-back" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo backup restore 2026-12-14 ~/notes/plan.md     # into ./restored
 sudo backup restore 3 ~/notes -t /tmp/old          # a folder, into /tmp/old</code></pre>
-<p>A backup is named by its number in <code>backup list</code>, a date (that day's last), <code>latest</code>, or the start of its name. Files come back as they were, owners and times included, under their paths in the backup (<code>restored/home/alice/notes/plan.md</code>); nothing of yours is overwritten.</p>
+<p>Name a backup by its number, its date, or <code>latest</code>. Nothing of yours is overwritten.</p>
 <h2 id="roll-back-your-files">Roll back your files<a class="anchor" href="#roll-back-your-files" aria-label="Link to this section">#</a></h2>
-<p>To put the whole data partition back to a day:</p>
+<p>This puts everything you keep back to how it was on a day. What changed since is gone from your files, so be sure:</p>
 <pre><code class="language-sh">sudo backup restore 2026-12-14
 sudo reboot</code></pre>
-<p><code>backup restore</code> writes that day's files to the data partition now, beside yours (so it needs room for them), and changes nothing in use. At the next start, before anything uses the partition, they're swapped in: every file is as it was that day, and what changed since is gone, except for:</p>
-<ul>
-<li><strong>encrypted homes' images and keys</strong>, and the backups' own settings, which stay as they are. An encrypted home's files are rolled back when it is next unlocked, so it must be unlocked when you run <code>backup restore</code> (you're logged in, or <code>sudo home unlock NAME</code>).</li>
-</ul>
-<p>Changed your mind? Before restarting, <code>sudo backup cancel</code>. After, <code>sudo backup undo</code> and a restart swap back what the rollback replaced: it is kept until the next rollback.</p>
+<p>Before restarting, <code>sudo backup cancel</code> changes your mind. After, <code>sudo backup undo</code> and another restart bring back what was replaced.</p>
+<p>It needs room on the disk for that day's files. An encrypted home must be unlocked when you run it, and is rolled back when it is next unlocked.</p>
 <h2 id="roll-back-lepton">Roll back Lepton<a class="anchor" href="#roll-back-lepton" aria-label="Link to this section">#</a></h2>
-<p>Each release is kept once: <code>backup</code> keeps the one installed, and when backups are on, an upgrade (<code>lepton-install</code>) keeps the one it replaces, on the backup drive, or on the data partition when none is plugged in (the last three there).</p>
+<p>With backups on, an update keeps the release it replaces:</p>
 <pre><code class="language-sh">sudo backup os                 # the releases kept
-sudo backup os 1.133.1         # put that one back on the OS partition
+sudo backup os 1.133.1         # put that one back
 sudo reboot</code></pre>
-<p><code>sudo backup restore 1.133.1</code> does the same: <code>backup restore</code> takes a date for your files, and a release for Lepton.</p>
-<p>This rewrites the OS partition only, as an upgrade does: your files are untouched, and the release there now is kept first, so you can go forward again the same way (or by upgrading). On a Mac's SSD its boot loader is put back too.</p>
+<p>Your files are untouched, and you can go forward again the same way.</p>
 <h2 id="on-another-machine">On another machine<a class="anchor" href="#on-another-machine" aria-label="Link to this section">#</a></h2>
-<p>A backup drive opens anywhere Lepton is installed: plug it in, and <code>sudo backup list</code> asks for its password (or recovery key) the first time. Install Lepton on the new disk, then <code>sudo backup restore latest</code> and restart.</p>
+<p>Install Lepton on the new disk, plug the drive in, and run <code>sudo backup restore latest</code>. It asks for the backups' password or recovery key. Then restart.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -206,12 +244,12 @@ sudo reboot</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/backups.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/backups.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#set-up-a-backup-drive">Set up a backup drive</a></li>
+          <li><a href="#set-it-up">Set it up</a></li>
           <li><a href="#back-up">Back up</a></li>
           <li><a href="#get-a-file-back">Get a file back</a></li>
           <li><a href="#roll-back-your-files">Roll back your files</a></li>

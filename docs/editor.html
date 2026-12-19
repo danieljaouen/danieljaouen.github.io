@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>The editor (le) - Lepton OS docs</title>
-  <meta name="description" content="A Spacemacs-style editor configured from your ~/.spacemacs.">
+  <meta name="description" content="A Spacemacs-style editor configured from your ~/.spacemacs, with its leader keys, files, windows, mouse and pasting.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,86 +53,137 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
         </details>
-        <details class="docs-sec" open>
+        <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html" aria-current="page">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html" aria-current="page">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,182 +200,59 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="the-editor-le">The editor: le<a class="anchor" href="#the-editor-le" aria-label="Link to this section">#</a></h1>
-<p><code>le</code> is a Spacemacs work-alike. It also answers to <code>vi</code>, <code>vim</code>, <code>nvim</code>, <code>emacs</code>, <code>emacsclient</code>, <code>spacemacs</code> and <code>edit</code>.</p>
-<h2 id="read-from-your-configuration">Read from your configuration<a class="anchor" href="#read-from-your-configuration" aria-label="Link to this section">#</a></h2>
-<p><code>le</code> reads <code>~/.spacemacs</code> and <code>~/.spacemacs.d/{editing,keybindings}.el</code> with an Emacs Lisp reader, extracting <code>define-key</code>, <code>global-set-key</code>, <code>evil-define-key</code>, <code>setq(-default)</code>, <code>defalias</code> and <code>defun</code> forms, including inside <code>with-eval-after-load</code>.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>From your config</th><th>Effect in <code>le</code></th></tr></thead>
-<tbody>
-<tr><td><code>;</code> → <code>evil-ex</code> (normal, visual)</td><td><code>;</code> opens the ex prompt</td></tr>
-<tr><td><code>C-h/j/k/l</code> → <code>evil-window-*</code></td><td>window navigation; with the <strong>tmux layer</strong>, at an edge it moves to the neighbouring tmux pane</td></tr>
-<tr><td><code>,w</code> → <code>delete-trailing-whitespace</code></td><td>normal state</td></tr>
-<tr><td><code>,q</code> → <code>sort-lines</code>, <code>,ah</code> → <code>align-repeat</code></td><td>visual state (your <code>align-repeat</code> defun is implemented)</td></tr>
-<tr><td>insert <code>C-h</code> backspace, <code>C-w</code> delete word, <code>C-n</code>/<code>C-p</code> lines</td><td>insert state (and Emacs's <code>M-t</code>: the words around the cursor change places)</td></tr>
-<tr><td><code>C-y</code> unbound, <code>C-y ,</code> → <code>my-tab-command</code></td><td>indent + yasnippet expansion (snippets from <code>~/.emacs.d/snippets</code>)</td></tr>
-<tr><td>evilified <code>/ ? n N</code>, <code>Buffer-menu</code> <code>k</code></td><td>magit, dired, help and list buffers</td></tr>
-<tr><td>company <code>C-n/C-p/C-w/C-h</code>, <code>C-d o</code>/<code>C-d t</code> (EEx tags)</td><td>completion popup</td></tr>
-<tr><td>magit <code>C-j/C-k</code>, <code>/ n N</code>, <code>Z</code> stash, <code>zt</code>/<code>zz</code></td><td><code>SPC g s</code> status buffer</td></tr>
-<tr><td><code>evil-escape-key-sequence &quot;jk&quot;</code>, delay 0.4</td><td><code>jk</code> leaves insert state</td></tr>
-<tr><td><code>display-line-numbers-type 'relative</code></td><td>relative line numbers</td></tr>
-<tr><td><code>display-fill-column-indicator-column 101</code>, <code>fill-column 79</code></td><td>indicator at column 101</td></tr>
-<tr><td><code>case-fold-search nil</code></td><td>case-sensitive search</td></tr>
-<tr><td><code>before-save-hook delete-trailing-whitespace</code></td><td>applied on save</td></tr>
-<tr><td><code>defalias 'sl 'sort-lines</code></td><td><code>:sl</code> / <code>M-x sl</code></td></tr>
-<tr><td><code>dotspacemacs-themes '(monokai …)</code></td><td>Monokai palette</td></tr>
-</tbody></table></div>
-<p>The full list of what was loaded is on the <a href="keybindings.html">key bindings page</a>, or <code>keys editor</code> inside Lepton.</p>
-<h2 id="spacemacs-defaults">Spacemacs defaults<a class="anchor" href="#spacemacs-defaults" aria-label="Link to this section">#</a></h2>
+<p><code>le</code> is a work-alike of Spacemacs: vi editing with the <code>SPC</code> leader key. <code>vi</code>, <code>vim</code>, <code>nvim</code>, <code>emacs</code>, <code>emacsclient</code>, <code>spacemacs</code> and <code>edit</code> start it too.</p>
+<pre><code class="language-sh">le notes.txt</code></pre>
+<p>You start in normal mode. Press <code>i</code> to type text, <strong>Esc</strong> (or <code>jk</code>) to go back, and <code>:wq</code> to save and quit.</p>
+<p>This page covers the basics. There is more in:</p>
 <ul>
-<li>the <code>SPC</code> leader with which-key popups: <code>SPC f f/s</code> files (<code>SPC f S</code> or <code>C-x s</code> saves every changed one), <code>SPC b b/d</code> buffers, <code>SPC w /,-,d,m</code> windows, <code>SPC g s</code> git, <code>SPC p f</code> project files, <code>SPC s s</code> search the buffer, <code>SPC s p</code> / <code>SPC /</code> search the project (<code>RET</code> on a result opens its file at that line; motions such as <code>w</code> and <code>b</code> move in the results), <code>SPC t n/r</code> line numbers, <code>SPC x a r</code> align, <code>SPC q q</code> quit, <code>SPC SPC</code> M-x, <code>SPC ?</code> bindings;</li>
-<li>helm-style candidate lists (<code>SPC f f</code>, <code>SPC p f</code>, <code>SPC b b</code>, <code>SPC SPC</code>): <code>C-j</code> or <code>C-n</code> (or Down) the next candidate, <code>C-k</code> or <code>C-p</code> (or Up) the one before, <code>RET</code> chooses, <code>C-u</code> clears what you typed, <code>C-g</code> or <code>ESC</code> gives up;</li>
-<li>evil operators, motions and text objects with counts and <code>.</code>, visual modes (<code>o</code> or <code>C-o</code> goes to the selection's other end), undo/redo, yank and paste, and splits; the case operators <code>g~</code>, <code>gu</code> and <code>gU</code>, and <code>g?</code>, ROT13 (<code>g?w</code> a word, <code>g??</code> the line, <code>g?</code> on a selection; twice gives the text back);</li>
-<li>keyboard macros: <code>q</code> and a register (<code>a</code>–<code>z</code>, <code>0</code>–<code>9</code>) records what you type, <code>q</code> stops (the mode line shows <code>[@q]</code> meanwhile), <code>@q</code> plays it back, <code>@@</code> plays the last one again, and a count repeats it (<code>5@q</code>). <code>qQ</code> (the capital) adds to macro <code>q</code>. As in Vim, a motion that can't move (<code>j</code> on the last line, <code>f</code> without its character) stops the macro and its count, so <code>100@q</code> with a <code>j</code> in it ends at the last line. Macros are kept across sessions: each one is saved when you stop recording, to <code>~/.local/state/le/macros</code> (<code>$XDG_STATE_HOME/le/macros</code> if set), and <code>le</code> loads them when it starts. Recording a register again replaces its macro there too; <code>qQ</code> adds to the one last saved. Other registers are kept, so a macro recorded in another <code>le</code> meanwhile is found when you play it. The file holds one macro a line, its register and its keys (<code>a [&quot;I&quot;, &quot;-&quot;, &quot; &quot;, &quot;ESC&quot;, &quot;j&quot;]</code>): edit it to change or delete one, or record an empty one (<code>qaq</code>);</li>
-<li>visual block (<code>C-v</code>), as in Vim: a rectangle of text, its columns as they show (tabs and wide characters too). <code>d</code>/<code>x</code> delete it, <code>y</code> copies it (and <code>p</code>/<code>P</code> put it back as a block beside the lines below, or as lines of their own on an empty line, which stays after them), <code>c</code> changes it, <code>I</code> inserts before it and <code>A</code> appends after it on every line (<code>$</code> first: at each line's end), <code>r</code> replaces each character, <code>~</code>/<code>u</code>/<code>U</code> change the case, <code>o</code>/<code>O</code> move to another corner, and <code>&gt;</code>, <code>&lt;</code> and <code>:</code> work on its lines;</li>
-<li>marks, as in Vim: <code>m</code> and a letter marks the place, <code>'</code> and the letter goes back to its line (<code>`</code> and the letter: to the very place), and both work after an operator (<code>d'a</code> deletes down to mark a). Marks move with their text as lines are added or removed above them. Lowercase marks belong to their file, uppercase ones (<code>mA</code>) take you back to their file from anywhere; <code>''</code> returns to where the last jump left from, <code>'&lt;</code> and <code>'&gt;</code> are the last visual selection, and <code>:marks</code> lists them. They last until <code>le</code> quits;</li>
-<li>registers, as in Vim: <code>&quot;</code> and a letter before a yank, delete, change or paste uses that register (<code>&quot;ayy</code> yanks the line into a, <code>&quot;ap</code> pastes it, in visual mode too); <code>&quot;A</code> (the capital) adds to register a, <code>&quot;_</code> deletes without keeping the text, <code>&quot;0</code> holds the last yank, <code>&quot;+</code> and <code>&quot;*</code> are the clipboard, and <code>:reg</code> lists them. Every yank and delete still goes to the unnamed register and the clipboard, as before;</li>
-<li>pasting from the terminal (Ctrl+Shift+V in a terminal window, Cmd-V over SSH) puts the text in as it is, newlines and indentation included, with no auto-indent added: at the cursor in insert mode, before it in normal mode, in place of a visual selection, and on one line in a prompt. One <code>u</code> takes it back;</li>
-<li>replacing across the project, as Spacemacs' projectile: <code>SPC p R</code> asks for the text and what replaces it (<code>SPC p %</code>: a regexp, with <code>\1</code> and so on in the replacement), then goes to each match in the project's files in turn, highlighted, and asks: <code>y</code> replaces it, <code>n</code> skips it, <code>!</code> replaces it and all the rest, <code>.</code> replaces it and stops, <code>q</code> stops. The files it changed stay open and unsaved: <code>:wa</code> (or <code>SPC f S</code>) saves them. The project's files are, in a git repository, the ones git sees: what <code>.gitignore</code> (in any directory), <code>.git/info/exclude</code> and your global excludes leave out is left alone, and so is <code>.git</code>; dotfiles git tracks (<code>.formatter.exs</code>, <code>.github/</code>) are in. <code>SPC p f</code> and <code>SPC /</code> use the same files. For the files git ignores, <code>SPC s R</code> (<code>SPC s %</code>: a regexp) replaces in a directory you name (the file's own, to start with): every file under it, ignored and hidden ones included, never <code>.git</code>;</li>
-<li>ex commands: <code>:w :q :wq :e :sp :vsp :s/// :sort :!cmd :r !cmd</code>;</li>
-<li>the mouse: a click puts the cursor there (and selects that window; on a mode line, just the window), a drag selects text as <code>v</code> does, and the wheel scrolls the window under the pointer three lines. It works in Lepton's terminal windows, in <code>tmux</code> with <code>mouse on</code> (your tmux.conf has it), and over SSH from terminals that report the mouse (Terminal and iTerm2 on the Mac do).</li>
+<li><a href="editing.html">Editing in le</a>: macros, blocks, registers, marks, undo, replacing across a project <span class="anchor-target" id="a-tour-beyond-the-basics"></span></li>
+<li><a href="editor-modes.html">Folders, git, Org and other files</a>: dired, magit, Org, Typst, systemd <span class="anchor-target" id="folders-dired"></span><span class="anchor-target" id="git-from-the-editor"></span></li>
 </ul>
-<h2 id="a-tour-beyond-the-basics">A tour: beyond the basics<a class="anchor" href="#a-tour-beyond-the-basics" aria-label="Link to this section">#</a></h2>
-<p>Try each of these on a practice file. Make it, and open it:</p>
-<pre><code class="language-sh">printf 'apple one\nbanana two\ncherry three\n' &gt; ~/fruit.txt
-le ~/fruit.txt</code></pre>
-<p>After each exercise, <code>u</code> (undo, as many times as it takes) brings the file back for the next one.</p>
-<h3 id="repeat-yourself-macros">Repeat yourself: macros<a class="anchor" href="#repeat-yourself-macros" aria-label="Link to this section">#</a></h3>
-<p><code>qa</code> starts recording into register a. Type <code>I- </code> (insert <code>- </code> at the start of the line), <strong>Esc</strong>, then <code>j</code> (down a line), and <code>q</code> to stop. <code>100@a</code> plays it a hundred times, but it stops by itself at the last line, where <code>j</code> can't go any further:</p>
-<pre><code>- apple one
-- banana two
-- cherry three</code></pre>
-<p>Macros are saved: quit <code>le</code>, start it again, and <code>@a</code> is still there.</p>
-<h3 id="columns-visual-block">Columns: visual block<a class="anchor" href="#columns-visual-block" aria-label="Link to this section">#</a></h3>
-<p><code>gg</code>, then <code>C-v</code> starts a block; <code>jj</code> stretches it over three lines. <code>I# </code> and <strong>Esc</strong> puts <code># </code> on all three, at the block's column. Undo, then try <code>C-v jj $ A;</code> and <strong>Esc</strong>: <code>$</code> reaches each line's end, so <code>A</code> appends <code>;</code> to every line. With <code>w</code> first, <code>C-v jj e U</code> upper-cases the second word of each line (<code>ONE</code>, <code>TWO</code>, <code>THREE</code>). <code>d</code> deletes a block, <code>y</code> copies it and <code>p</code> puts it back as a block; on an empty line (after <code>o</code> and <strong>Esc</strong>) a block pastes as lines of its own.</p>
-<h3 id="keep-several-things-registers">Keep several things: registers<a class="anchor" href="#keep-several-things-registers" aria-label="Link to this section">#</a></h3>
-<p><code>&quot;ayy</code> copies the line into register a; <code>j&quot;byy</code> copies the next one into b. Now <code>G&quot;ap</code> and <code>&quot;bp</code> paste them at the end, each from its own register, whatever you copied or deleted in between. <code>:reg</code> lists them; <code>&quot;A</code> adds to a, <code>&quot;_dd</code> deletes a line without keeping it, and <code>&quot;+p</code> pastes the clipboard.</p>
-<h3 id="come-back-marks">Come back: marks<a class="anchor" href="#come-back-marks" aria-label="Link to this section">#</a></h3>
-<p>On <code>banana</code>, <code>ma</code> marks the place. <code>G</code> goes to the end; <code>'a</code> comes back to the line (<code>`a</code> to the very spot), and <code>''</code> returns to where you jumped from. Marks work as motions too: from the last line, <code>d'a</code> deletes up to banana's line. <code>mA</code> (a capital) marks a place in this file that <code>'A</code> finds from any other file; <code>:marks</code> lists them.</p>
-<h3 id="undo-even-after-closing-the-file">Undo, even after closing the file<a class="anchor" href="#undo-even-after-closing-the-file" aria-label="Link to this section">#</a></h3>
-<p><code>u</code> undoes and <code>C-r</code> redoes up to 200 steps, and they outlast the session: saving a file keeps its history in <code>~/.local/state/le/undo/</code> (<code>$XDG_STATE_HOME/le/undo/</code>), as Vim's <code>undofile</code> and Spacemacs' undo-tree do, so the next time you open it, in a new <code>le</code> or after a reboot, <code>u</code> goes back through what you did before. That holds only while the file is as <code>le</code> last saved it: if another program (or <code>git checkout</code>) changed it since, it opens with no history, since the old steps no longer fit.</p>
-<p>The history holds text you deleted, so its files are readable by you alone. To keep none, put <code>(setq undo-tree-auto-save-history nil)</code> in your Spacemacs settings (<code>dotspacemacs/user-config</code>).</p>
-<h3 id="find-and-replace">Find and replace<a class="anchor" href="#find-and-replace" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>In this file: <code>:%s/a/A/g</code> replaces every <code>a</code>.</li>
-<li>In the whole project: <code>SPC p R</code> asks for the text, then its replacement, and goes to each match in turn: <code>y</code> replaces it, <code>n</code> skips it, <code>!</code> replaces all the rest (in every file), <code>.</code> this one and stop, <code>q</code> stop. <code>SPC p %</code> takes a regexp (<code>\bfoo\b</code> for the word foo, <code>\1</code> in the replacement for a group). What <code>.gitignore</code> leaves out is left alone.</li>
-<li>In a directory, ignored files and all: <code>SPC s R</code> (<code>SPC s %</code>).</li>
-<li>The files changed stay unsaved: <code>SPC f S</code> (or <code>C-x s</code>, or <code>:wa</code>) saves them all.</li>
-</ul>
-<h3 id="mouse-and-pasting">Mouse and pasting<a class="anchor" href="#mouse-and-pasting" aria-label="Link to this section">#</a></h3>
-<p>In a terminal window (or tmux, or over SSH from your Mac) a click puts the cursor where you click, a drag selects, and the wheel scrolls. Ctrl+Shift+V (Cmd-V over SSH) pastes text exactly as you copied it, indentation and all, and one <code>u</code> takes it back.</p>
-<h2 id="other-keyboards">Other keyboards<a class="anchor" href="#other-keyboards" aria-label="Link to this section">#</a></h2>
-<p>Commands go by the key, not by what it types. With a Hebrew, Arabic, Thai, Hindi or any other <a href="keyboard.html#input-sources">input source</a>, normal, visual and visual block mode, the <code>SPC</code> leader, dired and magit take the keys where they are on a US keyboard:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>With Hebrew</th><th>is</th><th>and does</th></tr></thead>
-<tbody>
-<tr><td>ן</td><td><code>i</code></td><td>insert</td></tr>
-<tr><td>ה, Ctrl+V</td><td><code>v</code>, <code>C-v</code></td><td>visual, visual block</td></tr>
-<tr><td>גג</td><td><code>dd</code></td><td>delete the line</td></tr>
-<tr><td>ח ל</td><td><code>j</code> <code>k</code></td><td>down, up</td></tr>
-<tr><td><code>.</code> (the key with <code>/</code>)</td><td><code>/</code></td><td>search</td></tr>
-<tr><td><code>:</code> <code>'</code></td><td><code>:w</code></td><td>save</td></tr>
-</tbody></table></div>
-<p>What you type as text stays as you type it: insert mode, a search, the character after <code>f</code>, <code>t</code> and <code>r</code>, and what follows a command's name (<code>:e</code> and a file, the words in <code>:s/אחד/שתיים/</code>). <code>jk</code> leaves insert mode only as the letters <code>jk</code>, since the same keys are letters in other words; Esc always does.</p>
-<p>With Korean and Japanese, the letters compose only where <code>le</code> takes text. In normal mode ㅑ is <code>i</code> at once, and after <code>i</code> you type Hangul.</p>
-<p>Over SSH, the letters come from the other computer, and <code>le</code> tells the layout from them. Characters that are on two keys (Hebrew's <code>/</code> is where <code>q</code> is) go by the letters you typed last; so do the letters Arabic and Pashto share, once you have typed one that only Pashto has.</p>
-<h2 id="hebrew-and-arabic">Hebrew and Arabic<a class="anchor" href="#hebrew-and-arabic" aria-label="Link to this section">#</a></h2>
-<p>In a terminal window, and in the Text Editor, Hebrew and Arabic (Persian, Urdu and Pashto too) run <a href="keyboard.html#right-to-left">right to left</a>. In prose (text, Markdown, Org, Typst and commit messages) each line has its own direction, by its first letter: one that begins in Hebrew starts at the right edge, with its full stop at the left, and an empty line goes on as the one before. Code always starts at the left, as in Emacs, with Hebrew turned round inside it.</p>
-<p>On a right-to-left line, <code>h</code> and <code>l</code> and the arrow keys go the way they point: <code>h</code> and ← go on through the text. The others follow the text: <code>w</code> is the next word, <code>0</code> the line's start (at the right) and <code>$</code> its end.</p>
-<h2 id="the-g-commands">The g commands<a class="anchor" href="#the-g-commands" aria-label="Link to this section">#</a></h2>
-<p>Vim's <code>g</code> commands work as they do there (lines don't wrap in <code>le</code>, so <code>gj</code>, <code>gk</code>, <code>g^</code> and <code>g0</code> act on the whole line):</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Keys</th><th></th></tr></thead>
-<tbody>
-<tr><td><code>g~</code> <code>gu</code> <code>gU</code> + motion</td><td>toggle, lower or upper case (<code>g~~</code>, <code>guu</code>, <code>gUU</code>: the line)</td></tr>
-<tr><td><code>g?</code> + motion</td><td>ROT13 (<code>g??</code>, <code>g?g?</code>: the line; <code>g?</code> on a selection; twice gives it back)</td></tr>
-<tr><td><code>gq</code> / <code>gw</code> + motion</td><td>fill the lines to <code>fill-column</code> (<code>gqap</code> a paragraph, <code>gqq</code> a line); <code>gw</code> leaves the cursor where it was; comment leaders (<code>#</code>, <code>//</code>, <code>;</code>, <code>--</code>, <code>&gt;</code>) are kept</td></tr>
-<tr><td><code>gj</code> <code>gk</code> <code>g0</code> <code>g^</code> <code>g$</code> <code>g_</code></td><td>down, up (characterwise), line start, first non-blank, end, last non-blank</td></tr>
-<tr><td><code>gm</code> <code>gM</code> <code>go</code></td><td>half the window's width along, half the line (<code>30gM</code>: 30%), byte N (<code>120go</code>)</td></tr>
-<tr><td><code>ge</code> <code>gE</code></td><td>back to the end of the previous word</td></tr>
-<tr><td><code>gg</code></td><td>the first line (<code>5gg</code>: line 5)</td></tr>
-<tr><td><code>gI</code></td><td>insert at column 0</td></tr>
-<tr><td><code>gi</code></td><td>insert where you last left insert state</td></tr>
-<tr><td><code>gJ</code></td><td>join lines without adding a space</td></tr>
-<tr><td><code>gp</code> <code>gP</code></td><td>paste, the cursor just after what was pasted</td></tr>
-<tr><td><code>gv</code></td><td>select the last selection again</td></tr>
-<tr><td><code>gn</code> <code>gN</code></td><td>select the next (previous) match of the last search; <code>cgn</code> changes it, then <code>.</code> changes the next</td></tr>
-<tr><td><code>g*</code> <code>g#</code></td><td>search for the word under the cursor, as part of words too</td></tr>
-<tr><td><code>g;</code> <code>g,</code></td><td>to older (newer) changes</td></tr>
-<tr><td><code>g&amp;</code></td><td>the last <code>:s</code> again, on every line</td></tr>
-<tr><td><code>gd</code> <code>gD</code></td><td>the word's first use in the buffer</td></tr>
-<tr><td><code>gf</code> <code>gF</code></td><td>open the file whose name is under the cursor (<code>gF</code>: and go to <code>FILE:LINE</code>'s line)</td></tr>
-<tr><td><code>gx</code></td><td>open the address or file under the cursor, as <code>open</code> would</td></tr>
-<tr><td><code>ga</code> <code>g8</code></td><td>the character's code (decimal, hex, octal), its UTF-8 bytes</td></tr>
-<tr><td><code>g C-g</code></td><td>the cursor's column, line, word and byte, of how many</td></tr>
-<tr><td><code>g&lt;</code></td><td>the last message again</td></tr>
-<tr><td><code>g-</code> <code>g+</code></td><td>undo, redo</td></tr>
-<tr><td><code>gr</code> <code>gR</code></td><td>replace one character, replace state</td></tr>
-<tr><td><code>gt</code> <code>gT</code></td><td>the next, previous buffer</td></tr>
-</tbody></table></div>
-<h2 id="big-files-and-many-buffers">Big files and many buffers<a class="anchor" href="#big-files-and-many-buffers" aria-label="Link to this section">#</a></h2>
-<p><code>le</code> keeps a buffer's lines in chunks: an edit copies the chunk it changes, not the file, and undo's 200 steps share the rest. A 50 MB file (660,000 lines) opens in a quarter of a second, and typing, <code>dd</code> and <code>u</code> stay at a few milliseconds a key; searching all of it takes about a third of a second. Hundreds of buffers are fine too: with 1,000 files open, keys still take well under a millisecond, and the buffer list (<code>SPC b b</code>) filters as you type.</p>
-<p>Word completion in a big file looks at the two megabytes around the cursor, nearest first, rather than at the whole file.</p>
-<h2 id="typst">Typst<a class="anchor" href="#typst" aria-label="Link to this section">#</a></h2>
-<p><code>.typ</code> files open in Typst mode: headings, <code>*strong*</code>, <code>_emphasis_</code>, <code>#code</code>, <code>$math$</code> and comments are coloured, and with <a href="typst.html">Typst</a> installed, saving compiles the file into a PDF beside it. <code>SPC m c</code> compiles (an error: the cursor goes to it), <code>SPC m p</code> compiles and opens the PDF, <code>SPC m w</code> turns compiling on save off and on. <code>le --typst</code> (the desktop's Typst Editor) starts a new document in <code>~/Documents</code>.</p>
-<h2 id="unit-files-systemd-mode">Unit files: systemd mode<a class="anchor" href="#unit-files-systemd-mode" aria-label="Link to this section">#</a></h2>
-<p>Unit files (<code>.service</code>, <code>.timer</code>, <code>.socket</code>, <code>.target</code>, ...) open in systemd mode, after Spacemacs' <code>systemd</code> layer. <code>svc edit NAME</code> opens one. In this mode:</p>
-<ul>
-<li><strong>Highlighting:</strong> <code>[Section]</code> headings, comments (<code>#</code> and <code>;</code>), <code>%</code> specifiers and <code>$VARIABLES</code> are coloured. The directives Lepton reads are coloured apart from systemd's others, which Lepton ignores.</li>
-<li><strong>Completion:</strong> typing at a line's start offers the directives of the section the cursor is in, with <code>=</code> after them. After <code>[</code>, it offers the sections. After <code>Restart=</code>, it offers its values, and after <code>After=</code>, <code>Requires=</code> and <code>Wants=</code>, the names of services.</li>
-<li><strong>Help:</strong> <code>SPC m h o</code> says what the directive under the cursor does; <code>SPC m h d</code> lists all the directives Lepton reads in a buffer.</li>
-<li><strong>Checking on save:</strong> each save checks the file as <code>svc</code> will read it. The echo area says <code>OK</code>, or which line is wrong (<code>Restart=</code> must be <code>no</code>, <code>on-failure</code> or <code>always</code>, say), and which lines Lepton ignores.</li>
-</ul>
-<h2 id="org-mode-folding">Org mode: folding<a class="anchor" href="#org-mode-folding" aria-label="Link to this section">#</a></h2>
-<p>In <code>.org</code> files, headings (<code>* </code>, <code>** </code>, ...) fold as in Spacemacs:</p>
+<h2 id="the-leader-key">The leader key<a class="anchor" href="#the-leader-key" aria-label="Link to this section">#</a></h2>
+<p>Press <code>SPC</code> and wait: a popup shows what comes next.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
 <tbody>
-<tr><td><code>TAB</code> on a heading</td><td>cycle it: folded, then its child headings, then the whole subtree</td></tr>
-<tr><td><code>S-TAB</code></td><td>cycle the buffer: top-level headings, then every heading, then everything</td></tr>
-<tr><td><code>zm</code> (<code>zM</code>)</td><td>fold every heading: only the top-level ones show</td></tr>
-<tr><td><code>zr</code> (<code>zR</code>)</td><td>reveal everything</td></tr>
-<tr><td><code>za</code>, <code>zc</code>, <code>zo</code></td><td>toggle, fold or open the heading the cursor is under</td></tr>
+<tr><td><code>SPC f f</code>, <code>SPC f s</code>, <code>SPC f S</code></td><td>open a file, save it, save every changed one</td></tr>
+<tr><td><code>SPC b b</code>, <code>SPC b d</code></td><td>switch buffer, close it</td></tr>
+<tr><td><code>SPC w /</code>, <code>SPC w -</code></td><td>split the window side by side, or top and bottom</td></tr>
+<tr><td><code>SPC w d</code>, <code>SPC w m</code></td><td>close the window, maximize it</td></tr>
+<tr><td><code>SPC p f</code></td><td>find a file in the project</td></tr>
+<tr><td><code>SPC s s</code></td><td>search the buffer</td></tr>
+<tr><td><code>SPC /</code>, <code>SPC s p</code></td><td>search the project; Return on a result opens it</td></tr>
+<tr><td><code>SPC g s</code></td><td><a href="editor-modes.html#git">git</a></td></tr>
+<tr><td><code>SPC t n</code>, <code>SPC t r</code></td><td>line numbers, relative ones</td></tr>
+<tr><td><code>SPC SPC</code></td><td>run a command by name (M-x)</td></tr>
+<tr><td><code>SPC ?</code></td><td>list the key bindings</td></tr>
+<tr><td><code>SPC q q</code></td><td>quit</td></tr>
 </tbody></table></div>
-<p>A folded heading ends in <code>...</code>. <code>j</code> and <code>k</code> step over folded text, and a search (<code>/</code>, <code>n</code>, <code>N</code>) that lands inside a fold opens it. Folds stay put as you edit above or below them; they last until the file is closed. <code>o</code> on a folded heading opens a line below its subtree; <code>O</code> opens one above, at the end of the entry before it, which stays folded. Lines you add while something is folded show until you fold again (<code>zm</code>, <code>TAB</code>). As in Vim, a folded heading counts as one line to commands that work on whole lines: <code>dd</code>, <code>Vd</code>, <code>yy</code>, <code>&gt;&gt;</code> on it take the heading and everything folded under it (<code>u</code> brings it all back).</p>
-<p>Bindings that name commands <code>le</code> doesn't implement are listed as &quot;not supported&quot; by <code>keys</code> and <code>SPC h d b</code>, never silently dropped.</p>
-<h2 id="folders-dired">Folders: dired<a class="anchor" href="#folders-dired" aria-label="Link to this section">#</a></h2>
-<p><code>le FOLDER</code> (and <code>:e FOLDER</code>, or <code>SPC f j</code> for the current file's folder) opens the folder in dired: one line for each file, with its size, date and name. Enter (or a double click) opens a file or folder, <code>-</code> goes up.</p>
-<pre><code class="language-text">  /home/you/photos: (sorted by name)
-                          ../
-       - 2026-11-20 09:12 trip/
-*   2.1M 2026-11-27 18:40 IMG_0001.jpg
-D    14K 2026-11-02 08:05 draft.tmp</code></pre>
+<p>In a list of candidates, <code>C-j</code> and <code>C-k</code> move, Return chooses, <code>C-u</code> clears what you typed, and Esc gives up.</p>
+<p>The usual ex commands work: <code>:w</code>, <code>:q</code>, <code>:wq</code>, <code>:e FILE</code>, <code>:sp</code>, <code>:vsp</code>, <code>:s/a/b/</code>, <code>:sort</code>, <code>:!CMD</code> and <code>:r !CMD</code>.</p>
+<h2 id="the-mouse-and-pasting">The mouse, and pasting<a class="anchor" href="#the-mouse-and-pasting" aria-label="Link to this section">#</a></h2>
+<p>A click puts the cursor there, a drag selects, and the wheel scrolls. This works in Lepton's terminal windows, in <code>tmux</code> with <code>mouse on</code>, and over SSH.</p>
+<p>Pasting from the terminal (Ctrl+Shift+V, or Cmd-V over SSH) puts the text in exactly as it is, without auto-indent. One <code>u</code> takes it back.</p>
+<h2 id="your-configuration">Your configuration<a class="anchor" href="#your-configuration" aria-label="Link to this section">#</a></h2>
+<p><code>le</code> reads <code>~/.spacemacs</code> and <code>~/.spacemacs.d/</code>: key bindings, settings, aliases and simple functions. It doesn't run Emacs Lisp. <code>keys editor</code> lists what was loaded, and marks the bindings it doesn't support. With the <a href="dotfiles.html">dotfiles</a> Lepton comes with, you get:</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Keys</th><th></th></tr></thead>
+<thead><tr><th>Setting</th><th>Effect</th></tr></thead>
 <tbody>
-<tr><td><code>RET</code>, <code>-</code></td><td>open, up a folder</td></tr>
-<tr><td><code>d</code>, <code>x</code></td><td>flag for deletion (<code>D</code> at the left), delete the flagged (after a <code>y</code>)</td></tr>
-<tr><td><code>m</code>, <code>u</code>, <code>U</code></td><td>mark (<code>*</code>), unmark, unmark all</td></tr>
-<tr><td><code>% m</code>, <code>% d</code></td><td>mark, or flag, the names a regular expression matches</td></tr>
-<tr><td><code>R</code></td><td>move or rename the marked files (or the one under the cursor)</td></tr>
-<tr><td><code>C</code></td><td>copy them: to a new name, or into a folder</td></tr>
-<tr><td><code>D</code></td><td>delete the marked files (or this one) now, after a <code>y</code></td></tr>
-<tr><td><code>+</code></td><td>make a folder (<code>a/b</code> makes both)</td></tr>
-<tr><td><code>i</code> (<code>C-x C-q</code>)</td><td>edit the names in place, then <code>C-c C-c</code> (<code>, c</code>, <code>:w</code>) renames, <code>C-c C-k</code> (<code>, k</code>) cancels</td></tr>
-<tr><td><code>s</code></td><td>sort by name, size (biggest first) or date (newest first), in turn</td></tr>
-<tr><td><code>g r</code>, <code>q</code>, <code>?</code></td><td>read the folder again, close, list these keys</td></tr>
+<tr><td><code>;</code></td><td>opens the ex prompt</td></tr>
+<tr><td><code>C-h</code> <code>C-j</code> <code>C-k</code> <code>C-l</code></td><td>move between windows, and on into tmux panes</td></tr>
+<tr><td><code>,w</code></td><td>delete trailing spaces (also done on save)</td></tr>
+<tr><td><code>,q</code>, <code>,ah</code> (on a selection)</td><td>sort the lines, align them</td></tr>
+<tr><td>insert mode: <code>C-h</code>, <code>C-w</code>, <code>C-n</code>, <code>C-p</code></td><td>backspace, delete a word, line down, line up</td></tr>
+<tr><td>insert mode: <code>C-y ,</code></td><td>indent, or expand a snippet from <code>~/.emacs.d/snippets</code></td></tr>
+<tr><td>line numbers</td><td>relative, with a mark at column 101</td></tr>
+<tr><td>search</td><td>case-sensitive</td></tr>
+<tr><td>theme</td><td>Monokai</td></tr>
 </tbody></table></div>
-<p><code>R</code> and <code>C</code> ask where to: a name (for one file) or a folder (ending in <code>/</code>, or one that's there), relative to the folder dired shows; <code>~/</code> is your home. A buffer showing a file you move follows it; one showing a file you delete closes (unless it has unsaved changes). Folders are deleted with everything in them, and the question says so.</p>
-<p>Editing names in place (<code>i</code>) renames several files at once, swaps included (<code>a</code> to <code>b</code> and <code>b</code> to <code>a</code>); change only the names, not the lines' number.</p>
-<h2 id="git-from-the-editor">Git from the editor<a class="anchor" href="#git-from-the-editor" aria-label="Link to this section">#</a></h2>
-<p><code>SPC g s</code> opens a magit-style status buffer: stage with <code>s</code>, unstage with <code>u</code>, commit with <code>c c</code>, push with <code>P p</code>, pull with <code>F p</code>, and stash with <code>Z</code>. <code>s</code> and <code>u</code> take the file under the cursor, or on a section's heading (Unstaged changes, Untracked files, Staged changes) every file in it. As magit does, the status buffer first saves your modified buffers in the repository, so what you typed is what you stage.</p>
-<p>To commit, press <code>c c</code> (or <code>c a</code> to amend the last commit): a buffer opens for the message, in insert state. Write it, then finish as in Spacemacs:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Keys</th><th></th></tr></thead>
-<tbody>
-<tr><td><code>, c</code>, <code>, ,</code> or <code>C-c C-c</code> (also <code>:wq</code>, <code>ZZ</code>)</td><td>commit</td></tr>
-<tr><td><code>, k</code>, <code>, a</code> or <code>C-c C-k</code></td><td>cancel</td></tr>
-</tbody></table></div>
-<p><code>C-c C-c</code> and <code>C-c C-k</code> work in insert state too. Either way you are back in the status buffer, with the commit (<code>[main 1a2b3c4] Subject</code>) in the echo area; then <code>P p</code> pushes. See <a href="git.html">git and GitHub</a>.</p>
+<p>The <a href="keybindings.html">key bindings page</a> has the whole list.</p>
+<h2 id="other-keyboard-layouts">Other keyboard layouts<a class="anchor" href="#other-keyboard-layouts" aria-label="Link to this section">#</a></h2>
+<p>Commands go by the key, not by what it types. With a Hebrew, Russian, Thai or any other <a href="keyboard.html">input source</a>, normal and visual mode, <code>SPC</code>, dired and magit take the keys where they are on a US keyboard: with Hebrew, the <code>i</code> key types ן, and ן inserts. <span class="anchor-target" id="other-keyboards"></span></p>
+<p>Text stays as you type it: in insert mode, in a search, after <code>f</code>, <code>t</code> and <code>r</code>, and after an ex command's name. <code>jk</code> leaves insert mode only as the letters <code>jk</code>; Esc always does.</p>
+<h2 id="hebrew-and-arabic">Hebrew and Arabic<a class="anchor" href="#hebrew-and-arabic" aria-label="Link to this section">#</a></h2>
+<p>Hebrew and Arabic run <a href="keyboard.html#right-to-left">right to left</a>. In prose (text, Markdown, Org, Typst and commit messages), a line that begins with a Hebrew or Arabic letter starts at the right edge. Code always starts at the left.</p>
+<p>On a right-to-left line, <code>h</code>, <code>l</code> and the arrow keys go the way they point. <code>w</code>, <code>0</code> and <code>$</code> follow the text.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -333,23 +261,16 @@ D    14K 2026-11-02 08:05 draft.tmp</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#read-from-your-configuration">Read from your configuration</a></li>
-          <li><a href="#spacemacs-defaults">Spacemacs defaults</a></li>
-          <li><a href="#a-tour-beyond-the-basics">A tour: beyond the basics</a></li>
-          <li><a href="#other-keyboards">Other keyboards</a></li>
+          <li><a href="#the-leader-key">The leader key</a></li>
+          <li><a href="#the-mouse-and-pasting">The mouse, and pasting</a></li>
+          <li><a href="#your-configuration">Your configuration</a></li>
+          <li><a href="#other-keyboard-layouts">Other keyboard layouts</a></li>
           <li><a href="#hebrew-and-arabic">Hebrew and Arabic</a></li>
-          <li><a href="#the-g-commands">The g commands</a></li>
-          <li><a href="#big-files-and-many-buffers">Big files and many buffers</a></li>
-          <li><a href="#typst">Typst</a></li>
-          <li><a href="#unit-files-systemd-mode">Unit files: systemd mode</a></li>
-          <li><a href="#org-mode-folding">Org mode: folding</a></li>
-          <li><a href="#folders-dired">Folders: dired</a></li>
-          <li><a href="#git-from-the-editor">Git from the editor</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

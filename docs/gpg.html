@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Encryption and signatures (gpg) - Lepton OS docs</title>
-  <meta name="description" content="gpg, OpenPGP as GnuPG does it: keys, encrypting, decrypting, signing and verifying; shasum for checksums.">
+  <meta name="description" content="Encrypt, decrypt, sign and verify files with OpenPGP keys, and check checksums.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html" aria-current="page">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,13 +200,33 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="encryption-and-signatures-gpg">Encryption and signatures (gpg)<a class="anchor" href="#encryption-and-signatures-gpg" aria-label="Link to this section">#</a></h1>
-<p><code>gpg</code> encrypts and signs with OpenPGP, as GnuPG does: the same commands and options, the same file names, the same messages. It's Lepton's own, written in Elixir, and it works with GnuPG both ways: keys move between them, and what one encrypts or signs, the other decrypts or verifies.</p>
+<p><code>gpg</code> encrypts and signs with OpenPGP. It is Lepton's own, but takes GnuPG's commands and options, and the two read each other's keys and messages.</p>
 <h2 id="your-key">Your key<a class="anchor" href="#your-key" aria-label="Link to this section">#</a></h2>
 <pre><code>gpg --quick-gen-key &quot;Ada Lovelace &lt;ada@example.com&gt;&quot;
 gpg -k                              # your keys, and others'
 gpg -a --export ada@example.com     # your public key, to give out</code></pre>
-<p>It asks for a passphrase to protect the key (on the terminal; nothing shows as you type). The key is an Ed25519 key for signing with a Curve25519 subkey for encryption, as GnuPG 2.4 makes them (<code>--quick-gen-key UID rsa3072</code> makes RSA keys instead); it expires in three years unless you say otherwise (<code>... default default never</code>).</p>
-<p>Keys are kept in <code>~/.gnupg</code> (or <code>$GNUPGHOME</code>): <code>pubring.gpg</code> and <code>secring.gpg</code>. GnuPG keeps its own elsewhere: to bring a key over from a Mac, <code>gpg -a --export-secret-keys you@example.com &gt; key.asc</code> there, and <code>gpg --import key.asc</code> here.</p>
+<p>It asks for a passphrase to protect the key. The key expires in three years, unless you end the line with <code>default default never</code>.</p>
+<p>To bring a key over from a Mac, run <code>gpg -a --export-secret-keys you@example.com &gt; key.asc</code> there, and <code>gpg --import key.asc</code> here. Keys are kept in <code>~/.gnupg</code>.</p>
+<h2 id="others-keys">Others' keys<a class="anchor" href="#others-keys" aria-label="Link to this section">#</a></h2>
+<pre><code>gpg --import friend.asc
+gpg --recv-keys 8C4B3AC2817BB4459DD0852AFF1DE4EF4EE9B36A   # keys.openpgp.org
+gpg --locate-keys friend@example.com</code></pre>
+<p>Check a key's fingerprint (<code>gpg -k NAME</code>) with its owner before you rely on it.</p>
+<h2 id="encrypting-and-decrypting">Encrypting and decrypting<a class="anchor" href="#encrypting-and-decrypting" aria-label="Link to this section">#</a></h2>
+<pre><code>gpg -e -r friend@example.com report.pdf     # report.pdf.gpg
+gpg -a -e -r friend@example.com notes.txt   # notes.txt.asc, text to paste
+gpg -c secrets.txt                          # a passphrase instead of a key
+gpg -d report.pdf.gpg &gt; report.pdf</code></pre>
+<p>Repeat <code>-r</code> for more people. Add yourself to be able to read it later.</p>
+<h2 id="signing-and-verifying">Signing and verifying<a class="anchor" href="#signing-and-verifying" aria-label="Link to this section">#</a></h2>
+<pre><code>gpg --clearsign notes.txt                  # notes.txt.asc: readable, signed
+gpg -b release.tar.gz                      # release.tar.gz.sig, beside the file
+gpg -s -e -r friend@example.com note.txt   # signed and encrypted
+gpg --verify release.tar.gz.sig            # checks release.tar.gz</code></pre>
+<h2 id="checksums">Checksums<a class="anchor" href="#checksums" aria-label="Link to this section">#</a></h2>
+<pre><code>shasum -a 256 lepton.iso
+shasum -a 256 -c SHA256SUMS</code></pre>
+<p><code>sha256sum</code>, <code>sha512sum</code>, <code>sha1sum</code> and <code>md5sum</code> work too.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -163,41 +234,19 @@ gpg -a --export ada@example.com     # your public key, to give out</code></pre>
 <tr><td><a href="commands.html#cmd-gpg"><code>gpg</code></a></td><td>OpenPGP encryption and signing, as GnuPG: keys (make, list, import, export), encrypt, decrypt, sign, verify</td><td><code>gpg [-e -r NAME | -c | -s | --clearsign | -b | -d | --verify | -k | -K | --import | --export | --quick-gen-key UID ...] [-a] [-o FILE] [FILE...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-shasum"><code>shasum</code></a></td><td>print or check SHA checksums (SHA-1, -224, -256, -384, -512, -512/224, -512/256), as macOS's shasum</td><td><code>shasum [-a 1|224|256|384|512|512224|512256] [-b | -t] [--tag] [-c [-s] [-q] [-w]] [FILE...]</code></td></tr>
 </tbody></table></div>
-<h2 id="others-keys">Others' keys<a class="anchor" href="#others-keys" aria-label="Link to this section">#</a></h2>
-<pre><code>gpg --import friend.asc
-gpg --recv-keys 8C4B3AC2817BB4459DD0852AFF1DE4EF4EE9B36A   # keys.openpgp.org
-gpg --locate-keys friend@example.com</code></pre>
-<p>There's no web of trust: a key you've imported is used, and its signatures show as <code>[unknown]</code> (yours as <code>[ultimate]</code>). Check a key's fingerprint (<code>gpg -k NAME</code>) with its owner before relying on it.</p>
-<h2 id="encrypting-and-decrypting">Encrypting and decrypting<a class="anchor" href="#encrypting-and-decrypting" aria-label="Link to this section">#</a></h2>
-<pre><code>gpg -e -r friend@example.com report.pdf     # report.pdf.gpg
-gpg -a -e -r friend@example.com notes.txt   # notes.txt.asc, text to paste
-gpg -c secrets.txt                          # a passphrase instead of a key
-gpg -d report.pdf.gpg &gt; report.pdf</code></pre>
-<p><code>-r</code> again adds recipients; add yourself to read it later too. Messages are AES-256 with an integrity check: a changed message isn't decrypted.</p>
-<h2 id="signing-and-verifying">Signing and verifying<a class="anchor" href="#signing-and-verifying" aria-label="Link to this section">#</a></h2>
-<pre><code>gpg --clearsign notes.txt                  # notes.txt.asc: readable, signed
-gpg -b release.tar.gz                      # release.tar.gz.sig, detached
-gpg -s -e -r friend@example.com note.txt   # signed and encrypted
-gpg --verify release.tar.gz.sig            # checks release.tar.gz</code></pre>
-<p><code>gpg: Good signature from &quot;...&quot;</code> and status 0, or <code>BAD signature</code> and status 1.</p>
-<h2 id="checksums-shasum">Checksums: shasum<a class="anchor" href="#checksums-shasum" aria-label="Link to this section">#</a></h2>
-<p><code>shasum</code> prints SHA checksums as macOS's does, and checks them:</p>
-<pre><code>shasum -a 256 lepton.iso
-shasum -a 256 -c SHA256SUMS</code></pre>
-<p><code>sha256sum</code>, <code>sha512sum</code>, <code>sha1sum</code> and <code>md5sum</code> are there too.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/gpg.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/gpg.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#your-key">Your key</a></li>
-          <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#others-keys">Others' keys</a></li>
           <li><a href="#encrypting-and-decrypting">Encrypting and decrypting</a></li>
           <li><a href="#signing-and-verifying">Signing and verifying</a></li>
-          <li><a href="#checksums-shasum">Checksums: shasum</a></li>
+          <li><a href="#checksums">Checksums</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
   </div>

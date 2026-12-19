@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Time and time zones - Lepton OS docs</title>
-  <meta name="description" content="The clock is kept right with NTP, and the time zone is found from your network, or set by hand.">
+  <meta name="description" content="The clock is kept right over the network, and the time zone is found for you or set by hand.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html" aria-current="page">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,28 +200,18 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="time-and-time-zones">Time and time zones<a class="anchor" href="#time-and-time-zones" aria-label="Link to this section">#</a></h1>
-<p>Lepton keeps its clock right by itself, and shows times in your time zone. Both are the work of the <code>ntpd</code> service, which is on by default.</p>
-<pre><code class="language-sh">timedatectl                              # local time, UTC, the zone, the last sync
-date                                     # Fri Nov 20 14:03:12 EST 2026
-timedatectl set-timezone Europe/Paris    # choose the zone yourself
-timedatectl set-timezone auto            # back to finding it automatically
-timedatectl list-timezones america       # zone names</code></pre>
+<p>Lepton sets its clock and finds your time zone by itself, with the <code>ntpd</code> service.</p>
+<pre><code class="language-sh">timedatectl                              # local time, UTC, the zone, the last check
+timedatectl list-timezones america       # zone names
+sudo timedatectl set-timezone Europe/Paris
+sudo timedatectl set-timezone auto       # back to finding it
+TZ=Asia/Tokyo date                       # another zone, for one command</code></pre>
 <h2 id="the-clock">The clock<a class="anchor" href="#the-clock" aria-label="Link to this section">#</a></h2>
-<p><code>ntpd</code> asks NTP servers for the time (<code>pool.ntp.org</code> and <code>time.cloudflare.com</code>; change them in <code>/etc/ntp.conf</code>), keeps the answer with the shortest round trip, and sets the clock when it is off by more than 128 ms. It asks every 15 seconds until it has the time, then less and less often, up to every 17 minutes, while the clock stays right. An answer has to be to the question it asked, from a server that is itself synchronised.</p>
-<p>The hardware clock is updated too, so the next boot starts close to the right time. <code>svc logs ntpd</code> shows each correction, and <code>timedatectl</code> when the clock was last checked, against which server, and how far off it was.</p>
-<p>To turn time keeping off (in a VM whose host sets its clock, say): <code>sudo timedatectl set-ntp no</code>. <code>sudo ntpd -q</code> sets the clock once.</p>
+<p><code>ntpd</code> asks <code>pool.ntp.org</code> and <code>time.cloudflare.com</code>; change them in <code>/etc/ntp.conf</code>. <code>svc logs ntpd</code> shows each correction.</p>
+<p>If something else sets the clock, such as a VM's host, turn this off with <code>sudo timedatectl set-ntp no</code>. <code>sudo ntpd -q</code> sets it once.</p>
 <h2 id="the-time-zone">The time zone<a class="anchor" href="#the-time-zone" aria-label="Link to this section">#</a></h2>
-<p>Unless you choose one, the time zone is <strong>automatic</strong>: <code>ntpd</code> looks it up from your network's public address (a GeoIP lookup, at <a href="https://ipapi.co">https://ipapi.co</a>, or <a href="http://ip-api.com">http://ip-api.com</a> if that fails) when the network comes up, and again every six hours, so it follows you when you travel. Until it has been found it is <strong>UTC</strong>; when the network is down the zone found last stays.</p>
-<p><code>sudo timedatectl set-timezone Europe/Paris</code> sets the zone by hand: no lookups are made after that. <code>sudo timedatectl set-timezone auto</code> goes back to automatic.</p>
-<p>The zone is kept in <code>/var/lib/lepton/timezone</code>, so on an installed system it survives restarts. It applies to:</p>
-<ul>
-<li><code>date</code>, <code>cal</code>, <code>uptime</code>, <code>ls -l</code>, <code>stat</code>, <code>svc</code> and <code>journalctl</code> logs,</li>
-<li><a href="cron.html">cron</a>: jobs run at local times,</li>
-<li>git: commits record your UTC offset,</li>
-<li>tmux's status line and the <a href="desktop.html">classic desktop</a>'s clock,</li>
-<li>native programs such as <a href="apps.html">Firefox</a>, through <code>/etc/localtime</code>.</li>
-</ul>
-<p>For one command, set <code>TZ</code>: <code>TZ=Asia/Tokyo date</code>. The zones are the IANA database's, in <code>/usr/share/zoneinfo</code>, daylight saving time included.</p>
+<p>Unless you choose one, Lepton looks the zone up from your network's public address, at <a href="https://ipapi.co">https://ipapi.co</a> (or <a href="http://ip-api.com">http://ip-api.com</a>), when the network comes up and every six hours. It follows you when you travel. Once you set a zone by hand, no lookups are made.</p>
+<p>The zone applies to everything: <code>date</code>, logs, <a href="cron.html">cron</a>, git, the desktop's clock and Firefox.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -181,7 +222,7 @@ timedatectl list-timezones america       # zone names</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/time.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/time.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

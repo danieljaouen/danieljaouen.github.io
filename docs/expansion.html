@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>History expansion and patterns - Lepton OS docs</title>
+  <meta name="description" content="Bring back earlier commands with !, match file names with *, ? and [...], and make several words with braces.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="expansion.html" aria-current="page">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking</summary>
+          <ul>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="history-expansion-and-patterns">History expansion and patterns<a class="anchor" href="#history-expansion-and-patterns" aria-label="Link to this section">#</a></h1>
+<h2 id="earlier-commands">Earlier commands: !<a class="anchor" href="#earlier-commands" aria-label="Link to this section">#</a></h2>
+<p><code>!</code> brings back an earlier command, or words from it, as in bash and zsh. The command is shown before it runs.</p>
+<pre><code class="language-sh">sudo !!                  # the last command again, with sudo
+vi !$                    # the last command's last word
+cd !$:h                  # its folder (after vi ~/notes/todo.txt: cd ~/notes)
+^notes^todo^             # the last command with &quot;notes&quot; replaced by &quot;todo&quot;
+!!:gs/old/new/           # ... every &quot;old&quot; replaced
+!!:gs/old/new/:p         # show that, without running it
+!git                     # the last command starting with git
+!?main.ex?               # the last command containing main.ex
+!42                      # command 42, as history numbers them</code></pre>
+<p>A reference has up to three parts, with <code>:</code> between them:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Event</th><th>Which command</th></tr></thead>
+<tbody>
+<tr><td><code>!!</code></td><td>the last</td></tr>
+<tr><td><code>!N</code>, <code>!-N</code></td><td>command N, the Nth before this one</td></tr>
+<tr><td><code>!STR</code>, <code>!?STR?</code></td><td>the last that starts with STR, that contains it</td></tr>
+<tr><td><code>!#</code></td><td>this line so far</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Word</th><th>Which words of it</th></tr></thead>
+<tbody>
+<tr><td><code>0</code>, <code>N</code></td><td>the command, the Nth argument</td></tr>
+<tr><td><code>^</code>, <code>$</code></td><td>the first argument, the last</td></tr>
+<tr><td><code>*</code>, <code>X-Y</code>, <code>X*</code></td><td>all arguments, a range, from X on</td></tr>
+<tr><td><code>%</code></td><td>the word <code>!?STR?</code> found</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Modifier</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>h</code>, <code>t</code></td><td>the folder part, the file name</td></tr>
+<tr><td><code>r</code>, <code>e</code></td><td>without the extension, the extension alone</td></tr>
+<tr><td><code>s/OLD/NEW/</code>, <code>gs/OLD/NEW/</code></td><td>replace the first OLD, every OLD</td></tr>
+<tr><td><code>&amp;</code>, <code>g&amp;</code></td><td>the last replacement again</td></tr>
+<tr><td><code>u</code>, <code>l</code></td><td>upper case, lower case</td></tr>
+<tr><td><code>q</code>, <code>x</code></td><td>quote it, quote each word</td></tr>
+<tr><td><code>p</code></td><td>print it without running it</td></tr>
+</tbody></table></div>
+<p>The <code>:</code> can be left out before <code>^ $ * %</code>. Nothing is expanded inside single quotes, after a backslash (<code>\!</code>), or where <code>!</code> is followed by a space, <code>=</code> or <code>(</code>.</p>
+<h2 id="matching-file-names">Matching file names<a class="anchor" href="#matching-file-names" aria-label="Link to this section">#</a></h2>
+<p>Unquoted <code>*</code>, <code>?</code> and <code>[...]</code> match file names. The word becomes the names it matches, sorted:</p>
+<pre><code class="language-sh">ls *.jpg             # every .jpg here
+cat notes-?.txt      # notes-1.txt, notes-a.txt, ...
+ls [a-c]*            # names starting with a, b or c; [!a-c]*: not
+ls [[:upper:]]*      # POSIX classes: [:alpha:], [:digit:], ...
+ls **/*.ex           # in this folder and every one below
+ls */                # just the folders</code></pre>
+<ul>
+<li><code>*</code> and <code>?</code> don't match a leading dot; <code>.*</code> matches dot files.</li>
+<li>In quotes (<code>&quot;*&quot;.txt</code>) or after a backslash, the characters are themselves.</li>
+<li>A pattern that matches nothing is left as it is.</li>
+<li>A variable's value isn't a pattern: with <code>p='*.md'</code>, <code>echo $p</code> prints <code>*.md</code>.</li>
+<li><code>~</code> at the start of a word is your home folder. Elsewhere it is just a <code>~</code>, as in <code>git reset HEAD~1</code>.</li>
+</ul>
+<h2 id="braces">Braces<a class="anchor" href="#braces" aria-label="Link to this section">#</a></h2>
+<p>Braces make several words from one, before names are matched: <code>{a,b,c}</code>, <code>{1..10}</code>, <code>{01..10}</code>, <code>{a..z}</code>, <code>{10..0..2}</code> (with a step), and nested or side by side.</p>
+<pre><code class="language-sh">mkdir -p project/{src,test,docs}
+cp report.txt{,.bak}     # cp report.txt report.txt.bak
+echo photo-{1..3}.jpg    # photo-1.jpg photo-2.jpg photo-3.jpg</code></pre>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/expansion.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#earlier-commands">Earlier commands: !</a></li>
+          <li><a href="#matching-file-names">Matching file names</a></li>
+          <li><a href="#braces">Braces</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

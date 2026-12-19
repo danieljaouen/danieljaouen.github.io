@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Folders, git, Org and other files - Lepton OS docs</title>
+  <meta name="description" content="What le does with folders (dired), git (magit), Org files, Typst documents and systemd unit files.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html" aria-current="page">Folders, git, Org and other files</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking</summary>
+          <ul>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="folders-git-org-and-other-files">Folders, git, Org and other files<a class="anchor" href="#folders-git-org-and-other-files" aria-label="Link to this section">#</a></h1>
+<p><a href="editor.html">The editor</a> has a mode for each of these, after Spacemacs'.</p>
+<h2 id="folders-dired">Folders: dired<a class="anchor" href="#folders-dired" aria-label="Link to this section">#</a></h2>
+<p><code>le FOLDER</code> (or <code>:e FOLDER</code>, or <code>SPC f j</code> for the current file's folder) lists a folder, with a line for each file:</p>
+<pre><code class="language-text">  /home/you/photos: (sorted by name)
+                          ../
+       - 2026-11-20 09:12 trip/
+*   2.1M 2026-11-27 18:40 IMG_0001.jpg
+D    14K 2026-11-02 08:05 draft.tmp</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+<tbody>
+<tr><td>Return, <code>-</code></td><td>open, go up a folder</td></tr>
+<tr><td><code>m</code>, <code>u</code>, <code>U</code></td><td>mark (<code>*</code>), unmark, unmark all</td></tr>
+<tr><td><code>d</code>, <code>x</code></td><td>flag for deletion (<code>D</code>), delete the flagged</td></tr>
+<tr><td><code>% m</code>, <code>% d</code></td><td>mark, or flag, names that match a regular expression</td></tr>
+<tr><td><code>R</code>, <code>C</code>, <code>D</code></td><td>move or rename, copy, delete the marked files, or this one</td></tr>
+<tr><td><code>+</code></td><td>make a folder</td></tr>
+<tr><td><code>i</code></td><td>edit the names in place; <code>C-c C-c</code> renames, <code>C-c C-k</code> cancels</td></tr>
+<tr><td><code>s</code></td><td>sort by name, size or date, in turn</td></tr>
+<tr><td><code>g r</code>, <code>q</code>, <code>?</code></td><td>read the folder again, close it, list these keys</td></tr>
+</tbody></table></div>
+<p><code>R</code> and <code>C</code> ask where to: a name, or a folder. Deleting asks first, and deletes folders with everything in them.</p>
+<h2 id="git">Git<a class="anchor" href="#git" aria-label="Link to this section">#</a></h2>
+<p><code>SPC g s</code> opens a status buffer like magit's. It saves your changed files in the repository first.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+<tbody>
+<tr><td><code>s</code>, <code>u</code></td><td>stage, unstage the file, or the section whose heading you are on</td></tr>
+<tr><td><code>c c</code>, <code>c a</code></td><td>commit, amend the last commit</td></tr>
+<tr><td><code>P p</code>, <code>F p</code></td><td>push, pull</td></tr>
+<tr><td><code>Z</code></td><td>stash</td></tr>
+</tbody></table></div>
+<p>A commit opens a buffer for the message. <code>, c</code> or <code>C-c C-c</code> (or <code>:wq</code>) commits, and <code>, k</code> or <code>C-c C-k</code> cancels. See <a href="git.html">git</a>.</p>
+<h2 id="org-files-folding">Org files: folding<a class="anchor" href="#org-files-folding" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+<tbody>
+<tr><td><code>TAB</code> on a heading</td><td>cycle it: folded, its headings, all of it</td></tr>
+<tr><td><code>S-TAB</code></td><td>cycle the whole file</td></tr>
+<tr><td><code>zm</code>, <code>zr</code></td><td>fold every heading, show everything</td></tr>
+<tr><td><code>za</code>, <code>zc</code>, <code>zo</code></td><td>toggle, fold, open the heading you are under</td></tr>
+</tbody></table></div>
+<p>A folded heading ends in <code>...</code>, and counts as one line: <code>dd</code> on it deletes everything folded under it. A search that lands in a fold opens it.</p>
+<h2 id="typst-documents">Typst documents<a class="anchor" href="#typst-documents" aria-label="Link to this section">#</a></h2>
+<p><code>.typ</code> files are coloured, and with <a href="typst.html">Typst</a> installed, saving one makes a PDF beside it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+<tbody>
+<tr><td><code>SPC m c</code></td><td>compile; on an error, go to it</td></tr>
+<tr><td><code>SPC m p</code></td><td>compile and open the PDF</td></tr>
+<tr><td><code>SPC m w</code></td><td>compile on save, or not</td></tr>
+</tbody></table></div>
+<h2 id="unit-files-systemd-mode">Unit files: systemd mode<a class="anchor" href="#unit-files-systemd-mode" aria-label="Link to this section">#</a></h2>
+<p><code>svc edit NAME</code> opens a <a href="services.html">service</a>'s unit file. The keys Lepton reads are coloured apart from those it ignores.</p>
+<ul>
+<li><strong>Completion</strong> offers the keys of the section you are in, sections after <code>[</code>, and the names of services after <code>After=</code> and the like.</li>
+<li><strong>Help</strong>: <code>SPC m h o</code> says what the key under the cursor does, and <code>SPC m h d</code> lists them all.</li>
+<li><strong>Saving</strong> checks the file: the echo area says <code>OK</code>, or which line is wrong.</li>
+</ul>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/editor-modes.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#folders-dired">Folders: dired</a></li>
+          <li><a href="#git">Git</a></li>
+          <li><a href="#org-files-folding">Org files: folding</a></li>
+          <li><a href="#typst-documents">Typst documents</a></li>
+          <li><a href="#unit-files-systemd-mode">Unit files: systemd mode</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

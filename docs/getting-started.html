@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Getting started - Lepton OS docs</title>
-  <meta name="description" content="Download the ISO, boot it in UTM or QEMU, install it to a disk and shut it down cleanly.">
+  <meta name="description" content="Download the ISO, start it in UTM or QEMU, install it on a disk and shut it down cleanly.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html" aria-current="page">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,172 +200,76 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h1>
-<p>Lepton is a Unix-like operating system for ARM64 whose userland is written in Elixir. It ships as one bootable ISO that works in UTM or QEMU on Apple Silicon, either as a live system that runs from RAM or installed to a virtual disk.</p>
+<p>Lepton is a Unix-like operating system for ARM64 whose userland is written in Elixir. It comes as one bootable ISO for UTM or QEMU on Apple silicon: run it live from memory, or install it on a virtual disk.</p>
 <h2 id="download">Download<a class="anchor" href="#download" aria-label="Link to this section">#</a></h2>
-<p>Download the latest ISO from <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">the release page</a>, or directly:</p>
+<p>Get the latest ISO from <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">the release page</a>, or in a terminal:</p>
 <pre><code class="language-sh">curl -LO https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
 shasum -a 256 lepton.iso      # compare with the SHA-256 on trylepton.app</code></pre>
-<p>It is a hybrid image: it boots when attached as a CD or as a disk.</p>
 <h2 id="run-it-in-utm">Run it in UTM<a class="anchor" href="#run-it-in-utm" aria-label="Link to this section">#</a></h2>
 <ol>
 <li><strong>Create a New Virtual Machine → Virtualize → Linux</strong>.</li>
-<li><strong>Boot ISO Image</strong>: choose <code>lepton.iso</code>. Leave &quot;Use Apple Virtualization&quot; unchecked (the QEMU backend is the tested path).</li>
-<li>Memory: 2048 MB or more; CPU: 2+ cores. Storage: any size (the live system runs from RAM and does not touch the disk).</li>
-<li>Optional: <strong>Devices → New → Serial</strong>, to get a second login session in UTM's terminal window. That window speaks xterm, so 256 colours and Unicode look better there than on the framebuffer console, and full-screen programs follow its window size.</li>
-<li>Leave <strong>Sharing → Clipboard Sharing</strong> on (the default): Lepton's clipboard and your Mac's are then one (<code>pbpaste</code>, Cmd-V); see <a href="system.html#sharing-it-with-your-mac-utm">the clipboard</a>.</li>
-<li>Start the VM. GRUB boots the default entry after 3 seconds. Other entries give a verbose boot and a boot that runs the self-tests.</li>
+<li><strong>Boot ISO Image</strong>: choose <code>lepton.iso</code>. Leave &quot;Use Apple Virtualization&quot; unchecked.</li>
+<li>Memory: 2048 MB or more (4096 MB for Firefox). CPU: 2 cores or more. Storage: any size; the live system doesn't touch the disk.</li>
+<li>Start the VM. After GRUB's menu, you are logged in as <code>root</code>, and the network is up.</li>
 </ol>
-<p>UTM's window shows the console with the default display card (<code>virtio-ramfb</code>); no serial device is needed. Other cards, such as <code>virtio-gpu-pci</code> and <code>ramfb</code>, work too. A second display needs <code>virtio-gpu-pci</code> (see <a href="usb.html#displays">displays</a>).</p>
-<p>You are logged in as <code>root</code> on the display console (<code>tty1</code>), on the serial port (<code>ttyAMA0</code>) if present, and on <code>hvc0</code> under Apple Virtualization. The network comes up by DHCP in the background.</p>
-<h2 id="on-an-ipad">On an iPad<a class="anchor" href="#on-an-ipad" aria-label="Link to this section">#</a></h2>
-<p>UTM runs on iPads too, but there it can't virtualize: iPadOS doesn't let apps use the processor's virtualization, so UTM emulates the CPU, which is many times slower. Lepton works, but expect minutes where a Mac takes seconds.</p>
-<ol>
-<li><strong>Create a New Virtual Machine → Emulate → Linux</strong>, architecture <strong>ARM64 (aarch64)</strong>, system <strong>QEMU virt</strong>; boot <code>lepton.iso</code>.</li>
-<li>Memory: 2048 MB (the live system runs from RAM; much more than that, and iPadOS may close UTM). Display: the default <code>virtio-ramfb</code>.</li>
-<li>Use UTM with JIT enabled if you can: UTM SE, which has no JIT, is slower still.</li>
-</ol>
-<p>After GRUB's menu, GRUB says what it loads: <strong>Loading Linux</strong>, <strong>Loading the RAM disk</strong> and <strong>Starting Lepton</strong>. The screen then stays as it is until Lepton starts the display driver: be patient. To watch the kernel at work meanwhile, pick the <strong>verbose boot</strong> entry; if something goes wrong early, its message shows there too.</p>
+<p>Two settings are worth knowing:</p>
+<ul>
+<li><strong>Sharing → Clipboard Sharing</strong>, on by default, makes Lepton's <a href="clipboard.html">clipboard</a> and your Mac's one.</li>
+<li><strong>Devices → New → Serial</strong> gives a second login in UTM's terminal window, with better colours and Unicode than the display's console.</li>
+</ul>
+<h3 id="on-an-ipad">On an iPad<a class="anchor" href="#on-an-ipad" aria-label="Link to this section">#</a></h3>
+<p>UTM on an iPad emulates the CPU, so Lepton works but is many times slower. Choose <strong>Emulate → Linux</strong>, architecture <strong>ARM64 (aarch64)</strong>, system <strong>QEMU virt</strong>, and 2048 MB of memory. Use UTM with JIT if you can. The screen stays still for a while after <strong>Starting Lepton</strong>; the <strong>verbose boot</strong> entry in GRUB's menu shows what is happening.</p>
 <h2 id="run-it-with-qemu">Run it with QEMU<a class="anchor" href="#run-it-with-qemu" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">qemu-system-aarch64 -M virt -accel hvf -cpu host -m 2048 \
   -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd \
   -cdrom lepton.iso -nographic</code></pre>
-<p>Use <code>-accel tcg -cpu max</code> on hosts without Apple's hypervisor. From a source checkout, <code>mix lepton.qemu</code> does the same.</p>
+<p>Without Apple's hypervisor, use <code>-accel tcg -cpu max</code>. From a source checkout, <code>mix lepton.qemu</code> does the same.</p>
 <h2 id="install-to-a-disk">Install to a disk<a class="anchor" href="#install-to-a-disk" aria-label="Link to this section">#</a></h2>
-<p>The live ISO keeps everything in RAM. To keep your files, install it:</p>
+<p>The live ISO keeps everything in memory. To keep your files, install it:</p>
 <ol>
-<li>With the VM stopped, add a disk: <strong>Drives → New → VirtIO</strong> (or NVMe), 4 GB or more.</li>
-<li>Boot the ISO and run <code>lepton-install</code>. It asks which disk, asks you to confirm, and asks you to <strong>create your user account</strong>: a user name and a password. That account can run administrative commands with <a href="users.html">sudo</a>.</li>
+<li>With the VM stopped, add a disk: <strong>Drives → New → VirtIO</strong>, 4 GB or more.</li>
+<li>Start the ISO and run <code>lepton-install</code>. It asks which disk to use, a user name and a password for your account, and whether to <a href="disk-encryption.html">encrypt the disk</a>.</li>
 <li><code>poweroff</code>, then <strong>CD/DVD → Clear</strong> to eject the ISO, and start the VM.</li>
 <li>Log in with your user name and password.</li>
 </ol>
-<p>For an unattended install, <code>echo PASSWORD | lepton-install -y -u NAME --password-stdin /dev/vda</code> skips every question.</p>
-<h3 id="encrypting-the-data-partition">Encrypting the data partition<a class="anchor" href="#encrypting-the-data-partition" aria-label="Link to this section">#</a></h3>
-<p><code>lepton-install</code> also asks whether to <strong>encrypt the data partition</strong> (<code>--encrypt</code> says yes without asking). Then everything on it, meaning your files, the accounts and their password hashes, Wi-Fi passwords, SSH keys, apps, Docker images and logs, can't be read from the disk without your password: a stolen laptop or a copied VM disk shows only noise.</p>
-<p>At every start, before anything else, each console asks for it:</p>
-<pre><code>Lepton OS 1.120.0: the data on this disk is encrypted.
-Disk password: ********</code></pre>
-<p>The disk password is your account's password: the one the installer asked for, and the one <code>passwd</code> sets from then on. If your <a href="users.html#encrypted-homes">home is encrypted</a> too, the same password opens it at the same time. The installer shows a <strong>recovery key</strong> once, when it is done: write it down and keep it apart from the computer. Typed at the same prompt, it opens the disk if the password is lost. Without the password or the recovery key, nobody can read the disk: not you, not root.</p>
-<p>What it means:</p>
+<p>Your account runs administrative commands with <a href="users.html">sudo</a>. To install beside another system, without questions, or on a bigger disk later, see <a href="install.html">Installing: the details</a>.</p>
+<h2 id="first-boot">First boot<a class="anchor" href="#first-boot" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>Nothing starts until the password is typed: no network, no SSH, no services, unless unlocking over SSH is on (below).</li>
-<li>It protects a disk that is lost or stolen, not one someone alters and gives back: the OS partition (GRUB, the kernel, the initramfs) isn't encrypted, so it could be changed to capture the password.</li>
-<li>The data is encrypted with the kernel's dm-crypt (AES-256-XTS, which Apple silicon does in hardware). Its key is random, and stored at the start of <code>LEPTON-DATA</code> only wrapped by your password (PBKDF2-SHA512, AES-256-GCM) and by the recovery key.</li>
-<li>Upgrades keep it encrypted.</li>
-<li>The account made at install is the one whose password opens the disk; <code>sudo data add bob</code> lets another's open it too (<code>data remove</code>, <code>userdel</code>: no longer). <code>sudo data recovery</code> makes a new recovery key. <code>data</code> says how it stands.</li>
+<li>Lepton offers an interactive tour, <code>lepton-tutorial</code>, once. The <a href="tutorial.html">Tutorial</a> here is longer.</li>
+<li>On a machine with a Wi-Fi adapter, it asks for a <a href="wifi.html">network</a>.</li>
+<li>Last, type <code>classic</code> on the computer's own screen for <a href="desktop.html">the desktop</a>.</li>
 </ul>
-<h4 id="encrypting-an-installed-lepton">Encrypting an installed Lepton<a class="anchor" href="#encrypting-an-installed-lepton" aria-label="Link to this section">#</a></h4>
-<p><code>sudo data encrypt</code> encrypts the data partition of a Lepton that is installed already, keeping everything on it. It asks for your password and shows the recovery key, and does it at the next start (<code>sudo reboot</code>): after the disk password, Lepton makes 16 MiB of room at the end of the file system for the header, then rewrites the whole partition encrypted, saying how far it got. That takes a few minutes for every 10 GB. A chunk is never overwritten before its encrypted copy is safely written, so a power cut half-way loses nothing: the next start asks for the password and carries on. It needs 64 MiB free. Copy what you can't lose somewhere else first all the same; <code>sudo data cancel</code> changes your mind before the restart. A password changed with <code>passwd</code> before then is the disk's too.</p>
-<p>On an SSD, copies of the old, unencrypted data may stay in the drive's spare blocks for a while, out of Lepton's reach. A new install with <code>--encrypt</code> never writes them.</p>
-<h4 id="unlocking-over-ssh">Unlocking over SSH<a class="anchor" href="#unlocking-over-ssh" aria-label="Link to this section">#</a></h4>
-<p>A machine nobody sits at, such as a VM on another computer, can be unlocked over the network: <code>sudo data ssh on</code>. At every start, while the consoles wait for the disk password, a small SSH server listens on port <strong>2222</strong>:</p>
-<pre><code>$ ssh -p 2222 alice@lepton
-Lepton OS 1.121.0 on lepton: the data on its disk is encrypted.
-Disk password: ********
-Unlocked: Lepton is starting. Log in as usual in a moment (ssh, port 22).</code></pre>
-<p>Only keys log in, and only those of the accounts that open the disk: their <code>~/.ssh/authorized_keys</code>, copied into the partition's header (the files themselves are encrypted), and again at every start. Its host key is its own, kept unencrypted beside them, since it is needed before the disk opens: someone with the disk could read it and pretend to be this unlock server (never your sshd, whose key stays encrypted on port 22). It needs a wired network (DHCP): Wi-Fi's passwords are on the encrypted partition. <code>sudo data ssh on --port 2200</code> chooses another port; <code>sudo data ssh off</code> turns it off.</p>
-<h3 id="alongside-other-systems">Alongside other systems<a class="anchor" href="#alongside-other-systems" aria-label="Link to this section">#</a></h3>
-<p>A disk that already has partitions (macOS's, say, with room made for Lepton) keeps them. <code>lepton-install</code> lists what is on it and offers the places where Lepton fits without touching anything else:</p>
-<pre><code class="language-text">/dev/vda (64 GiB) has:
-  /dev/vda1    200 MiB  EFI System Partition (vfat)
-  /dev/vda2     40 GiB  Macintosh HD (apfs)
-  /dev/vda3     24 GiB  empty
-Where should Lepton go?
-  1) /dev/vda3: empty, 24 GiB (recommended)
-  2) erase the whole disk (everything on it is lost)</code></pre>
-<ul>
-<li><strong>An empty partition</strong>: one with no filesystem, or with an empty one (an &quot;MS-DOS (FAT)&quot; or exFAT partition you made for Lepton in Disk Utility, with nothing in it yet). The empty one is the default.</li>
-<li><strong>Free space</strong> that isn't in any partition, 1 GiB or more.</li>
-<li><strong>Erase the whole disk</strong>, always last, and only when you choose it.</li>
-</ul>
-<p>Lepton's two partitions are made in the place you pick. The other partitions keep their numbers and contents; the installer never offers EFI, Apple (APFS, HFS+, recovery) or Microsoft system partitions, or one with files in it. To pick the place yourself, name the partition: <code>lepton-install /dev/vda3</code>. With <code>-y</code>, Lepton goes into the first place offered, and a disk with other partitions but no room is left alone (unless you add <code>--erase</code>).</p>
-<p>This is for a VM's disk, or an external drive you pass to the VM. A Mac starts only macOS from its own internal disk. To run Lepton on the Mac itself (Apple silicon, without a VM), see <a href="apple-silicon.html">Macs with Apple silicon</a>.</p>
-<p>The installer writes a GPT partition table and two partitions, all from Elixir:</p>
-<ul>
-<li><strong><code>LEPTON-OS</code></strong> (512 MiB, FAT16, the EFI system partition): Lepton itself, meaning GRUB, the kernel and the initramfs. The installed system boots into RAM from it.</li>
-<li><strong><code>LEPTON-DATA</code></strong> (ext2, the rest of the disk): everything you make. <code>/home</code> (your files), <code>/root</code> and <code>/var/lib/lepton</code> (accounts, apps such as Firefox, packages, services, Wi-Fi networks, Bluetooth pairings, settings, logs) live here. Your home starts with the image's dotfiles.</li>
-</ul>
-<h3 id="more-room-later">More room later<a class="anchor" href="#more-room-later" aria-label="Link to this section">#</a></h3>
-<p>To give Lepton more space, make its disk bigger and start it again: <code>LEPTON-DATA</code> and its file system grow into the new space at boot, your files staying as they are.</p>
-<ol>
-<li><code>sudo poweroff</code>, and in UTM, <strong>clone the VM</strong> first if you'd like a copy to go back to (right-click it → Clone).</li>
-<li>In the VM's settings: <strong>Drives</strong> → the disk → <strong>Resize</strong>, and give the new size. (QEMU: <code>qemu-img resize disk.qcow2 64G</code>.) A VM's disk only takes room on your Mac as Lepton fills it.</li>
-<li>Start Lepton. <code>df -h /home</code> shows the new size.</li>
-</ol>
-<p>It grows when <code>LEPTON-DATA</code> is the last partition on the disk (as the installer makes it); a disk shared with another system, whose partitions come after Lepton's, is left as it is. The boot option <code>lepton.nogrow=1</code> skips growing.</p>
-<p>Before that, at every start, <code>LEPTON-DATA</code>'s file system is checked if it wasn't left cleanly (Lepton crashed, or the VM was stopped from outside) or the kernel once found something wrong with it: <code>e2fsck</code> repairs it, before anything uses it. (A file system marked with errors can't grow until it has been checked.) What it found is in <code>/var/log/messages</code>.</p>
-<p>With QEMU: <code>qemu-img create -f qcow2 disk.qcow2 8G</code>, then <code>mix lepton.qemu --disk disk.qcow2</code> to install and <code>mix lepton.qemu --no-cd --disk disk.qcow2</code> to boot the installed system (add <code>--login NAME:PASSWORD</code> with <code>--run</code> to script it, and <code>--disk-password PASSWORD</code> for an encrypted data partition).</p>
-<h2 id="upgrade-to-a-new-release">Upgrade to a new release<a class="anchor" href="#upgrade-to-a-new-release" aria-label="Link to this section">#</a></h2>
-<p>If a feature doesn't work on your Lepton, upgrade to the latest ISO first: these pages describe the latest release (see <a href="updating.html#something-doesnt-work-update-first">Something doesn't work? Update first</a>).</p>
-<p>Because Lepton and your data are on separate partitions, a new release replaces only Lepton. <a href="updating.html">Updating Lepton</a> has the steps in full, for UTM, QEMU and from inside Lepton; in short:</p>
-<ol>
-<li>Download the new ISO.</li>
-<li>In UTM, choose it for the VM's <strong>CD/DVD</strong> drive and start the VM. Whether the VM starts the ISO or your installed Lepton doesn't matter: either way, log in with your own account and run <code>sudo lepton-install</code>. It finds the ISO and the Lepton on your disk, and upgrades it.</li>
-<li><code>sudo poweroff</code>, eject the ISO (<strong>CD/DVD → Clear</strong>) and start the VM.</li>
-</ol>
-<p>Your files, apps, accounts and settings are all still there: the upgrade writes the <code>LEPTON-OS</code> partition and nothing else. (The ISO uses your disk's accounts and files while it runs, which is why it asks for your password.)</p>
-<p>You can also upgrade from the installed system itself, without booting the ISO: download it, then run <code>sudo lepton-install --iso lepton.iso</code> and <code>sudo reboot</code>. Lepton runs from memory, so it can replace itself while running; the new release starts at the next boot.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Command</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td><code>lepton-install</code></td><td>install (a disk without Lepton), or ask whether to upgrade or erase</td></tr>
-<tr><td><code>lepton-install --upgrade</code></td><td>upgrade without asking (<code>-y</code> upgrades too)</td></tr>
-<tr><td><code>lepton-install --erase</code></td><td>erase the disk and install from scratch (asks you to confirm)</td></tr>
-<tr><td><code>lepton-install /dev/vda3</code></td><td>install into that partition, leaving the disk's other partitions alone</td></tr>
-<tr><td>boot menu: <strong>live: leave installed disks alone</strong></td><td>start the ISO without your disk's files, accounts and settings (to erase that disk, say)</td></tr>
-<tr><td><code>lepton-install --iso FILE</code></td><td>install or upgrade from a downloaded ISO file</td></tr>
-<tr><td><code>lepton-install --encrypt</code></td><td>install with the data partition encrypted (asked otherwise)</td></tr>
-</tbody></table></div>
-<p>Started from an ISO that is using your disk, <code>lepton-install</code> can only upgrade it; to erase the disk and start over, choose <strong>live: leave installed disks alone</strong> in the ISO's boot menu (it shows for three seconds as the VM starts) and run <code>lepton-install --erase</code>.</p>
-<p>The installer says which release you had and which you have now, as builds: an identifier of the kernel and initramfs (a disk installed before builds were recorded says so). Disks installed before the <code>LEPTON-OS</code> partition existed have a 200 MiB &quot;EFI System&quot; partition in its place. They upgrade the same way for as long as a release fits; one that doesn't is refused without writing anything, and the installer says so.</p>
-<p>With QEMU, <code>mix lepton.qemu --disk disk.qcow2</code> boots the new ISO with your disk attached, for <code>lepton-install</code>.</p>
+<h2 id="shut-down">Shut down<a class="anchor" href="#shut-down" aria-label="Link to this section">#</a></h2>
+<p>Type <code>sudo poweroff</code> (on the live ISO, <code>poweroff</code>), or use UTM's power button → <strong>Request power down</strong>. Both save everything first. &quot;Force shut down&quot; and closing the VM's window pull the plug.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-lepton-install"><code>lepton-install</code></a></td><td>install Lepton from the ISO onto a disk, or upgrade it there (keeping your files) (needs <a href="users.html">sudo</a>)</td><td><code>lepton-install [-y] [--upgrade | --erase] [--iso FILE] [-u NAME --password-stdin] [--encrypt] [/dev/DISK | /dev/PARTITION]</code></td></tr>
-<tr><td><a href="commands.html#cmd-data"><code>data</code></a></td><td>the data partition: encrypt it where it is, who opens it, unlocking it over SSH at boot</td><td><code>data [status] | encrypt [--password-stdin] [USER] | cancel | add [--password-stdin] USER | remove USER | recovery | ssh on [--port PORT] | ssh off</code></td></tr>
-</tbody></table></div>
-<h2 id="shut-down">Shut down<a class="anchor" href="#shut-down" aria-label="Link to this section">#</a></h2>
-<p>Type <code>sudo poweroff</code> (just <code>poweroff</code> on the live ISO, where you are root), or use UTM's power button → <strong>Request power down</strong>. Lepton hears the virtual power button, warns the consoles, stops running services, unmounts USB drives and sshfs mounts, flushes the data partition and remounts it read-only, so the next start is a clean boot through GRUB. &quot;Force shut down&quot; and closing the VM window pull the plug and can't be intercepted.</p>
-<p>Logging out with <code>C-d</code> returns an installed system to its login prompt. On the live ISO the console logs straight back in, with a reminder that <code>poweroff</code> is the way to shut down.</p>
-<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
-<tbody>
 <tr><td><a href="commands.html#cmd-poweroff"><code>poweroff</code></a></td><td>power off the machine (flushes the disk first) (needs <a href="users.html">sudo</a>)</td><td><code>poweroff</code></td></tr>
 <tr><td><a href="commands.html#cmd-reboot"><code>reboot</code></a></td><td>reboot the machine (needs <a href="users.html">sudo</a>)</td><td><code>reboot</code></td></tr>
 </tbody></table></div>
-<h2 id="first-boot-after-installing">First boot after installing<a class="anchor" href="#first-boot-after-installing" aria-label="Link to this section">#</a></h2>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>Tutorial.</strong> Lepton offers an interactive tour once, on the first boot after installation. <code>lepton-tutorial</code> runs it any time; see <a href="lepton-tutorial.html">the tutorial</a> for the lessons.</li>
-<li><strong>Wi-Fi.</strong> On a machine with a Wi-Fi adapter, Lepton asks for a network at startup until one is saved (Enter skips). Virtual machines have no Wi-Fi hardware, so you won't see it there. See <a href="networking.html#wi-fi">Networking</a>.</li>
-<li><strong>The desktop.</strong> Last, type <code>classic</code> on the computer's own screen for the graphical desktop, with a taskbar and a Start menu; see <a href="desktop.html#the-classic-desktop">The desktop</a>.</li>
-</ul>
-<h2 id="where-next">Where next<a class="anchor" href="#where-next" aria-label="Link to this section">#</a></h2>
-<ul>
-<li><a href="shell.html">The shell</a> and <a href="commands.html">the commands</a></li>
-<li><a href="accents.html">Typing accents</a>: Alt+e e is é, Alt+u u is ü</li>
-<li><a href="dotfiles.html">Your dotfiles, applied</a> and the <a href="keybindings.html">key bindings</a> they produce</li>
-<li><a href="services.html">Services</a> and <a href="packages.html">packages</a></li>
+<li><a href="updating.html">Updating Lepton</a> <span class="anchor-target" id="upgrade-to-a-new-release"></span></li>
+<li><a href="disk-encryption.html">Encrypting the disk</a> <span class="anchor-target" id="encrypting-the-data-partition"></span></li>
+<li><a href="apple-silicon.html">Macs with Apple silicon</a>, to run Lepton without a VM</li>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/getting-started.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#download">Download</a></li>
           <li><a href="#run-it-in-utm">Run it in UTM</a></li>
-          <li><a href="#on-an-ipad">On an iPad</a></li>
           <li><a href="#run-it-with-qemu">Run it with QEMU</a></li>
           <li><a href="#install-to-a-disk">Install to a disk</a></li>
-          <li><a href="#upgrade-to-a-new-release">Upgrade to a new release</a></li>
-          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#first-boot">First boot</a></li>
           <li><a href="#shut-down">Shut down</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
-          <li><a href="#first-boot-after-installing">First boot after installing</a></li>
-          <li><a href="#where-next">Where next</a></li>
+          <li><a href="#see-also">See also</a></li>
         </ul>
       </nav>
   </div>

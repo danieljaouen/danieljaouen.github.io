@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Fuzzy finding (fzf) - Lepton OS docs</title>
-  <meta name="description" content="fzf, and its keys in the shell (C-r, C-t, M-c), the Media Player, SNES, Torrents and IRC.">
+  <meta name="description" content="Choose from any list by typing parts of a name, in the shell, the Media Player, SNES, Torrents and IRC.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec" open>
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html" aria-current="page">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html" aria-current="page">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,25 +200,39 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="fuzzy-finding-fzf">Fuzzy finding: fzf<a class="anchor" href="#fuzzy-finding-fzf" aria-label="Link to this section">#</a></h1>
-<p><code>fzf</code> chooses a line from a list by typing parts of it, as junegunn's <a href="https://github.com/junegunn/fzf">fzf</a>. The letters you type must come in order but needn't be together: <code>mdsrc</code> finds <code>music/david/source.mp3</code>. The best matches are at the bottom, nearest the prompt, and Enter prints the one chosen:</p>
+<p><code>fzf</code> chooses a line from a list as you type parts of it. The letters must come in order but needn't be together: <code>mdsrc</code> finds <code>music/david/source.mp3</code>.</p>
 <pre><code class="language-sh">fzf                           # a file under here
 vim $(fzf)                    # edit it
 git branch | fzf | xargs git switch
 ps | fzf -m                   # Tab marks several
 ls | fzf -f doc               # no screen: just the matches, best first</code></pre>
-<p>Up and Down choose (or the mouse: a click selects, a double click chooses, the wheel moves), Esc gives up. The query is fzf's extended search: words separated by spaces must all match, <code>'word</code> matches exactly, <code>^word</code> at the start, <code>word$</code> at the end, <code>!word</code> leaves lines out, and <code>a | b</code> matches either. A word with a capital letter matches case.</p>
-<p>With nothing piped in, fzf lists the files under the current folder as fzf does (hidden ones too, without <code>.git</code> and <code>node_modules</code>), and you can start typing while they're still being found. <code>$FZF_DEFAULT_COMMAND</code> and <code>$FZF_DEFAULT_OPTS</code> are read as fzf reads them.</p>
+<p>Up and Down (or the mouse) move, Enter chooses, Esc gives up.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>To match</th></tr></thead>
+<tbody>
+<tr><td><code>foo bar</code></td><td>both words</td></tr>
+<tr><td><code>'word</code></td><td>exactly this</td></tr>
+<tr><td><code>^word</code>, <code>word$</code></td><td>at the start, at the end</td></tr>
+<tr><td><code>!word</code></td><td>lines without it</td></tr>
+<tr><td><code>a | b</code></td><td>either</td></tr>
+</tbody></table></div>
+<p>A word with a capital letter matches case. <code>$FZF_DEFAULT_COMMAND</code> and <code>$FZF_DEFAULT_OPTS</code> work as in <a href="https://github.com/junegunn/fzf">the original</a>.</p>
 <h2 id="in-the-shell">In the shell<a class="anchor" href="#in-the-shell" aria-label="Link to this section">#</a></h2>
-<p>lsh has fzf's key bindings (the ones <code>~/.fzf.zsh</code> gives zsh):</p>
-<ul>
-<li><strong>C-r</strong>: choose a command from your history, newest first; what you've typed starts the search. The command comes back to the prompt, to run with Return or change first.</li>
-<li><strong>C-t</strong>: choose files and folders under here (Tab marks several); they go in where the cursor is, quoted as the shell needs.</li>
-<li><strong>M-c</strong>: choose a folder under here and go to it. Alt+C types ç while the accent keys are on (<code>keyboard accents</code>), so press Esc, then <code>c</code>: Esc before a key is Alt with it, as in zsh.</li>
-</ul>
-<h2 id="in-the-media-player-snes-torrents-and-irc">In the Media Player, SNES, Torrents and IRC<a class="anchor" href="#in-the-media-player-snes-torrents-and-irc" aria-label="Link to this section">#</a></h2>
-<p>In the Media Player's and SNES's file lists, <code>/</code> opens fzf over the media (or the games) in every folder below. Type parts of a name, and Enter plays it: in the Media Player, with what comes after it in its folder, or Tab marks several to play just those.</p>
-<p>In <a href="torrents.html">Torrents</a>, <code>/</code> finds a torrent by its name, and C-t in the prompt <code>a</code> opens picks a <code>.torrent</code> file from your home folder.</p>
-<p>In <a href="irc.html">IRC</a>, <code>/list</code> picks a channel to join from the server's, C-x b picks a window by its name, C-r a line you typed before, and C-s finds a line in the window and scrolls back to it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>C-r</code></td><td>choose a command from your history</td></tr>
+<tr><td><code>C-t</code></td><td>put in files and folders; Tab marks several</td></tr>
+<tr><td><code>M-c</code> (press Esc, then <code>c</code>)</td><td>choose a folder and go to it</td></tr>
+</tbody></table></div>
+<h2 id="in-other-programs">In other programs<a class="anchor" href="#in-other-programs" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>Key</th><th>What it finds</th></tr></thead>
+<tbody>
+<tr><td><a href="media.html">Media Player</a>, <a href="snes.html">SNES</a></td><td><code>/</code></td><td>media, or games, in every folder below</td></tr>
+<tr><td><a href="torrents.html">Torrents</a></td><td><code>/</code>, and <code>C-t</code> in the <code>a</code> prompt</td><td>a torrent, a <code>.torrent</code> file</td></tr>
+<tr><td><a href="irc.html">IRC</a></td><td><code>/list</code>, <code>C-x b</code>, <code>C-r</code>, <code>C-s</code></td><td>a channel, a window, what you typed, a line</td></tr>
+</tbody></table></div>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -176,13 +241,13 @@ ls | fzf -f doc               # no screen: just the matches, best first</code></
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/fzf.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/fzf.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#in-the-shell">In the shell</a></li>
-          <li><a href="#in-the-media-player-snes-torrents-and-irc">In the Media Player, SNES, Torrents and IRC</a></li>
+          <li><a href="#in-other-programs">In other programs</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

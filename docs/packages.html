@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>Packages (lpm) - Lepton OS docs</title>
-  <meta name="description" content="Install Elixir and Erlang packages from hex.pm, and official updates for built-in apps.">
+  <title>Elixir packages (lpm) - Lepton OS docs</title>
+  <meta name="description" content="Install Elixir and Erlang packages from hex.pm, and official updates for built-in commands.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
-          <li><a href="git.html">git and GitHub</a></li>
-          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
           <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html" aria-current="page">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html" aria-current="page">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,19 +199,19 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="packages-lpm">Packages: lpm<a class="anchor" href="#packages-lpm" aria-label="Link to this section">#</a></h1>
-<p><code>lpm</code> installs Elixir and Erlang packages directly from <a href="https://hex.pm">hex.pm</a>. It resolves version requirements and dependencies through the Hex API, downloads the tarballs, verifies them against the registry's SHA-256 checksum, and compiles them <em>inside Lepton</em> with the compilers in the image. Installed packages are loaded at every boot.</p>
-<p>Packages are system-wide, so installing, removing and upgrading them takes <a href="users.html">sudo</a>; searching and listing don't.</p>
+<h1 id="elixir-packages-lpm">Elixir packages: lpm<a class="anchor" href="#elixir-packages-lpm" aria-label="Link to this section">#</a></h1>
+<p><code>lpm</code> installs Elixir and Erlang packages from <a href="https://hex.pm">hex.pm</a> for the whole system. It checks each one against the registry and compiles it inside Lepton. Installed packages are loaded at every boot.</p>
 <pre><code class="language-sh">lpm search json
 lpm info jason
-sudo lpm install jason      # or jason@~&gt;1.4, several at once
+sudo lpm install jason      # or jason@~&gt;1.4, or several at once
 elixir -e 'IO.puts Jason.encode!(%{hello: &quot;lepton&quot;})'
-sudo lpm install ./my_tool  # a local Mix project
+sudo lpm install ./my_tool  # a Mix project of yours
 lpm list
-sudo lpm remove jason
-sudo lpm update             # reinstall the packages at their latest version</code></pre>
+sudo lpm update             # the latest versions
+sudo lpm remove jason</code></pre>
+<p>For programs such as <code>htop</code> or <code>jq</code>, see <a href="apps.html">Apps</a>.</p>
 <h2 id="packages-that-add-commands">Packages that add commands<a class="anchor" href="#packages-that-add-commands" aria-label="Link to this section">#</a></h2>
-<p>A package can add shell commands: any module that does <code>use Lepton.Command</code> and defines <code>defcmd</code>s becomes a command when the package loads, so a Lepton tool can be published to hex.pm like any other library.</p>
+<p>A module that does <code>use Lepton.Command</code> adds shell commands when its package loads:</p>
 <pre><code class="language-elixir">defmodule LeptonCowsay do
   use Lepton.Command
 
@@ -169,36 +220,24 @@ sudo lpm update             # reinstall the packages at their latest version</co
     0
   end
 end</code></pre>
-<p>Packages built on Mix-specific features (compile-time config, application callbacks in <code>mix.exs</code>, NIFs) are not supported yet.</p>
-<h2 id="packages-cant-hijack-the-system">Packages can't hijack the system<a class="anchor" href="#packages-cant-hijack-the-system" aria-label="Link to this section">#</a></h2>
-<p>Anyone can publish to hex.pm, so <code>lpm</code> never lets a package silently take over part of the OS:</p>
+<p>Packages that rely on compile-time configuration, application callbacks in <code>mix.exs</code> or NIFs aren't supported.</p>
+<h2 id="what-a-package-cant-do">What a package can't do<a class="anchor" href="#what-a-package-cant-do" aria-label="Link to this section">#</a></h2>
+<p>Anyone can publish to hex.pm, so <code>lpm</code> doesn't let a package take over part of the system:</p>
 <ul>
-<li>a package command named like a built-in (<code>grep</code>, <code>git</code>, <code>poweroff</code>, …) is skipped, and the built-in keeps working;</li>
-<li>a package may not define <code>Lepton.*</code> modules or any module the system already has (Elixir, OTP, Lepton). This is checked before compiling and again after, and package code goes <em>after</em> the system's on the code path;</li>
-<li>only code compiled from the package's sources runs; prebuilt <code>.beam</code> files are discarded.</li>
+<li>a command named like a built-in one is skipped;</li>
+<li>a package can't define modules the system already has;</li>
+<li>only code compiled from the package's sources runs.</li>
 </ul>
-<p>Installing a package still runs its code, so only install packages you trust.</p>
+<p>Installing a package still runs its code, so install only what you trust.</p>
 <h2 id="official-updates-for-built-in-apps">Official updates for built-in apps<a class="anchor" href="#official-updates-for-built-in-apps" aria-label="Link to this section">#</a></h2>
-<p>Built-in apps can be updated from hex.pm without a new ISO, but only by <strong>official updates</strong>.</p>
+<p>Lepton's project can update a built-in command through hex.pm, without a new ISO:</p>
 <pre><code class="language-sh">lpm official               # what's available, and what's installed
-sudo lpm upgrade grep      # install the official update for grep
-sudo lpm upgrade           # refresh all of them (withdrawn ones are reverted)
+sudo lpm upgrade grep      # install the update for grep
+sudo lpm upgrade           # refresh all of them
 sudo lpm revert grep       # back to the built-in grep
-builtin grep ...      # always runs the built-in, even when replaced</code></pre>
-<p>The project publishes a signed list, <a href="https://trylepton.app/official.json">https://trylepton.app/official.json</a> (Ed25519; the signature is in <code>official.json.sig</code>). Each entry names the exact hex package, version and tarball SHA-256, the built-in commands it may stand in for, and every pinned dependency. The public key is compiled into the OS, with a copy at <code>/etc/lepton/official-key.pub</code>.</p>
-<ul>
-<li>A look-alike package isn't in the list.</li>
-<li>A new release pushed from a compromised hex.pm account doesn't match the pinned checksum.</li>
-<li>A tampered list fails the signature, and an <em>older</em> list (a lower <code>serial</code>) is refused, so a withdrawn update can't come back.</li>
-<li>The built-in is never deleted: &quot;replacing&quot; only puts the update first in line. The last verified list is cached for offline use.</li>
-</ul>
-<p>Official updates are maintained by the <a href="https://hex.pm/orgs/lepton"><code>lepton</code> organization on hex.pm</a>, which the signed list names and <code>lpm official</code> shows.</p>
-<h3 id="for-maintainers-publishing-an-official-update">For maintainers: publishing an official update<a class="anchor" href="#for-maintainers-publishing-an-official-update" aria-label="Link to this section">#</a></h3>
-<p>Making a package official takes two things: every hex.pm owner of the package must be the <code>lepton</code> organization or one of its members, <em>and</em> the list must be signed with the Lepton key. After the first publish, hand the package to the organization with <code>mix hex.owner transfer PACKAGE lepton</code>.</p>
-<pre><code class="language-sh">mix hex.user auth        # once; the owner check reads the org's members
-mix lepton.official add lepton_grep 1.2.0 --replaces grep,egrep [--dep NAME@VERSION ...]
-cd site &amp;&amp; git commit -am &quot;Official: lepton_grep 1.2.0&quot; &amp;&amp; git push</code></pre>
-<p><code>add</code> pins the checksums from hex.pm and refuses unless the whole dependency closure is pinned; <code>list</code>, <code>remove</code> and <code>sign</code> manage the list. The signing key and the organization's API key live in the macOS Keychain (<code>lepton-official-signing-key</code> and <code>hex-lepton</code>), never in a repository.</p>
+builtin grep ...           # run the built-in, even when replaced</code></pre>
+<p>Only updates in a list signed by the project are accepted. The list names each package's exact version and checksum, so a look-alike or tampered package is refused. The built-in command is never deleted.</p>
+<p>Maintainers publish these with <code>mix lepton.official</code>; see its documentation in the source.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -207,13 +246,13 @@ cd site &amp;&amp; git commit -am &quot;Official: lepton_grep 1.2.0&quot; &amp;&
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/packages.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/packages.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#packages-that-add-commands">Packages that add commands</a></li>
-          <li><a href="#packages-cant-hijack-the-system">Packages can't hijack the system</a></li>
+          <li><a href="#what-a-package-cant-do">What a package can't do</a></li>
           <li><a href="#official-updates-for-built-in-apps">Official updates for built-in apps</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>

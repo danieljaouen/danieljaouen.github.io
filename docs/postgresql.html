@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Databases (PostgreSQL) - Lepton OS docs</title>
-  <meta name="description" content="PostgreSQL, the database Phoenix apps use: set up with one command (or a desktop icon), run as a service, with psql and PostgreSQL's tools.">
+  <meta name="description" content="Set up PostgreSQL with one command, use psql, and connect your apps.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking</summary>
+          <ul>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>System and services</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="services.html">Services (svc)</a></li>
-          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html" aria-current="page">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
-          <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
-          <li><a href="backups.html">Backups and rollback</a></li>
-          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
-          </ul>
-        </details>
-        <details class="docs-sec">
-          <summary>Networking and the web</summary>
-          <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
-          <li><a href="networking.html">Networking</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
           <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
-          <li><a href="proxy.html">Proxies</a></li>
-          <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
-          <li><a href="tor.html">Tor</a></li>
-          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="postgresql.html" aria-current="page">Databases (PostgreSQL)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>The desktop</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,65 +200,36 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="databases-postgresql">Databases: PostgreSQL<a class="anchor" href="#databases-postgresql" aria-label="Link to this section">#</a></h1>
-<p>Lepton runs <strong>PostgreSQL</strong>, the database <a href="phoenix.html">Phoenix</a> apps (Ecto) use by default: Alpine Linux's build of PostgreSQL 18, installed on demand like <a href="apps.html">Firefox</a>, and run as a <a href="services.html">service</a>.</p>
-<h2 id="setting-it-up">Setting it up<a class="anchor" href="#setting-it-up" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">sudo postgresql setup</code></pre>
-<p>or, on the <a href="desktop.html">classic desktop</a>, double-click <strong>Install PostgreSQL</strong>. Either one:</p>
-<ol>
-<li>installs PostgreSQL (26 packages from Alpine, about 18 MB to download, 49 MB in <code>/var/lib/lepton/apps/postgresql</code>);</li>
-<li>creates the database cluster in <code>/var/lib/lepton/postgresql/18</code> (UTF-8, with the <code>C.UTF-8</code> locale);</li>
-<li>enables and starts the <code>postgresql</code> service, so it also starts at every boot.</li>
-</ol>
-<p>Run it again at any time: it does only what is missing. Afterwards the desktop icon is <strong>PostgreSQL</strong>, and opens <code>psql</code>.</p>
-<p>On an installed system, PostgreSQL and its data are kept on the data partition. On the live ISO they are kept in memory and are gone after a reboot.</p>
+<p>installs PostgreSQL 18 (about 18 MB), creates a database cluster, and starts it now and at every boot. On the <a href="desktop.html">classic desktop</a>, <strong>Install PostgreSQL</strong> does the same.</p>
 <pre><code class="language-sh">postgresql                  # installed? running? how to connect
-svc status postgresql       # the service
-svc logs postgresql         # PostgreSQL's log
+svc logs postgresql
 sudo svc restart postgresql</code></pre>
 <h2 id="psql">psql<a class="anchor" href="#psql" aria-label="Link to this section">#</a></h2>
-<p><code>psql</code> is PostgreSQL's SQL shell, with Lepton's line editor in front of it (history in <code>~/.psql_history</code>, <code>C-r</code> to search it). It connects as the <code>postgres</code> superuser role.</p>
 <pre><code class="language-text">$ psql
 psql 18.7: PostgreSQL's SQL shell. \? for help, \q or C-d to quit.
 postgres=# create table notes (id serial primary key, body text);
 CREATE TABLE
 postgres=# insert into notes (body) values ('hello');
 INSERT 0 1
-postgres=# select * from notes;
- id | body
-----+-------
-  1 | hello
-(1 row)
-
 postgres=# \q</code></pre>
-<p>End each statement with <code>;</code>: a statement can run over several lines. Backslash commands work as in psql everywhere: <code>\l</code> lists the databases, <code>\c NAME</code> connects to one, <code>\dt</code> lists the tables, <code>\d NAME</code> describes one, <code>\x</code> turns expanded output on and off. <code>C-c</code> cancels a statement that is taking too long.</p>
-<p><code>psql -c SQL</code>, <code>psql -f FILE</code>, and input from a pipe or file run as a script:</p>
+<p>End each statement with <code>;</code>. <code>\l</code> lists the databases, <code>\c NAME</code> connects to one, <code>\dt</code> lists its tables and <code>\d NAME</code> describes one.</p>
 <pre><code class="language-sh">psql -c 'select version()'
-psql myapp_dev &lt; schema.sql</code></pre>
-<p>PostgreSQL's other tools are on the path once it's installed: <code>createdb</code>, <code>dropdb</code>, <code>createuser</code>, <code>dropuser</code>, <code>pg_dump</code>, <code>pg_dumpall</code>, <code>pg_restore</code>, <code>pg_isready</code>, <code>vacuumdb</code>, <code>reindexdb</code>, <code>clusterdb</code>, <code>pgbench</code>, <code>pg_basebackup</code> and <code>pg_controldata</code>.</p>
-<pre><code class="language-sh">createdb myapp_dev
+psql myapp_dev &lt; schema.sql
+createdb myapp_dev
 pg_dump myapp_dev &gt; myapp.sql</code></pre>
-<h2 id="connecting-and-passwords">Connecting, and passwords<a class="anchor" href="#connecting-and-passwords" aria-label="Link to this section">#</a></h2>
-<p>PostgreSQL listens on <code>localhost:5432</code>, for programs on this machine only, and on a socket in <code>/run/postgresql</code>.</p>
-<ul>
-<li><strong>Through the socket</strong> (<code>psql</code>, <code>createdb</code> and the rest), no password is asked: they connect as the <code>postgres</code> role (<code>PGUSER=postgres</code> is set in <code>/etc/lshrc</code>). Lepton's <a href="users.html">accounts</a> aren't a boundary here, as elsewhere in Lepton.</li>
-<li><strong>Over TCP</strong> (Phoenix and Ecto), a password is needed: the <code>postgres</code> role's is <code>postgres</code>, which is what a new Phoenix app's <code>config/dev.exs</code> expects, so it works as generated:</li>
-</ul>
-<pre><code class="language-elixir">config :myapp, Myapp.Repo,
-  username: &quot;postgres&quot;,
-  password: &quot;postgres&quot;,
-  hostname: &quot;localhost&quot;,
-  database: &quot;myapp_dev&quot;</code></pre>
-<p>For anything beyond development, give the role a password of your own, and the app a role of its own:</p>
+<p>PostgreSQL's other tools are there too.</p>
+<h2 id="connecting-your-app">Connecting your app<a class="anchor" href="#connecting-your-app" aria-label="Link to this section">#</a></h2>
+<p>PostgreSQL listens on <code>localhost:5432</code>, for this machine only. The <code>postgres</code> role's password is <code>postgres</code>, as a new <a href="phoenix.html">Phoenix</a> app expects. In the shell, no password is asked.</p>
+<p>For anything beyond development, change it, and give each app a role of its own:</p>
 <pre><code class="language-sh">psql -c &quot;ALTER USER postgres PASSWORD 'a long secret'&quot;
 psql -c &quot;CREATE ROLE myapp LOGIN PASSWORD 'another secret' CREATEDB&quot;</code></pre>
-<p>To reach PostgreSQL from another computer, use an <a href="ssh.html">SSH tunnel</a> rather than opening the port. To open it anyway, change <code>listen_addresses</code> in <code>/var/lib/lepton/postgresql/18/postgresql.conf</code> and add a <code>host</code> line to <code>pg_hba.conf</code> next to it, then <code>sudo svc restart postgresql</code>.</p>
-<h2 id="how-it-runs">How it runs<a class="anchor" href="#how-it-runs" aria-label="Link to this section">#</a></h2>
-<p>PostgreSQL refuses to run as root, so it runs as the <code>postgres</code> system account (user ID 70, as on Alpine), which owns the cluster's files. Stopping the service (and powering off) shuts PostgreSQL down cleanly: open transactions are rolled back and everything is written out first.</p>
-<p>Its settings are PostgreSQL's defaults, plus Lepton's at the end of <code>postgresql.conf</code> (where it listens, and its log going to the service's). Change them there, then restart the service.</p>
-<h2 id="removing-it">Removing it<a class="anchor" href="#removing-it" aria-label="Link to this section">#</a></h2>
+<p>To reach it from another computer, use an SSH tunnel (<code>ssh -L 5432:localhost:5432 alice@lepton</code>, run there) rather than opening the port.</p>
+<h2 id="settings-and-files">Settings and files<a class="anchor" href="#settings-and-files" aria-label="Link to this section">#</a></h2>
+<p>The databases and <code>postgresql.conf</code> are in <code>/var/lib/lepton/postgresql/18</code>. After changing a setting, restart the service.</p>
+<p>To remove PostgreSQL but keep the databases:</p>
 <pre><code class="language-sh">sudo svc disable --now postgresql
 sudo app remove postgresql</code></pre>
-<p>removes the programs and keeps the databases in <code>/var/lib/lepton/postgresql</code>. To delete those too: <code>sudo rm -r /var/lib/lepton/postgresql</code>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -217,16 +239,14 @@ sudo app remove postgresql</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/postgresql.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/postgresql.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#setting-it-up">Setting it up</a></li>
           <li><a href="#psql">psql</a></li>
-          <li><a href="#connecting-and-passwords">Connecting, and passwords</a></li>
-          <li><a href="#how-it-runs">How it runs</a></li>
-          <li><a href="#removing-it">Removing it</a></li>
+          <li><a href="#connecting-your-app">Connecting your app</a></li>
+          <li><a href="#settings-and-files">Settings and files</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

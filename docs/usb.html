@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>USB, hubs and displays - Lepton OS docs</title>
-  <meta name="description" content="USB hubs and docks, devices plugged in while Lepton runs, and second displays for the desktop (extended or mirrored).">
+  <title>USB devices - Lepton OS docs</title>
+  <meta name="description" content="Plug in keyboards, mice, hubs and adapters, see what is connected, and pass devices to a VM.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html" aria-current="page">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html" aria-current="page">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,63 +199,45 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="usb-hubs-and-displays">USB, hubs and displays<a class="anchor" href="#usb-hubs-and-displays" aria-label="Link to this section">#</a></h1>
-<h2 id="usb-devices-and-hubs">USB devices and hubs<a class="anchor" href="#usb-devices-and-hubs" aria-label="Link to this section">#</a></h2>
-<p>Plug things in directly or through a hub (or hubs of hubs) and they work the same way. The Linux kernel enumerates every hub's ports. When a device appears, Lepton loads its driver within a second:</p>
+<h1 id="usb-devices">USB devices<a class="anchor" href="#usb-devices" aria-label="Link to this section">#</a></h1>
+<p>Plug things in, directly or through a hub, and Lepton loads their driver within a second:</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Device</th><th>Driver</th><th>What you get</th></tr></thead>
+<thead><tr><th>Device</th><th>What you get</th></tr></thead>
 <tbody>
-<tr><td>keyboards, mice, touchpads, tablets</td><td><code>usbhid</code> and others</td><td>they work at once (below)</td></tr>
-<tr><td>USB sticks, drives and card readers</td><td><code>usb-storage</code>, <code>uas</code></td><td>mounted under <code>/media</code> (<a href="storage.html">USB drives and SD cards</a>)</td></tr>
-<tr><td>Wi-Fi adapters</td><td>see <a href="networking.html">Networking</a></td><td>a wireless interface</td></tr>
-<tr><td>Ethernet ports (docks, adapters)</td><td><code>r8152</code>, <code>ax88179_178a</code>, <code>asix</code>, <code>cdc_ether</code>, <code>cdc_ncm</code></td><td>an interface, configured with DHCP</td></tr>
-<tr><td>USB display adapters</td><td><code>udl</code>, <code>gud</code></td><td>another display for the desktop (below)</td></tr>
+<tr><td>keyboards, mice, touchpads, tablets</td><td>they work at once</td></tr>
+<tr><td>drives, sticks, card readers</td><td>mounted under <code>/media</code>: see <a href="storage.html">Drives</a></td></tr>
+<tr><td>Wi-Fi adapters</td><td><a href="wifi.html#adapters">Wi-Fi</a></td></tr>
+<tr><td>Ethernet adapters and docks</td><td>a network, set up by itself</td></tr>
+<tr><td>USB display adapters</td><td>another <a href="displays.html">display</a></td></tr>
+<tr><td>headsets, microphones, webcams</td><td><a href="sound.html">sound</a>, the <a href="camera.html">Camera</a></td></tr>
 </tbody></table></div>
-<p><code>usb</code> (or <code>lsusb</code>) shows the devices as a tree. Each device is named by its port path: <code>1-1.2</code> is port 2 of the hub on port 1 of bus 1. Each line shows the device's ID, what it is, its speed and its driver. After the arrow is what the device became:</p>
+<pre><code class="language-sh">usb          # the devices, as a tree of hubs and ports
+input        # the keyboards, mice and tablets</code></pre>
 <pre><code class="language-text">$ usb
 usb1  xHCI Host Controller (root hub, 4 ports) [480 Mbit/s]
   1-1 0409:55aa  QEMU USB Hub (hub, 8 ports) [12 Mbit/s]
     1-1.1 0627:0001  QEMU USB Keyboard (HID) [12 Mbit/s; usbhid] -&gt; event2
-    1-1.2 0627:0001  QEMU USB Mouse (HID) [12 Mbit/s; usbhid] -&gt; event4
-    1-1.3 46f4:0001  QEMU USB HARDDRIVE (storage) [12 Mbit/s; usb-storage] -&gt; sda
-  1-2 0627:0001  QEMU USB Tablet (HID) [480 Mbit/s; usbhid] -&gt; event1
-  1-4 0525:a4a2  RNDIS/QEMU USB Network Device (communications) [12 Mbit/s; cdc_ether] -&gt; usb0
-usb2  xHCI Host Controller (root hub, 4 ports) [5 Gbit/s]</code></pre>
-<h2 id="keyboards-and-mice">Keyboards and mice<a class="anchor" href="#keyboards-and-mice" aria-label="Link to this section">#</a></h2>
-<p>Any USB keyboard works, at the console and on the desktop (and so do <a href="bluetooth.html">Bluetooth</a> ones, once paired). Mice, trackballs, touchpads, drawing tablets and touchscreens work on the desktop (<a href="desktop.html">Photon</a> and the classic desktop). Plug them in at any time, directly, through a hub, or through a wireless receiver.</p>
-<p>Most devices need only the standard HID driver. Lepton also has the drivers for Apple keyboards, Magic Mouse and Magic Trackpad, Logitech's Unifying and Bolt receivers, Microsoft, Lenovo, Cherry, ASUS and Elan devices, Wacom tablets and multi-touch touchpads, and loads them when one appears.</p>
-<ul>
-<li><strong>Mice</strong>: the wheel scrolls, a tilting or second wheel scrolls sideways, and every button (side buttons too) reaches the program under the pointer.</li>
-<li><strong>Touchpads</strong> work as on a Mac: one finger moves the pointer, a tap clicks (a two-finger tap right-clicks, a three-finger tap middle-clicks), two fingers scroll (up and down, and sideways), and pressing the pad clicks (with two fingers on it, a right click). To select text or drag, press the pad with one finger and, holding it down, move another: the pointer follows the finger that moves. While you type, taps are ignored (for half a second after a key, as on a Mac), so a palm brushing the pad doesn't click; pressing the pad still does. The pointer doesn't move during a tap (a finger tapping wobbles a little): it starts moving once the finger has moved about 3 mm or stayed down a fifth of a second, so a tap on a small target, like a tab's ×, clicks it. Clicks are the same: while the pad is pressed, and for a double click's time after (0.4 seconds), the pointer stays put until the finger has moved about 3 mm, so a finger rolling as it presses doesn't turn a double click on a word into a drag that selects part of it. To drag, keep moving: the pointer catches up at once. Scrolling follows <code>mouse scroll</code> (natural by default), and the pointer's speed <code>mouse speed</code> (or the Start menu's Settings). Laptops' built-in touchpads and touchscreens, which sit on an I2C bus rather than USB, work too: HID over I2C (most of them, described by ACPI or the device tree), and Elan, Cypress, Atmel and Synaptics ones. Their drivers, and those of the I2C controllers of Qualcomm, Rockchip, NVIDIA Tegra and Raspberry Pi machines, load at startup when the hardware is there. (A virtual machine has none: UTM and QEMU give a USB pointer.)</li>
-<li><strong>Tablets and touchscreens</strong> map their surface onto the display.</li>
-<li><strong>Keyboards</strong>: every key, with the US layout. The volume keys set the volume (see <a href="sound.html">Sound</a>).</li>
-</ul>
-<p><code>input</code> lists the input devices, what Lepton takes each for, and the USB port it's on:</p>
-<pre><code class="language-text">$ input
-event0   other     Power Button
-event1   tablet    QEMU QEMU USB Tablet  (USB 1-2)
-event2   keyboard  QEMU QEMU USB Keyboard  (USB 1-1.1)</code></pre>
-<p>At the text console a mouse does nothing (there is no console pointer).</p>
-<p><strong>In UTM</strong>, USB devices reach the VM one at a time. Turn on <strong>Input → USB Sharing</strong> in the VM's settings, then click the <strong>USB</strong> icon in the toolbar and choose a device. macOS keeps the hubs themselves, so a device behind a hub on your desk shows up in the VM as if it were plugged in directly. You rarely need to pass a keyboard or mouse: UTM already gives the VM a keyboard and pointer that follow your Mac's. A device you do pass belongs to the VM until you take it back, so keep another one for the Mac. Hubs show up as hubs on real hardware and in QEMU (<code>mix lepton.qemu</code> plugs its keyboard into a virtual hub).</p>
-<h2 id="displays">Displays<a class="anchor" href="#displays" aria-label="Link to this section">#</a></h2>
-<p><a href="desktop.html">Photon</a> (and the classic desktop) uses every display the kernel has a framebuffer for (<code>/dev/fb0</code>, <code>/dev/fb1</code>, ...):</p>
-<ul>
-<li><strong>a second display of the VM.</strong> In UTM, add a second <strong>Display</strong> device in the VM's settings and set its <strong>Emulated Display Card</strong> to <code>virtio-gpu-pci</code> (or <code>virtio-gpu-gl-pci</code>), not the default <code>virtio-ramfb</code>; UTM then opens a second window. With QEMU, run <code>mix lepton.qemu --displays 2</code>.  A VM can have only one ramfb display (the firmware's framebuffer), and <code>virtio-ramfb</code> is a virtio GPU plus a ramfb. With two <code>virtio-ramfb</code> displays (or two <code>ramfb</code>), QEMU refuses to start the VM, before Lepton runs: <em>duplicate fw_cfg file name: vgaroms/vgabios-ramfb.bin</em> (or <em>etc/ramfb</em>). Keep the first display as it is and change the other one's card to <code>virtio-gpu-pci</code>.</li>
-<li><strong>a USB display adapter</strong> (passed to the VM like any USB device): adapters with DisplayLink's USB 2.0 chips (DL-120, DL-160, DL-165, DL-195) through the <code>udl</code> driver, and Generic USB Display gadgets (a Raspberry Pi acting as a monitor, for example) through <code>gud</code>.</li>
-</ul>
-<p>Displays plugged in while the desktop runs join it within two seconds, and a display that goes away leaves it. Photon draws on each through KMS when a DRM driver is behind it (virtio-gpu, <code>udl</code> and <code>gud</code> are DRM drivers), else through its framebuffer device; see <a href="desktop.html#how-the-screen-is-drawn">How the screen is drawn</a>.</p>
-<pre><code class="language-sh">photon display           # the displays and how they're arranged
-photon display extend    # one desktop across them, side by side (the default)
-photon display mirror    # the same picture on every display</code></pre>
-<p><strong>Extended</strong> (the default): the displays sit left to right. The first (<code>/dev/fb0</code>, where the console was) is the primary display, and the next one continues to its right. Move the pointer off the right edge, or drag a window there, to reach the next display. New windows open on the primary display, and maximizing fills the display the window's title bar is on. The classic desktop's taskbar and Start menu stay on the primary display. The desktop is as tall as the primary display. A taller display shows black below that, and a shorter one shows only the top part.</p>
-<p><strong>The pointer.</strong> A mouse moves across all the displays. The VM's own pointer (UTM's and QEMU's tablet) belongs to one display. UTM has one, for the first display. <code>mix lepton.qemu --displays 2</code> gives each window its own. To move a window from the keyboard, press <strong>Alt+Shift+Right</strong> (or <strong>Left</strong>): the focused window moves to the next (or previous) display. <strong>Ctrl+Alt+Right</strong> (or <strong>Left</strong>) moves it to the display beside it on that side.</p>
-<p><strong>Mirrored</strong>: every display shows the primary display's picture, scaled to fit and centred, with black bars where the shapes differ.</p>
-<h3 id="hdmi-on-a-usb-c-hub-or-dock">HDMI on a USB-C hub or dock<a class="anchor" href="#hdmi-on-a-usb-c-hub-or-dock" aria-label="Link to this section">#</a></h3>
-<p>An HDMI port on a USB-C hub is one of two kinds, and they behave differently:</p>
-<ul>
-<li><strong>DisplayPort Alternate Mode</strong>, used by most USB-C hubs with HDMI. The picture comes from the computer's own graphics, carried on spare wires of the USB-C cable; it isn't a USB device. On a Mac, macOS drives that monitor and the VM can't take it over. Instead, drag UTM's window (or the VM's second display window) onto that monitor and make it full screen.</li>
-<li><strong>DisplayLink</strong> docks send the picture over USB, so the dock's display chip can be passed to the VM. Lepton drives DisplayLink's older USB 2.0 chips (<code>udl</code>). Newer ones (the DL-3000, DL-5000 and DL-6000 series in most USB 3 docks) need DisplayLink's closed-source driver, which Lepton doesn't have.</li>
-</ul>
+    1-1.3 46f4:0001  QEMU USB HARDDRIVE (storage) [12 Mbit/s; usb-storage] -&gt; sda</code></pre>
+<h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
+<p>USB devices reach the VM one at a time:</p>
+<ol>
+<li>Turn on <strong>Input → USB Sharing</strong> in the VM's settings.</li>
+<li>While it runs, click the <strong>USB</strong> icon in the toolbar and choose the device.</li>
+</ol>
+<p>A device you pass belongs to the VM until you take it back. Your Mac's own keyboard and pointer work without this.</p>
+<h2 id="touchpads">Touchpads<a class="anchor" href="#touchpads" aria-label="Link to this section">#</a></h2>
+<p>Touchpads work as on a Mac:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Gesture</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>tap, or press</td><td>click</td></tr>
+<tr><td>tap or press with two fingers</td><td>right-click</td></tr>
+<tr><td>tap with three fingers</td><td>middle-click</td></tr>
+<tr><td>two fingers</td><td>scroll</td></tr>
+<tr><td>press with one finger, move another</td><td>drag</td></tr>
+</tbody></table></div>
+<p>Taps are ignored while you type. There is no tap-and-drag, pinch or swipe. For the speed and the scrolling direction, see <a href="settings.html">Settings</a>.</p>
+<p>On the text console, outside the desktop, a mouse does nothing.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -212,17 +245,21 @@ photon display mirror    # the same picture on every display</code></pre>
 <tr><td><a href="commands.html#cmd-usb"><code>usb</code></a></td><td>USB devices as a tree: hubs, their ports and what is plugged in</td><td><code>usb</code></td></tr>
 <tr><td><a href="commands.html#cmd-input"><code>input</code></a></td><td>keyboards, mice, touchpads and tablets: the input devices and what each is</td><td><code>input</code></td></tr>
 </tbody></table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="displays.html">More than one display</a> <span class="anchor-target" id="displays"></span></li>
+</ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/usb.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/usb.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#usb-devices-and-hubs">USB devices and hubs</a></li>
-          <li><a href="#keyboards-and-mice">Keyboards and mice</a></li>
-          <li><a href="#displays">Displays</a></li>
+          <li><a href="#in-utm">In UTM</a></li>
+          <li><a href="#touchpads">Touchpads</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#see-also">See also</a></li>
         </ul>
       </nav>
   </div>

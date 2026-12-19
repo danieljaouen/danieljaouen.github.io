@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Services (svc) - Lepton OS docs</title>
-  <meta name="description" content="Start, stop and restart long-running apps, like systemd.">
+  <meta name="description" content="Start, stop and restart long-running programs, and start them at boot, with systemd's unit files.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html" aria-current="page">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,110 +200,96 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="services-svc">Services: svc<a class="anchor" href="#services-svc" aria-label="Link to this section">#</a></h1>
-<p><code>svc</code> (also <code>systemctl</code>) starts, stops and restarts long-running apps, restarts them when they fail, starts enabled ones at boot and keeps their logs.</p>
-<p>Services are system-wide and run as root, so starting, stopping, enabling, creating and editing them takes <a href="users.html">sudo</a>. Anyone can list them, see their status and read their logs.</p>
+<p><code>svc</code> (also <code>systemctl</code>) runs programs in the background, restarts them when they fail, starts them at boot and keeps their logs. Anyone can look; changing services takes <a href="users.html">sudo</a>.</p>
 <pre><code class="language-sh">svc                              # every service: state, PID, uptime
-sudo svc start hello             # an example service that ships with Lepton
-svc status hello                 # state, PID, restarts and the last log lines
-svc logs hello -f                # follow its output (also: journalctl -u hello -f)
-sudo svc stop hello              # stops it and every process it started
 sudo svc new clock 'while true; do date; sleep 60; done'
-sudo svc enable --now clock      # start now and at every boot</code></pre>
-<h2 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
+sudo svc enable --now clock      # start now, and at every boot
+svc logs clock -f                # follow its output; C-c stops
+sudo svc disable --now clock</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>svc</code> / <code>svc list</code></td><td>every service with its state, PID and uptime</td></tr>
-<tr><td><code>svc status NAME</code></td><td>details and the last 10 log lines</td></tr>
-<tr><td><code>svc start / stop / restart NAME…</code></td><td>control services</td></tr>
-<tr><td><code>svc enable / disable [--now] NAME</code></td><td>start at boot (<code>--now</code> also starts or stops it)</td></tr>
-<tr><td><code>svc logs NAME [-n N] [-f]</code></td><td>the log; <code>-f</code> follows it until <code>C-c</code></td></tr>
-<tr><td><code>svc cat NAME</code></td><td>show the unit file</td></tr>
-<tr><td><code>svc new NAME COMMAND…</code></td><td>create <code>~/.config/lepton/services/NAME.service</code> (root's: <code>/root/.config/…</code>)</td></tr>
-<tr><td><code>svc edit NAME</code></td><td>edit a unit in <code>le</code> (in <a href="editor.html#unit-files-systemd-mode">systemd mode</a>: completion, help, a check on save); editing a shipped unit makes your own copy</td></tr>
-<tr><td><code>svc is-active / is-enabled NAME</code></td><td>for scripts: exit status 0 means yes</td></tr>
-<tr><td><code>journalctl -u NAME [-n N] [-f]</code></td><td>the same log, systemd-style</td></tr>
+<tr><td><code>svc status NAME</code></td><td>details, and the last 10 log lines</td></tr>
+<tr><td><code>svc start</code>, <code>stop</code>, <code>restart NAME…</code></td><td>control services</td></tr>
+<tr><td><code>svc enable</code>, <code>disable [--now] NAME</code></td><td>start at boot, or not (<code>--now</code>: start or stop it too)</td></tr>
+<tr><td><code>svc logs NAME [-n N] [-f]</code></td><td>the log (also <code>journalctl -u NAME</code>)</td></tr>
+<tr><td><code>svc new NAME COMMAND…</code></td><td>make a service</td></tr>
+<tr><td><code>svc edit NAME</code>, <code>svc cat NAME</code></td><td>edit its unit file in <a href="editor-modes.html#unit-files-systemd-mode">le</a>, or show it</td></tr>
+<tr><td><code>svc is-active</code>, <code>is-enabled NAME</code></td><td>for scripts: exit status 0 means yes</td></tr>
 </tbody></table></div>
 <h2 id="unit-files">Unit files<a class="anchor" href="#unit-files" aria-label="Link to this section">#</a></h2>
-<p>A service is a unit file in systemd syntax, named <code>NAME.service</code>, in <code>~/.config/lepton/services/</code> (yours; it persists on an installed system) or <code>/etc/lepton/services/</code> (shipped with Lepton). Yours override a shipped unit with the same name. <code>ExecStart</code> is any <code>lsh</code> command line.</p>
+<p>A service is a <code>NAME.service</code> file in systemd's format. Yours are in <code>/root/.config/lepton/services/</code>; Lepton's are in <code>/etc/lepton/services/</code>. Yours win over Lepton's of the same name.</p>
 <pre><code class="language-ini">[Unit]
 Description=Static web server for ~/public (port 8080)
-After=network-online.target   # wait for a network address (see below)
+After=network-online.target   # wait for a network address
 
 [Service]
 ExecStart=mkdir -p ~/public &amp;&amp; httpd -p 8080 ~/public
-Restart=on-failure      # no (default) | on-failure | always
+Restart=on-failure      # no (the default), on-failure or always
 RestartSec=2            # seconds before a restart (default 1)
 Environment=GREETING=hi &quot;NAME=a b&quot;
-WorkingDirectory=~      # default: your home (with User=, the account's)
+WorkingDirectory=~      # must exist; default: the account's home
 User=www-data           # run as this account (default: root)
 TimeoutStopSec=5        # wait this long before killing on stop
 
 [Install]
 WantedBy=multi-user.target   # in a shipped unit: on by default</code></pre>
-<p>Other keys are ignored, and <code>svc status</code> lists them.</p>
-<h3 id="order-after-requires-wants">Order: <code>After=</code>, <code>Requires=</code>, <code>Wants=</code><a class="anchor" href="#order-after-requires-wants" aria-label="Link to this section">#</a></h3>
-<p>As in systemd, <code>[Unit]</code> says what a service needs and waits for (each key takes names, separated by spaces, and may be repeated):</p>
+<p><code>ExecStart</code> is any shell command line. Other keys are ignored, and <code>svc status</code> lists them.</p>
+<h2 id="order-after-requires-wants">Order: After, Requires, Wants<a class="anchor" href="#order-after-requires-wants" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><code>After=docker.service</code></td><td>if Docker is being started too (at boot, or by <code>Requires=</code>), wait until it is up: running, and for Docker answering on its socket</td></tr>
+<tr><td><code>After=docker.service</code></td><td>if Docker is starting too, wait until it is up</td></tr>
 <tr><td><code>After=network-online.target</code></td><td>wait until the network has an address</td></tr>
-<tr><td><code>Requires=docker.service</code></td><td>start Docker first; if it can't start, neither does this. <code>svc stop docker</code> stops this first, and <code>svc restart docker</code> starts it again after</td></tr>
+<tr><td><code>Requires=docker.service</code></td><td>start Docker first, and stop with it; don't start if it can't</td></tr>
 <tr><td><code>Wants=docker.service</code></td><td>start Docker first, but start anyway if it fails</td></tr>
 </tbody></table></div>
-<p>A wait gives up after 90 seconds, and the service starts anyway; what it waited for is in its log (<code>svc logs NAME</code>). A service whose command is <code>docker run ...</code> waits for Docker as if it said <code>After=docker.service</code> (<a href="docker.html#a-container-as-a-service">a container as a service</a>). At boot, services that wait for nothing start at once, the others as soon as what they wait for is up.</p>
-<h3 id="running-as-another-account-user">Running as another account (<code>User=</code>)<a class="anchor" href="#running-as-another-account-user" aria-label="Link to this section">#</a></h3>
-<p>A service runs as root unless its unit names an account with <code>User=</code>. For a web app behind <code>httpd</code>, use <code>www-data</code>, a system account made for that (user and group 82, home <code>/var/www</code>; no one logs in as it). This is how nginx and the apps behind it run on other systems: the server that takes the connections on ports 80 and 443 (<code>httpd</code>, as a root service) passes each request on to the app, which runs with nobody's rights but its own.</p>
-<p>With <code>User=</code>, the command runs in Lepton's shell as that account (its rights, <code>HOME</code>, <code>USER</code>; <code>WorkingDirectory</code> defaults to its home, made for it if missing), and the native programs it starts run with the account's user ID: Mix, and so Phoenix, or an app's commands. Give it the files it writes: <code>sudo chown -R www-data /srv/myapp</code>. <code>httpd</code> itself needs root for ports below 1024, so leave <code>User=</code> out of its unit (or use a port above, <code>-p 8080</code>).</p>
+<p>A wait ends after 90 seconds, and the service starts anyway.</p>
+<h2 id="running-as-another-account-user">Running as another account: User<a class="anchor" href="#running-as-another-account-user" aria-label="Link to this section">#</a></h2>
+<p>A service runs as root unless it has <code>User=</code>. <span class="anchor-target" id="running-as-another-account-user"></span> For a web app, use <code>www-data</code>, an account made for that: it has no rights but over the files you give it.</p>
+<pre><code class="language-sh">sudo chown -R www-data /srv/myapp</code></pre>
+<p><a href="web.html"><code>httpd</code></a> itself needs root for ports below 1024.</p>
 <h2 id="how-services-behave">How services behave<a class="anchor" href="#how-services-behave" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>Each run is a Lepton process tree under PID 1, so it shows in <code>ps</code>: <code>svc NAME</code>, and the service's command under it (<code>svc cron</code>, then <code>crond</code>). Stopping a service ends the whole tree (a terminate signal, then a kill after <code>TimeoutStopSec</code>), and with it what the tree started: native Linux programs it ran (tor, PostgreSQL: they get SIGTERM, then SIGKILL 10 seconds later) and servers' listening ports. <code>svc stop</code> returns once the native programs have exited too (killed after <code>TimeoutStopSec</code>), and an automatic restart waits for them, so the next start finds the service's ports free.</li>
-<li>A clean exit leaves the service <code>inactive</code>; a non-zero exit or a kill marks it <code>failed</code>, and <code>Restart=</code> decides whether it comes back. The restarts stop after 5 starts in 10 seconds, as in systemd; a manual <code>svc start</code> resets that.</li>
-<li>A <code>WorkingDirectory=</code> that doesn't exist fails the service once, saying so in its log (<code>WorkingDirectory=/srv/myapp: no such directory</code>), and it isn't restarted: starting again wouldn't make the folder. On an installed system <code>/srv</code>, <code>/var/www</code>, <code>/home</code> and <code>/root</code> are kept across restarts; other folders outside them reset at boot.</li>
-<li>Output goes to <code>/var/lib/lepton/log/NAME.log</code> (rotated at 1 MiB), so on an installed system the log survives reboots.</li>
-<li>Enabled services start at boot, once the data partition is mounted; the list is kept in <code>/var/lib/lepton/services</code>. Every service is stopped cleanly before power-off and reboot.</li>
+<li>Stopping a service ends everything it started.</li>
+<li>A service that exits with an error is <code>failed</code>, and <code>Restart=</code> decides whether it comes back. After 5 starts in 10 seconds, Lepton gives up until you start it yourself.</li>
+<li>The log is <code>/var/lib/lepton/log/NAME.log</code>.</li>
+<li>Every service is stopped cleanly before power-off.</li>
 </ul>
-<h2 id="shipped-services">Shipped services<a class="anchor" href="#shipped-services" aria-label="Link to this section">#</a></h2>
-<ul>
-<li><strong>hello</strong>: says hello every two seconds. The tutorial uses it.</li>
-<li><strong>httpd</strong>: serves <code>~/public</code> on port 8080 with <code>httpd</code>.</li>
-<li><strong>sshd</strong>: the <a href="ssh.html#logging-in-to-lepton">SSH server</a>, keys only. Off until you run <code>sudo svc enable --now sshd</code>.</li>
-</ul>
-<ul>
-<li><strong>cron</strong>: runs the jobs in everyone's <a href="cron.html">crontab</a>. On by default.</li>
-<li><strong>ntpd</strong>: keeps the clock right and finds the <a href="time.html">time zone</a>. On by default.</li>
-<li><strong>cups</strong>: <a href="printing.html">printing</a>: the queue, and IPP on 127.0.0.1:631. On by default.</li>
-<li><strong>postgresql</strong>: the <a href="postgresql.html">PostgreSQL</a> database server, on localhost:5432. Off until <code>sudo postgresql setup</code> installs PostgreSQL and enables it.</li>
-</ul>
-<p>Only <code>cron</code>, <code>ntpd</code> and <code>cups</code> start by themselves: a shipped unit with an <code>[Install]</code> section (<code>WantedBy=</code>) is on until you disable it, as systemd's presets do. The others start only when you start or enable them.</p>
-<h2 id="httpd">httpd<a class="anchor" href="#httpd" aria-label="Link to this section">#</a></h2>
-<p><code>httpd [-p PORT] [DIR]</code> serves a directory over HTTP (and, with more options, HTTPS in front of a web app: see <a href="web.html">the web server</a>). It makes a good first service:</p>
-<pre><code class="language-sh">sudo mkdir -p /root/public &amp;&amp; echo 'hello' | sudo tee /root/public/index.html
-sudo svc start httpd
-curl http://localhost:8080/</code></pre>
+<h2 id="services-that-come-with-lepton">Services that come with Lepton<a class="anchor" href="#services-that-come-with-lepton" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Service</th><th>What it does</th><th>On by default</th></tr></thead>
+<tbody>
+<tr><td><code>cron</code></td><td><a href="cron.html">scheduled jobs</a></td><td>yes</td></tr>
+<tr><td><code>ntpd</code></td><td><a href="time.html">the clock and time zone</a></td><td>yes</td></tr>
+<tr><td><code>cups</code></td><td><a href="printing.html">printing</a></td><td>yes</td></tr>
+<tr><td><code>sshd</code></td><td><a href="ssh-server.html">the SSH server</a></td><td>no</td></tr>
+<tr><td><code>httpd</code></td><td><a href="web.html">the web server</a>, on <code>/root/public</code> and port 8080</td><td>no</td></tr>
+<tr><td><code>postgresql</code></td><td><a href="postgresql.html">PostgreSQL</a>, once set up</td><td>no</td></tr>
+<tr><td><code>hello</code></td><td>says hello every two seconds, to try things with</td><td>no</td></tr>
+</tbody></table></div>
+<p>Apps such as <a href="docker.html">Docker</a> and <a href="tor.html">Tor</a> add theirs.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
-<p>Only simple services: <code>After=</code>, <code>Requires=</code> and <code>Wants=</code> but not <code>Before=</code>, <code>BindsTo=</code> or other dependencies, readiness only for Docker (other services are up once started), and no timers (see <a href="cron.html">cron</a>), socket activation or resource limits.</p>
+<p>No <code>Before=</code>, <code>BindsTo=</code>, timers (use <a href="cron.html">cron</a>), socket activation or resource limits. A service counts as up once it has started; only Docker is asked whether it is ready.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-svc"><code>svc</code></a></td><td>start, stop and restart long-running services (like systemctl)</td><td><code>svc [list|status|start|stop|restart|enable|disable|logs|cat|new|edit] ...</code></td></tr>
 <tr><td><a href="commands.html#cmd-journalctl"><code>journalctl</code></a></td><td>show service logs (journalctl -u NAME [-n N] [-f])</td><td><code>journalctl -u NAME [-n N] [-f]</code></td></tr>
-<tr><td><a href="commands.html#cmd-httpd"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-l RATE] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#commands">Commands</a></li>
           <li><a href="#unit-files">Unit files</a></li>
+          <li><a href="#order-after-requires-wants">Order: After, Requires, Wants</a></li>
+          <li><a href="#running-as-another-account-user">Running as another account: User</a></li>
           <li><a href="#how-services-behave">How services behave</a></li>
-          <li><a href="#shipped-services">Shipped services</a></li>
-          <li><a href="#httpd">httpd</a></li>
+          <li><a href="#services-that-come-with-lepton">Services that come with Lepton</a></li>
           <li><a href="#limits">Limits</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>

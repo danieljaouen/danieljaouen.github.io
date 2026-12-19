@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>SNES games - Lepton OS docs</title>
-  <meta name="description" content="The SNES emulator (snes): Super Nintendo games from .sfc and .smc files, in a window on the desktop.">
+  <meta name="description" content="Play Super Nintendo games, with the keyboard or game controllers.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Desktop and apps</summary>
+          <summary>Apps</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
-          <li><a href="keyboard.html">Languages and keyboards</a></li>
-          <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
           <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
-          <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html" aria-current="page">SNES games</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html" aria-current="page">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,14 +200,11 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="snes-games">SNES games<a class="anchor" href="#snes-games" aria-label="Link to this section">#</a></h1>
-<p><code>snes</code> plays Super Nintendo (Super Famicom) games from ROM files, <code>.sfc</code> or <code>.smc</code>, in a window on the desktop:</p>
 <pre><code class="language-sh">snes &quot;Super Game.sfc&quot;
-open &quot;Super Game.sfc&quot;     # the same, from anywhere (and from Firefox's downloads)
 snes                      # choose a game from your files</code></pre>
-<p>On the <a href="desktop.html">classic desktop</a>, <strong>SNES</strong> is on the Start menu and the desktop: it lists your folders and games to choose from (Enter or a double click plays one, Backspace goes up a folder, the mouse wheel scrolls, <code>/</code> finds a game in any folder below by typing parts of its name, as <a href="fzf.html">fzf</a> does, and q quits).</p>
-<p>The emulation is <a href="https://github.com/bsnes-emu/bsnes">bsnes</a>'s: accurate to the cycle, with the cartridges' enhancement chips (Super FX, SA-1 and others), at full speed. It's the <code>snes</code> app, installed the first time you need it: <code>snes</code> and the desktop's SNES ask, or run <code>sudo app install snes</code> (about 5 MB to download, 22 MB installed). Lepton draws the pictures, as for the <a href="media.html">media player</a>. The game's sound plays through the same mixer as Firefox's, at the system volume (or in Bluetooth headphones), so other sound goes on playing while a game runs.</p>
+<p><code>snes</code>, or <strong>SNES</strong> on the desktop, plays <code>.sfc</code> and <code>.smc</code> files. The first time, it installs the emulator, <a href="https://github.com/bsnes-emu/bsnes">bsnes</a> (about 5 MB). Lepton doesn't come with any games.</p>
+<p>In the list of files, <code>/</code> <a href="fzf.html">finds</a> a game in every folder below.</p>
 <h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
-<p>The pad is read by the keys' places, so it's the same on every keyboard layout:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>SNES</th><th>Keyboard</th></tr></thead>
 <tbody>
@@ -165,31 +213,22 @@ snes                      # choose a game from your files</code></pre>
 <tr><td>X, Y</td><td>S, A</td></tr>
 <tr><td>L, R</td><td>Q, W</td></tr>
 <tr><td>Start</td><td>Enter</td></tr>
-<tr><td>Select</td><td>Right Shift (or Backspace)</td></tr>
+<tr><td>Select</td><td>Right Shift, or Backspace</td></tr>
 </tbody></table></div>
-<p>And for the emulator:</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>P (or Pause)</td><td>pause, and go on</td></tr>
-<tr><td>Ctrl+R</td><td>reset the console</td></tr>
-<tr><td>F5, F9</td><td>save the game's state, load it back</td></tr>
-<tr><td>1 to 9</td><td>choose the state's slot first (slot 1 to start with)</td></tr>
-<tr><td>F11 (or a double click)</td><td>full screen, and back</td></tr>
-<tr><td>Esc</td><td>leave full screen; in a window, close</td></tr>
+<tr><td>P</td><td>pause</td></tr>
+<tr><td>F5, F9</td><td>save the state, load it</td></tr>
+<tr><td>1 to 9</td><td>choose the state's slot first</td></tr>
+<tr><td>F11, double-click</td><td>full screen</td></tr>
+<tr><td>Ctrl+R</td><td>reset</td></tr>
+<tr><td>Esc</td><td>leave full screen, or close</td></tr>
 </tbody></table></div>
-<h2 id="saves">Saves<a class="anchor" href="#saves" aria-label="Link to this section">#</a></h2>
-<p>A game's own saves (the cartridge's battery RAM) are kept in <code>~/.local/share/snes</code>, as <code>GAME.srm</code>, written a couple of seconds after the game saves and again when you close it, so you can go on where you left off. Save states (F5) go beside them, <code>GAME.state1</code> to <code>GAME.state9</code>: a snapshot of the whole console, at any moment.</p>
+<p>A game's own saves and your states are kept in <code>~/.local/share/snes</code>.</p>
 <h2 id="game-controllers">Game controllers<a class="anchor" href="#game-controllers" aria-label="Link to this section">#</a></h2>
-<p>USB and Bluetooth gamepads work, two at once for two players: the first one plugged in is player 1 (along with the keyboard), the second player</p>
-<ol>
-<li>Plug one in during a game and the title says which player it is.</li>
-</ol>
-<p>The buttons go by their place, as on a SNES pad, whatever is printed on them: the bottom face button is B, the right one A, the left one Y and the top one X; the shoulder buttons (and triggers) are L and R; Select and Start are Select and Start. The D-pad, or the left stick, moves. The USB pads made to look like a SNES pad work as they're laid out.</p>
-<p>Which pads: those that are ordinary USB or Bluetooth game controllers (most, including PlayStation pads, the F310 with its switch on D, and the SNES-style ones), and XInput pads: Xbox 360 pads and the many made like them, such as Logitech's F310 and F710 with their switch on X and 8BitDo's in X mode. Linux has a driver for XInput pads that Lepton's kernel doesn't include, so Lepton reads them from USB itself (built with the snes app's compiler, like the emulator's frontend). Xbox One and Series pads, and Nintendo's, aren't supported yet.</p>
-<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
-<p>The games themselves are yours to bring: Lepton doesn't come with any.</p>
-<p>The picture fills the window, or the screen, at the SNES's shape (8:7), black at the sides. Any size shows every frame the game makes (60 a second), as fast as the display shows them. (In a virtual machine whose desktop doesn't draw through KMS, <code>PHOTON_KMS=0</code>, the picture is at most three times the SNES's, 768x672, black around it: UTM's display stopped showing a bigger moving picture drawn that way.)</p>
+<p>USB and Bluetooth gamepads work, two at once. The first one plugged in is player 1, with the keyboard. The buttons go by their place, as on a SNES pad, whatever is printed on them.</p>
+<p>Most pads work: PlayStation, Xbox 360 and XInput ones (Logitech F310 and F710, 8BitDo), and SNES-style ones. Xbox One and Series pads, and Nintendo's, don't yet.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -198,15 +237,13 @@ snes                      # choose a game from your files</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/snes.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/snes.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#keys">Keys</a></li>
-          <li><a href="#saves">Saves</a></li>
           <li><a href="#game-controllers">Game controllers</a></li>
-          <li><a href="#limits">Limits</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

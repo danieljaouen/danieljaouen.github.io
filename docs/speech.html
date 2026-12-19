@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>Dictation and speech - Lepton OS docs</title>
-  <meta name="description" content="Dictate text and commands in any language Lepton has a keyboard for (Super+H, the taskbar's microphone), use the desktop and Firefox by voice, and hear text read aloud (say), without needing to see the screen.">
+  <title>Dictation - Lepton OS docs</title>
+  <meta name="description" content="Type by speaking, in many languages, and control the desktop and Firefox with your voice.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Desktop and apps</summary>
+          <summary>The desktop</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html" aria-current="page">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html" aria-current="page">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,105 +199,66 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="dictation-and-speech">Dictation and speech<a class="anchor" href="#dictation-and-speech" aria-label="Link to this section">#</a></h1>
-<p>Lepton can type what you say, do what you tell it (&quot;new tab&quot;, &quot;go back&quot;, &quot;search for ...&quot;, &quot;next window&quot;, &quot;read page&quot;), answer aloud, and read text to you. With the keyboard, that is enough to use the desktop and Firefox without seeing the screen. It all runs on your machine: nothing you say leaves it.</p>
-<p>Set it up once, as root (it downloads about 200 MB):</p>
+<h1 id="dictation">Dictation<a class="anchor" href="#dictation" aria-label="Link to this section">#</a></h1>
+<p>Lepton types what you say and does what you tell it. It all runs on your machine: nothing you say leaves it. Set it up once (about 200 MB):</p>
 <pre><code class="language-sh">sudo dictate setup</code></pre>
-<p>That installs three apps (FFmpeg, which reads the microphone; Whisper, which understands speech; espeak-ng, the voice) and Whisper's <code>base</code> model. Then <strong>Super+H</strong> (Cmd+H on a Mac keyboard, unless Alt and Cmd are swapped; a keyboard's microphone key works too) or a click on the <strong>microphone</strong> in the classic taskbar's tray turns dictation on, and again off. The microphone is grey when dictation is off, red while it listens, bright red while it hears you, and amber while it works out what you said.</p>
-<p>If the microphone gives nothing at all a few seconds after dictation turns on (it is muted or unplugged, or the kernel can't read it: some Macs' built-in microphones), dictation says so, aloud and in a notice, rather than listening to silence. <code>camera mic</code> shows which microphone Lepton uses and records a few seconds from it. A USB microphone behind a USB 3 hub may not appear at all (the hub's USB 2 half missing): plug it into the computer itself.</p>
+<p>Then press <strong>Super+H</strong>, or click the <strong>microphone</strong> in the taskbar, to turn dictation on or off. The microphone is red while it listens, and amber while it works out what you said.</p>
+<h2 id="dictating">Dictating<a class="anchor" href="#dictating" aria-label="Link to this section">#</a></h2>
+<p>Speak, then pause. What you said is typed into the window in use, with capitals and punctuation. If no text field is in use, it goes to the <a href="clipboard.html">clipboard</a>.</p>
+<p><strong>The language</strong> is your <a href="keyboard.html">input source</a>'s. To always use another, set it: <code>sudo dictate language fr</code>. <code>auto</code> guesses, and <code>keyboard</code> goes back to following the input source.</p>
+<p><strong>The model</strong> decides how well it understands. <code>base</code> is good for English and the major languages. <code>small</code> is much better at the others, and takes about three times as long:</p>
+<pre><code class="language-sh">sudo dictate setup --model small
+dictate model                  # the models there are
+sudo dictate model base        # go back</code></pre>
+<h2 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
+<p>A phrase that is a command on its own is done, not typed. Say &quot;type&quot; before it to have it typed. The main ones:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Say</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>new tab, close tab, next tab</td><td>Firefox's tabs</td></tr>
+<tr><td>go back, go forward, reload</td><td>the page's history</td></tr>
+<tr><td>search for <em>words</em>, go to <em>address</em></td><td>search the web, open a site</td></tr>
+<tr><td>click <em>words</em>, find <em>words</em></td><td>follow a link, find on the page</td></tr>
+<tr><td>next link, previous link, click</td><td>move between links, follow one</td></tr>
+<tr><td>scroll down, scroll up, top, bottom</td><td>move through the page</td></tr>
+<tr><td>reader view, read page, read selection</td><td><a href="say.html">read aloud</a></td></tr>
+<tr><td>next window, close window, maximize</td><td>windows</td></tr>
+<tr><td>open <em>app</em>, switch to <em>window</em></td><td>apps and windows, by name</td></tr>
+<tr><td>where am I, what time is it</td><td>answered aloud</td></tr>
+<tr><td>new line, backspace, press <em>key</em></td><td>keys</td></tr>
+<tr><td>undo, select all, copy, paste</td><td>editing</td></tr>
+<tr><td>stop, stop listening</td><td>stop reading aloud, stop dictation</td></tr>
+<tr><td>what can I say</td><td>a short list, aloud</td></tr>
+</tbody></table></div>
+<p><code>dictate commands</code> lists them all.</p>
+<h3 id="in-your-language">In your language<a class="anchor" href="#in-your-language" aria-label="Link to this section">#</a></h3>
+<p>The commands are English. Add your own words for them in <code>~/.config/lepton/dictation</code>:</p>
+<pre><code>새 탭 = new tab
+뒤로 = go back
+검색 = search for</code></pre>
+<p>A phrase for a command that takes words takes them after it too: &quot;검색 서울 날씨&quot; searches for 서울 날씨.</p>
+<h2 id="spoken-answers">Spoken answers<a class="anchor" href="#spoken-answers" aria-label="Link to this section">#</a></h2>
+<p>While dictation is on, Lepton says what it did, and the title of each window you go to. Press <strong>Ctrl</strong> to stop it talking. <code>sudo dictate speak off</code> turns this off.</p>
+<h2 id="if-it-hears-nothing">If it hears nothing<a class="anchor" href="#if-it-hears-nothing" aria-label="Link to this section">#</a></h2>
+<p>Dictation says so when the microphone gives only silence. <code>camera mic</code> shows which microphone Lepton uses and how loud it is, and <code>volume mic 90</code> makes it <a href="sound.html#the-microphone">louder</a>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-dictate"><code>dictate</code></a></td><td>dictation: speak to type, and to use the desktop and Firefox by voice (Super+H)</td><td><code>dictate [status] | on | off | setup [--model MODEL] | model [MODEL] | language [LANG|keyboard|auto] | speak [on|off] | commands | FILE.wav</code></td></tr>
-<tr><td><a href="commands.html#cmd-say"><code>say</code></a></td><td>speak text aloud: words, a file, standard input or the clipboard (needs the speech app)</td><td><code>say [-v LANG] [-r WPM] [-o FILE.wav] [-f FILE | -c | TEXT...] | --voices | --stop</code></td></tr>
 </tbody></table></div>
-<h2 id="dictating">Dictating<a class="anchor" href="#dictating" aria-label="Link to this section">#</a></h2>
-<p>Speak, and pause: what you said is typed into the window that has the focus (a Firefox text field, a terminal, the editor) when you pause. Whisper adds the capitals and the punctuation. If no text field has the focus, the text goes to the clipboard instead, to paste.</p>
-<p><strong>The language</strong> is your input source's (see <a href="keyboard.html">Languages and keyboards</a>): switch with Super+Space and dictation switches too. Every language Lepton has a keyboard for can be dictated: English, Korean, Japanese, Thai, Hindi, Bengali, Tamil, Khmer, Lao, Burmese, Arabic, Pashto, Hebrew, Vietnamese, Russian and Ukrainian. Whisper knows some of them less well than others, Pashto among them: expect to correct more, and use a larger model (below). To dictate another language all the time, set it (<code>sudo dictate language fr</code>), or let Whisper guess from what it hears (<code>sudo dictate language auto</code>; slower, and wrong more often on short phrases). <code>sudo dictate language keyboard</code> goes back to following the input source.</p>
-<p><strong>The model</strong> decides how well Whisper understands you. <code>base</code> (142 MB) is good for English and the major languages; <code>small</code> (466 MB) is much better at Korean, Japanese, Thai and the other languages, and takes about three times as long (on an M1, about two seconds for a sentence). Get another with <code>sudo dictate setup --model small</code>; <code>dictate model</code> lists them and <code>sudo dictate model NAME</code> chooses among those downloaded.</p>
-<h2 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
-<p>A phrase that is a command on its own is done rather than typed. Say <code>type</code> before one to have it typed (&quot;type new tab&quot;).</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Say</th><th>What happens</th></tr></thead>
-<tbody>
-<tr><td>new tab, close tab, next tab, previous tab</td><td>Firefox's tabs</td></tr>
-<tr><td>go back, go forward, reload</td><td>the page's history</td></tr>
-<tr><td>search for <em>words</em></td><td>the words in the address bar: Firefox searches</td></tr>
-<tr><td>go to <em>address</em></td><td>an address (&quot;go to wikipedia dot org&quot;)</td></tr>
-<tr><td>click <em>words</em></td><td>the link with those words is followed (Firefox's quick find for links)</td></tr>
-<tr><td>find <em>words</em></td><td>find on the page</td></tr>
-<tr><td>next link, previous link, click</td><td>move between links, buttons and fields (Tab, Shift+Tab), follow one (Enter)</td></tr>
-<tr><td>scroll down, scroll up, top, bottom</td><td>move through the page</td></tr>
-<tr><td>reader view</td><td>Firefox's reader view: the article alone, without the rest of the page</td></tr>
-<tr><td>read page, read selection, read clipboard</td><td>read aloud (below)</td></tr>
-<tr><td>zoom in, zoom out, normal size</td><td>the page's size</td></tr>
-<tr><td>address bar</td><td>to the address bar</td></tr>
-<tr><td>next window, close window, maximize</td><td>the desktop's windows</td></tr>
-<tr><td>open <em>app</em>, launch <em>app</em>, switch to <em>window</em></td><td>open one of the desktop's apps (below), or go to a window by its title</td></tr>
-<tr><td>start menu</td><td>the Start menu</td></tr>
-<tr><td>where am I, list windows, what time is it</td><td>answered aloud</td></tr>
-<tr><td>new line, new paragraph, backspace, press <em>key</em></td><td>keys (enter, tab, escape, space, the arrows, page up, page down, home, end, delete, F5)</td></tr>
-<tr><td>undo, redo, select all, copy, cut, paste</td><td>editing</td></tr>
-<tr><td>stop</td><td>stop reading aloud (Ctrl does too)</td></tr>
-<tr><td>stop listening</td><td>dictation off</td></tr>
-<tr><td>what can I say</td><td>a short list, aloud</td></tr>
-</tbody></table></div>
-<p><code>dictate commands</code> lists every phrase.</p>
-<h3 id="opening-apps">Opening apps<a class="anchor" href="#opening-apps" aria-label="Link to this section">#</a></h3>
-<p>&quot;Open&quot; (or &quot;launch&quot;) and an app's name opens any app on the desktop: the ones in the Start menu and on the desktop, and its drives (a window that's already open gets the focus instead). Say it as you would: &quot;open Firefox&quot;, &quot;open the terminal&quot;, &quot;open the text editor app&quot;. The everyday names work too: &quot;open the web browser&quot; or &quot;the internet&quot; (Firefox), &quot;the command line&quot; (Terminal), &quot;task manager&quot; (System Monitor), &quot;the music player&quot; (Media Player), &quot;password manager&quot; (Passwords), &quot;system preferences&quot; (Settings), &quot;Super Nintendo&quot; (SNES). &quot;Open&quot; and a website's address goes there: &quot;open example dot com&quot;.</p>
-<h3 id="commands-in-your-language">Commands in your language<a class="anchor" href="#commands-in-your-language" aria-label="Link to this section">#</a></h3>
-<p>The commands are English: in another language, Whisper writes them in that language and they would be typed. Give them your own words in <code>~/.config/lepton/dictation</code>, one a line, <code>PHRASE = COMMAND</code>:</p>
-<pre><code># Korean
-새 탭 = new tab
-뒤로 = go back
-검색 = search for
-다음 링크 = next link
-읽어 줘 = read page
-받아쓰기 꺼 = stop listening</code></pre>
-<p>A phrase for a command that takes words (<code>search for</code>, <code>go to</code>, <code>click</code>, <code>find</code>, <code>open</code>, <code>switch to</code>, <code>type</code>, <code>press</code>) takes the words after it too: &quot;검색 서울 날씨&quot; searches for 서울 날씨.</p>
-<h2 id="spoken-answers">Spoken answers<a class="anchor" href="#spoken-answers" aria-label="Link to this section">#</a></h2>
-<p>While dictation is on, Lepton says what it did (&quot;New tab&quot;, &quot;Back&quot;), answers questions (&quot;where am I&quot; says the window's title), and says the title of each window that gets the focus (Alt+Tab, a click, &quot;next window&quot;). Press <strong>Ctrl</strong> to stop it talking. <code>sudo dictate speak off</code> turns the answers off (questions are then answered in a notice).</p>
-<p>While Lepton speaks, dictation doesn't listen: the microphone would hear the speakers. Headphones don't need this, but it applies to them too.</p>
-<h2 id="reading-aloud">Reading aloud<a class="anchor" href="#reading-aloud" aria-label="Link to this section">#</a></h2>
-<p><code>say</code> speaks text: words, a file, what is piped to it, or the clipboard.</p>
-<pre><code class="language-sh">say Hello there
-say -f notes.txt
-fortune | say
-say -c                     # the clipboard
-say -v ko 안녕하세요         # Korean
-say -r 260 -f chapter.txt  # faster: words a minute (175 is the usual)
-say -o hello.wav Hello     # into a WAV file</code></pre>
-<p>The language comes from the text's own script (Hangul is Korean, kana Japanese, Thai, Devanagari, Arabic, Hebrew, Cyrillic as Russian or Ukrainian by its letters...); Latin letters are read in your input source's language. <code>-v</code> chooses: a language of <code>say --voices</code>, or one of espeak-ng's other voices (<code>-v fr</code>, <code>-v de</code>, <code>-v en-gb</code>). espeak-ng has no Khmer, Lao or Pashto voice, and <code>say</code> tells you so (Arabic script is taken for Pashto when it has one of Pashto's own letters, such as ښ or ځ). Ctrl+C stops <code>say</code>; it reads long text a sentence or so at a time, so it starts at once.</p>
-<p>On the desktop, with dictation on:</p>
-<ul>
-<li><strong>read page</strong>: Lepton selects the page (Ctrl+A), copies it and reads it; in <strong>reader view</strong> first, that's the article alone.</li>
-<li><strong>read selection</strong>: what you selected.</li>
-<li><strong>read clipboard</strong>: what you copied.</li>
-</ul>
-<p>Firefox's own &quot;read aloud&quot; (in reader view) and pages that speak (the Web Speech API) use a speech service Lepton doesn't have, and stay off.</p>
-<h2 id="without-seeing-the-screen">Without seeing the screen<a class="anchor" href="#without-seeing-the-screen" aria-label="Link to this section">#</a></h2>
-<p>A way to work, by voice and keyboard:</p>
-<ol>
-<li>Log in, and start the desktop (<code>classic</code>). Super+H: &quot;Dictation on&quot;.</li>
-<li>&quot;Open Firefox&quot;: its title is said as it gets the focus. &quot;Search for the news&quot;. Firefox doesn't say where you are in a page, so go to what you know is there: &quot;click <em>words</em>&quot; follows the link with those words, &quot;find <em>words</em>&quot; goes to them. &quot;Reader view&quot;, then &quot;read page&quot;, for an article; &quot;go back&quot; to return.</li>
-<li>&quot;Next window&quot; says each window's title as you go; &quot;list windows&quot; says them all.</li>
-<li>In a terminal, what you dictate is typed at the prompt; &quot;press enter&quot; runs it; <code>say -c</code> or a pipe into <code>say</code> reads results aloud (<code>ls | say</code>).</li>
-</ol>
-<p>Lepton isn't a screen reader: it doesn't describe what is on the screen, Firefox's buttons and menus, or where the keyboard is in a page. What it reads is text: pages, files, the clipboard, window titles.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/speech.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#dictating">Dictating</a></li>
           <li><a href="#commands">Commands</a></li>
           <li><a href="#spoken-answers">Spoken answers</a></li>
-          <li><a href="#reading-aloud">Reading aloud</a></li>
-          <li><a href="#without-seeing-the-screen">Without seeing the screen</a></li>
+          <li><a href="#if-it-hears-nothing">If it hears nothing</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
   </div>

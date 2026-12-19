@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Docker - Lepton OS docs</title>
-  <meta name="description" content="Docker containers on Lepton: one command installs Docker Engine (with Compose and Buildx) and starts it as a service.">
+  <meta name="description" content="Run Docker containers, with Compose and Buildx, and start them at boot.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html" aria-current="page">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html" aria-current="page">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,39 +200,19 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="docker">Docker<a class="anchor" href="#docker" aria-label="Link to this section">#</a></h1>
-<p>Lepton runs Docker: Alpine's Docker Engine, with the <code>docker</code> command, Compose and Buildx. It's an <a href="apps.html">app</a>, installed when you want it:</p>
 <pre><code class="language-sh">sudo app install docker</code></pre>
-<p>That downloads it (16 packages, about 95 MB) and starts the <code>docker</code> <a href="services.html">service</a>, which then starts at every boot. Then:</p>
-<pre><code class="language-sh">docker run --rm hello-world          # pulls an image from Docker Hub, runs it
+<p>This installs Alpine's Docker Engine, with Compose and Buildx (about 95 MB), and starts it as a <a href="services.html">service</a>, now and at every boot. Then:</p>
+<pre><code class="language-sh">docker run --rm hello-world
 docker run -it --rm alpine sh        # a shell in a container
 docker run -d -p 8080:80 nginx       # a web server, on port 8080 here
 docker compose up -d                 # a Compose project, in its folder
-docker build -t myapp .              # an image from a Dockerfile</code></pre>
-<p>Lepton runs on Arm (aarch64), so containers do too: images need an <code>arm64</code> build. The official images, and most others, have one; Docker picks it.</p>
-<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
-<tbody>
-<tr><td><a href="commands.html#cmd-docker"><code>docker</code></a></td><td>Docker's command: run and manage containers and images (docker run, ps, images, compose, build...)</td><td><code>docker COMMAND [ARG...]</code></td></tr>
-<tr><td><a href="commands.html#cmd-dockerd"><code>dockerd</code></a></td><td>Docker's daemon: see how it is (running, where images are kept), or run it (the docker service does)</td><td><code>dockerd [status] | server</code></td></tr>
-</tbody></table></div>
-<h2 id="who-may-use-it">Who may use it<a class="anchor" href="#who-may-use-it" aria-label="Link to this section">#</a></h2>
-<p>Root, and the members of the <code>sudo</code> group: the first account the installer makes is one. Docker's socket gives whoever can use it root's rights (a container can mount the whole disk), so on Lepton it goes with <code>sudo</code>, which gives them already. Anyone else gets &quot;only root and the sudo group can use Docker&quot;.</p>
-<h2 id="where-things-are-kept">Where things are kept<a class="anchor" href="#where-things-are-kept" aria-label="Link to this section">#</a></h2>
-<p>Images, containers and volumes are in <code>/var/lib/lepton/docker</code>. On an installed system that's the data partition, so they stay across reboots; on the live ISO it's memory, so they're gone at shutdown, and big images need a VM with the memory for them.</p>
-<p><code>sudo app remove docker</code> stops the service and removes Docker, but not your images: <code>sudo rm -rf /var/lib/lepton/docker</code> frees that space too. <code>docker system prune</code> frees what nothing uses.</p>
-<h2 id="the-service">The service<a class="anchor" href="#the-service" aria-label="Link to this section">#</a></h2>
-<p><code>dockerd</code> (or <code>dockerd status</code>) says how Docker is: running or not, at boot or not, where images are kept.</p>
-<pre><code class="language-sh">svc logs docker                      # what Docker said (also: journalctl -u docker)
-sudo svc restart docker              # after changing /etc/docker/daemon.json, or an update
-sudo svc disable docker              # don't start it at boot</code></pre>
-<p><code>sudo app update docker</code> gets a newer Docker; <code>sudo svc restart docker</code> then runs it (which stops running containers, unless they have a restart policy).</p>
-<h3 id="a-container-as-a-service">A container as a service<a class="anchor" href="#a-container-as-a-service" aria-label="Link to this section">#</a></h3>
-<p>Two ways to have a container come back at every boot:</p>
-<ul>
-<li>Docker's own restart policy: <code>docker run -d --restart unless-stopped ...</code> (or <code>restart: unless-stopped</code> in a Compose file). Docker starts it again when its service starts.</li>
-<li>A <a href="services.html">service</a> of its own, whose command is <code>docker run</code> (in the foreground, without <code>-d</code>). It waits at boot until Docker answers, as if its unit said <code>After=docker.service</code>; add <code>Requires=docker.service</code> to stop it with Docker, and to start Docker when it starts:</li>
-</ul>
+docker build -t myapp .</code></pre>
+<p>Images need an <code>arm64</code> build. The official ones, and most others, have one.</p>
+<p>Root and the members of the <code>sudo</code> group may use Docker. It gives them root's rights, which they have already.</p>
+<h2 id="containers-that-start-at-boot">Containers that start at boot<a class="anchor" href="#containers-that-start-at-boot" aria-label="Link to this section">#</a></h2>
+<p>The simplest way is Docker's own restart policy:</p>
+<pre><code class="language-sh">docker run -d --restart unless-stopped nginx</code></pre>
+<p>Or make the container a service, with <code>docker run</code> in the foreground (without <code>-d</code>): <span class="anchor-target" id="a-container-as-a-service"></span></p>
 <pre><code class="language-ini">[Unit]
 Description=Cloudflare Tunnel
 Requires=docker.service
@@ -191,26 +222,30 @@ After=docker.service network-online.target
 ExecStart=docker run --rm cloudflare/cloudflared:latest tunnel run --token TOKEN
 Restart=always
 RestartSec=5</code></pre>
-<h2 id="what-lepton-does-for-it">What Lepton does for it<a class="anchor" href="#what-lepton-does-for-it" aria-label="Link to this section">#</a></h2>
-<p>On other Linux systems the distribution's packaging gets the system ready for Docker. On Lepton, the service does, each time it starts:</p>
-<ul>
-<li>it mounts cgroup v2 at <code>/sys/fs/cgroup</code>, through which Docker limits what each container may use;</li>
-<li>it loads the kernel modules for Docker's bridge network (<code>docker0</code>), the virtual cables to containers, and the NAT that gets them to the network and publishes their ports, and turns on IP forwarding;</li>
-<li>Lepton runs from memory (its initramfs), where the usual way of giving a container its own root (<code>pivot_root</code>) can't work, so Docker is told to use the other (<code>DOCKER_RAMDISK=true</code>).</li>
-</ul>
-<p>Lepton has no firewall of its own, so Docker's rules don't collide with one.</p>
+<h2 id="looking-after-it">Looking after it<a class="anchor" href="#looking-after-it" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">dockerd                              # running? at boot? where are the images?
+svc logs docker
+sudo app update docker               # then restart the service, which stops containers
+sudo svc restart docker              # also after changing /etc/docker/daemon.json
+docker system prune                  # free what nothing uses</code></pre>
+<p>Images, containers and volumes are in <code>/var/lib/lepton/docker</code>. An installed system keeps them. <code>sudo app remove docker</code> leaves them there, for you to delete.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-docker"><code>docker</code></a></td><td>Docker's command: run and manage containers and images (docker run, ps, images, compose, build...)</td><td><code>docker COMMAND [ARG...]</code></td></tr>
+<tr><td><a href="commands.html#cmd-dockerd"><code>dockerd</code></a></td><td>Docker's daemon: see how it is (running, where images are kept), or run it (the docker service does)</td><td><code>dockerd [status] | server</code></td></tr>
+</tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/docker.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/docker.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#containers-that-start-at-boot">Containers that start at boot</a></li>
+          <li><a href="#looking-after-it">Looking after it</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
-          <li><a href="#who-may-use-it">Who may use it</a></li>
-          <li><a href="#where-things-are-kept">Where things are kept</a></li>
-          <li><a href="#the-service">The service</a></li>
-          <li><a href="#what-lepton-does-for-it">What Lepton does for it</a></li>
         </ul>
       </nav>
   </div>

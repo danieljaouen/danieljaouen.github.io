@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Typing accents - Lepton OS docs</title>
-  <meta name="description" content="&quot;Accented letters and other characters with Alt, as with Option on a Mac: Alt+e e is é, Alt+u u is ü, Alt+n n is ñ. On the console, in terminal windows, over SSH, in tmux and in Firefox.&quot;">
+  <meta name="description" content="Type é, ü, ñ and other characters with Alt, as with Option on a Mac.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -49,12 +49,13 @@
         <ul>
           <li><a href="tutorial.html">Tutorial</a></li>
         </ul>
-        <details class="docs-sec" open>
+        <details class="docs-sec">
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html" aria-current="page">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html" aria-current="page">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,25 +200,16 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="typing-accents">Typing accents<a class="anchor" href="#typing-accents" aria-label="Link to this section">#</a></h1>
-<p>Accented letters type as on a Mac with Option, here <strong>Alt</strong>: an accent key, then the letter. On a Mac (UTM, or SSH from a Terminal set to use Option as Meta), Option is Alt.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Keys</th><th>Text</th></tr></thead>
-<tbody>
-<tr><td>Alt+e, e</td><td>é</td></tr>
-<tr><td>Alt+u, u</td><td>ü</td></tr>
-<tr><td>Alt+n, n</td><td>ñ</td></tr>
-<tr><td><code>Jos</code> Alt+e <code>e</code></td><td>José</td></tr>
-<tr><td>Alt+e, Shift+E</td><td>É</td></tr>
-</tbody></table></div>
+<p>Press <strong>Alt</strong> and an accent key, then the letter, as with Option on a Mac: Alt+e, then <code>e</code>, is é. This works everywhere you type: on the console, in terminal windows, over SSH, and in Firefox.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Key</th><th>Accent</th><th>Letters</th></tr></thead>
 <tbody>
 <tr><td>Alt+e</td><td>acute</td><td>á é í ó ú ý ć ń ś ź</td></tr>
 <tr><td>Alt+`</td><td>grave</td><td>à è ì ò ù</td></tr>
 <tr><td>Alt+i</td><td>circumflex</td><td>â ê î ô û ĉ ŝ</td></tr>
-<tr><td>Alt+u</td><td>umlaut (diaeresis)</td><td>ä ë ï ö ü ÿ</td></tr>
+<tr><td>Alt+u</td><td>umlaut</td><td>ä ë ï ö ü ÿ</td></tr>
 <tr><td>Alt+n</td><td>tilde</td><td>ã õ ñ</td></tr>
-<tr><td>Alt+h</td><td>háček (caron)</td><td>č š ž ř ě ň ď ť</td></tr>
+<tr><td>Alt+h</td><td>háček</td><td>č š ž ř ě ň ď ť</td></tr>
 <tr><td>Alt+,</td><td>cedilla, ogonek</td><td>ç ş ţ ą ę į ų</td></tr>
 <tr><td>Alt+k</td><td>ring</td><td>å ů</td></tr>
 <tr><td>Alt+m</td><td>macron</td><td>ā ē ī ō ū</td></tr>
@@ -175,35 +217,36 @@
 <tr><td>Alt+z</td><td>dot above</td><td>ż ė ċ ġ</td></tr>
 <tr><td>Alt+=</td><td>double acute</td><td>ő ű</td></tr>
 </tbody></table></div>
-<p>Shift gives the capital. Space, or the accent key again, types the accent itself (¨ ´); a letter it doesn't go on follows it (<code>Alt+e q</code> is ´q). Some characters are one key:</p>
+<p>Shift with the letter gives the capital: Alt+e, then Shift+E, is É. Space gives the accent itself.</p>
+<p>These characters are one key:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Key</th><th></th><th>Key</th><th></th><th>Key</th><th></th></tr></thead>
 <tbody>
-<tr><td>Alt+c</td><td>ç (Shift: Ç)</td><td>Alt+s</td><td>ß</td><td>Alt+l</td><td>ł (Shift: Ł)</td></tr>
-<tr><td>Alt+a</td><td>å (Shift: Å)</td><td>Alt+o</td><td>ø</td><td>Alt+'</td><td>æ (Shift: Æ)</td></tr>
-<tr><td>Alt+q</td><td>œ (Shift: Œ)</td><td>Alt+!</td><td>¡</td><td>Alt+?</td><td>¿</td></tr>
+<tr><td>Alt+c</td><td>ç</td><td>Alt+s</td><td>ß</td><td>Alt+l</td><td>ł</td></tr>
+<tr><td>Alt+a</td><td>å</td><td>Alt+o</td><td>ø</td><td>Alt+'</td><td>æ</td></tr>
+<tr><td>Alt+q</td><td>œ</td><td>Alt+!</td><td>¡</td><td>Alt+?</td><td>¿</td></tr>
 <tr><td>Alt+$</td><td>€</td><td>Alt+#</td><td>£</td><td>Alt+*</td><td>°</td></tr>
 <tr><td>Alt+-</td><td>–</td><td>Alt+_</td><td>—</td><td>Alt+;</td><td>…</td></tr>
 <tr><td>Alt+[</td><td>“</td><td>Alt+{</td><td>”</td><td>Alt+] Alt+}</td><td>‘ ’</td></tr>
 <tr><td>Alt+\</td><td>«</td><td>Alt+|</td><td>»</td><td></td><td></td></tr>
 </tbody></table></div>
-<p>They work everywhere you type: the text console, terminal windows, over SSH, in tmux panes, in Claude Code and other programs, and in Firefox's text fields. <code>keyboard accents</code> lists them. A program that uses these Alt keys itself (Claude Code's Alt+T, say) gets them after <code>keyboard accents off</code>; <code>keyboard accents on</code> brings them back. The setting is kept across reboots. Alt keys that Lepton uses (Alt+b, f, d and . in the shell, Alt+v in the pager, Alt+1, 2 and 5 in tmux) stay as they are.</p>
-<h2 id="the-keys">The keys<a class="anchor" href="#the-keys" aria-label="Link to this section">#</a></h2>
+<p><code>keyboard accents</code> lists them all.</p>
+<p>A program that uses Alt shortcuts of its own, such as Claude Code, gets them after <code>keyboard accents off</code>. In the shell, press Esc, then the key, for shortcuts such as <code>M-c</code>.</p>
+<p>Over SSH from a Mac's Terminal, turn on &quot;Use Option as Meta key&quot;.</p>
+<p>For other alphabets, see <a href="keyboard.html">Languages and keyboards</a>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
 </tbody></table></div>
-<p>For other alphabets (Korean, Thai, Hindi, Arabic, ...), see <a href="keyboard.html">Languages and keyboards</a>.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/accents.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/accents.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#the-keys">The keys</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

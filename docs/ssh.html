@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>SSH - Lepton OS docs</title>
-  <meta name="description" content="SSH keys, an ssh client, known hosts and ~/.ssh/config, and an SSH server (keys only) to log in to Lepton.">
+  <meta name="description" content="Keys, logging in to other machines, ~/.ssh/config, jump hosts, copying files and mounting folders.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html" aria-current="page">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html" aria-current="page">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,121 +200,53 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="ssh">SSH<a class="anchor" href="#ssh" aria-label="Link to this section">#</a></h1>
-<p>Lepton has an SSH client built on OTP's <code>ssh</code>. Use it to clone and push private GitHub repositories with git, to log in to your own servers, and to run commands on them.</p>
-<h2 id="set-up-github-in-four-commands">Set up GitHub in four commands<a class="anchor" href="#set-up-github-in-four-commands" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-sh">ssh-keygen                      # creates ~/.ssh/id_ed25519 and id_ed25519.pub
-gh ssh-key add                  # uploads the public key (or paste it at github.com/settings/ssh/new)
+<p>This page is about connecting from Lepton. To log in to Lepton from another computer, see <a href="ssh-server.html">Logging in to Lepton over SSH</a>. <span class="anchor-target" id="logging-in-to-lepton"></span></p>
+<pre><code class="language-sh">ssh-keygen                      # make your key, ~/.ssh/id_ed25519
+ssh me@server                   # a shell on another machine
+ssh server uptime               # run one command
+ssh -p 2222 -i ~/.ssh/work_ed25519 me@server</code></pre>
+<p>Type <code>~.</code> at the start of a line to disconnect. <code>ssh -v</code> shows what happens, when a connection fails.</p>
+<h2 id="your-key-and-github">Your key and GitHub<a class="anchor" href="#your-key-and-github" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">gh ssh-key add                  # upload the key (or paste it at github.com/settings/ssh/new)
 ssh -T git@github.com           # &quot;Hi you! You've successfully authenticated...&quot;
 git clone git@github.com:you/private-repo.git</code></pre>
-<p><code>gh ssh-key add</code> needs a token with the <code>admin:public_key</code> scope (see <a href="git.html#gh">gh</a>). Without one, print the key with <code>cat ~/.ssh/id_ed25519.pub</code> and add it on GitHub's <a href="https://github.com/settings/ssh/new">SSH keys page</a>. <code>gh ssh-key list</code> shows the keys on your account.</p>
-<p>After that, <code>git fetch</code>, <code>pull</code> and <code>push</code> use the key for every <code>git@github.com:</code> remote. See <a href="git.html#ssh-remotes">git over SSH</a> for switching existing clones and for <code>gh repo clone</code>.</p>
-<p>On the live ISO your key disappears at shutdown, so add it to GitHub only from an <a href="getting-started.html#install-to-a-disk">installed</a> system, which keeps <code>/root/.ssh</code>. Give Lepton its own key rather than copying the one from your Mac. You can then remove it from GitHub on its own.</p>
-<h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
-<p><code>ssh-keygen</code> creates an ed25519 key pair in OpenSSH format: the private key is mode 600 and the public key goes next to it with a <code>.pub</code> suffix.</p>
-<pre><code class="language-sh">ssh-keygen -C &quot;me@lepton&quot;           # comment (default USER@HOSTNAME)
-ssh-keygen -f ~/.ssh/work_ed25519   # another file
-ssh-keygen -l -f ~/.ssh/id_ed25519  # fingerprint
-ssh-keygen -y -f ~/.ssh/id_ed25519  # print the public key</code></pre>
-<p><code>ssh</code> and git try <code>~/.ssh/id_ed25519</code>, <code>id_ecdsa</code> and <code>id_rsa</code>, plus any <code>IdentityFile</code> from <code>~/.ssh/config</code> or <code>-i FILE</code>. Keys made by OpenSSH elsewhere work too, as long as they have <strong>no passphrase</strong>: Lepton can't decrypt passphrase-protected keys yet, and says so when it finds one.</p>
+<p><code>gh ssh-key add</code> needs a <a href="git.html#github-gh">GitHub token</a>. Give Lepton a key of its own rather than copying your Mac's, so you can remove it on its own later. On the live ISO, the key is gone at shutdown.</p>
+<pre><code class="language-sh">ssh-keygen -f ~/.ssh/work_ed25519   # another key
+ssh-keygen -l -f ~/.ssh/id_ed25519  # its fingerprint
+ssh-keygen -y -f ~/.ssh/id_ed25519  # its public half</code></pre>
+<p>Keys made elsewhere work too, if they have no passphrase.</p>
 <h2 id="known-hosts">Known hosts<a class="anchor" href="#known-hosts" aria-label="Link to this section">#</a></h2>
-<p>Before sending your key, <code>ssh</code> checks the server's host key against:</p>
-<ul>
-<li><code>~/.ssh/known_hosts</code> (plain and hashed entries, <code>[host]:port</code> for other ports);</li>
-<li><code>/etc/ssh/ssh_known_hosts</code>, which ships with <a href="https://api.github.com/meta">GitHub's published keys</a>, so <code>github.com</code> is trusted out of the box.</li>
-</ul>
-<p>The first connection to any other host shows its fingerprint and asks before adding it, as OpenSSH does. git can't ask, so it stops with the fingerprint and two ways to trust the host: run <code>ssh HOST</code> once, or add the key yourself:</p>
-<pre><code class="language-sh">ssh-keyscan git.example.com &gt;&gt; ~/.ssh/known_hosts   # check the fingerprint first
+<p>The first connection to a machine shows its fingerprint and asks before trusting it. A machine whose key has <strong>changed</strong> is always refused. GitHub's key is built in.</p>
+<p>git can't ask, so run <code>ssh HOST</code> once first, or:</p>
+<pre><code class="language-sh">ssh-keyscan git.example.com &gt;&gt; ~/.ssh/known_hosts   # check the fingerprint
 ssh-keygen -R git.example.com                       # forget a host</code></pre>
-<p>A host whose key has <strong>changed</strong> is always refused, with a warning.</p>
-<h2 id="the-ssh-command">The ssh command<a class="anchor" href="#the-ssh-command" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-sh">ssh me@server                  # interactive shell on a remote terminal
-ssh server uptime              # run one command; its exit status is ssh's
-ssh -p 2222 -i ~/.ssh/work_ed25519 me@server
-echo hello | ssh server cat    # piped input goes to the remote command
-ssh -o StrictHostKeyChecking=accept-new server true</code></pre>
-<p>An interactive session uses the full terminal and follows window resizes (serial terminals too). Type <code>~.</code> at the start of a line to disconnect. <code>-T</code> skips the terminal, and <code>-t</code> asks for one even with a command.</p>
-<p>When a connection fails, or does something you didn't expect, <code>ssh -v</code> shows what happened, as OpenSSH's <code>debug1:</code> lines on standard error:</p>
-<ul>
-<li>the settings <code>~/.ssh/config</code> gave the host;</li>
-<li>the keys it found;</li>
-<li>the way it connected (directly, or through a jump host, a proxy command or the proxy chain);</li>
-<li>the server's software, and the algorithms agreed on;</li>
-<li>the host key, and whether it's known;</li>
-<li>the key offered, the login, the command, and its exit status.</li>
-</ul>
 <h2 id="sshconfig">~/.ssh/config<a class="anchor" href="#sshconfig" aria-label="Link to this section">#</a></h2>
-<p><code>Host</code> blocks with patterns (<code>*</code>, <code>?</code>, <code>!negation</code>) and the first value wins, as in OpenSSH. These keywords are read:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Keyword</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td><code>HostName</code></td><td>the real host name or address (<code>%h</code> is the alias)</td></tr>
-<tr><td><code>User</code></td><td>login name (default <code>root</code>)</td></tr>
-<tr><td><code>Port</code></td><td>port (default 22)</td></tr>
-<tr><td><code>IdentityFile</code></td><td>a key to try; several add up</td></tr>
-<tr><td><code>StrictHostKeyChecking</code></td><td><code>ask</code> (default), <code>accept-new</code>/<code>no</code> to add new hosts silently, <code>yes</code> to refuse them</td></tr>
-<tr><td><code>UserKnownHostsFile</code></td><td>instead of <code>~/.ssh/known_hosts</code></td></tr>
-<tr><td><code>ProxyJump</code></td><td>go through these hosts first (<a href="#jump-hosts-and-proxies">jump hosts</a>)</td></tr>
-<tr><td><code>ProxyCommand</code></td><td>a command that is the connection (<code>none</code>: none)</td></tr>
-</tbody></table></div>
 <pre><code>Host gh
   HostName github.com
   User git
   IdentityFile ~/.ssh/github_ed25519</code></pre>
-<p>Aliases work everywhere, including in git remotes: <code>git clone gh:you/repo.git</code>.</p>
+<p>Then <code>ssh gh</code> works, and <code>git clone gh:you/repo.git</code>. Lepton reads <code>HostName</code>, <code>User</code>, <code>Port</code>, <code>IdentityFile</code>, <code>StrictHostKeyChecking</code>, <code>UserKnownHostsFile</code>, <code>ProxyJump</code> and <code>ProxyCommand</code>. <code>Host</code> takes patterns (<code>*</code>, <code>?</code>, <code>!name</code>), and the first value found wins.</p>
 <h2 id="jump-hosts-and-proxies">Jump hosts and proxies<a class="anchor" href="#jump-hosts-and-proxies" aria-label="Link to this section">#</a></h2>
-<p>To reach a server you can only get to through another one (a bastion), go through it with <code>-J</code>, or with <code>ProxyJump</code> in <code>~/.ssh/config</code>. Each host of a chain is reached through the one before:</p>
+<p>To reach a server through another one:</p>
 <pre><code class="language-sh">ssh -J bastion.example.com server.internal
 ssh -J me@hop1,me@hop2:2222 server.internal</code></pre>
-<pre><code>Host inside
-  HostName server.internal
-  ProxyJump bastion.example.com</code></pre>
-<p><code>ProxyCommand</code> runs a command whose input and output are the connection, as in OpenSSH (<code>%h</code> and <code>%p</code> are the host and port). Lepton has the commands it is usually given: <code>ssh -W</code> and <code>nc</code>, which can go through an HTTP or SOCKS proxy:</p>
-<pre><code class="language-sh">ssh -o ProxyCommand='ssh -W %h:%p bastion' server.internal
-ssh -o ProxyCommand='nc -X connect -x proxy.example.com:3128 %h %p' server.example.com</code></pre>
-<p>SSH also goes through the system's <a href="proxy.html">proxy</a> chain, or the <code>all_proxy</code> variable, when one is set. <code>ProxyJump none</code> or <code>ProxyCommand none</code> in a <code>Host</code> block turns them off for that host. git, rsync and scp over SSH take the same ways, and host keys are always checked under the server's own name.</p>
-<p>Lepton's own SSH server can be a jump host: <code>ssh -J alice@lepton server</code> from another computer goes on through it.</p>
-<h2 id="copying-files-scp">Copying files (scp)<a class="anchor" href="#copying-files-scp" aria-label="Link to this section">#</a></h2>
-<p><code>scp</code> copies files to and from another machine over SFTP, on the same SSH connection (<code>~/.ssh/config</code>'s hosts, keys, jump hosts and proxies). A remote path is relative to your home there, and <code>~</code> and wildcards are the other machine's:</p>
-<pre><code class="language-sh">scp neo:~/Downloads/touchbar.HEIC ~/Pictures/
-scp 'neo:~/Downloads/*.HEIC' ~/Pictures/     # quoted: matched on neo
-scp -r ~/notes me@server:backup/
-scp -P 2222 report.pdf me@server.example.com:</code></pre>
+<p>or with <code>ProxyJump bastion.example.com</code> in <code>~/.ssh/config</code>. Through an HTTP or SOCKS proxy:</p>
+<pre><code class="language-sh">ssh -o ProxyCommand='nc -X connect -x proxy.example.com:3128 %h %p' server.example.com</code></pre>
+<p>SSH also uses Lepton's <a href="proxy.html">proxy</a>, when one is set; <code>ProxyJump none</code> turns that off for a host.</p>
+<h2 id="copying-files-scp">Copying files: scp<a class="anchor" href="#copying-files-scp" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">scp neo:~/Downloads/photo.HEIC ~/Pictures/
+scp 'neo:~/Downloads/*.HEIC' ~/Pictures/     # quoted: matched on the other machine
+scp -r ~/notes me@server:backup/</code></pre>
 <p>For a folder you copy again and again, <a href="rsync.html">rsync</a> sends only what changed.</p>
-<h2 id="mounting-another-machine-sshfs">Mounting another machine (sshfs)<a class="anchor" href="#mounting-another-machine-sshfs" aria-label="Link to this section">#</a></h2>
-<p><code>sshfs</code> mounts a directory of another machine in yours: its files then appear there for every program, read and written over SFTP on an SSH connection (with your keys, config, jump hosts and proxies).</p>
+<h2 id="mounting-a-folder-sshfs">Mounting a folder: sshfs<a class="anchor" href="#mounting-a-folder-sshfs" aria-label="Link to this section">#</a></h2>
+<p><code>sshfs</code> makes a folder of another machine appear in yours, for every program: <span class="anchor-target" id="mounting-another-machine-sshfs"></span></p>
 <pre><code class="language-sh">mkdir ~/server
-sshfs me@server.example.com:projects ~/server   # (or me@server: for its whole home)
-ls ~/server &amp;&amp; le ~/server/README.md
-fusermount -u ~/server                          # unmount</code></pre>
-<p>The other machine needs an SFTP server, which OpenSSH has (on a Mac: System Settings, Sharing, Remote Login), and so does Lepton's. The files appear as yours. While a program waits on a slow connection, other file operations in Lepton can wait with it.</p>
-<h2 id="logging-in-to-lepton">Logging in to Lepton<a class="anchor" href="#logging-in-to-lepton" aria-label="Link to this section">#</a></h2>
-<p>Lepton has an SSH server too, <code>sshd</code>, so you can log in to it from another computer on your network. It is <strong>off</strong> until you turn it on, and it only takes <strong>keys</strong>: there is no password login, so nobody can guess their way in.</p>
-<p>On Lepton, put the other computer's public key (its <code>~/.ssh/id_ed25519.pub</code>; copy it over on a USB drive, or paste it) in the <code>authorized_keys</code> of the account you'll log in as, then start the server:</p>
-<pre><code class="language-sh">mkdir -p ~/.ssh
-cat id_ed25519.pub &gt;&gt; ~/.ssh/authorized_keys
-chmod 600 ~/.ssh/authorized_keys
-sudo svc enable --now sshd     # now and at every boot
-svc logs sshd                  # the host key's fingerprint, and the address to use</code></pre>
-<p>Then, from the other computer:</p>
-<pre><code class="language-sh">ssh alice@192.168.1.23         # a shell on Lepton
-ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></pre>
-<p>The first time, <code>ssh</code> shows Lepton's host key fingerprint. Check it against the one in <code>svc logs sshd</code> before you answer yes.</p>
-<p>The connection's key exchange is post-quantum, <code>mlkem768x25519-sha256</code>, as OpenSSH 10 (the Mac's <code>ssh</code> too) prefers: it doesn't warn that the connection &quot;is not using a post-quantum key exchange algorithm&quot;.</p>
-<p>Both ends send keepalives every 30 seconds (Lepton's <code>sshd</code>, and its <code>ssh</code> to any server), so a session left quiet, a long command printing nothing, isn't dropped by a NAT on the way (UTM's shared network, a router); a side that stops answering for 2 minutes is let go. The Mac's <code>ssh</code> needs nothing for it.</p>
-<ul>
-<li>You log in as one of Lepton's <a href="users.html">accounts</a>, with a key in that account's <code>~/.ssh/authorized_keys</code> (one OpenSSH public key per line; options before the key are allowed and ignored). Root can log in the same way, with <code>/root/.ssh/authorized_keys</code>, which is how to reach the live ISO. An <code>authorized_keys</code> that group or others may write to is ignored.</li>
-<li>An <a href="users.html#encrypted-homes">encrypted home</a> that is locked opens only with the password: a login with a terminal asks for it before the shell starts, and a command or SFTP without one is refused until the home is unlocked.</li>
-<li>A Lepton whose <a href="getting-started.html#encrypting-the-data-partition">data partition is encrypted</a> starts nothing, sshd included, until its disk password is typed: <code>sudo data ssh on</code> lets you type it over SSH too, on port 2222 (<code>ssh -p 2222 alice@HOST</code>), with the keys of <code>~/.ssh/authorized_keys</code>.</li>
-<li>A login gets its own terminal, which follows your window's size: <code>le</code>, <code>tmux</code>, <code>top</code> and <code>sudo</code> work as on the console. Closing the connection ends everything the session started.</li>
-<li><code>svc logs sshd</code> shows every login and every refused key; <code>who</code> shows who is logged in now, on which terminal (<code>pts/0</code>, <code>pts/1</code>...) and from which address (<code>SSH_CLIENT</code> and <code>SSH_CONNECTION</code> say it too, as OpenSSH's do).</li>
-<li>To copy files, use <a href="rsync.html">rsync</a>, <code>scp</code> or <code>sftp</code> from the other computer: <code>rsync -av dir/ alice@192.168.1.23:dir/</code>. Lepton's server speaks SFTP, so a Mac's <code>sshfs</code> can mount your Lepton home too. Each account sees only its home over SFTP (root sees everything).</li>
-<li>The host key is made the first time <code>sshd</code> starts, in <code>/var/lib/lepton/ssh</code>. An installed system keeps it; the live ISO makes a new one each boot.</li>
-<li>Another port: <code>sudo svc edit sshd</code> and change <code>ExecStart=sshd</code> to <code>ExecStart=sshd -p 2222</code>.</li>
-<li>To turn it off again: <code>sudo svc disable --now sshd</code>.</li>
-</ul>
-<p>In UTM, the VM must be reachable from your network: use <strong>Bridged</strong> networking, or the Mac itself can reach a <strong>Shared Network</strong> VM at the address <code>svc logs sshd</code> shows.</p>
+sshfs me@server.example.com:projects ~/server
+le ~/server/README.md
+fusermount -u ~/server                          # unmount it</code></pre>
+<p>The other machine needs an SSH server (on a Mac: System Settings, Sharing, Remote Login). On a slow connection, other file operations can wait for it.</p>
 <h2 id="not-supported">Not supported<a class="anchor" href="#not-supported" aria-label="Link to this section">#</a></h2>
-<p>Logging in with a password (in both directions: keys only), passphrase-protected keys, <code>ssh-agent</code>, agent forwarding, <code>-L</code>/<code>-R</code>/<code>-D</code> port forwarding from Lepton's <code>ssh</code>, and an interactive <code>sftp</code> command on Lepton (from another computer to Lepton it works; on Lepton, use <code>scp</code>, <a href="rsync.html">rsync</a> or <code>sshfs</code>).</p>
+<p>Passwords and passphrase-protected keys, <code>ssh-agent</code>, agent and port forwarding from Lepton (<code>-L</code>, <code>-R</code>, <code>-D</code>), and an interactive <code>sftp</code> command (use <code>scp</code>, rsync or <code>sshfs</code>).</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -271,28 +254,23 @@ ssh alice@192.168.1.23 uptime  # one command; its exit status is ssh's</code></p
 <tr><td><a href="commands.html#cmd-ssh"><code>ssh</code></a></td><td>OpenSSH-compatible client: remote shells and commands, keys from ~/.ssh</td><td><code>ssh [-p PORT] [-i KEY] [-l USER] [-J JUMP] [-o OPTION=VALUE] [-W HOST:PORT] [-T|-t] [-v] [USER@]HOST [COMMAND...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-ssh-keygen"><code>ssh-keygen</code></a></td><td>create an SSH key, show fingerprints, forget a host</td><td><code>ssh-keygen [-t ed25519] [-f FILE] [-C COMMENT] | -l -f FILE | -y -f FILE | -R HOST</code></td></tr>
 <tr><td><a href="commands.html#cmd-ssh-keyscan"><code>ssh-keyscan</code></a></td><td>print a host's SSH public keys (known_hosts lines)</td><td><code>ssh-keyscan [-p PORT] [-t TYPES] HOST...</code></td></tr>
-<tr><td><a href="commands.html#cmd-sshd"><code>sshd</code></a></td><td>SSH server: log in to Lepton from other machines, with keys only (needs <a href="users.html">sudo</a>)</td><td><code>sshd [-p PORT]</code></td></tr>
 <tr><td><a href="commands.html#cmd-scp"><code>scp</code></a></td><td>copy files to and from another machine over SSH (SFTP)</td><td><code>scp [-rpq] [-P PORT] [-i KEY] [-J JUMP] [-o OPTION] SOURCE... TARGET</code></td></tr>
 <tr><td><a href="commands.html#cmd-sshfs"><code>sshfs</code></a></td><td>mount a directory of another machine over SSH (SFTP)</td><td><code>sshfs [USER@]HOST:[DIR] MOUNTPOINT [-p PORT] [-o OPTION=VALUE]...</code></td></tr>
 <tr><td><a href="commands.html#cmd-fusermount"><code>fusermount</code></a></td><td>unmount a FUSE filesystem (sshfs) you mounted</td><td><code>fusermount -u MOUNTPOINT</code></td></tr>
-<tr><td><a href="commands.html#cmd-nc"><code>nc</code></a></td><td>connect to a TCP port and pass standard input and output (netcat), optionally through a proxy</td><td><code>nc [-x PROXY[:PORT]] [-X 4|5|connect] [-w SECONDS] [-z] [-v] HOST PORT</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#set-up-github-in-four-commands">Set up GitHub in four commands</a></li>
-          <li><a href="#keys">Keys</a></li>
+          <li><a href="#your-key-and-github">Your key and GitHub</a></li>
           <li><a href="#known-hosts">Known hosts</a></li>
-          <li><a href="#the-ssh-command">The ssh command</a></li>
           <li><a href="#sshconfig">~/.ssh/config</a></li>
           <li><a href="#jump-hosts-and-proxies">Jump hosts and proxies</a></li>
-          <li><a href="#copying-files-scp">Copying files (scp)</a></li>
-          <li><a href="#mounting-another-machine-sshfs">Mounting another machine (sshfs)</a></li>
-          <li><a href="#logging-in-to-lepton">Logging in to Lepton</a></li>
+          <li><a href="#copying-files-scp">Copying files: scp</a></li>
+          <li><a href="#mounting-a-folder-sshfs">Mounting a folder: sshfs</a></li>
           <li><a href="#not-supported">Not supported</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>

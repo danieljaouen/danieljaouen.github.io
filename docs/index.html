@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -152,77 +203,122 @@
 <p>Everything Lepton OS can do, for the version on the <a href="../#download">download</a> page. New to Lepton? Take the <a href="tutorial.html">Tutorial</a>, a tour of everything from the first boot on, or start with <a href="getting-started.html">getting started</a>.</p>
 <h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="getting-started.html">Getting started</a>: Download the ISO, boot it in UTM or QEMU, install it to a disk and shut it down cleanly.</li>
-<li><a href="updating.html">Updating Lepton</a>: Update an installed Lepton to the latest ISO, in UTM or QEMU, keeping your files, apps, accounts and settings.</li>
-<li><a href="accents.html">Typing accents</a>: &quot;Accented letters and other characters with Alt, as with Option on a Mac: Alt+e e is é, Alt+u u is ü, Alt+n n is ñ. On the console, in terminal windows, over SSH, in tmux and in Firefox.&quot;</li>
+<li><a href="getting-started.html">Getting started</a>: Download the ISO, start it in UTM or QEMU, install it on a disk and shut it down cleanly.</li>
+<li><a href="install.html">Installing in detail</a>: Install beside another system or without questions, what is put on the disk, and giving Lepton more room later.</li>
+<li><a href="updating.html">Updating Lepton</a>: Update an installed Lepton to the latest release, keeping your files, apps, accounts and settings.</li>
+<li><a href="disk-encryption.html">Encrypting the disk</a>: Encrypt everything you keep on an installed Lepton, at install time or later, and unlock it over SSH.</li>
 <li><a href="dotfiles.html">Your dotfiles, applied</a>: How Lepton reads Spacemacs, tmux, zsh, starship and git configuration.</li>
 <li><a href="limitations.html">Limitations</a>: What Lepton doesn't do yet.</li>
 </ul>
 <h2 id="working-in-the-shell">Working in the shell<a class="anchor" href="#working-in-the-shell" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="scripting.html">Shell scripting</a>: Scripts in lsh: set -euo pipefail, functions with local variables and return, and trap for cleaning up.</li>
-<li><a href="shell.html">The shell (lsh)</a>: Line editing, history expansion, globbing, your zsh aliases, the starship prompt and jobs.</li>
-<li><a href="editor.html">The editor (le)</a>: A Spacemacs-style editor configured from your ~/.spacemacs.</li>
-<li><a href="fzf.html">Fuzzy finding (fzf)</a>: fzf, and its keys in the shell (C-r, C-t, M-c), the Media Player, SNES, Torrents and IRC.</li>
-<li><a href="tmux.html">The multiplexer (tmux)</a>: tmux sessions, windows and panes, driven by your ~/.tmux.conf.</li>
-<li><a href="git.html">git and GitHub</a>: A format-compatible git, your gitconfig aliases, and a gh CLI.</li>
-<li><a href="claude-code.html">Claude Code</a>: Run Claude Code, Anthropic's coding agent, on Lepton: install it with one command, log in, and let it work on your projects with bash, git, ripgrep, mix and elixir.</li>
-<li><a href="archives.html">Archives and big files</a>: tar, gzip and unzip for .tar (gzip, bzip2, xz, zstd), .gz and .zip files, and copying big files with cp and mv.</li>
-<li><a href="typst.html">Typst</a>: Typesetting with Typst (typst compile, watch): documents, papers and slides as PDFs.</li>
+<li><a href="shell.html">The shell (lsh)</a>: Line editing, completion, your zsh aliases, the prompt, pipelines and jobs.</li>
+<li><a href="expansion.html">History expansion and patterns</a>: Bring back earlier commands with !, match file names with *, ? and [...], and make several words with braces.</li>
+<li><a href="scripting.html">Shell scripting</a>: Scripts in lsh, with set -euo pipefail, functions, trap for cleaning up, and awk.</li>
+<li><a href="tmux.html">The multiplexer (tmux)</a>: tmux sessions, windows and panes, driven by your ~/.tmux.conf, that come back after a reboot.</li>
+<li><a href="fzf.html">Fuzzy finding (fzf)</a>: Choose from any list by typing parts of a name, in the shell, the Media Player, SNES, Torrents and IRC.</li>
+<li><a href="archives.html">Archives and big files</a>: tar, gzip and unzip for archives of every common kind, and copying big files.</li>
+<li><a href="clipboard.html">The clipboard</a>: One clipboard for the shell, tmux, the editor and Firefox, shared with your Mac in UTM.</li>
+<li><a href="help.html">Finding help</a>: help, manual pages, and finding the command for a task with apropos.</li>
+</ul>
+<h2 id="editing-and-development">Editing and development<a class="anchor" href="#editing-and-development" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="editor.html">The editor (le)</a>: A Spacemacs-style editor configured from your ~/.spacemacs, with its leader keys, files, windows, mouse and pasting.</li>
+<li><a href="editing.html">Editing in le</a>: Macros, visual block, registers, marks, undo, finding and replacing across a project, and the g commands.</li>
+<li><a href="editor-modes.html">Folders, git, Org and other files</a>: What le does with folders (dired), git (magit), Org files, Typst documents and systemd unit files.</li>
+<li><a href="git.html">git and GitHub</a>: Lepton's git, pull requests with gh, and SSH remotes.</li>
+<li><a href="claude-code.html">Claude Code</a>: Install Claude Code, Anthropic's coding agent, log in, and let it work on your projects.</li>
+<li><a href="elixir.html">Elixir and Erlang</a>: iex, elixir and mix on Lepton, and adding commands of your own.</li>
+<li><a href="packages.html">Elixir packages (lpm)</a>: Install Elixir and Erlang packages from hex.pm, and official updates for built-in commands.</li>
+<li><a href="typst.html">Typst documents</a>: Write papers, letters and slides in Typst and make PDFs of them.</li>
+<li><a href="rust.html">Rust and C</a>: Install Rust's cargo and a C compiler, and build programs with them.</li>
+<li><a href="building.html">Building Lepton on Lepton</a>: Build the ISO from source, test it in a virtual machine, and publish it, without leaving Lepton.</li>
 </ul>
 <h2 id="system-and-services">System and services<a class="anchor" href="#system-and-services" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="services.html">Services (svc)</a>: Start, stop and restart long-running apps, like systemd.</li>
-<li><a href="cron.html">Scheduled jobs (cron)</a>: Run commands at set times with crontab and the cron service.</li>
-<li><a href="postgresql.html">Databases (PostgreSQL)</a>: PostgreSQL, the database Phoenix apps use: set up with one command (or a desktop icon), run as a service, with psql and PostgreSQL's tools.</li>
-<li><a href="packages.html">Packages (lpm)</a>: Install Elixir and Erlang packages from hex.pm, and official updates for built-in apps.</li>
-<li><a href="security-keys.html">Security keys</a>: Log in, answer sudo, unlock your passwords and sign in to websites in Firefox with a touch of a YubiKey or another FIDO2 security key.</li>
+<li><a href="system.html">Processes, memory and power</a>: See and stop what runs, find open files, what happens when memory runs out, disk space, and power.</li>
+<li><a href="persistence.html">What is kept, and /etc</a>: Which folders survive a restart, and how your changes to /etc are kept across updates.</li>
+<li><a href="logs.html">Logs</a>: Where Lepton's, the kernel's and the services' logs are, and rotating logs of your own.</li>
 <li><a href="users.html">Users and sudo</a>: Your account, logging in, sudo for administration, and managing accounts.</li>
-<li><a href="system.html">System</a>: Processes and jobs, storage and persistence, running out of memory, logs, power, the clipboard, Elixir and the self-tests.</li>
-<li><a href="time.html">Time and time zones</a>: The clock is kept right with NTP, and the time zone is found from your network, or set by hand.</li>
-<li><a href="docker.html">Docker</a>: Docker containers on Lepton: one command installs Docker Engine (with Compose and Buildx) and starts it as a service.</li>
-<li><a href="virtual-machines.html">Virtual machines (vm)</a>: Run arm64 virtual machines inside Lepton with QEMU, at full speed with nested virtualization, and test Lepton inside Lepton.</li>
-<li><a href="backups.html">Backups and rollback</a>: Back up an installed Lepton to a drive, encrypted, and roll your files back to an earlier day or Lepton back to an earlier release.</li>
-<li><a href="gpg.html">Encryption and signatures (gpg)</a>: gpg, OpenPGP as GnuPG does it: keys, encrypting, decrypting, signing and verifying; shasum for checksums.</li>
+<li><a href="home-encryption.html">Encrypted homes</a>: Keep one account's files encrypted, locked until that account logs in.</li>
+<li><a href="security-keys.html">Security keys</a>: Log in, answer sudo, unlock your passwords and sign in to websites with a touch of a YubiKey or another FIDO2 key.</li>
+<li><a href="services.html">Services (svc)</a>: Start, stop and restart long-running programs, and start them at boot, with systemd's unit files.</li>
+<li><a href="cron.html">Scheduled jobs (cron)</a>: Run commands at set times with crontab.</li>
+<li><a href="time.html">Time and time zones</a>: The clock is kept right over the network, and the time zone is found for you or set by hand.</li>
+<li><a href="backups.html">Backups and rollback</a>: Back up Lepton to a drive, encrypted, and bring back a file, a day, or an earlier release.</li>
+<li><a href="gpg.html">Encryption and signatures (gpg)</a>: Encrypt, decrypt, sign and verify files with OpenPGP keys, and check checksums.</li>
+<li><a href="docker.html">Docker</a>: Run Docker containers, with Compose and Buildx, and start them at boot.</li>
+<li><a href="virtual-machines.html">Virtual machines (vm)</a>: Run arm64 virtual machines inside Lepton with QEMU, at full speed with nested virtualization.</li>
+<li><a href="chroot.html">Other Linux systems (chroot)</a>: Run programs of another Linux system, such as Alpine, in a folder of its own.</li>
 </ul>
-<h2 id="networking-and-the-web">Networking and the web<a class="anchor" href="#networking-and-the-web" aria-label="Link to this section">#</a></h2>
+<h2 id="networking">Networking<a class="anchor" href="#networking" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="ssh.html">SSH</a>: SSH keys, an ssh client, known hosts and ~/.ssh/config, and an SSH server (keys only) to log in to Lepton.</li>
-<li><a href="rsync.html">Syncing files (rsync)</a>: rsync to copy and mirror directories locally, to USB drives and between machines over SSH, sending only what changed.</li>
-<li><a href="networking.html">Networking</a>: DHCP, interfaces, DNS, HTTP clients, a text browser and a web server.</li>
-<li><a href="phoenix.html">Hosting a Phoenix application</a>: Build and run a Phoenix app on Lepton: PostgreSQL, Mix and Hex, development with live reload, and production as a service behind httpd with HTTPS.</li>
-<li><a href="web.html">Web server and HTTPS (httpd)</a>: Serve files, put HTTPS in front of a Phoenix app (LiveView's WebSockets too), and get its certificates, local or from Let's Encrypt.</li>
-<li><a href="proxy.html">Proxies</a>: Reach the internet through a proxy, or a chain of them (HTTP and SOCKS), for the web, git, packages, Firefox and SSH.</li>
-<li><a href="vpn.html">VPN</a>: Send every connection, UDP included, through a VPN (WireGuard), from your VPN provider's file; on and off from the Wi-Fi list.</li>
-<li><a href="torrents.html">Torrents</a>: Downloading from magnet links and .torrent files with torrent, and sharing back.</li>
-<li><a href="irc.html">IRC</a>: Chatting on IRC with irc, laid out as irssi is, with the shell's keys, over TLS.</li>
-<li><a href="tor.html">Tor</a>: Tor as a service (off until you start it), and sending Lepton's connections through it.</li>
-<li><a href="mail.html">Sending mail</a>: mail for quick messages and sendmail for programs, through your mail provider's server (TLS, a login).</li>
+<li><a href="networking.html">Networking</a>: Addresses, DNS, downloads, a text browser, and seeing what is connected.</li>
+<li><a href="wifi.html">Wi-Fi</a>: Join Wi-Fi networks from the shell or the desktop, and which USB adapters work.</li>
+<li><a href="ssh.html">SSH</a>: Keys, logging in to other machines, ~/.ssh/config, jump hosts, copying files and mounting folders.</li>
+<li><a href="ssh-server.html">Logging in to Lepton over SSH</a>: Turn on Lepton's SSH server, log in with a key from another computer, and copy files.</li>
+<li><a href="rsync.html">Syncing files (rsync)</a>: Copy and mirror folders, to drives and between machines, sending only what changed.</li>
+<li><a href="proxy.html">Proxies</a>: Reach the internet through a proxy, or a chain of them.</li>
+<li><a href="vpn.html">VPN</a>: Send every connection through a WireGuard VPN, from the shell or the Wi-Fi list.</li>
+<li><a href="tor.html">Tor</a>: Run Tor, use Firefox through it, and send Lepton's connections through it.</li>
+<li><a href="irc.html">IRC</a>: Chat on IRC with irc, laid out like irssi, with the shell's keys.</li>
+<li><a href="irc-login.html">IRC accounts and Tor</a>: Log in to your IRC account with a password or a key, and reach Libera.Chat and OFTC over Tor.</li>
+<li><a href="torrents.html">Torrents</a>: Download from magnet links and .torrent files, and share your own files.</li>
+<li><a href="mail.html">Sending mail</a>: Send messages and files with mail, and let programs and cron jobs send mail, through your provider.</li>
+<li><a href="nmap.html">nmap and Wireshark</a>: Scan networks and look at their packets.</li>
+<li><a href="post-quantum.html">Post-quantum encryption</a>: Which of Lepton's connections are safe from a future quantum computer.</li>
 </ul>
-<h2 id="desktop-and-apps">Desktop and apps<a class="anchor" href="#desktop-and-apps" aria-label="Link to this section">#</a></h2>
+<h2 id="web-servers-and-databases">Web servers and databases<a class="anchor" href="#web-servers-and-databases" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="desktop.html">The desktop (Photon)</a>: Photon, Lepton's Wayland compositor, and the classic desktop: windows on the display, with the mouse and keyboard.</li>
-<li><a href="keyboard.html">Languages and keyboards</a>: Type Japanese, Korean, Hebrew, Thai, Hindi, Arabic, Pashto, Russian, Ukrainian and other languages on the desktop. Choose input sources with keyboard or the taskbar's keyboard menu, switch with Super+Space, type romaji into kana and kanji and compose Hangul in Firefox and terminal windows, make Caps Lock a Ctrl, swap Alt and Cmd, set the pointer's speed and choose natural or traditional scrolling, in Settings or with commands.</li>
-<li><a href="sound.html">Sound</a>: Sound cards, the volume (volume, the volume keys, the classic desktop's speaker), the microphone's level, and playing sounds.</li>
-<li><a href="media.html">Videos, music and radio</a>: The media player (play) for videos and music, and internet radio (radio), on the desktop and in a terminal.</li>
-<li><a href="reader.html">Books and PDFs (the Reader)</a>: The Reader: your EPUB books and PDFs in a window on the desktop, with their covers, contents, search, text size, dark pages and where you left off.</li>
-<li><a href="apps.html">Firefox and other apps</a>: Firefox, installed on demand from Alpine Linux's packages and run on the desktop; and any Alpine package, found with app search.</li>
-<li><a href="camera.html">Camera and microphone</a>: Photos and videos with sound (camera, the desktop's Camera), from a Mac's camera and microphones or a USB webcam.</li>
-<li><a href="monero.html">Monero</a>: A Monero (XMR) wallet in a window on the desktop: receive with a QR code, send with your password or a YubiKey's touch, keep the blocks on a drive of your own, and mine with the computer's spare time.</li>
-<li><a href="photo.html">Pictures and QR codes (Photo)</a>: Photo: your pictures in a window on the desktop, with zoom, the next and previous, and the links in their QR codes to click.</li>
-<li><a href="printing.html">Printing</a>: Print to network printers (AirPrint, IPP Everywhere) from the shell and from Firefox, with CUPS's commands.</li>
-<li><a href="snes.html">SNES games</a>: The SNES emulator (snes): Super Nintendo games from .sfc and .smc files, in a window on the desktop.</li>
-<li><a href="images.html">Editing images</a>: ImageMagick (magick, convert, identify, mogrify): crop, resize, rotate and convert images from the command line.</li>
-<li><a href="passwords.html">Passwords</a>: A password manager like 1Password, on the desktop and in the shell. It keeps logins, secure notes, cards and passkeys in an encrypted vault, and has one-time codes, a password generator and an audit.</li>
-<li><a href="speech.html">Dictation and speech</a>: Dictate text and commands in any language Lepton has a keyboard for (Super+H, the taskbar's microphone), use the desktop and Firefox by voice, and hear text read aloud (say), without needing to see the screen.</li>
-<li><a href="wikipedia.html">Wikipedia, offline</a>: The whole of Wikipedia on a drive of yours, read in Firefox without the internet: one file to download, then the Start menu's Wikipedia finds it and opens it.</li>
+<li><a href="web.html">The web server (httpd)</a>: Serve files or several sites with httpd, with clean addresses, redirects, HTTPS and a log.</li>
+<li><a href="certificates.html">HTTPS certificates (cert)</a>: Certificates for httpd: your own for development, and Let's Encrypt's for the internet, renewed by themselves.</li>
+<li><a href="web-apps.html">A web app behind httpd</a>: Put HTTPS in front of a Phoenix app, or any other, step by step.</li>
+<li><a href="web-limits.html">Limits, rate limits and bans</a>: How httpd protects a site: request sizes, requests per address, and banning scanners.</li>
+<li><a href="phoenix.html">Hosting a Phoenix application</a>: From nothing to a Phoenix app in production: the database, mix, live reload, and a service.</li>
+<li><a href="postgresql.html">Databases (PostgreSQL)</a>: Set up PostgreSQL with one command, use psql, and connect your apps.</li>
+</ul>
+<h2 id="the-desktop">The desktop<a class="anchor" href="#the-desktop" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="desktop.html">The desktop</a>: Start the classic desktop, use its taskbar, Start menu and search, and the keys for windows.</li>
+<li><a href="terminal-windows.html">Terminal windows</a>: Copy and paste, text size and the mouse in the desktop's terminal windows.</li>
+<li><a href="opening-files.html">Opening files (open)</a>: open sends each file, folder or address to the app for it.</li>
+<li><a href="screenshots.html">Screenshots and notifications</a>: Take pictures of the desktop, a window or a region, and show notices of your own.</li>
+<li><a href="settings.html">Settings: pointer, scrolling and keys</a>: Set the pointer's speed, the scrolling direction, Caps Lock as Ctrl, and swap Alt and Cmd.</li>
+<li><a href="keyboard.html">Languages and keyboards</a>: Type Hebrew, Arabic, Russian, Ukrainian, Thai, Hindi and other languages, and switch between keyboards.</li>
+<li><a href="korean-japanese.html">Typing Korean and Japanese</a>: Compose Hangul, and type romaji into kana and kanji, in Firefox and terminal windows.</li>
+<li><a href="accents.html">Typing accents</a>: Type é, ü, ñ and other characters with Alt, as with Option on a Mac.</li>
+<li><a href="sound.html">Sound</a>: Set the volume and the microphone's level, and choose where sound plays.</li>
+<li><a href="speech.html">Dictation</a>: Type by speaking, in many languages, and control the desktop and Firefox with your voice.</li>
+<li><a href="say.html">Reading aloud</a>: Hear text, files and web pages read aloud, and use the desktop without seeing the screen.</li>
+<li><a href="printing.html">Printing</a>: Print to network printers from the shell and from Firefox.</li>
+<li><a href="photon.html">How the desktop works (Photon)</a>: Photon, the Wayland compositor under the desktop: how it draws, which protocols it speaks, and what it lacks.</li>
+</ul>
+<h2 id="apps">Apps<a class="anchor" href="#apps" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="firefox.html">Firefox</a>: Install and update Firefox, where its sound, passkeys and clipboard go, and Netflix and Spotify.</li>
+<li><a href="video-calls.html">Video calls</a>: Meet, Teams, Jitsi and Zoom in Firefox, and sharing your screen.</li>
+<li><a href="apps.html">Apps and Alpine packages</a>: Install, update and remove apps, and any of Alpine Linux's 28,000 packages.</li>
+<li><a href="media.html">Videos and music</a>: The media player (play) for files, folders and playlists, with subtitles and repeat.</li>
+<li><a href="radio.html">Internet radio</a>: Play internet radio stations, and find new ones among 50,000.</li>
+<li><a href="reader.html">Books and PDFs (Reader)</a>: Read EPUB books and PDFs, with a library, search, and your place kept in each.</li>
+<li><a href="photo.html">Pictures and QR codes (Photo)</a>: Look at your pictures, and open the links in their QR codes.</li>
+<li><a href="images.html">Editing images</a>: Crop, resize, rotate and convert images from the command line, with ImageMagick.</li>
+<li><a href="camera.html">Camera and microphone</a>: Take photos and videos with a Mac's camera or a USB webcam, and test your microphone.</li>
+<li><a href="passwords.html">Passwords</a>: A password manager for logins, notes, cards and one-time codes, on the desktop and in the shell.</li>
+<li><a href="passkeys.html">Passkeys</a>: Sign in to websites in Firefox without a password, with passkeys kept in your vault.</li>
+<li><a href="monero.html">Monero</a>: A Monero (XMR) wallet: receive, send with your password or a YubiKey, run your own node, and mine.</li>
+<li><a href="snes.html">SNES games</a>: Play Super Nintendo games, with the keyboard or game controllers.</li>
+<li><a href="wikipedia.html">Wikipedia, offline</a>: Keep the whole of Wikipedia on a drive, and read it in Firefox without the internet.</li>
 </ul>
 <h2 id="hardware">Hardware<a class="anchor" href="#hardware" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="usb.html">USB, hubs and displays</a>: USB hubs and docks, devices plugged in while Lepton runs, and second displays for the desktop (extended or mirrored).</li>
-<li><a href="apple-silicon.html">Macs with Apple silicon</a>: Run Lepton on a Mac with Apple silicon itself, not in a VM, with the Asahi kernel. Set the Mac up with Asahi's installer, then boot the ISO from a USB drive.</li>
-<li><a href="storage.html">USB drives and SD cards</a>: Plug in a USB drive, stick or SD card and it's mounted under /media (repaired first if it wasn't ejected); eject it before you unplug it.</li>
-<li><a href="bluetooth.html">Bluetooth</a>: Bluetooth keyboards, mice and headphones: pair and connect them from the command line or the classic desktop.</li>
+<li><a href="usb.html">USB devices</a>: Plug in keyboards, mice, hubs and adapters, see what is connected, and pass devices to a VM.</li>
+<li><a href="displays.html">More than one display</a>: Give a VM a second display or plug in a USB one, and extend or mirror the desktop.</li>
+<li><a href="storage.html">Drives and SD cards</a>: Plug in a USB drive or SD card, use it under /media, eject it, and share your Mac's folders with a VM.</li>
+<li><a href="burn.html">Writing an ISO to a USB drive</a>: Make a bootable USB stick from an ISO, with Burn ISO or dd.</li>
+<li><a href="bluetooth.html">Bluetooth</a>: Pair and connect keyboards, mice, headphones and speakers, from the shell or the desktop.</li>
+<li><a href="apple-silicon.html">Installing on a Mac</a>: Run Lepton on an M1 or M2 Mac itself, beside macOS, instead of in a VM.</li>
+<li><a href="apple-silicon-hardware.html">What works on a Mac</a>: The battery, speakers, GPU, Touch Bar, Wi-Fi and displays when Lepton runs on an Apple silicon Mac itself.</li>
 </ul>
 <h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -233,16 +329,19 @@
 </ul>
 
       </article>
-      <footer class="docs-foot">Generated from the source of lepton@2a7dfb5.</footer>
+      <footer class="docs-foot">Generated from the source of lepton@bd86aa6.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#getting-started">Getting started</a></li>
           <li><a href="#working-in-the-shell">Working in the shell</a></li>
+          <li><a href="#editing-and-development">Editing and development</a></li>
           <li><a href="#system-and-services">System and services</a></li>
-          <li><a href="#networking-and-the-web">Networking and the web</a></li>
-          <li><a href="#desktop-and-apps">Desktop and apps</a></li>
+          <li><a href="#networking">Networking</a></li>
+          <li><a href="#web-servers-and-databases">Web servers and databases</a></li>
+          <li><a href="#the-desktop">The desktop</a></li>
+          <li><a href="#apps">Apps</a></li>
           <li><a href="#hardware">Hardware</a></li>
           <li><a href="#reference">Reference</a></li>
         </ul>

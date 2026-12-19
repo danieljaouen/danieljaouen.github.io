@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>Videos, music and radio - Lepton OS docs</title>
-  <meta name="description" content="The media player (play) for videos and music, and internet radio (radio), on the desktop and in a terminal.">
+  <title>Videos and music - Lepton OS docs</title>
+  <meta name="description" content="The media player (play) for files, folders and playlists, with subtitles and repeat.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Desktop and apps</summary>
+          <summary>Apps</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
-          <li><a href="keyboard.html">Languages and keyboards</a></li>
-          <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html" aria-current="page">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html" aria-current="page">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
           <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
-          <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,96 +199,66 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="videos-music-and-radio">Videos, music and radio<a class="anchor" href="#videos-music-and-radio" aria-label="Link to this section">#</a></h1>
-<p>Lepton plays videos and music with <code>play</code>, and internet radio with <code>radio</code>. Both are on the classic desktop's Start menu (Media Player, Radio) and its icons, and both work in a plain terminal too.</p>
-<h2 id="ffmpeg-once">FFmpeg, once<a class="anchor" href="#ffmpeg-once" aria-label="Link to this section">#</a></h2>
-<p>FFmpeg does the decoding: it reads nearly every format there is (MP4, MKV, WebM, MOV and AVI; MP3, AAC, FLAC, Ogg, Opus and WAV; HLS streams). It's an <a href="apps.html">app</a>, installed once, as root:</p>
-<pre><code>sudo app install ffmpeg</code></pre>
-<p>Or just open the Media Player or the Radio (or run <code>play</code> or <code>radio</code>): without FFmpeg, they ask whether to install it, and do, with your password. That's 110 packages from Alpine Linux, about 47 MB to download (110 MB installed). FFmpeg turns files into sound and pictures; Lepton does the rest itself: the sound goes to the sound card through Lepton's <a href="sound.html">sound</a> (so the system volume and the card you chose apply), and the pictures are drawn into a window on the desktop.</p>
-<h2 id="videos-and-music-play">Videos and music: play<a class="anchor" href="#videos-and-music-play" aria-label="Link to this section">#</a></h2>
-<pre><code>play movie.mp4
+<h1 id="videos-and-music">Videos and music<a class="anchor" href="#videos-and-music" aria-label="Link to this section">#</a></h1>
+<p><code>play</code>, or <strong>Media Player</strong> on the desktop, plays nearly every format there is. It needs FFmpeg, and offers to install it the first time (about 47 MB).</p>
+<pre><code class="language-sh">play movie.mp4
 play ~/Music/album
-play --start 1:30 talk.webm</code></pre>
-<p>On the desktop, a video opens in a window, with a bar under it: the position, a progress line to click, the volume. In a terminal (or for music), a line shows what plays:</p>
-<pre><code>▶ [2/12] Nina Simone - Feeling Good  1:12 / 2:57 [========------------] vol 60%</code></pre>
-<p>Several files play one after another; a folder plays the media in it. <code>play</code> alone, in a terminal, lists the folders and media files where you are (or in <code>~/Videos</code>, or <code>~/Music</code>): Enter (or a double click) plays one and those after it, a click selects, the wheel scrolls. <code>/</code> finds media in every folder below by typing parts of a name, as <a href="fzf.html">fzf</a> does; Tab there marks several to play. That's what the Start menu's Media Player opens.</p>
-<p><strong>Choosing several.</strong> To play just the files you choose, mark them first: Space (or Insert, or a right click) marks the file selected and moves to the next; <code>a</code> marks all of a folder's files (again: unmarks them); Esc unmarks them all. A ✓ shows each, and the bottom line how many. Marks stay as you go into other folders (Enter on a folder still opens it), so a playlist can come from several. Enter on a file then plays the marked ones, in the order you marked them.</p>
-<p><strong>Adding while it plays.</strong> <code>a</code>, while something plays, opens the same folder view, at the folder of the file playing, and the music (or video) plays on. Enter adds the file selected at the end of the playlist (mark several first to add those); <code>q</code> goes back without adding. The status line shows the longer list (<code>[1/5]</code>), and <code>n</code> goes on to what you added.</p>
-<p><strong>The playlist.</strong> <code>e</code> shows the whole list, ▶ at the file playing. Enter (or a double click) plays the one selected; <code>d</code> (or Delete) removes it from the list (the one playing: it stops, and the next plays); <code>a</code> adds files, as above; <code>q</code>, Esc or <code>e</code> goes back. What plays goes on while you're there (if it ends meanwhile, the next starts once you're back).</p>
-<p><strong>Saving and opening playlists.</strong> In the playlist (<code>e</code>), <code>s</code> saves it: type a name (the one it was opened as is there already, to save it again) and Enter; it's kept as <code>~/Playlists/NAME.m3u8</code>. <code>o</code> opens a saved one in place of the list playing, from its first file. In the folder view, <code>p</code> goes to <code>~/Playlists</code>, where Enter on a playlist plays it; from the command line, <code>play ~/Playlists/NAME.m3u8</code>, or <code>open ~/Playlists/NAME.m3u8</code> (on the desktop: in a Media Player window of its own).</p>
-<p>The files are M3U playlists, the kind most players read and write: a file's full path a line. Other players' playlists (<code>.m3u</code>, <code>.m3u8</code>, <code>.pls</code>) open the same way, wherever they are, paths in them taken from the playlist's folder. (An HLS stream's <code>.m3u8</code>, and a playlist at an address, are streams: they play as one, through FFmpeg.)</p>
-<p>With a video in front, click the Media Player's window (the terminal) first to use <code>a</code>, <code>e</code> and <code>t</code>: the keys there are the playlist's.</p>
+play --start 1:30 talk.webm
+play                          # choose from your files</code></pre>
+<p>A video opens in a window on the desktop. In a terminal, a line shows what plays.</p>
+<h2 id="keys-while-it-plays">Keys while it plays<a class="anchor" href="#keys-while-it-plays" aria-label="Link to this section">#</a></h2>
+<p>Keys marked <em>terminal</em> are for the Media Player's terminal window, not the video's. Click it first.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Space</td><td>pause, and go on</td></tr>
+<tr><td>Left, Right</td><td>5 seconds back, or on</td></tr>
+<tr><td>Up, Down</td><td>a minute on, or back</td></tr>
+<tr><td><code>9</code>, <code>0</code>, <code>m</code></td><td>volume down, up, mute</td></tr>
+<tr><td><code>n</code>, <code>p</code></td><td>the next, previous file (terminal)</td></tr>
+<tr><td><code>a</code></td><td>add files to the playlist (terminal)</td></tr>
+<tr><td><code>e</code></td><td>show the playlist (terminal)</td></tr>
+<tr><td><code>r</code></td><td>repeat the list, then this file, then off</td></tr>
+<tr><td><code>t</code></td><td>choose subtitles (terminal)</td></tr>
+<tr><td><code>v</code></td><td>hide or show subtitles (video)</td></tr>
+<tr><td><code>f</code>, double-click</td><td>full screen (video)</td></tr>
+<tr><td><code>q</code>, Esc</td><td>stop</td></tr>
+</tbody></table></div>
+<p>A click on the picture pauses, and a click on the line under it goes there.</p>
+<h2 id="choosing-files">Choosing files<a class="anchor" href="#choosing-files" aria-label="Link to this section">#</a></h2>
+<p>In the list of files, Enter plays one and those after it, and <code>/</code> <a href="fzf.html">finds</a> media in every folder below. To play just some, mark them with Space (<code>a</code>: all of the folder), then press Enter.</p>
+<h2 id="playlists">Playlists<a class="anchor" href="#playlists" aria-label="Link to this section">#</a></h2>
+<p>Press <code>e</code> to see the playlist. Enter plays a file, <code>d</code> removes one, <code>a</code> adds some, <code>s</code> saves the list in <code>~/Playlists</code>, and <code>o</code> opens a saved one.</p>
+<pre><code class="language-sh">play ~/Playlists/evening.m3u8</code></pre>
+<p>Other players' playlists (<code>.m3u</code>, <code>.m3u8</code>, <code>.pls</code>) work too.</p>
+<h2 id="subtitles">Subtitles<a class="anchor" href="#subtitles" aria-label="Link to this section">#</a></h2>
+<p><code>movie.srt</code> is found beside <code>movie.mp4</code>, and so is <code>movie.en.srt</code>. <code>.ass</code>, <code>.ssa</code> and <code>.vtt</code> work too. To name a file:</p>
+<pre><code class="language-sh">play --subtitles FILE movie.mp4</code></pre>
+<h2 id="when-something-doesnt-play">When something doesn't play<a class="anchor" href="#when-something-doesnt-play" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>&quot;no sound card&quot;</strong>: the video plays without sound. Give the VM a <a href="sound.html#in-a-virtual-machine">sound device</a>.</li>
+<li>Anything else: FFmpeg's own words are in <code>~/.cache/lepton/ffmpeg.log</code>.</li>
+</ul>
+<p>For internet radio, see <a href="radio.html">Radio</a>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-play"><code>play</code></a></td><td>the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</td><td><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [--subtitles FILE] [FILE|URL...]</code></td></tr>
 </tbody></table></div>
-<p>The keys, in the terminal and in the window:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Key</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td>Space</td><td>pause, play again</td></tr>
-<tr><td>Left, Right</td><td>5 seconds back or on</td></tr>
-<tr><td>Up, Down</td><td>a minute on or back</td></tr>
-<tr><td><code>9</code>, <code>0</code></td><td>the volume down or up (<code>m</code> mutes)</td></tr>
-<tr><td><code>n</code>, <code>p</code></td><td>the next or previous file (terminal)</td></tr>
-<tr><td><code>a</code></td><td>add files at the end of the playlist (terminal)</td></tr>
-<tr><td><code>e</code></td><td>the playlist: play another, remove files, save it, open a saved one (terminal)</td></tr>
-<tr><td><code>r</code></td><td>repeat: the list, then this file, then off again</td></tr>
-<tr><td><code>t</code></td><td>subtitles for the video playing, chosen in the folder view (terminal)</td></tr>
-<tr><td><code>v</code></td><td>hide the subtitles, or show them again (window)</td></tr>
-<tr><td><code>f</code>, double click</td><td>fill the screen (window; Esc returns)</td></tr>
-<tr><td><code>q</code>, Esc</td><td>stop (in the window: close it)</td></tr>
-</tbody></table></div>
-<p>A click on the picture pauses; a click on the progress line goes there. A video fills its window, or the screen. (In a virtual machine whose desktop doesn't draw through KMS, <code>PHOTON_KMS=0</code>, it is at most 768 pixels wide and 672 tall, black around it: UTM's display stopped showing a bigger moving picture drawn that way. See <a href="desktop.html#how-the-screen-is-drawn">How the screen is drawn</a>.) When a video ends, its window stays, on its last picture: Space (or a click) plays it again; closing the window ends it, and <code>play</code> goes on to the next file. <code>open video.mp4</code> opens a video (or music) in the Media Player too.</p>
-<p><strong>Repeat.</strong> <code>r</code> repeats the list (<code>[repeat]</code> on the status line, <code>repeat</code> in a video's bar): after the last file, the first plays again (a single file: it again and again; a video goes on without waiting for its window to be closed). <code>r</code> again repeats the one file playing (<code>[repeat one]</code>): from its start each time it ends, a video in the same window. <code>r</code> once more turns it off. To start that way: <code>play --repeat FILES...</code> or <code>play --repeat-one FILE</code>. Internet radio isn't repeated.</p>
-<p><strong>Subtitles.</strong> A video's subtitles are shown in its window, drawn into the picture (by FFmpeg, with libass):</p>
-<ul>
-<li><strong>Found beside it:</strong> <code>movie.srt</code> for <code>movie.mp4</code>, else one such as <code>movie.en.srt</code>. <code>.ass</code>, <code>.ssa</code> and <code>.vtt</code> files work too.</li>
-<li><strong>Named:</strong> <code>play --subtitles FILE VIDEO</code> uses FILE instead.</li>
-<li><strong>Chosen while it plays:</strong> <code>t</code> in the Media Player's window (the terminal) opens the folder view at the video's folder; Enter shows the file chosen, from where the video is.</li>
-</ul>
-<p><code>v</code> in the video's window hides them and shows them again; its bar says <code>CC</code> while they're shown. A file not in UTF-8 is read as Windows-1252, the encoding of most older <code>.srt</code> files.</p>
-<p><strong>Smooth pictures.</strong> FFmpeg gives a video's pictures in bursts, some close together and some far apart. The window shows each one at its time in the video, at the video's frame rate, so it moves evenly.</p>
-<h2 id="internet-radio-radio">Internet radio: radio<a class="anchor" href="#internet-radio-radio" aria-label="Link to this section">#</a></h2>
-<p><code>radio</code>, in a terminal (or Radio, on the Start menu), shows your stations; a few listener-supported ones are there to begin with. Enter plays one; the song playing shows at the bottom, and changes as the next starts. Space stops it, and plays again.</p>
-<p><code>/</code> searches <a href="https://www.radio-browser.info">Radio Browser</a>'s directory of about 50,000 stations, by name and by genre: try <code>jazz</code>, <code>bbc</code> or <code>lofi</code>. Tab switches between your stations and what was found; <code>a</code> adds the one chosen to yours, <code>d</code> removes one of yours. The mouse works too: a click selects a station, a double click plays it, the wheel scrolls, and a click on a tab shows it. What happened shows on the bottom line for a few seconds, then the keys are back.</p>
-<p>From the command line:</p>
-<pre><code>radio groove                  # play one of yours (the start of its name)
-radio search ambient          # what Radio Browser knows
-radio add &quot;Groove Salad&quot; https://ice2.somafm.com/groovesalad-128-mp3
-radio rm &quot;Groove Salad&quot;
-radio list</code></pre>
-<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
-<tbody>
-<tr><td><a href="commands.html#cmd-radio"><code>radio</code></a></td><td>internet radio: your stations, a search of 50,000 more, the song playing (needs the ffmpeg app)</td><td><code>radio [STATION|URL] | list | search WORDS... | add NAME URL | rm NAME</code></td></tr>
-</tbody></table></div>
-<p>Your stations are in <code>~/.config/lepton/radio</code>, a name, a tab and an address a line; edit it as you like.</p>
-<p>A station's stream is read the way radio players read it, asking for the titles that come with it (SHOUTcast and Icecast send each song's as it starts). Playlists (<code>.pls</code>, <code>.m3u</code>) and HLS streams work too. If a stream drops, <code>radio</code> opens it again.</p>
-<p>With a <a href="proxy.html">proxy</a> set, Radio goes through it: the directory search and the stations' streams alike.</p>
-<h2 id="when-something-doesnt-play">When something doesn't play<a class="anchor" href="#when-something-doesnt-play" aria-label="Link to this section">#</a></h2>
-<ul>
-<li>&quot;FFmpeg isn't installed&quot;: <code>sudo app install ffmpeg</code>.</li>
-<li>&quot;no sound card&quot;: the pictures still play, without sound. In a virtual machine, add a sound device (see <a href="sound.html">Sound</a>).</li>
-<li>&quot;the sound card didn't open&quot;: something outside Lepton's mixer holds the card. Sound from Firefox, games and the Radio plays alongside the Media Player.</li>
-<li>Anything else: FFmpeg's words about it are in <code>~/.cache/lepton/ffmpeg.log</code>.</li>
-</ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/media.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#ffmpeg-once">FFmpeg, once</a></li>
-          <li><a href="#videos-and-music-play">Videos and music: play</a></li>
-          <li><a href="#commands-on-this-page">Commands on this page</a></li>
-          <li><a href="#internet-radio-radio">Internet radio: radio</a></li>
-          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#keys-while-it-plays">Keys while it plays</a></li>
+          <li><a href="#choosing-files">Choosing files</a></li>
+          <li><a href="#playlists">Playlists</a></li>
+          <li><a href="#subtitles">Subtitles</a></li>
           <li><a href="#when-something-doesnt-play">When something doesn't play</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
   </div>

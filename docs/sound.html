@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Sound - Lepton OS docs</title>
-  <meta name="description" content="Sound cards, the volume (volume, the volume keys, the classic desktop's speaker), the microphone's level, and playing sounds.">
+  <meta name="description" content="Set the volume and the microphone's level, and choose where sound plays.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Desktop and apps</summary>
+          <summary>The desktop</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html" aria-current="page">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,66 +200,49 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="sound">Sound<a class="anchor" href="#sound" aria-label="Link to this section">#</a></h1>
-<p>Lepton plays sound through the VM's sound device, a USB headset, speaker or dock, <a href="bluetooth.html">Bluetooth headphones</a>, and a Mac's own speakers (<a href="apple-silicon.html">Macs with Apple silicon</a>). There is one volume for everything: Lepton's own sounds and <a href="apps.html">Firefox</a> alike.</p>
+<p>One volume controls everything: Lepton's sounds, the Media Player, games and Firefox.</p>
 <pre><code class="language-sh">volume              # Volume: 50% on HDA Intel
-volume 75           # set it (0 to 100)
-volume +10          # louder (volume up / volume down: 5 at a time)
-volume mute         # mute (unmute, toggle)
-sound test          # three notes, to check you can hear it
-play song.wav       # play a WAV file (C-c stops it)
-beep 440 500        # a 440 Hz tone for half a second</code></pre>
-<p>MP3, FLAC, Ogg and the rest, videos and internet radio: see <a href="media.html">Videos, music and radio</a> (<code>play</code> and <code>radio</code>, with FFmpeg).</p>
-<p>The volume and mute are remembered, on an installed system across restarts too.</p>
-<h2 id="the-microphone">The microphone<a class="anchor" href="#the-microphone" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-sh">volume mic          # Microphone: 74% on AK5370
-volume mic 90       # it hears louder (0 to 100, +N, -N, up, down)</code></pre>
-<p>This is the level of the microphone the <a href="camera.html">Camera</a>, <a href="speech.html">dictation</a> and Firefox's calls use, for all of them at once; Lepton remembers it for each microphone. <code>camera mic</code> records five seconds and says how loud they were: a peak (&quot;at most&quot;) of -20 to -6 dB while you speak is good, and at 0 dB the sound is distorted. A Mac's internal microphones and Bluetooth ones have no level of their own.</p>
-<h2 id="on-the-desktop">On the desktop<a class="anchor" href="#on-the-desktop" aria-label="Link to this section">#</a></h2>
-<p>The volume keys on a keyboard (mute, volume down, volume up) work on the desktop, in <a href="desktop.html">Photon</a> and the classic desktop.</p>
-<p>On the <strong>classic desktop</strong> a speaker sits next to the clock. Click it for the volume control: click the slider to set the volume, and tick <strong>Mute</strong> to silence everything. The speaker shows a red cross while sound is muted. Click anywhere else to close the control.</p>
-<h2 id="sound-cards">Sound cards<a class="anchor" href="#sound-cards" aria-label="Link to this section">#</a></h2>
+volume 75           # set it (volume +10, volume down)
+volume mute         # or: unmute
+sound test          # three notes, to check that you hear it
+beep 440 500        # a tone, for half a second</code></pre>
+<p>On the desktop, the keyboard's volume keys work, and the taskbar's speaker opens a volume control.</p>
+<p>To play music and videos, see <a href="media.html">Videos and music</a>.</p>
+<h2 id="where-sound-plays">Where sound plays<a class="anchor" href="#where-sound-plays" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-text">$ sound
   0  HDA Intel                    volume: Lepton Playback Volume
 * 1  USB Headset                  volume: Lepton Playback Volume
 (* plays sound: the card added last)</code></pre>
-<p>Sound plays on the card added last, so a USB headset takes over when you plug it in and hands back when you unplug it, and so do <a href="bluetooth.html">Bluetooth headphones</a> when they connect (listed as <code>bt</code>). <code>sound use 0</code> keeps sound on card 0 instead, <code>sound use bluetooth</code> on the headphones; <code>sound use auto</code> goes back to the one added last. Sound that is playing (the Radio, the Media Player) moves along when this changes.</p>
-<p>Everything plays at once, mixed: the Radio, the Media Player, <code>play</code>, <code>beep</code>, games and Firefox's tabs (through its <a href="apps.html#whats-different-from-firefox-elsewhere">PulseAudio</a>) all go through ALSA's mixer (dmix) on the card that plays. While it is in use, Lepton keeps the card open, and for three seconds after the last sound: the mixer closes the card when its last program leaves, and Firefox leaves as soon as it has handed over its last sound, so the end of a word (a dictionary's pronunciation) was cut off before.</p>
-<p>The volume works in software: each card gets a volume control of Lepton's (<code>Lepton Playback Volume</code>), and Lepton's sounds and Firefox's are made quieter, or silent when muted, before they reach the card. The card's own volume and mute are kept at full and on, because a virtual machine's sound card may not apply them: UTM's passes them on to UTM, which doesn't use them.</p>
-<p><strong>Drivers</strong>: Intel HD Audio (UTM's and QEMU's usual sound device), virtio-sound, and USB audio (headsets, speakers, sound cards, docks). They load when the device appears. Bluetooth headphones and speakers play through bluez-alsa; see <a href="bluetooth.html">Bluetooth</a>.</p>
-<p>On a <strong>Mac with Apple silicon</strong>, its sound card (<code>MacBook Pro J293</code>, say) plays on the built-in speakers once Asahi's speaker safety daemon, <code>speakersafetyd</code>, has unlocked them (<a href="apple-silicon.html">Macs with Apple silicon</a>). Lepton runs it, and <code>sound</code> adds a line saying whether the speakers are on:</p>
-<pre><code class="language-text">$ sound
-* 0  MacBook Pro J293             volume: Lepton Playback Volume
-(* plays sound: the card added last)
-The Mac's speakers are on (speakersafetyd keeps them from overheating).</code></pre>
-<p>If the kernel locks them again (it does when speakersafetyd stops answering), that line says they're off and why; Lepton starts speakersafetyd again if it stops.</p>
-<h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
-<p>Give the VM a sound device in its settings (<strong>Sound</strong>: Intel HD Audio, or VirtIO). Its sound comes out of your Mac. <code>mix lepton.qemu</code> gives its VM Intel HD Audio, played on the Mac's speakers too.</p>
-<h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
-<ul>
-<li>Recording, but for the Camera's videos, <code>camera mic</code> (see <a href="camera.html">Camera and microphone</a>) and calls in Firefox (see <a href="apps.html#video-calls-zoom-meet-teams">Video calls</a>); no line-in.</li>
-<li>Files other than WAV for <code>play</code> (Firefox plays the web's formats).</li>
-</ul>
+<p>Sound plays on the device added last, so a USB headset or <a href="bluetooth.html">Bluetooth headphones</a> take over when they connect, and hand back when they go. To choose yourself:</p>
+<pre><code class="language-sh">sound use 0           # card 0
+sound use bluetooth   # the headphones
+sound use auto        # the one added last, again</code></pre>
+<h2 id="the-microphone">The microphone<a class="anchor" href="#the-microphone" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">volume mic          # Microphone: 74% on AK5370
+volume mic 90       # louder
+camera mic          # record five seconds, and say how loud they were</code></pre>
+<p>A peak of -20 to -6 dB while you speak is good. The level is for the <a href="camera.html">Camera</a>, <a href="speech.html">dictation</a> and <a href="video-calls.html">calls in Firefox</a> alike. Bluetooth microphones and a Mac's own have none.</p>
+<h2 id="in-a-virtual-machine">In a virtual machine<a class="anchor" href="#in-a-virtual-machine" aria-label="Link to this section">#</a></h2>
+<p>In UTM, give the VM a sound device in its settings (<strong>Sound</strong>: Intel HD Audio, or VirtIO). Its sound comes out of your Mac.</p>
+<p>On a Mac itself, see <a href="apple-silicon-hardware.html#speakers">What works on a Mac</a>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-volume"><code>volume</code></a></td><td>the sound volume: show it, set it (0-100, +N, -N), mute or unmute; the microphone's level (volume mic)</td><td><code>volume [N | +N | -N | up | down | mute | unmute | toggle] | mic [N | +N | -N | up | down]</code></td></tr>
 <tr><td><a href="commands.html#cmd-sound"><code>sound</code></a></td><td>sound cards: list them, choose where sound plays, play a test tone</td><td><code>sound [list] | use N | use bluetooth | use auto | test</code></td></tr>
-<tr><td><a href="commands.html#cmd-play"><code>play</code></a></td><td>the media player: videos (in a window, on the desktop) and music, files or addresses (needs the ffmpeg app)</td><td><code>play [--no-video] [--start TIME] [--repeat | --repeat-one] [--subtitles FILE] [FILE|URL...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-beep"><code>beep</code></a></td><td>play a tone (default 880 Hz for 150 ms)</td><td><code>beep [HZ [MS]]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/sound.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#where-sound-plays">Where sound plays</a></li>
           <li><a href="#the-microphone">The microphone</a></li>
-          <li><a href="#on-the-desktop">On the desktop</a></li>
-          <li><a href="#sound-cards">Sound cards</a></li>
-          <li><a href="#in-utm">In UTM</a></li>
-          <li><a href="#what-it-doesnt-do-yet">What it doesn't do yet</a></li>
+          <li><a href="#in-a-virtual-machine">In a virtual machine</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

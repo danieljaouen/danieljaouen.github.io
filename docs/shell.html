@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>The shell (lsh) - Lepton OS docs</title>
-  <meta name="description" content="Line editing, history expansion, globbing, your zsh aliases, the starship prompt and jobs.">
+  <meta name="description" content="Line editing, completion, your zsh aliases, the prompt, pipelines and jobs.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec" open>
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html" aria-current="page">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,86 +200,42 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="the-shell-lsh">The shell: lsh<a class="anchor" href="#the-shell-lsh" aria-label="Link to this section">#</a></h1>
-<p><code>lsh</code> is Lepton's shell. It also answers to <code>sh</code>, <code>zsh</code> and <code>bash</code>, and it is what logs you in on every console.</p>
+<p><code>lsh</code> is Lepton's shell. It works like zsh and bash, also answers to <code>sh</code>, <code>zsh</code> and <code>bash</code>, and logs you in on every console.</p>
 <h2 id="line-editing">Line editing<a class="anchor" href="#line-editing" aria-label="Link to this section">#</a></h2>
-<p>The line editor follows oh-my-zsh's emacs bindings (<code>bindkey -e</code>):</p>
+<p>The keys are oh-my-zsh's emacs bindings. The ones you'll use most:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Tab</td><td>complete a command or path</td></tr>
+<tr><td><code>→</code>, <code>C-f</code>, <code>C-e</code></td><td>accept the dim suggestion from your history</td></tr>
+<tr><td><code>C-r</code></td><td>choose a command from history (<a href="fzf.html">fzf</a>)</td></tr>
+<tr><td><code>C-t</code>, <code>M-c</code></td><td>put in files; go to a folder (fzf)</td></tr>
+<tr><td><code>C-x C-e</code></td><td>edit the line in <code>$EDITOR</code></td></tr>
+<tr><td><code>M-t</code></td><td>swap the words around the cursor</td></tr>
+<tr><td>Shift+Enter, Alt+Enter</td><td>a new line in the command, without running it</td></tr>
+</tbody></table></div>
+<p><code>bindkey</code> lists them all, and so does the <a href="keybindings.html">key bindings page</a>.</p>
 <ul>
-<li>zsh-autosuggestions: a dim suggestion from history, accepted with <code>→</code>, <code>C-f</code> or <code>C-e</code>;</li>
-<li>zsh-syntax-highlighting: each command (the first, and each after <code>|</code>, <code>&amp;&amp;</code>, <code>||</code> or <code>;</code>) turns green when it exists and red when it doesn't;</li>
-<li>fzf's keys (<a href="fzf.html">Fuzzy finding</a>): <code>C-r</code> chooses a command from history, <code>C-t</code> puts in files and folders, <code>M-c</code> (Esc, then <code>c</code>) goes to a folder;</li>
-<li><code>M-t</code> swaps the words before and after the cursor, as in Emacs;</li>
-<li><code>Tab</code> completes commands and paths, and <code>C-x C-e</code> edits the line in <code>$EDITOR</code>. When no name starts with what you typed, Tab takes the names that contain it, in any case, as zsh can be set to: in a Phoenix project, <code>l lib/web</code>, Tab, gives <code>l lib/word_quiz_web/</code> (several share what they have in common, and a second Tab lists them). Names with spaces or quotes complete as the shell reads them: <code>cat My\ Do</code>, Tab, gives <code>cat My\ Documents/</code>, and inside quotes (<code>cat &quot;My Do</code>) they stay quoted and the quote is closed after a file; so do names with <code>*</code>, <code>?</code>, <code>[ ]</code>, <code>{ }</code> or a leading <code>~</code> in them (<code>what\?.md</code>), so they're read as names and not patterns. Tab on a pattern (<code>rm *.txt</code>, Tab) puts the names it matches in its place;</li>
-<li>Alt types accents: Alt+e then <code>e</code> is é, Alt+u then <code>u</code> is ü (see <a href="accents.html">Typing accents</a>); for the Alt keys of the line editor (<code>M-b</code>, <code>M-f</code>, <code>M-.</code>, <code>M-c</code> ...) press Esc, then the key, as in zsh;</li>
-<li>pasting (bracketed paste, as zsh does it): pasted lines go into the command line, newlines and all, and nothing runs until you press Return, which runs them together. This works in Lepton's terminal windows, in <code>tmux</code>, and over SSH from terminals that support it (macOS's Terminal and iTerm2 do);</li>
-<li><strong>Shift+Enter</strong> (or Alt+Enter) starts a new line in the command instead of running it, as in zsh; Return runs it all. Over SSH from a Mac, use Option+Enter with &quot;Use Option as Meta key&quot; on, since macOS's Terminal sends Shift+Enter as a plain Return.</li>
+<li><strong>Colours</strong>: a command turns green when it exists and red when it doesn't.</li>
+<li><strong>Tab</strong> also finds names that only contain what you typed: in a Phoenix project, <code>l lib/web</code>, Tab, gives <code>l lib/word_quiz_web/</code>. Names with spaces are quoted for you. On a pattern (<code>rm *.txt</code>), Tab puts in the names it matches.</li>
+<li><strong>Alt</strong> types <a href="accents.html">accents</a>, so for <code>M-c</code>, <code>M-b</code> and the like, press Esc, then the key.</li>
+<li><strong>Pasted lines</strong> wait in the command line until you press Return.</li>
+<li>Over SSH from a Mac's Terminal, use Option+Enter in place of Shift+Enter, with &quot;Use Option as Meta key&quot; on.</li>
 </ul>
-<p><code>bindkey</code> lists every binding; the <a href="keybindings.html">key bindings page</a> shows them too. History is appended after every command (<code>inc_append_history</code>) to <code>~/.lsh_history</code>.</p>
+<p>History is kept in <code>~/.lsh_history</code>.</p>
 <h2 id="your-zshrc">Your ~/.zshrc<a class="anchor" href="#your-zshrc" aria-label="Link to this section">#</a></h2>
-<p><code>~/.zshrc</code> is <em>imported</em>, not executed:</p>
-<ul>
-<li><code>alias</code> lines (<code>l</code>, <code>gc</code>, <code>m</code>, <code>mc</code>, …) are applied;</li>
-<li>simple <code>export</code>s, including a BSD <code>LSCOLORS</code> that <code>ls</code> honours;</li>
-<li><code>setopt</code> options;</li>
-<li>macOS-only <code>if</code> branches are skipped and the Linux branch is used;</li>
-<li><code>EDITOR=vim</code> makes <code>vim</code> an alias of <code>le</code>.</li>
-</ul>
-<p>The oh-my-zsh <code>git</code> plugin's aliases come from <code>/etc/lshrc</code>, and yours override them. <code>alias</code> lists everything that was loaded.</p>
+<p><code>~/.zshrc</code> is read, not run. Lepton takes its <code>alias</code> lines, simple <code>export</code>s, <code>setopt</code> options and functions it can read, and follows the Linux branch of <code>if</code> tests. oh-my-zsh's <code>git</code> aliases come from <code>/etc/lshrc</code>, and yours override them. <code>alias</code> lists what was loaded.</p>
 <h2 id="the-prompt">The prompt<a class="anchor" href="#the-prompt" aria-label="Link to this section">#</a></h2>
-<p>A starship engine reads <code>~/.config/starship.toml</code>: the format language, styles, <code>username show_always</code>, <code>hostname ssh_only = false</code>, <code>directory truncation_length = 1</code>, and your <code>git_branch</code> / <code>git_status</code> formats. If your character symbols are empty strings (stripped Nerd Font glyphs), starship's <code>❯</code> is used, or <code>&gt;</code> on the Linux console.</p>
-<h2 id="history-expansion">History expansion<a class="anchor" href="#history-expansion" aria-label="Link to this section">#</a></h2>
-<p><code>!</code> brings back an earlier command, or words from it, as in bash and zsh. The command, expanded, is shown before it runs.</p>
-<pre><code class="language-sh">sudo !!                  # the last command again, with sudo
-vi !$                    # the last command's last word
-cd !$:h                  # its folder (after vi ~/notes/todo.txt: cd ~/notes)
-^notes^todo^             # the last command with &quot;notes&quot; replaced by &quot;todo&quot;
-!!:gs/old/new/           # ... every &quot;old&quot; replaced
-!!:gs/old/new/:p         # show that, without running it (it's in the history)
-!git                     # the last command starting with git
-!?main.ex?               # the last command containing main.ex
-!42                      # command 42 (as history numbers them); !-2: the one before last</code></pre>
-<p><strong>Events</strong>: <code>!!</code> the last command, <code>!N</code> command N, <code>!-N</code> the Nth before this one, <code>!STR</code> the last starting with STR, <code>!?STR?</code> the last containing STR, <code>!#</code> this line so far.</p>
-<p><strong>Words</strong>, after the event and <code>:</code> (the <code>:</code> can go before <code>^ $ * %</code>): <code>0</code> the command, <code>N</code> the Nth argument, <code>^</code> the first, <code>$</code> the last, <code>*</code> all of them, <code>X-Y</code> a range, <code>X*</code> from X on, <code>%</code> the word <code>!?STR?</code> found. Quoted strings count as one word.</p>
-<p><strong>Modifiers</strong>, each after a <code>:</code>: <code>h</code> the folder part, <code>t</code> the file name, <code>r</code> without the extension, <code>e</code> just the extension, <code>s/OLD/NEW/</code> replace the first OLD (any character can stand for <code>/</code>; <code>&amp;</code> in NEW is OLD; <code>s//NEW/</code> reuses the last OLD), <code>gs/OLD/NEW/</code> replace them all, <code>&amp;</code> and <code>g&amp;</code> the last replacement again, <code>u</code> and <code>l</code> upper and lower case, <code>q</code> quote, <code>x</code> quote each word, <code>p</code> print instead of running.</p>
-<p><code>^OLD^NEW^</code> at the start of a line is <code>!!:s^OLD^NEW^</code>; what follows the last <code>^</code> is added (<code>^a^b^ -v</code>), or taken as modifiers (<code>^a^b^:p</code>). Nothing is expanded inside single quotes, after a backslash (<code>\!</code>), or where <code>!</code> is followed by a space, <code>=</code> or <code>(</code> (so <code>[ ! -e x ]</code> and <code>a!=b</code> are left alone). A command that can't be found (<code>!nosuch</code>) is an error, and nothing runs.</p>
-<h2 id="globbing-and-braces">Globbing and braces<a class="anchor" href="#globbing-and-braces" aria-label="Link to this section">#</a></h2>
-<p>A <code>~</code> at the start of a word is your home folder (<code>~/notes</code>), as it is after the <code>=</code> of an assignment and after a <code>:</code> in its value (<code>PATH=$PATH:~/bin</code>), as in bash; anywhere else it's just a <code>~</code>, so <code>git reset HEAD~1</code> means what it says, and in <code>rsync host:~/file .</code> the <code>~</code> is the other machine's home.</p>
-<p>Unquoted <code>*</code>, <code>?</code> and <code>[...]</code> in a word match file names, and the word becomes the names it matches, sorted:</p>
-<pre><code class="language-sh">ls *.jpg             # every .jpg here
-rm ./._*             # the ._ files a Mac leaves (dot files need the dot)
-cat notes-?.txt      # notes-1.txt, notes-a.txt, ...
-ls [a-c]*            # names starting with a, b or c; [!a-c]* (or [^a-c]*): not
-ls [[:upper:]]*      # POSIX classes: [:alpha:], [:digit:], [:space:], ...
-ls **/*.ex           # in this folder and every one below (zsh's **)
-ls */                # just the folders</code></pre>
-<ul>
-<li><code>*</code> and <code>?</code> don't match a name's leading dot: <code>.*</code> matches dot files, <code>*</code> doesn't; <code>.</code> and <code>..</code> are never matched.</li>
-<li>The paths keep the way you wrote them: <code>../photos/*.jpg</code> gives <code>../photos/a.jpg ...</code>.</li>
-<li>Quoted, the characters are themselves: <code>&quot;*&quot;.txt</code>, <code>'[x]'.txt</code> and <code>\*.txt</code> all mean the file <code>*.txt</code>.</li>
-<li>A pattern that matches nothing is left as it is (as in sh and bash), so <code>ls *.none</code> says <code>ls: cannot access '*.none'</code>.</li>
-<li>A variable's value isn't a pattern: with <code>p='*.md'</code>, <code>echo $p</code> prints <code>*.md</code> (zsh's way).</li>
-</ul>
-<p>Braces make several words from one, before globbing: <code>{a,b,c}</code>, sequences <code>{1..10}</code>, <code>{01..10}</code> (zero-padded), <code>{a..z}</code>, <code>{10..0..2}</code> (a step), nested <code>{a,b{1,2}}</code> and side by side <code>{a,b}{1,2}</code>:</p>
-<pre><code class="language-sh">mkdir -p project/{src,test,docs}
-cp report.txt{,.bak}     # cp report.txt report.txt.bak
-echo photo-{1..3}.jpg    # photo-1.jpg photo-2.jpg photo-3.jpg</code></pre>
-<p><code>{}</code> and <code>{x}</code> (no comma or <code>..</code>) and quoted braces stay as they are.</p>
+<p>The prompt is starship's, set by <code>~/.config/starship.toml</code>: its format language and styles, and the user name, host, directory and git modules.</p>
 <h2 id="pipelines-redirection-and-jobs">Pipelines, redirection and jobs<a class="anchor" href="#pipelines-redirection-and-jobs" aria-label="Link to this section">#</a></h2>
-<p>Programs are BEAM processes connected by pipes with back-pressure; writing to a closed pipe ends the writer, like SIGPIPE.</p>
 <ul>
-<li><code>|</code>, <code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>, <code>2&gt;&amp;1</code>, <code>2&gt;/dev/null</code>; <code>&amp;&amp;</code>, <code>||</code> and <code>;</code></li>
+<li><code>|</code>, <code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>, <code>2&gt;&amp;1</code>, <code>2&gt;/dev/null</code>, <code>&amp;&amp;</code>, <code>||</code> and <code>;</code></li>
 <li><code>{ …; }</code> groups and <code>( … )</code> subshells</li>
-<li><code>&amp;</code> runs a job in the background; <code>C-c</code> interrupts the foreground job and <code>C-z</code> suspends it; <code>jobs</code>, <code>fg</code>, <code>bg</code> and <code>wait</code> manage them</li>
-<li><code>ps</code>, <code>kill</code>, <code>pgrep</code>, <code>pkill</code> and <code>top</code> work on the process table; see <a href="system.html#processes-and-jobs">System</a></li>
+<li><code>&amp;</code> runs a job in the background; <code>C-c</code> interrupts and <code>C-z</code> suspends the one in front; <code>jobs</code>, <code>fg</code>, <code>bg</code> and <code>wait</code> manage them</li>
 </ul>
-<h2 id="scripting">Scripting<a class="anchor" href="#scripting" aria-label="Link to this section">#</a></h2>
-<p><code>lsh</code> runs <code>sh</code> and <code>bash</code> scripts: <code>if</code>, <code>for</code>, <code>while</code>, variables, <code>$(...)</code>, <code>$((...))</code>, <code>test</code>, and also <code>set -euo pipefail</code>, functions (with <code>local</code> and <code>return</code>) and <code>trap</code>. See <a href="scripting.html">Shell scripting</a>.</p>
-<pre><code class="language-sh">set -euo pipefail                       # stop at the first failure
-tmp=$(mktemp); trap 'rm -f &quot;$tmp&quot;' EXIT # cleaned up however it ends
-greet() { local who=${1:-world}; echo &quot;hello, $who&quot;; }
-greet Lepton</code></pre>
+<p>For what runs on the machine, see <a href="system.html#processes">Processes</a>.</p>
 <h2 id="builtins">Builtins<a class="anchor" href="#builtins" aria-label="Link to this section">#</a></h2>
-<p>These run inside the shell itself: <code>cd pwd export unset alias unalias history exit logout source . jobs fg bg wait type which read eval shift set setopt unsetopt bindkey hash rehash umask local dirs pushd popd exec builtin command return break continue trap</code>.</p>
-<p><code>builtin NAME</code> runs the command shipped with Lepton even when an <a href="packages.html#official-updates-for-built-in-apps">official update</a> stands in for it.</p>
+<p>These run inside the shell itself: <code>cd pwd export unset alias unalias history exit logout source . jobs fg bg wait type which read eval shift set setopt unsetopt bindkey hash rehash umask local dirs pushd popd exec builtin command return break continue trap</code>. <code>man builtins</code> describes them.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -239,9 +246,14 @@ greet Lepton</code></pre>
 <tr><td><a href="commands.html#cmd-time"><code>time</code></a></td><td>run a command and report how long it took</td><td><code>time COMMAND [ARG...]</code></td></tr>
 <tr><td><a href="commands.html#cmd-watch"><code>watch</code></a></td><td>execute a program periodically, showing output fullscreen</td><td><code>watch [-n SECS] COMMAND</code></td></tr>
 </tbody></table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="expansion.html">History expansion and patterns</a>: <code>!!</code>, <code>*.jpg</code>, <code>{a,b}</code></li>
+<li><a href="scripting.html">Shell scripting</a></li>
+</ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/shell.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -249,12 +261,10 @@ greet Lepton</code></pre>
           <li><a href="#line-editing">Line editing</a></li>
           <li><a href="#your-zshrc">Your ~/.zshrc</a></li>
           <li><a href="#the-prompt">The prompt</a></li>
-          <li><a href="#history-expansion">History expansion</a></li>
-          <li><a href="#globbing-and-braces">Globbing and braces</a></li>
           <li><a href="#pipelines-redirection-and-jobs">Pipelines, redirection and jobs</a></li>
-          <li><a href="#scripting">Scripting</a></li>
           <li><a href="#builtins">Builtins</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
+          <li><a href="#see-also">See also</a></li>
         </ul>
       </nav>
   </div>

@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Shell scripting - Lepton OS docs</title>
-  <meta name="description" content="Scripts in lsh: set -euo pipefail, functions with local variables and return, and trap for cleaning up.">
+  <meta name="description" content="Scripts in lsh, with set -euo pipefail, functions, trap for cleaning up, and awk.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec" open>
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html" aria-current="page">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html" aria-current="page">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,7 +200,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="shell-scripting">Shell scripting<a class="anchor" href="#shell-scripting" aria-label="Link to this section">#</a></h1>
-<p><code>lsh</code> runs scripts written for <code>sh</code> and <code>bash</code>: control flow, variables, command substitution and arithmetic, <code>set</code> options, functions and <code>trap</code>. Run one with <code>lsh script.sh ARGS</code>, or make it executable with a <code>#!</code> line naming a shell (<code>#!/bin/sh</code>, <code>#!/bin/bash</code>, <code>#!/usr/bin/env zsh</code>: all are <code>lsh</code>).</p>
+<p><code>lsh</code> runs scripts written for <code>sh</code> and <code>bash</code>. Run one with <code>lsh script.sh ARGS</code>, or make it executable with a <code>#!</code> line that names any shell.</p>
 <pre><code class="language-sh">#!/bin/sh
 set -euo pipefail
 
@@ -168,90 +219,70 @@ done
 notify-send &quot;Backup done&quot; &quot;$# folders&quot;</code></pre>
 <h2 id="the-language">The language<a class="anchor" href="#the-language" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><code>if</code>/<code>elif</code>/<code>else</code>, <code>for … in</code>, <code>while</code>, <code>until</code>, and <code>break [N]</code> / <code>continue [N]</code> (also out of nested loops)</li>
-<li><code>$VAR</code>, <code>${VAR}</code>, <code>${VAR:-default}</code>, <code>${VAR:=default}</code>, <code>${#VAR}</code>, <code>$?</code>, <code>$$</code>, <code>$!</code>, <code>$#</code>, <code>$@</code>, <code>$1</code>…, <code>$-</code> and <code>~</code></li>
+<li><code>if</code>/<code>elif</code>/<code>else</code>, <code>for … in</code>, <code>while</code>, <code>until</code>, <code>break [N]</code> and <code>continue [N]</code></li>
+<li><code>$VAR</code>, <code>${VAR:-default}</code>, <code>${VAR:=default}</code>, <code>${#VAR}</code>, <code>$?</code>, <code>$$</code>, <code>$!</code>, <code>$#</code>, <code>$@</code>, <code>$1</code>…</li>
 <li><code>$(command)</code> and backquotes</li>
-<li><code>$((expression))</code>: integer arithmetic with C precedence, including comparisons, <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>; names inside are variables, and command substitutions and nested <code>$((...))</code> are expanded first (<code>$(( $(wc -l &lt; f) + 1 ))</code>)</li>
-<li><code>test</code> / <code>[ … ]</code> for files, strings and numbers</li>
-<li>globbing and braces (<code>*.txt</code>, <code>file{1..3}</code>): see <a href="shell.html#globbing-and-braces">The shell</a></li>
+<li><code>$((expression))</code>: integer arithmetic, with comparisons, <code>&amp;&amp;</code>, <code>||</code> and <code>!</code></li>
+<li><code>test</code> and <code>[ … ]</code> for files, strings and numbers</li>
+<li><a href="expansion.html#matching-file-names">patterns and braces</a>: <code>*.txt</code>, <code>file{1..3}</code></li>
 </ul>
-<h2 id="set-options">set: options<a class="anchor" href="#set-options" aria-label="Link to this section">#</a></h2>
-<p><code>set -e</code> and the rest work as in <code>sh</code> and <code>bash</code>. <code>+</code> turns one off, letters combine, and <code>lsh</code> takes them too (<code>lsh -ex script.sh</code>).</p>
+<h2 id="options-set">Options: set<a class="anchor" href="#options-set" aria-label="Link to this section">#</a></h2>
+<p><code>set -e</code> turns an option on, and <code>set +e</code> off. <code>lsh</code> takes them too (<code>lsh -ex script.sh</code>), and <code>set -o</code> lists them.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Option</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>-e</code> (errexit)</td><td>a command that fails ends the script, except in a condition (<code>if</code>, <code>while</code>, <code>until</code>), before the last command of a <code>&amp;&amp;</code>/<code>||</code> list, or after <code>!</code></td></tr>
-<tr><td><code>-x</code> (xtrace)</td><td>print each command, expanded, before it runs, after <code>$PS4</code> (<code>+ </code>), on standard error</td></tr>
-<tr><td><code>-u</code> (nounset)</td><td>using a variable that isn't set is an error (<code>${X:-default}</code> is still fine)</td></tr>
-<tr><td><code>-o pipefail</code></td><td>a pipeline's status is its last failing command's (0 if none failed)</td></tr>
-<tr><td><code>-f</code> (noglob)</td><td><code>*</code>, <code>?</code> and <code>[...]</code> aren't patterns</td></tr>
-<tr><td><code>-C</code> (noclobber)</td><td><code>&gt;</code> won't overwrite a file that's there; <code>&gt;|</code> will</td></tr>
-<tr><td><code>-v</code> (verbose)</td><td>print commands as they're read</td></tr>
-<tr><td><code>-n</code> (noexec)</td><td>read the commands without running them: check a script's syntax</td></tr>
+<tr><td><code>-e</code></td><td>a command that fails ends the script, except in a condition, before <code>&amp;&amp;</code> or <code>||</code>, or after <code>!</code></td></tr>
+<tr><td><code>-u</code></td><td>using a variable that isn't set is an error</td></tr>
+<tr><td><code>-o pipefail</code></td><td>a pipeline fails when any command in it does</td></tr>
+<tr><td><code>-x</code></td><td>print each command before it runs</td></tr>
+<tr><td><code>-f</code></td><td><code>*</code>, <code>?</code> and <code>[...]</code> aren't patterns</td></tr>
+<tr><td><code>-C</code></td><td><code>&gt;</code> won't overwrite a file; <code>&gt;|</code> will</td></tr>
+<tr><td><code>-v</code></td><td>print commands as they're read</td></tr>
+<tr><td><code>-n</code></td><td>check the syntax without running anything</td></tr>
 </tbody></table></div>
-<pre><code class="language-sh">set -euo pipefail     # the usual start of a careful script
-set -x                # trace from here on...
-set +x                # ...and stop
-set -o                # every option, on or off
-echo $-               # the letters of those that are on
-set -- a b c          # $1, $2, $3 become a, b, c</code></pre>
-<p>zsh's names work with <code>setopt</code> too: <code>setopt ERR_EXIT</code>, <code>XTRACE</code>, <code>NO_UNSET</code>, <code>PIPE_FAIL</code>.</p>
+<p><code>set -- a b c</code> sets <code>$1</code>, <code>$2</code> and <code>$3</code>.</p>
 <h2 id="functions">Functions<a class="anchor" href="#functions" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-sh">greet() {
-  echo &quot;hello, $1&quot;
-}
-
-function count_files {          # bash and zsh's way of writing it
-  local dir=${1:-.}             # local: back to its old value after
+<pre><code class="language-sh">count_files() {
+  local dir=${1:-.}             # local: only in this function
   ls &quot;$dir&quot; | wc -l
 }
 
 is_big() { [ &quot;$(stat -c %s &quot;$1&quot;)&quot; -gt 1000000 ]; }
 
-greet world
 count_files ~/Pictures
 if is_big film.mp4; then echo big; fi</code></pre>
 <ul>
-<li>A function has its own arguments: <code>$1</code>, <code>$2</code>, ..., <code>$@</code>, <code>$#</code> (and the caller's come back after it).</li>
-<li><code>return N</code> ends it with status N; without <code>return</code>, its status is its last command's. <code>return</code> also ends a file run with <code>source</code> or <code>.</code>.</li>
-<li><code>local NAME[=VALUE]</code> makes a variable the function's own: it has its old value (or none) again when the function returns. Other variables the function sets stay set.</li>
-<li>A function runs in the shell itself, so it can <code>cd</code> and set variables for the rest of the script; in a pipeline (<code>echo hi | upper</code>) it reads and writes like any command, with redirections too.</li>
-<li>Functions come before commands of the same name, and can call themselves. <code>type NAME</code> says whether a name is a function; <code>unset -f NAME</code> removes one.</li>
-<li>Functions in your <code>~/.zshrc</code> are defined at every prompt (those <code>lsh</code> can read: zsh-only syntax inside one, and it's skipped).</li>
+<li>A function has its own <code>$1</code>, <code>$2</code>, <code>$@</code> and <code>$#</code>.</li>
+<li><code>return N</code> ends it with status N. Without it, the status is its last command's.</li>
+<li>It runs in the shell itself, so it can <code>cd</code> and set variables. In a pipeline it reads and writes like any command.</li>
+<li><code>type NAME</code> says whether a name is a function, and <code>unset -f NAME</code> removes one.</li>
 </ul>
-<h2 id="trap-cleaning-up-catching-signals">trap: cleaning up, catching signals<a class="anchor" href="#trap-cleaning-up-catching-signals" aria-label="Link to this section">#</a></h2>
+<h2 id="cleaning-up-trap">Cleaning up: trap<a class="anchor" href="#cleaning-up-trap" aria-label="Link to this section">#</a></h2>
 <p><code>trap 'COMMANDS' SIGNAL...</code> runs COMMANDS when something happens:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Signal</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><code>EXIT</code></td><td>the script or shell ends: at its end, on <code>exit</code>, when <code>set -e</code> stops it, when a subshell ends</td></tr>
-<tr><td><code>ERR</code></td><td>a command fails, where <code>set -e</code> would stop (not in conditions, before <code>&amp;&amp;</code>/<code>||</code>, after <code>!</code>)</td></tr>
-<tr><td><code>INT</code></td><td>C-c interrupts the command the shell is waiting for</td></tr>
-<tr><td><code>TERM</code>, <code>HUP</code></td><td><code>kill PID</code>, or the terminal closing: with a trap, the shell carries on, and the trap runs after the command it was running</td></tr>
+<tr><td><code>EXIT</code></td><td>the script ends, however it ends</td></tr>
+<tr><td><code>ERR</code></td><td>a command fails, where <code>set -e</code> would stop</td></tr>
+<tr><td><code>INT</code></td><td>C-c</td></tr>
+<tr><td><code>TERM</code>, <code>HUP</code></td><td><code>kill PID</code>, or the terminal closing</td></tr>
 <tr><td><code>QUIT</code></td><td>Ctrl-\\</td></tr>
 </tbody></table></div>
-<pre><code class="language-sh">tmp=$(mktemp)
-trap 'rm -f &quot;$tmp&quot;' EXIT                 # removed however the script ends
-trap 'echo &quot;a command failed ($?)&quot; &gt;&amp;2' ERR
+<pre><code class="language-sh">trap 'rm -f &quot;$tmp&quot;' EXIT
 trap 'echo interrupted; exit 130' INT
-trap '' INT                              # ignore C-c: the command carries on
+trap '' INT                              # ignore C-c
 trap - INT                               # back as it was
-trap -p                                  # the traps, as commands
-trap -l                                  # the signals</code></pre>
-<p>The script's exit status stays what it was unless the EXIT trap calls <code>exit</code> itself. Subshells (<code>( ... )</code>, <code>$( ... )</code>) start without the traps of the shell that started them, except signals it ignores.</p>
-<h2 id="debugging-a-script">Debugging a script<a class="anchor" href="#debugging-a-script" aria-label="Link to this section">#</a></h2>
+trap -p                                  # the traps set</code></pre>
+<p>The script's exit status stays what it was unless the EXIT trap calls <code>exit</code>. Subshells start without the traps.</p>
+<h2 id="finding-mistakes">Finding mistakes<a class="anchor" href="#finding-mistakes" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">lsh -n script.sh        # check its syntax, without running it
 lsh -x script.sh        # run it, printing each command first</code></pre>
-<p><code>mktemp</code> makes the scratch files and folders a script cleans up with <code>trap</code>.</p>
-<p>An option that takes a number and gets something else (<code>head -n 5x</code>, <code>ssh -p 22a</code>, <code>watch -n soon</code>) stops the command with exit status 2 and says so (<code>head: -n: not a number: &quot;5x&quot;</code>), rather than going on with the digits it could read, so a typo in a script fails where it is.</p>
-<h2 id="awk-fields-patterns-and-totals">awk: fields, patterns and totals<a class="anchor" href="#awk-fields-patterns-and-totals" aria-label="Link to this section">#</a></h2>
-<p><code>awk</code> runs a small program on each line of its input, split into fields (<code>$1</code>, <code>$2</code>, ... <code>$NF</code>; <code>-F</code> sets the separator). A rule is a pattern and an action; the full language (POSIX awk) is there: comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code> ...), regex matches (<code>~</code>, <code>!~</code>), <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>, variables and associative arrays, <code>if</code>/<code>while</code>/<code>for</code>, <code>printf</code>, functions, <code>getline</code> and <code>BEGIN</code>/<code>END</code>.</p>
-<pre><code class="language-sh">awk -F : '$3 &gt;= 1000 &amp;&amp; $7 ~ /sh$/ { print $1 }' /etc/passwd   # users with a shell
-ps | awk '$1 == &quot;root&quot; || $NF ~ /beam/'                    # whole lines that match
+<h2 id="awk">awk<a class="anchor" href="#awk" aria-label="Link to this section">#</a></h2>
+<p><code>awk</code> runs a small program on each line, split into fields (<code>$1</code>, <code>$2</code>, ... <code>$NF</code>). The whole POSIX language is there; see <code>man awk</code>.</p>
+<pre><code class="language-sh">awk -F : '$3 &gt;= 1000 { print $1 }' /etc/passwd             # a field, where another matches
 awk '{ s += $2 } END { printf &quot;%.1f average\n&quot;, s / NR }' data.txt
 awk '{ n[$1]++ } END { for (w in n) print n[w], w }' words | sort -rn
 awk -v limit=100 '$2 &gt; limit { print $1 }' sizes.txt</code></pre>
-<p>See <code>man awk</code> for the whole language.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -262,17 +293,17 @@ awk -v limit=100 '$2 &gt; limit { print $1 }' sizes.txt</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/scripting.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/scripting.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#the-language">The language</a></li>
-          <li><a href="#set-options">set: options</a></li>
+          <li><a href="#options-set">Options: set</a></li>
           <li><a href="#functions">Functions</a></li>
-          <li><a href="#trap-cleaning-up-catching-signals">trap: cleaning up, catching signals</a></li>
-          <li><a href="#debugging-a-script">Debugging a script</a></li>
-          <li><a href="#awk-fields-patterns-and-totals">awk: fields, patterns and totals</a></li>
+          <li><a href="#cleaning-up-trap">Cleaning up: trap</a></li>
+          <li><a href="#finding-mistakes">Finding mistakes</a></li>
+          <li><a href="#awk">awk</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

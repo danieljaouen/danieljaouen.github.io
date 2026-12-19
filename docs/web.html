@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>Web server and HTTPS (httpd) - Lepton OS docs</title>
-  <meta name="description" content="Serve files, put HTTPS in front of a Phoenix app (LiveView's WebSockets too), and get its certificates, local or from Let's Encrypt.">
+  <title>The web server (httpd) - Lepton OS docs</title>
+  <meta name="description" content="Serve files or several sites with httpd, with clean addresses, redirects, HTTPS and a log.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
-          </ul>
-        </details>
-        <details class="docs-sec" open>
-          <summary>Networking and the web</summary>
-          <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
-          <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html" aria-current="page">Web server and HTTPS (httpd)</a></li>
-          <li><a href="proxy.html">Proxies</a></li>
-          <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
-          <li><a href="tor.html">Tor</a></li>
-          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html" aria-current="page">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -148,125 +199,38 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="web-server-and-https">Web server and HTTPS<a class="anchor" href="#web-server-and-https" aria-label="Link to this section">#</a></h1>
-<p><code>httpd</code> is Lepton's web server. It serves a directory of files, or sits in front of a web app, as nginx does in front of Phoenix: it takes the browser's HTTPS, with the right certificate for each name, and passes each request on to the app over plain HTTP, WebSockets included. <code>cert</code> makes and keeps its certificates.</p>
-<pre><code class="language-sh">httpd ~/public                               # files, on http://localhost:8080/
-httpd -x http://127.0.0.1:4000               # an app, on http://localhost:8080/
-sudo cert local myapp.local                  # a certificate for a development name
-sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000   # the app on HTTPS</code></pre>
-<h2 id="serving-files">Serving files<a class="anchor" href="#serving-files" aria-label="Link to this section">#</a></h2>
-<p><code>httpd [-p PORT] [DIR]</code> serves DIR (the current directory) on PORT (8080). A directory's <code>index.html</code> is its page; nothing outside DIR is served, and a symbolic link that leads out of it is refused. Files are served with the rights of whoever started <code>httpd</code> (never the password hashes, unless that's root), and ports below 1024 (80 and 443) take <code>sudo</code>, as on other systems. As a <a href="services.html#httpd">service</a>, <code>sudo svc start httpd</code> serves <code>~/public</code> (root's) on port 8080.</p>
-<p><strong>Clean addresses.</strong> <code>/sub/page/</code> serves <code>sub/page.html</code> when there's no <code>sub/page/index.html</code>, and the address stays <code>/sub/page/</code> (<code>/sub/page</code> is sent there, so each page has one address; <code>/sub/page.html</code> still works; <code>//sub/page</code> is sent to <code>/sub/page/</code> too, never to another site). A link in that page that doesn't start with <code>/</code> is read from <code>/sub/page/</code>, as from a folder: <code>other.html</code> there is <code>/sub/page/other.html</code>. Write links from the top (<code>/sub/other/</code>), or <code>../other/</code>.</p>
-<p><strong>What isn't served:</strong> anything outside DIR (<code>..</code>, even written as <code>%2e%2e</code>, is refused, and so is a link out of it); hidden files and folders, whose names start with a dot (<code>.git</code>, <code>.env</code>: <code>404</code>), but for <code>/.well-known/</code>; and folders' lists of files: a folder without <code>index.html</code> (or a page by its name) is <code>404</code>.</p>
-<h2 id="in-front-of-an-app">In front of an app<a class="anchor" href="#in-front-of-an-app" aria-label="Link to this section">#</a></h2>
-<p><code>httpd</code> runs in Lepton itself, as root, as nginx's main process does elsewhere; the app behind it is a program of its own, running as whoever started it. As a <a href="services.html#running-as-another-account-user">service</a>, give it <code>User=www-data</code>: an account with no rights but over the app's files, as the apps behind nginx have.</p>
-<p>With <code>-x URL</code> (or <code>proxy =</code> in the config file) every request goes to the app at URL, an <code>http://</code> address: usually the app on this machine (<code>http://127.0.0.1:4000</code>), or on another on your network. <code>httpd</code> adds the headers that tell the app what the browser asked for:</p>
+<h1 id="the-web-server-httpd">The web server: httpd<a class="anchor" href="#the-web-server-httpd" aria-label="Link to this section">#</a></h1>
+<p><code>httpd</code> serves a folder of files, or stands in front of a web app and takes care of HTTPS for it.</p>
+<pre><code class="language-sh">httpd ~/public                                        # files, on http://localhost:8080/
+sudo httpd -p 80 -s 443 -r ~/public                   # on the usual ports, with HTTPS
+sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000   # in front of an app</code></pre>
 <div class="table-wrap"><table>
-<thead><tr><th>Header</th><th>Says</th></tr></thead>
+<thead><tr><th>Option</th><th>Config key</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>X-Forwarded-For</code></td><td>the browser's address (added to a proxy's list, below)</td></tr>
-<tr><td><code>X-Forwarded-Proto</code></td><td><code>https</code> or <code>http</code></td></tr>
-<tr><td><code>X-Forwarded-Host</code></td><td>the name asked for (<code>myapp.example.com</code>)</td></tr>
-<tr><td><code>X-Forwarded-Port</code></td><td>the port asked for (443)</td></tr>
+<tr><td><code>-p PORT</code></td><td><code>port</code></td><td>the HTTP port (8080); below 1024 needs <code>sudo</code></td></tr>
+<tr><td><code>-s PORT</code></td><td><code>tls_port</code></td><td>the HTTPS port</td></tr>
+<tr><td><code>-r</code></td><td><code>redirect_https</code></td><td>send HTTP to HTTPS</td></tr>
+<tr><td><code>-x URL</code></td><td><code>proxy</code></td><td><a href="web-apps.html">pass requests to an app</a></td></tr>
+<tr><td><code>-f FILE</code></td><td></td><td>read a <a href="#the-config-file">config file</a></td></tr>
 </tbody></table></div>
-<p><strong>Behind another proxy</strong> (a Cloudflare Tunnel, whose <code>cloudflared</code> passes requests on to <code>httpd</code> over plain HTTP; a router's or another server's proxy): when the request comes from this machine or a private network (<code>127.*</code>, <code>10.*</code>, <code>172.16-31.*</code>, <code>192.168.*</code>, <code>::1</code>, <code>fc00::/7</code>; Docker's <code>172.17.*</code>), <code>httpd</code> keeps that proxy's <code>X-Forwarded-Proto</code>, <code>-Host</code> and <code>-Port</code>. So the app hears <code>https</code> for what the browser asked over HTTPS, and Phoenix's <code>force_ssl</code> doesn't send it to HTTPS again, and again (&quot;too many redirects&quot;). <code>-r</code> doesn't redirect such requests either. Such a proxy's <code>X-Forwarded-For</code> list, and the headers that name the browser's address (Cloudflare's <code>CF-Connecting-IP</code>, <code>X-Real-IP</code>, <code>True-Client-IP</code>, <code>Forwarded</code>, ...), are passed on as they came. From anywhere else they're replaced or dropped, so no one on the internet can pretend: an app that rate-limits by <code>CF-Connecting-IP</code> can believe it, even when ports 80 and 443 are open as well as the tunnel.</p>
-<p>A <strong>WebSocket</strong> (Phoenix's LiveView and channels) needs nothing more: <code>httpd</code> passes the upgrade on, and then the connection both ways until either side closes it.</p>
-<h2 id="https">HTTPS<a class="anchor" href="#https" aria-label="Link to this section">#</a></h2>
-<p><code>-s PORT</code> (<code>tls_port =</code>) adds HTTPS on PORT. The certificate is chosen by the name the browser asks for (SNI), from those <code>cert</code> keeps; <code>-c CERT -k KEY</code> give one to use for any name. A browser that asks for no name (an address, <code>https://127.0.0.1</code>) or for one no certificate has gets the first one kept. With none kept at all, <code>httpd</code> makes one from Lepton's own certificate authority for this machine (<code>localhost</code>, its name, <code>127.0.0.1</code>, <code>::1</code>) and says so: <code>curl https://localhost</code> works at once, and a browser elsewhere warns until it trusts the CA (below). <code>-r</code> (<code>redirect_https = true</code>) sends plain HTTP to HTTPS. Ports below 1024 (80, 443) need root: run it with <code>sudo</code>, or as a service.</p>
-<p>HTTPS speaks TLS 1.3 and 1.2. Over TLS 1.3 the key exchange is post-quantum, <code>X25519MLKEM768</code>, as current browsers offer it; TLS 1.2, for older clients, has no post-quantum key exchange.</p>
-<h2 id="certificates">Certificates<a class="anchor" href="#certificates" aria-label="Link to this section">#</a></h2>
-<p>Which certificate depends on who will visit:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>For</th><th>Make it with</th><th>Trusted by</th></tr></thead>
-<tbody>
-<tr><td>development, on this machine or your network (<code>myapp.local</code>, <code>localhost</code>, an address)</td><td><code>sudo cert local NAME...</code></td><td>Lepton, its Firefox, and any computer you add Lepton's CA to</td></tr>
-<tr><td>a site on the internet (<code>myapp.example.com</code>)</td><td><code>sudo cert letsencrypt -m EMAIL NAME...</code></td><td>every browser</td></tr>
-<tr><td>a quick test</td><td><code>sudo cert self-signed NAME...</code></td><td>nobody (the browser warns)</td></tr>
-<tr><td>one you already have</td><td><code>sudo cert import NAME CERT KEY</code></td><td>as it was</td></tr>
-</tbody></table></div>
-<p>They are kept in <code>/var/lib/lepton/certs</code> (<code>NAME.crt</code>, <code>NAME.key</code>); <code>cert list</code> shows them, with their names and the days left.</p>
-<h3 id="leptons-local-ca">Lepton's local CA<a class="anchor" href="#leptons-local-ca" aria-label="Link to this section">#</a></h3>
-<p><code>cert local</code> signs certificates with Lepton's own certificate authority (as <code>mkcert</code> does), made the first time it's needed. Lepton's tools (<code>curl</code>, <code>git</code>, ...) trust it, and so does Lepton's Firefox (by a policy: restart Firefox after the CA is first made). A browser on another computer trusts it once you add it there:</p>
-<pre><code class="language-sh">cert ca &gt; lepton-ca.crt        # the CA's certificate, to copy over</code></pre>
+<p>More:</p>
 <ul>
-<li><strong>macOS</strong>: open <code>lepton-ca.crt</code> in Keychain Access (System keychain), then under Trust choose <em>Always Trust</em>.</li>
-<li><strong>Windows</strong>: open it, <em>Install Certificate</em>, <em>Trusted Root Certification Authorities</em>.</li>
-<li><strong>Linux</strong>: copy it to <code>/usr/local/share/ca-certificates/</code> and run <code>sudo update-ca-certificates</code>.</li>
-<li><strong>Firefox</strong> (anywhere): Settings, Privacy &amp; Security, Certificates, View Certificates, Authorities, Import.</li>
+<li><a href="certificates.html">HTTPS certificates</a> <span class="anchor-target" id="certificates"></span><span class="anchor-target" id="https"></span></li>
+<li><a href="web-apps.html">A web app behind httpd</a> <span class="anchor-target" id="in-front-of-an-app"></span></li>
+<li><a href="web-limits.html">Limits, rate limits and bans</a> <span class="anchor-target" id="rate-limits"></span><span class="anchor-target" id="bans"></span></li>
 </ul>
-<p>Keep the CA to yourself: whoever has its key (in <code>/var/lib/lepton/certs/ca/</code>, root only) can make certificates that those computers trust.</p>
-<h3 id="lets-encrypt">Let's Encrypt<a class="anchor" href="#lets-encrypt" aria-label="Link to this section">#</a></h3>
-<p><code>cert letsencrypt</code> gets a certificate from Let's Encrypt, which every browser trusts. Let's Encrypt checks that the name is yours by fetching a file from <code>http://NAME/.well-known/acme-challenge/</code>, which <code>httpd</code> answers, so:</p>
-<ol>
-<li>the name's DNS record (A or AAAA) points at this machine's public address;</li>
-<li>port 80 reaches this machine (on a home network, forward ports 80 and 443 to Lepton in your router);</li>
-<li><code>httpd</code> is running on port 80 (<code>-p 80</code>).</li>
-</ol>
-<pre><code class="language-sh">sudo cert letsencrypt --staging -m you@example.com myapp.example.com   # a trial run first
-sudo cert letsencrypt -m you@example.com myapp.example.com www.myapp.example.com</code></pre>
-<p><code>--staging</code> uses Let's Encrypt's test service (its certificates aren't trusted, but its limits are generous): use it until everything works.</p>
-<h4 id="behind-nat-a-tunnel-or-for-a-wildcard-the-dns-check">Behind NAT, a tunnel, or for a wildcard: the DNS check<a class="anchor" href="#behind-nat-a-tunnel-or-for-a-wildcard-the-dns-check" aria-label="Link to this section">#</a></h4>
-<p>When nothing from the internet reaches this machine on port 80 (a home network without port forwarding, a Cloudflare Tunnel), or for a wildcard certificate (<code>*.example.com</code>), Let's Encrypt can check a DNS record instead (its DNS-01 challenge). If the domain's DNS is at Cloudflare, <code>cert</code> adds the record through Cloudflare's API and removes it after:</p>
-<ol>
-<li>In Cloudflare, My Profile, API Tokens, Create Token: the <strong>Edit zone DNS</strong> template, for your zone.</li>
-<li>Give it to Lepton (it asks for it, hidden, checks it with Cloudflare, and keeps it for root alone):</li>
-</ol>
-<pre><code class="language-sh">sudo cert cloudflare
-sudo cert letsencrypt --dns cloudflare -m you@example.com example.com '*.example.com'</code></pre>
-<p>Neither <code>httpd</code> on port 80 nor an A record is needed. Renewals use the DNS check too, by themselves. <code>sudo cert cloudflare --remove</code> forgets the token; <code>CLOUDFLARE_API_TOKEN</code> in the environment is used instead of the kept one when set. (Behind a Cloudflare Tunnel, Cloudflare already serves HTTPS to visitors: a certificate here is for the tunnel's own connection to this machine, or for other names.)</p>
-<h3 id="renewal">Renewal<a class="anchor" href="#renewal" aria-label="Link to this section">#</a></h3>
-<p>Let's Encrypt's certificates last 90 days. A running <code>httpd</code> renews them by itself: twice a day it renews each one with less than 30 days left, and uses the new one at once, with no restart. <code>svc logs httpd</code> says what was renewed. <code>sudo cert renew</code> does the same by hand. Local and self-signed certificates last 397 days; <code>cert list</code> shows the days left, and making one again with the same name replaces it.</p>
-<h2 id="a-new-phoenix-app-step-by-step">A new Phoenix app, step by step<a class="anchor" href="#a-new-phoenix-app-step-by-step" aria-label="Link to this section">#</a></h2>
-<p>This puts a new Phoenix app, <code>myapp</code>, behind <code>httpd</code> with HTTPS: first for development, as <code>https://myapp.local</code>, then on the internet, as <code>https://myapp.example.com</code>.</p>
-<p>It starts from an app that runs: <a href="phoenix.html">Hosting a Phoenix application</a> sets up PostgreSQL, Mix and the generator, creates the app, and runs it as a service.</p>
-<h3 id="1-the-app-listens-on-this-machine-only">1. The app listens on this machine only<a class="anchor" href="#1-the-app-listens-on-this-machine-only" aria-label="Link to this section">#</a></h3>
-<p>In <code>config/dev.exs</code> (and <code>config/runtime.exs</code> for production), the endpoint listens on <code>127.0.0.1:4000</code>, where only <code>httpd</code> reaches it:</p>
-<pre><code class="language-elixir">config :myapp, MyappWeb.Endpoint,
-  http: [ip: {127, 0, 0, 1}, port: 4000]</code></pre>
-<h3 id="2-the-app-knows-its-public-address">2. The app knows its public address<a class="anchor" href="#2-the-app-knows-its-public-address" aria-label="Link to this section">#</a></h3>
-<p>Phoenix builds links, redirects and LiveView's socket address from <code>url</code>, and LiveView accepts a WebSocket only from the origins in <code>check_origin</code>:</p>
-<pre><code class="language-elixir">config :myapp, MyappWeb.Endpoint,
-  url: [host: &quot;myapp.local&quot;, scheme: &quot;https&quot;, port: 443],
-  check_origin: [&quot;https://myapp.local&quot;]</code></pre>
-<h3 id="3-the-app-believes-httpds-headers">3. The app believes httpd's headers<a class="anchor" href="#3-the-app-believes-httpds-headers" aria-label="Link to this section">#</a></h3>
-<p>In <code>lib/myapp_web/endpoint.ex</code>, before <code>plug MyappWeb.Router</code> (and before <code>Plug.Session</code>), so that <code>conn.scheme</code>, <code>conn.host</code>, <code>conn.port</code> and <code>conn.remote_ip</code> are the browser's (Plug 1.14 or later):</p>
-<pre><code class="language-elixir">plug Plug.RewriteOn, [:x_forwarded_for, :x_forwarded_host, :x_forwarded_port, :x_forwarded_proto]</code></pre>
-<p>Only <code>httpd</code> can reach the app (step 1), so these headers can be trusted. To send plain HTTP to HTTPS from the app as well (and set HSTS), add <code>force_ssl</code> to the endpoint's configuration, reading the same header:</p>
-<pre><code class="language-elixir">config :myapp, MyappWeb.Endpoint,
-  force_ssl: [rewrite_on: [:x_forwarded_proto], hsts: true]</code></pre>
-<p>(or let <code>httpd -r</code> do the redirect, and leave <code>force_ssl</code> out).</p>
-<h3 id="4-the-name-and-its-certificate-development">4. The name and its certificate (development)<a class="anchor" href="#4-the-name-and-its-certificate-development" aria-label="Link to this section">#</a></h3>
-<pre><code class="language-sh">echo '127.0.0.1 myapp.local' | sudo tee -a /etc/hosts
-sudo cert local myapp.local localhost 127.0.0.1</code></pre>
-<p>On another computer on your network, add <code>ADDRESS myapp.local</code> (Lepton's address: <code>ip addr</code>) to its hosts file, and add Lepton's CA to it (above).</p>
-<h3 id="5-run-them">5. Run them<a class="anchor" href="#5-run-them" aria-label="Link to this section">#</a></h3>
-<pre><code class="language-sh">mix phx.server &amp;                                   # the app, on 127.0.0.1:4000
-sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000</code></pre>
-<p>Visit <a href="https://myapp.local/">https://myapp.local/</a>: the padlock shows Lepton's local CA, and LiveView connects (its WebSocket goes through <code>httpd</code>). If LiveView keeps reloading, <code>check_origin</code> doesn't match the address in the browser.</p>
-<h3 id="6-keep-them-running">6. Keep them running<a class="anchor" href="#6-keep-them-running" aria-label="Link to this section">#</a></h3>
-<p>As <a href="services.html">services</a>, so they start at boot:</p>
-<pre><code class="language-sh">sudo svc new myapp 'cd /root/myapp &amp;&amp; MIX_ENV=prod mix phx.server'
-sudo svc edit httpd     # ExecStart=httpd -f /etc/lepton/httpd.toml
-sudo svc enable --now myapp httpd</code></pre>
-<p>with the sites in <code>/etc/lepton/httpd.toml</code> (below).</p>
-<h3 id="7-on-the-internet">7. On the internet<a class="anchor" href="#7-on-the-internet" aria-label="Link to this section">#</a></h3>
-<p>With a domain, <code>myapp.example.com</code>, whose DNS points at this machine, and ports 80 and 443 reaching it:</p>
-<ol>
-<li>In <code>config/runtime.exs</code>: <code>url: [host: &quot;myapp.example.com&quot;, scheme: &quot;https&quot;, port: 443]</code> and <code>check_origin: [&quot;https://myapp.example.com&quot;]</code>.</li>
-<li>With <code>httpd</code> running on port 80: <code>sudo cert letsencrypt -m you@example.com myapp.example.com</code>.</li>
-<li>Restart the app: <code>sudo svc restart myapp</code>. <code>httpd</code> picks the new certificate by its name, and renews it from then on.</li>
-</ol>
+<h2 id="serving-files">Serving files<a class="anchor" href="#serving-files" aria-label="Link to this section">#</a></h2>
+<p>A folder's <code>index.html</code> is its page. <code>/sub/page/</code> also finds <code>sub/page.html</code>, so addresses don't need <code>.html</code>.</p>
+<p>These are never served: anything outside the folder, hidden files (<code>.git</code>, <code>.env</code>), except <code>/.well-known/</code>, and lists of a folder's files.</p>
+<h2 id="keeping-it-running">Keeping it running<a class="anchor" href="#keeping-it-running" aria-label="Link to this section">#</a></h2>
+<p>As a <a href="services.html">service</a>, <code>httpd</code> starts at boot. The one that comes with Lepton serves <code>/root/public</code> on port 8080. <span class="anchor-target" id="httpd"></span> To serve your own sites, edit its command to use a config file:</p>
+<pre><code class="language-sh">sudo svc edit httpd            # ExecStart=httpd -f /etc/lepton/httpd.toml
+sudo svc enable --now httpd</code></pre>
 <h2 id="the-config-file">The config file<a class="anchor" href="#the-config-file" aria-label="Link to this section">#</a></h2>
-<p>Several sites, by name, are set in a TOML file (<code>httpd -f FILE</code>). Each <code>[site.NAME]</code> has a <code>host</code> (<code>*</code> for any name; <code>*.example.com</code> for its subdomains) and either <code>root</code> (files), <code>proxy</code> (an app) or <code>redirect</code> (another address, below); <code>cert</code> and <code>key</code> give its certificate instead of the one kept for its name.</p>
+<p>Each <code>[site.NAME]</code> has a <code>host</code> and one of <code>root</code> (files), <code>proxy</code> (an app) or <code>redirect</code> (another address):</p>
 <pre><code class="language-toml">port = 80
 tls_port = 443
 redirect_https = true
-max_body = &quot;100M&quot;       # the largest request body for an app (-b; default: no limit)
-max_connections = 1024   # open at once (the default)
-rate_limit = &quot;600/m&quot;     # requests per address (-l; default: none; see Rate limits)
-rate_limit_max = 100_000 # the most addresses counted, for rate limits and bans (the default: about 15 MiB)
-ban_after = 30           # failed requests in a row before a ban (0: never; see Bans)
-ban_for = &quot;1h&quot;           # how long a ban lasts
 
 [site.myapp]
 host = &quot;myapp.example.com&quot;
@@ -283,64 +247,30 @@ root = &quot;/srv/blog&quot;
 [site.default]
 host = &quot;*&quot;
 root = &quot;/srv/www&quot;</code></pre>
-<p>Numbers may be written with <code>_</code> between digits, as TOML allows (<code>1_000_000</code>). A value <code>httpd</code> can't read (<code>rate_limit_max = &quot;10k&quot;</code>, <code>max_body = &quot;lots&quot;</code>) stops it with a message naming the key, rather than being guessed at.</p>
-<p>Options on the command line add a site for any name, after these.</p>
-<h3 id="redirecting-a-name-www">Redirecting a name (www)<a class="anchor" href="#redirecting-a-name-www" aria-label="Link to this section">#</a></h3>
-<p>A site with <code>redirect</code> sends every request on to another address, keeping its path and query: with <code>redirect = &quot;https://myapp.example.com&quot;</code>, <code>http://www.myapp.example.com/about?x=1</code> goes to <code>https://myapp.example.com/about?x=1</code>, with a <code>301</code> (moved for good, so browsers and search engines remember the one address). A plain HTTP request goes there in one step, even with <code>redirect_https</code>. The address may have a path (<code>https://example.com/blog</code>: put before the request's), but no query or <code>#fragment</code>; a site has <code>redirect</code>, <code>root</code> or <code>proxy</code>, not two of them.</p>
-<p>The www name still answers Let's Encrypt (<code>sudo cert letsencrypt ... www.myapp.example.com</code>), and visitors sent on aren't counted as failed requests (see <a href="#bans">Bans</a>). Behind a tunnel, as Cloudflare's, route the www name to <code>httpd</code> like the other.</p>
-<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
-<p>Request sizes: the URL (its path and query) and each header line up to 64 KiB, and 256 KiB of headers in all; beyond, <code>httpd</code> answers <code>414 URI Too Long</code> or <code>431 Request Header Fields Too Large</code> (and <code>400 Bad Request</code> to what isn't HTTP), and says so in its log. Nothing is cut short. A request's body (an upload) is passed on to the app as it comes, never kept by <code>httpd</code>; <code>-b 100M</code> (<code>max_body =</code>) sets the largest it passes on (beyond: <code>413 Content Too Large</code>), and the app may have its own limit (Phoenix's <code>Plug.Parsers</code> takes 8 MB unless its <code>:length</code> says otherwise). File sites take no uploads (<code>405</code>).</p>
-<p>Against abuse: a body that two servers could read two ways (both <code>Content-Length</code> and chunked, two lengths, an unknown <code>Transfer-Encoding</code>: how requests are smuggled past a proxy) is refused (<code>400</code>), or, with chunks, passed on without its <code>Content-Length</code>. Chunks are read as RFC 9112 writes them and nothing looser (a size of up to 16 hex digits, lines ending in CR LF, trailer fields within the limits on headers and the 30 seconds), and passed on rewritten the same way, so the app reads them as <code>httpd</code> does; anything else is <code>400</code>. A request names a path (or a full URL, whose path is taken: the <code>Host</code> header picks the site), else <code>400</code>. A client has 20 seconds for a request's headers (beyond: <code>408</code>) and 30 for each piece of its body, and at most <code>max_connections</code> (1024) are open at once (beyond: <code>503</code>).</p>
-<h3 id="rate-limits">Rate limits<a class="anchor" href="#rate-limits" aria-label="Link to this section">#</a></h3>
-<p><code>-l 120/m</code> (<code>rate_limit = &quot;120/m&quot;</code>) lets each client address make at most 120 requests a minute (also <code>/s</code> and <code>/h</code>; a number alone is a minute's); beyond, <code>429 Too Many Requests</code>, with <code>Retry-After</code> saying how many seconds to wait, and the app never sees the request. Off by default. The window slides (the minute before counts for as much of it as is still within the last 60 seconds), so a client can't send 120 at the end of one minute and 120 more at the start of the next. Counts are kept in memory (an ETS table) and start again when <code>httpd</code> does; an address no longer sending requests is dropped within two windows and a minute (about three minutes, for <code>/m</code>).</p>
-<p>The table holds at most <code>rate_limit_max</code> counts (100,000 by default, about 15 MiB; an address has one or two). When it's full the old ones are swept at once; if it's still full (a flood from that many addresses within a few minutes), addresses with no count yet aren't counted until there's room: let through rather than refused, so the flood neither grows the table nor locks out everyone else. <code>httpd</code>'s log says so, once a minute.</p>
-<p>The address is the one the request came from, or, when it came from a proxy on this machine or a private network (see <a href="#in-front-of-an-app">Behind another proxy</a>), the one that proxy names: <code>CF-Connecting-IP</code> (a Cloudflare Tunnel's), else the last public address in <code>X-Forwarded-For</code>. So behind <code>cloudflared</code> each visitor has their own count, rather than all sharing <code>cloudflared</code>'s, and from anywhere else no one can claim another address. An IPv6 address counts by its <code>/64</code>, which one home or one server has to itself. The log shows the same address.</p>
-<p>A page brings its CSS, scripts and images with it, each a request: leave room for them (or limit the app alone). In the config file a site's own <code>rate_limit</code> is counted on its own, and <code>&quot;off&quot;</code> exempts it:</p>
-<pre><code class="language-toml">rate_limit = &quot;600/m&quot;      # every site, per address
-
-[site.myapp]
-host = &quot;myapp.example.com&quot;
-proxy = &quot;http://127.0.0.1:4000&quot;
-rate_limit = &quot;120/m&quot;      # this one counted on its own
-
-[site.static]
-host = &quot;static.example.com&quot;
-root = &quot;/srv/static&quot;
-rate_limit = &quot;off&quot;</code></pre>
-<p>Let's Encrypt's challenges are never counted.</p>
-<h3 id="bans">Bans<a class="anchor" href="#bans" aria-label="Link to this section">#</a></h3>
-<p>A scanner looking for weak spots (<code>/.env</code>, <code>/wp-login.php</code>, <code>/phpmyadmin</code>, ...) gets one <code>404</code> after another. So <code>httpd</code> bans an address after <strong>30 failed requests in a row</strong> (redirects, <code>301</code>, and client errors, <code>4xx</code>, but for the rate limit's <code>429</code>) for <strong>an hour</strong>: its requests get <code>403 Forbidden</code>, with <code>Retry-After</code>, and never reach your files or app. Anything that works (<code>2xx</code>, <code>304</code>) wipes the count out, and a person's pages bring their CSS, scripts and pictures with them, which work, so visitors aren't caught. The log says who was banned:</p>
-<pre><code>httpd: banned 203.0.113.7 for 1h after 30 failed requests in a row (404 last)</code></pre>
-<p>The address is the same one the rate limit counts (behind <code>cloudflared</code>, the visitor's), an IPv6 one by its <code>/64</code>. Addresses on this machine and private networks are never banned: one of them is the proxy every visitor comes through. Bans are kept in memory (at most <code>rate_limit_max</code> addresses), so restarting <code>httpd</code> (<code>sudo svc restart httpd</code>) lifts them all.</p>
-<pre><code class="language-toml">ban_after = 30    # failed requests in a row (0: never ban)
-ban_for = &quot;1h&quot;    # how long (&quot;30m&quot;, &quot;2h&quot;, &quot;1d&quot;)</code></pre>
+<p><code>host</code> can be <code>*</code>, for any name, or <code>*.example.com</code>. <code>cert</code> and <code>key</code> name a certificate for a site, in place of the one kept for its name. A value that <code>httpd</code> can't read stops it, with a message that names the key.</p>
+<p>A redirect keeps the path and query, and is permanent (<code>301</code>).</p>
 <h2 id="the-log">The log<a class="anchor" href="#the-log" aria-label="Link to this section">#</a></h2>
-<p><code>svc logs httpd</code> shows a line for each request: the client's address (behind <code>cloudflared</code>, the visitor's), the method and target, the status and the site's name:</p>
-<pre><code>httpd: 203.0.113.7 &quot;GET /live/longpoll?_csrf_token=REDACTED&amp;vsn=2.0.0&amp;token=REDACTED&quot; 200 example.com</code></pre>
-<p>Query parameters that carry secrets are logged as <code>REDACTED</code>, so the log doesn't keep what would let someone take over a session: any whose name ends in <code>token</code>, <code>secret</code>, <code>password</code>, <code>signature</code>, <code>api_key</code>, <code>access_key</code> or <code>session_id</code> (Phoenix's <code>token</code> and <code>_csrf_token</code>, OAuth's <code>access_token</code>, S3's <code>X-Amz-Signature</code>...), and <code>code</code>, <code>sig</code>, <code>auth</code>, <code>key</code>, <code>pwd</code>, <code>passwd</code> and <code>X-Amz-Credential</code>. The rest of the target is logged as it came.</p>
+<p><code>svc logs httpd</code> has a line for each request:</p>
+<pre><code>httpd: 203.0.113.7 &quot;GET /live/longpoll?token=REDACTED&amp;vsn=2.0.0&quot; 200 example.com</code></pre>
+<p>Passwords, tokens and other secrets in addresses are written as <code>REDACTED</code>.</p>
 <h2 id="what-it-doesnt-do">What it doesn't do<a class="anchor" href="#what-it-doesnt-do" aria-label="Link to this section">#</a></h2>
-<p>HTTP/1.1 only (no HTTP/2 or 3), one request per connection to the app, no compression, caching or access control; Let's Encrypt's DNS check only for domains whose DNS is at Cloudflare (otherwise, the HTTP check, which needs port 80).</p>
+<p>HTTP/2 and HTTP/3, compression, caching, and logins.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
 <tr><td><a href="commands.html#cmd-httpd"><code>httpd</code></a></td><td>web server: files, and HTTPS in front of web apps (Phoenix), WebSockets too</td><td><code>httpd [-p PORT] [-s TLS_PORT] [-x APP_URL] [-b MAX_BODY] [-l RATE] [-c CERT -k KEY] [-r] [-f CONFIG] [DIR]</code></td></tr>
-<tr><td><a href="commands.html#cmd-cert"><code>cert</code></a></td><td>TLS certificates for httpd: a local CA, self-signed, Let's Encrypt</td><td><code>cert list | local HOST... | self-signed HOST... | letsencrypt [-m EMAIL] [--staging] [--dns cloudflare] DOMAIN... | cloudflare [--remove] | renew | import NAME CERT KEY | rm NAME | ca | trust</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#serving-files">Serving files</a></li>
-          <li><a href="#in-front-of-an-app">In front of an app</a></li>
-          <li><a href="#https">HTTPS</a></li>
-          <li><a href="#certificates">Certificates</a></li>
-          <li><a href="#a-new-phoenix-app-step-by-step">A new Phoenix app, step by step</a></li>
+          <li><a href="#keeping-it-running">Keeping it running</a></li>
           <li><a href="#the-config-file">The config file</a></li>
-          <li><a href="#limits">Limits</a></li>
           <li><a href="#the-log">The log</a></li>
           <li><a href="#what-it-doesnt-do">What it doesn't do</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>

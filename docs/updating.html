@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Updating Lepton - Lepton OS docs</title>
-  <meta name="description" content="Update an installed Lepton to the latest ISO, in UTM or QEMU, keeping your files, apps, accounts and settings.">
+  <meta name="description" content="Update an installed Lepton to the latest release, keeping your files, apps, accounts and settings.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html" aria-current="page">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,64 +200,38 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="updating-lepton">Updating Lepton<a class="anchor" href="#updating-lepton" aria-label="Link to this section">#</a></h1>
-<p>A new release of Lepton is a new ISO. Updating to it replaces Lepton itself and keeps everything you made: your files, apps (Firefox), accounts, packages, services, Wi-Fi networks, Bluetooth pairings and settings.</p>
-<p>This works because an installed Lepton has two partitions (see <a href="getting-started.html#install-to-a-disk">Install to a disk</a>):</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Partition</th><th>What it holds</th><th>On an update</th></tr></thead>
-<tbody>
-<tr><td><code>LEPTON-OS</code></td><td>GRUB, the kernel and the initramfs: Lepton itself</td><td>replaced</td></tr>
-<tr><td><code>LEPTON-DATA</code></td><td><code>/home</code>, <code>/root</code>, <code>/var/lib/lepton</code></td><td>kept, untouched</td></tr>
-</tbody></table></div>
-<p>A bigger disk is something else again: see <a href="getting-started.html#more-room-later">More room later</a>.</p>
-<p>The live ISO keeps nothing between starts, so there is nothing to update: just start the new ISO.</p>
+<p>An update replaces Lepton itself and keeps everything you made: files, apps, accounts, packages, services, networks and settings. The live ISO keeps nothing, so there you just start the new ISO.</p>
 <h2 id="something-doesnt-work-update-first">Something doesn't work? Update first<a class="anchor" href="#something-doesnt-work-update-first" aria-label="Link to this section">#</a></h2>
-<p>Lepton changes quickly: new releases come out often, and each one fixes bugs and adds features. <strong>If a feature doesn't work on your Lepton, or works differently from what these pages say, update to the latest ISO first.</strong> These pages describe the latest release, and what you're missing may simply be newer than your Lepton.</p>
-<p>To see which release you have:</p>
-<pre><code class="language-sh">uname -a      # ... Lepton 1.135.0 (Elixir ..., OTP ...) aarch64 Lepton</code></pre>
-<p>The latest is on the <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">release page</a>. If yours is older, update as below (your files, apps and settings are kept), then try again. If it still doesn't work on the latest release, that's a bug worth reporting.</p>
-<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
-<ol>
-<li><strong>Shut down</strong> with <code>sudo poweroff</code>, so that everything is saved.</li>
-<li>In UTM you can also take a copy of the VM first, to go back to if you want: right-click it in UTM's list → <strong>Clone</strong>.</li>
-<li>On any machine, <a href="backups.html">backups</a> can take you back: with them on (<code>sudo backup on</code>), an upgrade keeps the release it replaces, and <code>sudo backup os RELEASE</code> puts it back. Run <code>sudo backup</code> first to have your files from just before, too.</li>
-</ol>
-<h2 id="get-the-latest-iso">Get the latest ISO<a class="anchor" href="#get-the-latest-iso" aria-label="Link to this section">#</a></h2>
-<p>On your Mac, download it from the <a href="../#download">home page</a> or the <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">release page</a>, or in Terminal:</p>
-<pre><code class="language-sh">curl -LO https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
-shasum -a 256 lepton.iso      # the same as the SHA-256 on trylepton.app</code></pre>
-<p>Keep it somewhere it can stay, such as <code>~/Documents/Lepton</code>: UTM uses the file where it is.</p>
-<h2 id="update-in-utm">Update in UTM<a class="anchor" href="#update-in-utm" aria-label="Link to this section">#</a></h2>
-<ol>
-<li><strong>Choose the new ISO.</strong> With the VM stopped, select it in UTM's list and click <strong>Edit</strong> (the sliders button). Under <strong>Drives</strong>, select the CD/DVD drive (<strong>USB Drive</strong> or <strong>CD/DVD</strong> under &quot;Removable&quot;), click <strong>Browse…</strong> next to its image, choose the new <code>lepton.iso</code> and click <strong>Save</strong>. (If you cleared the drive after installing, it's still there, empty: give it the ISO the same way.)</li>
-<li><strong>Start the VM.</strong> It may start the ISO or the Lepton on your disk; either is fine, because Lepton boots into memory and the ISO uses your disk's accounts and files while it runs. Log in with your own user name and password.</li>
-<li><strong>Update:</strong><pre><code class="language-sh">sudo lepton-install</code></pre>
-<p>It finds the new ISO and your installed Lepton, says which build you have and which you're getting, and replaces <code>LEPTON-OS</code>:</p>
-<pre><code class="language-text">Upgrading Lepton on /dev/vda (build a1b2c3d4e5f6 -&gt; 0f9e8d7c6b5a); your data partition is not touched
-...
-Lepton on /dev/vda is upgraded (build a1b2c3d4e5f6 -&gt; 0f9e8d7c6b5a).
-Your files, apps, accounts and settings were kept.</code></pre>
-<p>A build is an identifier of the kernel and initramfs: different builds, different releases.</p>
-</li>
-<li><strong>Remove the ISO</strong>: <code>sudo poweroff</code>, then in the VM's settings click <strong>Clear</strong> on the CD/DVD drive (or <strong>CD/DVD → Eject</strong> in the VM window's toolbar). Start the VM.</li>
-</ol>
-<p>Log in as usual: you're on the new release.</p>
+<p>These pages describe the latest release. If something doesn't work, or works differently from what they say, your Lepton may be older:</p>
+<pre><code class="language-sh">uname -a      # ... Lepton 1.147.0 (Elixir ..., OTP ...) aarch64 Lepton</code></pre>
+<p>Compare it with the <a href="https://github.com/danieljaouen/lepton.iso/releases/latest">latest release</a>. If it still doesn't work there, that's a bug worth reporting.</p>
 <h2 id="update-from-inside-lepton">Update from inside Lepton<a class="anchor" href="#update-from-inside-lepton" aria-label="Link to this section">#</a></h2>
-<p>Without changing the VM's settings at all, Lepton can download the ISO and update itself. It runs from memory, so it can replace its own partition while it runs:</p>
-<pre><code class="language-sh">curl -L -o lepton.iso https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
+<p>This is the quickest way, on any machine:</p>
+<pre><code class="language-sh">curl -LO https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
 sha256sum lepton.iso                  # the same as the SHA-256 on trylepton.app
 sudo lepton-install --iso lepton.iso
 sudo reboot
-rm lepton.iso                         # after the restart: it's no longer needed</code></pre>
-<p>The download is about 130 MB and is held in memory while it arrives, so give the VM 2 GB or more. This works the same way on any machine, including QEMU.</p>
-<h2 id="update-in-qemu">Update in QEMU<a class="anchor" href="#update-in-qemu" aria-label="Link to this section">#</a></h2>
-<p>With the source tree, <code>mix lepton.qemu --disk disk.qcow2</code> boots the new <code>out/lepton.iso</code> with your disk attached: log in and run <code>sudo lepton-install</code>, then boot the disk alone with <code>mix lepton.qemu --no-cd --disk disk.qcow2</code>. With plain QEMU, add the ISO as <code>-cdrom lepton.iso</code> next to your disk, and leave it out again afterwards.</p>
+rm lepton.iso                         # after the restart</code></pre>
+<p>Give the VM 2 GB of memory or more.</p>
+<h2 id="update-from-the-iso-in-utm">Update from the ISO, in UTM<a class="anchor" href="#update-from-the-iso-in-utm" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Download the new ISO on your Mac, from the <a href="../#download">home page</a>.</li>
+<li>With the VM stopped, click <strong>Edit</strong>. Under <strong>Drives</strong>, select the CD/DVD drive, click <strong>Browse…</strong>, choose the new <code>lepton.iso</code> and click <strong>Save</strong>.</li>
+<li>Start the VM, log in with your own account, and run:<pre><code class="language-sh">sudo lepton-install</code></pre>
+<p>It finds your installed Lepton and upgrades it.</p>
+</li>
+<li><code>sudo poweroff</code>, click <strong>Clear</strong> on the CD/DVD drive, and start the VM.</li>
+</ol>
+<p>In QEMU, from the source tree, <code>mix lepton.qemu --disk disk.qcow2</code> starts the ISO with your disk attached; run <code>sudo lepton-install</code> there.</p>
+<h2 id="going-back">Going back<a class="anchor" href="#going-back" aria-label="Link to this section">#</a></h2>
+<p>In UTM, you can <strong>Clone</strong> the VM before updating. On any machine, with <a href="backups.html">backups</a> on, an update keeps the release it replaces:</p>
+<pre><code class="language-sh">sudo backup os                # the releases kept
+sudo backup os 1.146.0        # put one back, then restart</code></pre>
 <h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>&quot;Lepton isn't installed on /dev/vda&quot;</strong>: the VM has no installed Lepton (you've been running the live ISO). Install it instead: see <a href="getting-started.html#install-to-a-disk">Install to a disk</a>.</li>
-<li><strong>&quot;this release (…) doesn't fit in /dev/vda's OS partition&quot;</strong>: disks installed before <code>LEPTON-OS</code> existed have a smaller (200 MiB) partition in its place. Nothing was written: your installed Lepton still starts as before. Copy your files off (to a USB drive, say, or with <code>git push</code>), then install again from scratch with the new ISO.</li>
-<li><strong>You want to start over instead</strong>: start the ISO, choose <strong>live: leave installed disks alone</strong> in the boot menu (it shows for three seconds as the VM starts) and run <code>sudo lepton-install --erase</code>. This erases the disk.</li>
-<li><strong>The new release misbehaves</strong>: <code>sudo backup os</code> lists the releases kept, and <code>sudo backup os RELEASE</code>, then a restart, goes back to one (see <a href="backups.html#roll-back-lepton">Backups and rollback</a>).</li>
-<li><strong>The VM still starts the old release</strong>: the update didn't finish, or the VM is starting an old ISO that is still attached. Attach the new ISO and run <code>sudo lepton-install</code> again.</li>
+<li><strong>&quot;Lepton isn't installed on /dev/vda&quot;</strong>: you have been running the live ISO. <a href="getting-started.html#install-to-a-disk">Install it</a> instead.</li>
+<li><strong>&quot;this release (…) doesn't fit in /dev/vda's OS partition&quot;</strong>: the disk was installed long ago, with a smaller partition. Nothing was changed. Copy your files off, then install afresh.</li>
+<li><strong>The VM still starts the old release</strong>: an old ISO may still be attached. Attach the new one and run <code>sudo lepton-install</code> again.</li>
 </ul>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -216,17 +241,15 @@ rm lepton.iso                         # after the restart: it's no longer needed
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/updating.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#something-doesnt-work-update-first">Something doesn't work? Update first</a></li>
-          <li><a href="#before-you-start">Before you start</a></li>
-          <li><a href="#get-the-latest-iso">Get the latest ISO</a></li>
-          <li><a href="#update-in-utm">Update in UTM</a></li>
           <li><a href="#update-from-inside-lepton">Update from inside Lepton</a></li>
-          <li><a href="#update-in-qemu">Update in QEMU</a></li>
+          <li><a href="#update-from-the-iso-in-utm">Update from the ISO, in UTM</a></li>
+          <li><a href="#going-back">Going back</a></li>
           <li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>

@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html" aria-current="page">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html" aria-current="page">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,78 +200,44 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="users-and-sudo">Users and sudo<a class="anchor" href="#users-and-sudo" aria-label="Link to this section">#</a></h1>
-<p>An installed Lepton has your own account. <code>lepton-install</code> asks for a user name and a password, and every console then starts at a login prompt:</p>
-<pre><code>lepton login: alice
-Password: ********</code></pre>
-<p>A YubiKey or another security key can stand in for the password: see <a href="security-keys.html">Security keys</a>.</p>
-<p>You log in to your home, <code>/home/NAME</code>, which starts with the image's dotfiles. Your files are yours to change; the rest of the system needs root. The live ISO has no accounts and logs <code>root</code> in automatically, as before.</p>
+<p>An installed Lepton has an account of your own, made by <code>lepton-install</code>. You log in to your home, <code>/home/NAME</code>. Your files are yours to change; the rest of the system needs root. The live ISO has no accounts, and logs in <code>root</code> by itself.</p>
 <h2 id="sudo">sudo<a class="anchor" href="#sudo" aria-label="Link to this section">#</a></h2>
-<p>Administrative commands run as root through <code>sudo</code>, which asks for <strong>your</strong> password:</p>
+<p>Commands that change the system run as root through <code>sudo</code>, which asks for <strong>your</strong> password and remembers it for 5 minutes on that terminal:</p>
 <pre><code class="language-sh">sudo poweroff
 sudo svc start httpd
-sudo lpm install jason
-sudo le /etc/hosts
-[sudo] password for alice:</code></pre>
-<p>After you've typed it, <code>sudo</code> remembers it for 5 minutes on that terminal.</p>
-<p>With a <a href="security-keys.html">security key</a> such as a YubiKey, a touch does instead of typing your password: at the login prompt, for <code>sudo</code>, and for <code>su</code>. Add one with <code>security-key add</code>.</p>
+sudo le /etc/hosts</code></pre>
+<p>With a <a href="security-keys.html">security key</a> such as a YubiKey, a touch does instead of the password, here and at the login prompt.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>sudo COMMAND…</code></td><td>run one command as root</td></tr>
-<tr><td><code>sudo su -</code></td><td>a root login shell (in <code>/root</code>); <code>exit</code> or <code>C-d</code> takes you back to your own shell</td></tr>
-<tr><td><code>sudo -i</code></td><td>the same</td></tr>
+<tr><td><code>sudo -i</code>, <code>sudo su -</code></td><td>a root login shell; <code>exit</code> leaves it</td></tr>
 <tr><td><code>sudo -s</code></td><td>a root shell, staying where you are</td></tr>
-<tr><td><code>sudo -u USER COMMAND…</code></td><td>run it as USER instead of root, a system account such as <code>www-data</code> too</td></tr>
+<tr><td><code>sudo -u USER COMMAND…</code></td><td>run it as another account, such as <code>www-data</code></td></tr>
 <tr><td><code>sudo -k</code></td><td>forget the password now</td></tr>
-<tr><td><code>sudo -v</code></td><td>ask for the password now, to start the 5 minutes</td></tr>
 <tr><td><code>sudo -l</code></td><td>may you use sudo?</td></tr>
-<tr><td><code>sudo -S …</code></td><td>read the password from standard input (scripts)</td></tr>
-<tr><td><code>sudo -n …</code></td><td>never ask; fail instead</td></tr>
+<tr><td><code>sudo -n …</code>, <code>sudo -S …</code></td><td>for scripts: never ask; read the password from input</td></tr>
 </tbody></table></div>
-<p>Members of the <code>sudo</code> group may use sudo; the installer puts your account in it.</p>
-<p>Services run as system accounts (<code>www-data</code> for web apps, <code>postgres</code>, <code>tor</code>), which have no password: no one logs in as them, and only root may <code>su</code> to them. <code>sudo -u www-data COMMAND</code> runs a command as one, for what it keeps in its home (<code>/var/www</code>, made the first time), such as Mix's Hex: <code>sudo -u www-data mix local.hex --force</code>.</p>
+<p>Members of the <code>sudo</code> group may use it. The installer puts your account there.</p>
 <h2 id="what-needs-root">What needs root<a class="anchor" href="#what-needs-root" aria-label="Link to this section">#</a></h2>
-<p>Without sudo, these are refused with &quot;permission denied&quot;:</p>
 <ul>
-<li><strong>Commands that change the system:</strong> <code>poweroff</code>, <code>reboot</code>, <code>lepton-install</code>, <code>mount</code> (to mount), <code>umount</code>, <code>modprobe</code>, <code>rmmod</code>, <code>dhclient</code>, <code>hostname NAME</code>, <code>chown</code>, <code>useradd</code>, <code>userdel</code>, <code>sshd</code> and <code>crond</code> (<code>crontab</code> is for everyone: each user has their own; <code>crontab -u</code> is root's).</li>
-<li><strong>Changing services, packages and Wi-Fi:</strong> <code>svc start|stop|restart|enable|disable|new|edit</code>, <code>lpm install|remove|update|upgrade|revert</code>, and <code>wifi connect|forget|setup</code>. Looking (<code>svc</code>, <code>svc logs</code>, <code>lpm list</code>, <code>wifi</code>, <code>wifi scan</code>) is for everyone.</li>
-<li><strong>Writing outside your home</strong> and the temporary directories (<code>/tmp</code>, <code>/var/tmp</code>): the file commands (<code>touch</code>, <code>mkdir</code>, <code>rm</code>, <code>cp</code>, <code>mv</code>, <code>ln</code>, <code>chmod</code>, <code>tee</code>), shell redirections (<code>&gt;</code>, <code>&gt;&gt;</code>) and saving in <code>le</code>.</li>
+<li>Changing the system: <code>poweroff</code>, <code>mount</code>, <code>useradd</code>, <code>hostname NAME</code> and the like.</li>
+<li>Changing services, packages, apps and Wi-Fi. Looking at them doesn't.</li>
+<li>Writing outside your home, <code>/tmp</code> and <code>/var/tmp</code>.</li>
 </ul>
-<p>Who you are comes from your login, not from <code>$USER</code>: <code>export USER=root</code> changes nothing.</p>
 <h2 id="managing-accounts">Managing accounts<a class="anchor" href="#managing-accounts" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">passwd                      # change your password
-sudo useradd --sudo bob     # add an account (asks for its password); --sudo lets it use sudo
+sudo useradd --sudo bob     # add an account; --sudo lets it use sudo
 sudo passwd bob             # set someone's password
 sudo userdel -r bob         # delete an account (-r: and its home)
-id                          # who you are and your groups</code></pre>
-<p>Accounts are stored in <code>/var/lib/lepton</code> as <code>passwd</code>, <code>group</code> and <code>shadow</code>. Passwords are kept only as salted PBKDF2-SHA512 hashes, in <code>shadow</code> (mode 600). <code>/etc/passwd</code> and <code>/etc/group</code> are rebuilt from them at every boot.</p>
-<h2 id="encrypted-homes">Encrypted homes<a class="anchor" href="#encrypted-homes" aria-label="Link to this section">#</a></h2>
-<p>Your home can be kept encrypted, so that what is in it can't be read from the disk (a stolen laptop) without your password:</p>
-<pre><code class="language-sh">home encrypt                # encrypt your home; shows a recovery key
-home                        # encrypted? unlocked?
-home lock                   # lock it now (cd / first)
-home unlock                 # unlock it: the password, or the recovery key
-home recovery               # a new recovery key (the old one stops working)
-home decrypt                # back to a plain folder
-sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
-<p><code>home encrypt</code> copies your home into an encrypted disk image, <code>/var/lib/lepton/homes/NAME.img</code>, encrypted by the kernel's dm-crypt (AES-256-XTS). Its key is random, and kept only wrapped by your password and by a <strong>recovery key</strong> that <code>home encrypt</code> shows once: write it down, and keep it apart from the computer. It has no characters that look like others (no B, 8, O, 0, I, L or 1), and case, dashes and spaces don't matter when you type it back. Without the password or the recovery key, nobody can open the home: not even root can reset it. Lost it, or want one without B/8 or O/0 (homes encrypted before 1.114)? <code>home recovery</code> makes a new one, after your password; the old one stops working.</p>
-<p>Logging in with your password unlocks the home: on the console, with <code>su</code>, or with <code>sudo</code>. It stays unlocked until <code>home lock</code>, or until the machine stops. Locked, your home is an empty folder that nobody may write to (a shell still open keeps the commands you type in its own history, not in <code>~/.lsh_history</code>, until the home is unlocked). <code>passwd</code> wraps the key with the new password; if root sets a new password while the home is locked, the home still opens with the old one (or the recovery key: <code>home unlock</code>).</p>
-<p><a href="ssh.html">SSH</a> logins are keys only, and a key can't open a locked home: a session with a terminal (<code>ssh alice@lepton</code>) asks for your password before the shell starts, and a command or SFTP without one is refused until the home is unlocked. The keys that may log in are read from a copy of <code>~/.ssh/authorized_keys</code> kept beside the image, made each time the home is unlocked or locked.</p>
-<p>The image is sparse: it takes room on the disk only as files are written to it, up to its size (by default, what your home holds and half the free space; <code>home encrypt --size 20G</code> chooses one). It can't grow later: <code>home decrypt</code> and encrypt it again. Root's home isn't encrypted (it holds what Lepton needs at boot).</p>
-<p>When a home is unlocked, its file system is checked first if it needs it: one left open when the machine stopped, or one the kernel found an error in, is repaired (<code>e2fsck</code>, as the data partition is at boot), and the log says what was done (<code>/var/log/messages</code>: see <a href="system.html#logs">Logs</a>).</p>
-<p>The whole data partition can be encrypted as well, from the installer (<code>lepton-install --encrypt</code>: see <a href="getting-started.html#encrypting-the-data-partition">Getting started</a>): then the accounts, Wi-Fi passwords, apps and logs are encrypted too, and the password typed at the start opens your home with them. Home encryption on top still matters there: your files stay locked while the machine runs and you aren't logged in, from other accounts and from root.</p>
-<p>Nothing keeps that room for the image: what is outside your home (apps, Docker images, updates) takes from the same free space. If the disk fills before the image has reached its size, writing in your home fails with I/O errors, not &quot;disk full&quot;, and a file being written is lost. So <code>home</code> shows what the image takes on the disk and what is free outside it, and warns when the free room can't hold what the image may still take:</p>
-<pre><code>alice: encrypted, unlocked (80.0 GiB image, 12.4 GiB used)
-  on the disk: 13.1 GiB of 80.0 GiB; 76.2 GiB free outside it</code></pre>
-<p>Lepton checks every 10 minutes too, and shows a notification (&quot;Disk nearly full&quot;) once, until there is room again: then free room outside the home (<code>sudo app remove NAME</code>, <code>docker image prune</code>). A file you delete in the home gives its room back to the disk: Lepton mounts its ext2 file systems (the data partition and the homes) with the kernel's ext4 driver, which can (since 1.118.0, from the first start with it; what was deleted before comes back at the next unlock). That shows which parts of the image are free, which its holes showed already.</p>
+id                          # who you are, and your groups
+who                         # who is logged in
+su - bob                    # become another user, with their password</code></pre>
+<p>Root has no password, so become root with <code>sudo su -</code>. Services run as system accounts such as <code>www-data</code>, which nobody can log in to.</p>
+<p>To encrypt an account's files, see <a href="home-encryption.html">Encrypted homes</a>. <span class="anchor-target" id="encrypted-homes"></span></p>
 <h2 id="how-far-this-goes">How far this goes<a class="anchor" href="#how-far-this-goes" aria-label="Link to this section">#</a></h2>
-<p>Accounts and sudo are enforced by Lepton's own commands, not by the kernel. Lepton's whole userland is one Erlang VM running as root, and its commands check what you may do.</p>
-<p>What runs as you, with the kernel saying what you may do, is everything that isn't a Lepton command: native programs (Firefox, apps and packages, Claude Code, <code>chroot</code>'s programs run as root by design), <code>mix</code>, and Elixir you run yourself: <code>elixir</code>, <code>iex</code> and <code>.exs</code> scripts start an Erlang VM of their own, as you, so they can't write the system's files or read other people's. (Root's <code>elixir</code> and <code>iex</code> run inside Lepton, to administer it.)</p>
-<p>Think of accounts as protection against mistakes and a clear line between your files and the system, not yet as a wall between untrusted users: a flaw in one of Lepton's commands, or in a service that talks to the network, runs as root. Running each login in a VM of its own, as its user, is planned. Don't share a Lepton machine with people you don't trust, or let them log in through <code>ssh</code>: see <a href="limitations.html">Limitations</a>.</p>
-<p>The files your commands create are yours, even though Lepton writes them as root. That covers redirects (<code>&gt;</code>, <code>&gt;&gt;</code>), <code>touch</code>, <code>mkdir</code>, <code>cp</code>, <code>tee</code>, <code>ln -s</code>, files saved in <code>le</code>, downloads, git repositories (and the folders <code>git clone</code> makes on the way), rsync, ssh keys and the hosts ssh remembers (<code>~/.ssh</code>), so programs that run as you, such as Firefox, <code>mix</code> and <code>ssh</code>, can change them. Writing to a file that already exists keeps its owner, and so do files made with <code>sudo</code>.</p>
-<p>Older releases left some of what they wrote in your home directory root's (<code>~/.ssh</code>, a folder made by <code>git clone</code>), so that a program running as you couldn't write there: <code>mix phx.new</code> said &quot;permission denied&quot;, say. Lepton gives such files back once, at the first boot of 1.25.2 or later. <code>sudo chown -R $USER:$USER ~</code> does the same by hand.</p>
-<p><code>su [-] [USER]</code> switches to another user in a new shell. Root may become anyone; anyone else must type that user's password. Root has no password, so become root with <code>sudo su -</code>.</p>
-<p><code>who</code> lists who is logged in, at the consoles and over <a href="ssh.html">SSH</a>: each login's account, terminal, time and, over SSH, address. <code>who am i</code> shows your own.</p>
+<p>Accounts and <code>sudo</code> are enforced by Lepton's own commands, not by the kernel: Lepton's userland is one Erlang VM running as root. Programs that aren't Lepton's (Firefox, apps, <code>mix</code>, the Elixir you run) do run as you, with the kernel's checks.</p>
+<p>Think of accounts as protection against mistakes, not as a wall between people. Don't share a Lepton machine with anyone you don't trust, or let them log in over SSH.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -230,7 +247,6 @@ sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
 <tr><td><a href="commands.html#cmd-passwd"><code>passwd</code></a></td><td>change your password (root: anyone's)</td><td><code>passwd [--stdin] [USER]</code></td></tr>
 <tr><td><a href="commands.html#cmd-useradd"><code>useradd</code></a></td><td>create a user account (and its home) (needs <a href="users.html">sudo</a>)</td><td><code>useradd [--sudo] [--encrypt] [-c FULL_NAME] [--password-stdin] NAME</code></td></tr>
 <tr><td><a href="commands.html#cmd-userdel"><code>userdel</code></a></td><td>delete a user account (needs <a href="users.html">sudo</a>)</td><td><code>userdel [-r] NAME</code></td></tr>
-<tr><td><a href="commands.html#cmd-home"><code>home</code></a></td><td>encrypted homes: encrypt yours (it opens with your password when you log in), unlock, lock, decrypt</td><td><code>home [status] [USER] | encrypt [--size SIZE] [--password-stdin] [USER] | unlock [--password-stdin] [USER] | lock [USER] | decrypt [USER] | recovery [--password-stdin] [USER]</code></td></tr>
 <tr><td><a href="commands.html#cmd-whoami"><code>whoami</code></a></td><td>print effective user name</td><td><code>whoami</code></td></tr>
 <tr><td><a href="commands.html#cmd-who"><code>who</code></a></td><td>show who is logged in: at the console or over SSH, since when, from where</td><td><code>who [-H] [-q] [-b] [-m | am i]</code></td></tr>
 <tr><td><a href="commands.html#cmd-id"><code>id</code></a></td><td>print user and group information</td><td><code>id [USER]</code></td></tr>
@@ -238,7 +254,7 @@ sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -246,7 +262,6 @@ sudo useradd --encrypt bob  # a new account with an encrypted home</code></pre>
           <li><a href="#sudo">sudo</a></li>
           <li><a href="#what-needs-root">What needs root</a></li>
           <li><a href="#managing-accounts">Managing accounts</a></li>
-          <li><a href="#encrypted-homes">Encrypted homes</a></li>
           <li><a href="#how-far-this-goes">How far this goes</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>

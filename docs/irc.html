@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>IRC - Lepton OS docs</title>
-  <meta name="description" content="Chatting on IRC with irc, laid out as irssi is, with the shell's keys, over TLS.">
+  <meta name="description" content="Chat on IRC with irc, laid out like irssi, with the shell's keys.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec" open>
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html" aria-current="page">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html" aria-current="page">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,176 +200,88 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="irc">IRC<a class="anchor" href="#irc" aria-label="Link to this section">#</a></h1>
-<p><code>irc</code> is an IRC client laid out as irssi is: a window per channel and per private conversation, a status bar, a line to type in. It's Lepton's own, written in Elixir, and it's <strong>IRC</strong> on the desktop's Start menu.</p>
 <pre><code>irc libera</code></pre>
-<p>connects to Libera.Chat (<code>oftc</code> is there too, and any server: <code>irc irc.example.net</code>, <code>irc host:6667</code>). Then:</p>
+<p>connects to Libera.Chat. <code>oftc</code> is known too, and any server works: <code>irc irc.example.net</code>. Then:</p>
 <pre><code>/join #lepton
 hello, everyone</code></pre>
-<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
-<tbody>
-<tr><td><a href="commands.html#cmd-irc"><code>irc</code></a></td><td>chat on IRC, as irssi does: networks, channels and private messages in windows (TLS by default)</td><td><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]... | irc cert NETWORK [--new]</code></td></tr>
-</tbody></table></div>
+<p>It's also <strong>IRC</strong> in the desktop's Start menu.</p>
+<p>To log in to an account, with a password or a key, or to connect through Tor, see <a href="irc-login.html">IRC accounts and Tor</a>. <span class="anchor-target" id="logging-in-with-a-key"></span><span class="anchor-target" id="over-tor"></span></p>
 <h2 id="the-screen">The screen<a class="anchor" href="#the-screen" aria-label="Link to this section">#</a></h2>
-<ul>
-<li>On top, the channel's topic.</li>
-<li>The window's text: who said what (each nick in a colour of its own, yours in bold, lines that mention you highlighted), joins, parts and the rest. Long lines wrap under the text.</li>
-<li>The status bar: the time, your nick, the window (<code>2:#lepton</code>, with the channel's modes) and <code>Act:</code>, the windows where something happened since you looked: grey for joins and the like, white for messages, pink for a mention of your nick (or a highlight word) and private messages.</li>
-<li>The input line, <code>[#lepton]</code> before it.</li>
-<li>On a wide terminal (100 columns or more), a window list down the left; <code>C-x w</code> shows or hides it.</li>
-</ul>
-<p>Window 1 is the status window, where servers' messages go; each channel you join and each person you <code>/query</code> (or who writes to you) gets the next number. When you come back to a window, a line (the trackbar) marks where you were when you left it.</p>
-<p>On the desktop, mentions, private messages and invitations also pop up as a <a href="desktop.html">notification</a> (who, where, what they said), except for the window you're looking at while the IRC window has the keyboard. Click one and the IRC window comes forward, on that channel or conversation. The IRC window's title (and its taskbar button) says where you are: <code>IRC: #lepton</code>.</p>
+<p>At the top is the channel's topic, then the conversation, the status bar, and the line you type in. Window 1 is for the servers' messages. Each channel and each private conversation gets the next number.</p>
+<p>In the status bar, <code>Act:</code> lists the windows where something happened: grey for joins and the like, white for messages, pink for a mention of you. On the desktop, mentions and private messages also pop up as a notification; click it to go there.</p>
 <h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
-<p>The input line edits as the <a href="shell.html">shell's</a> does: <code>C-a</code>, <code>C-e</code>, <code>C-b</code>, <code>C-f</code>, <code>M-b</code>, <code>M-f</code>, <code>C-w</code>, <code>M-d</code>, <code>C-k</code>, <code>C-u</code>, <code>C-y</code>, <code>C-t</code>, <code>M-t</code>; <code>C-p</code> and <code>C-n</code> go through what you typed before, and <code>C-r</code> picks from it with <a href="fzf.html">fzf</a>. Tab completes nicks (at the start of a line with <code>: </code>, ready to address them), commands and channels; Tab again gives the next match.</p>
+<p>The line you type in works like <a href="shell.html">the shell's</a>. Tab completes nicks, commands and channels.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>M-1</code> .. <code>M-9</code>, <code>M-0</code></td><td>windows 1 to 10 (<code>M-q</code> .. <code>M-p</code>: 11 to 20)</td></tr>
-<tr><td><code>M-a</code></td><td>the next window with something new, mentions first</td></tr>
-<tr><td><code>M-n</code>, <code>M-p</code> (<code>M-→</code>, <code>M-←</code>)</td><td>the next, the previous window</td></tr>
-<tr><td><code>C-x b</code></td><td>pick a window by typing part of its name (or <code>/go NAME</code>)</td></tr>
-<tr><td><code>C-x o</code></td><td>back to the last window</td></tr>
-<tr><td><code>C-x k</code></td><td>close the window (leaving its channel)</td></tr>
+<tr><td><code>M-1</code> … <code>M-9</code>, <code>M-0</code></td><td>windows 1 to 10</td></tr>
+<tr><td><code>M-a</code></td><td>the next window with something new</td></tr>
+<tr><td><code>M-n</code>, <code>M-p</code></td><td>the next, the previous window</td></tr>
+<tr><td><code>C-x b</code></td><td>pick a window by name</td></tr>
+<tr><td><code>C-x k</code></td><td>close the window, leaving its channel</td></tr>
 <tr><td><code>C-x w</code></td><td>show or hide the window list</td></tr>
-<tr><td><code>PgUp</code>, <code>PgDn</code> (<code>M-v</code>, <code>C-v</code>)</td><td>scroll back, forward</td></tr>
-<tr><td><code>M-&lt;</code>, <code>M-&gt;</code></td><td>the oldest line, the newest (<code>C-l</code> too)</td></tr>
-<tr><td><code>C-s</code></td><td>find a line in the window (fzf) and scroll to it</td></tr>
-<tr><td><code>C-c</code>, <code>C-g</code></td><td>empty the input line</td></tr>
-<tr><td><code>C-x C-c</code></td><td>quit (as <code>/quit</code>)</td></tr>
+<tr><td>PgUp, PgDn</td><td>scroll</td></tr>
+<tr><td><code>C-s</code></td><td>find a line in the window</td></tr>
+<tr><td><code>C-r</code></td><td>find something you typed before</td></tr>
+<tr><td><code>C-x C-c</code></td><td>quit</td></tr>
 </tbody></table></div>
-<p>With the mouse, the wheel scrolls and a click in the window list goes to that window.</p>
 <h2 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
-<p><code>/help</code> lists them, <code>/help join</code> explains one; <code>man irc</code> has them all. The ones you'll use most:</p>
-<ul>
-<li><code>/join #channel</code>, <code>/part</code>, <code>/close</code> (<code>/wc</code>)</li>
-<li><code>/list</code>: every channel on the server, busiest first, in fzf; type parts of a name or topic and Enter joins it (<code>/list -min 100</code>: only those with more than 100 people; <code>/list #elixir*</code>: names matching)</li>
-<li><code>/msg nick text</code>, <code>/query nick</code>, <code>/me waves</code></li>
-<li><code>/nick newnick</code>, <code>/away gone for lunch</code>, <code>/away</code></li>
-<li><code>/topic</code>, <code>/names</code>, <code>/whois nick</code></li>
-<li><code>/connect network</code>, <code>/disconnect</code>, <code>/quit</code></li>
-</ul>
-<h2 id="when-the-connection-drops">When the connection drops<a class="anchor" href="#when-the-connection-drops" aria-label="Link to this section">#</a></h2>
-<p>Connections get lost: a server restarts, the network goes away, a Tor circuit breaks. <code>irc</code> notices, even when nothing says so: when a server has been quiet for a minute it sends a PING, and with no answer a minute later it takes the connection for dead (a &quot;ping timeout&quot;). Then it connects again by itself, after 5 seconds, then 10, 30, a minute, 2 minutes and every 5 minutes after that, until it's back. The status bar counts down to the next try; each channel's window says it was disconnected and why. Once back, you're in your channels again, and you stay in the window you were reading.</p>
-<p><code>/disconnect NETWORK</code> stops the trying; <code>/reconnect NETWORK</code> tries now.</p>
+<p><code>/help</code> lists them, <code>/help join</code> explains one, and <code>man irc</code> has them all.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/join #channel</code>, <code>/part</code></td><td>enter, leave a channel</td></tr>
+<tr><td><code>/list</code></td><td>the server's channels; type parts of a name, Enter joins</td></tr>
+<tr><td><code>/msg nick text</code>, <code>/query nick</code></td><td>a private message, a private conversation</td></tr>
+<tr><td><code>/me waves</code></td><td>an action</td></tr>
+<tr><td><code>/nick newnick</code>, <code>/away gone for lunch</code></td><td>your name, your status</td></tr>
+<tr><td><code>/topic</code>, <code>/names</code>, <code>/whois nick</code></td><td>about the channel, or a person</td></tr>
+<tr><td><code>/connect network</code>, <code>/disconnect</code>, <code>/quit</code></td><td>connections</td></tr>
+</tbody></table></div>
+<p>When a connection drops, <code>irc</code> connects again by itself and rejoins your channels. <code>/reconnect NETWORK</code> tries at once, and <code>/disconnect NETWORK</code> stops it.</p>
 <h2 id="logs">Logs<a class="anchor" href="#logs" aria-label="Link to this section">#</a></h2>
-<p>Every channel and conversation is logged, as irssi's autolog does: a file each, <code>~/irclogs/NETWORK/NAME.log</code> (<code>~/irclogs/libera/#elixir.log</code>, <code>~/irclogs/libera/friend.log</code>), each line with its date and time, in plain text, so <code>rg</code>, <code>less</code> and <code>grep</code> read them:</p>
-<pre><code>--- Log opened Sun Nov 29 14:02:00 2026
-2026-11-29 14:02 &lt;bob&gt; has anyone tried the new release?
-2026-11-29 14:03 * amy waves
---- Day changed Mon Nov 30 2026
-2026-11-30 09:15 -!- joe [~joe@host] has joined #elixir</code></pre>
-<p>They're readable only by you. When you join a channel again (or someone writes to you again), its window starts with the last 100 lines of its log, dimmed, so you see where things were.</p>
-<ul>
-<li><code>/log</code>: where this window's log is.</li>
-<li><code>/log off</code>, <code>/log on</code>: stop or start logging this window (until <code>irc</code> quits).</li>
-<li><code>/log search WORDS</code>: every log's lines in <a href="fzf.html">fzf</a>, newest first; Enter goes to that window.</li>
-</ul>
-<p><code>log off</code> in the settings keeps no logs at all; <code>logdir ~/chat</code> keeps them elsewhere.</p>
-<h2 id="tls-and-accounts">TLS and accounts<a class="anchor" href="#tls-and-accounts" aria-label="Link to this section">#</a></h2>
-<p>Connections use TLS on port 6697 and check the server's certificate against the same authorities as Firefox and git (and your Lepton's local one); a certificate for another name, or from an authority Lepton doesn't know, is refused with a message saying so. <code>plain</code> in a network's line (or <code>irc --plain host</code>) connects without encryption, on port 6667; <code>insecure</code> keeps TLS but skips the certificate check (for a server with a self-signed certificate).</p>
-<p>Connections go through Lepton's <a href="proxy.html">proxy</a> when one is set (<code>proxy set</code>, or <code>all_proxy</code> for one command), so <code>irc</code> can reach IRC over <a href="tor.html">Tor</a>: see <a href="#over-tor">Over Tor</a>.</p>
-<p>To log in to your account (NickServ) as you connect, give <code>irc</code> your account and password with a <code>sasl</code> line (below): it uses SASL PLAIN, inside the TLS connection. Or log in with a key, and no password at all: <a href="#logging-in-with-a-key">below</a>.</p>
-<h2 id="logging-in-with-a-key">Logging in with a key<a class="anchor" href="#logging-in-with-a-key" aria-label="Link to this section">#</a></h2>
-<p>Instead of a password, <code>irc</code> can log you in to your account with a key: a client certificate it shows in its TLS connection, which the network's NickServ knows by its fingerprint (CertFP), and SASL EXTERNAL, which logs you in by it as you connect. There's no password in your settings, nothing to type, and nothing a server or a phishing page could take and reuse. Libera.Chat and OFTC support it, as do most networks running Atheme or Anope services.</p>
-<p>You need an account first: register your nick once, with a password (<code>/msg NickServ REGISTER PASSWORD EMAIL</code>, then the e-mail's instructions). Then:</p>
-<ol>
-<li><strong>Make the key</strong> (in a terminal, not inside <code>irc</code>):<pre><code>irc cert libera</code></pre>
-<p>This makes a key and a certificate (P-256, valid ten years) in <code>~/.config/lepton/irc-certs/libera.pem</code>, readable only by you, adds <code>cert libera ~/.config/lepton/irc-certs/libera.pem</code> to your settings, and shows its fingerprints. Run it again to see them; <code>irc cert libera --new</code> makes a new one.</p>
-</li>
-</ol>
-<ol>
-<li><strong>Connect and log in once with your password</strong>: <code>irc libera</code>, then<pre><code>/msg NickServ IDENTIFY ACCOUNT PASSWORD</code></pre>
-<p>(or keep the <code>sasl libera ACCOUNT PASSWORD</code> line for this one connection).</p>
-</li>
-</ol>
-<ol>
-<li><strong>Add the certificate to your account</strong>:<pre><code>/msg NickServ CERT ADD</code></pre>
-<p>NickServ adds the one you're connected with, and says so. <code>/whois yournick</code> shows its fingerprint (<code>has client certificate fingerprint ...</code>), the same SHA-512 one <code>irc cert</code> printed.</p>
-</li>
-</ol>
-<ol>
-<li><strong>Take the password out</strong>: delete the <code>sasl libera ...</code> line from <code>~/.config/lepton/irc</code>, if you had one. From now on <code>irc</code> logs in with the certificate, using SASL EXTERNAL; the status window says <code>You are now logged in as ...</code> as you connect.</li>
-</ol>
-<p>The same steps work on OFTC (<code>irc cert oftc</code>, <code>/msg NickServ CERT ADD</code>). Keep <code>irc-certs</code> private, as you would an SSH key: anyone with the file can log in as you. If it's lost or copied, make a new one with <code>--new</code>, add it, and remove the old one (<code>/msg NickServ CERT DEL FINGERPRINT</code>; <code>/msg NickServ CERT LIST</code> lists them).</p>
-<p>A certificate you already use (from irssi or WeeChat, say, or made with OpenSSL on another machine) works too: put the certificate and its key, unencrypted, in one PEM file and name it with a <code>cert</code> line (<code>cert libera ~/.config/lepton/irc-certs/libera.pem</code>). With OpenSSL:</p>
-<pre><code>openssl req -x509 -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 \
-  -nodes -days 3650 -subj /CN=yournick -keyout key.pem -out cert.pem
-cat cert.pem key.pem &gt; libera.pem</code></pre>
-<p>An irssi <code>.pem</code> (its <code>tls_cert</code>) is usually one already.</p>
-<p>If the login fails, the status window says so and why: usually that the certificate isn't on your account yet (step 3).</p>
-<h2 id="over-tor">Over Tor<a class="anchor" href="#over-tor" aria-label="Link to this section">#</a></h2>
-<p>With <a href="tor.html">Tor</a> running, <code>irc</code> can reach networks through it, so they don't see your address and your network doesn't see where you chat. A <code>tor</code> in a network's line sends it through Tor always; <code>all_proxy=socks5h://127.0.0.1:9050 irc NETWORK</code> does it once.</p>
-<p>First, Tor itself (once):</p>
-<pre><code>sudo tor setup
-sudo svc start tor
-tor check</code></pre>
-<h3 id="liberachat">Libera.Chat<a class="anchor" href="#liberachat" aria-label="Link to this section">#</a></h3>
-<p>Libera.Chat takes Tor connections on its onion service only, and only with a key: an account and <a href="#logging-in-with-a-key">CertFP</a>, not a password (SASL PLAIN is refused over Tor). The account must have been made without Tor. So:</p>
-<ol>
-<li><strong>Without Tor</strong>, set up logging in with a key, as <a href="#logging-in-with-a-key">above</a>: register your nick if you haven't, <code>irc cert libera</code>, connect, <code>/msg NickServ CERT ADD</code>.</li>
-</ol>
-<ol>
-<li><strong>Name the onion.</strong> Libera.Chat's guide connects to <code>palladium.libera.chat</code>, which Tor maps to the onion service. Lepton's <code>/etc/tor/torrc</code> has that line from 1.53.0 on; with an older one, add it and restart Tor:<pre><code>MapAddress palladium.libera.chat libera75jm6of4wxpxt4aynol3xjmbtxgfyjpu34ss4d7r7q2v5zrpyd.onion</code></pre>
-<p>(<code>sudo le /etc/tor/torrc</code>, then <code>sudo svc restart tor</code>.)</p>
-</li>
-</ol>
-<ol>
-<li><strong>A network for it</strong>, with the same key, in <code>~/.config/lepton/irc</code>:<pre><code>network libera-tor palladium.libera.chat 6697 tor
-cert libera-tor ~/.config/lepton/irc-certs/libera.pem</code></pre>
-<p>(or <code>/network add libera-tor palladium.libera.chat 6697 tor</code>, and the <code>cert</code> line by hand).</p>
-</li>
-</ol>
-<ol>
-<li><strong>Connect</strong>: <code>irc libera-tor</code>. The certificate the server shows is checked as usual (it's valid for that name); you're logged in with the key as you connect, and your host shows as <code>gateway/tor-sasl/...</code>.</li>
-</ol>
-<p>Without a key, Libera.Chat says &quot;Public-key (NOT password) SASL authentication is required&quot; and closes the connection.</p>
-<h3 id="oftc">OFTC<a class="anchor" href="#oftc" aria-label="Link to this section">#</a></h3>
-<p>OFTC takes Tor connections without an account. The simplest way is its usual name, through Tor, with its certificate checked as usual:</p>
-<pre><code>network oftc-tor irc.oftc.net 6697 tor</code></pre>
-<p>Or its onion service, whose address itself proves which server you reached; its certificate isn't for that name, so tell <code>irc</code> not to check it:</p>
-<pre><code>network oftc-onion oftcnet6xg6roj6d7id4y4cu6dchysacqj2ldgea73qzdagufflqxrid.onion 6697 insecure tor</code></pre>
-<p>OFTC may stop new Tor connections for a while during abuse, and some channels refuse them; identifying to NickServ and <code>/msg NickServ set cloak on</code> usually gets you in.</p>
+<p>Every conversation is logged in <code>~/irclogs/NETWORK/NAME.log</code>, as plain text that only you can read. When you come back to a channel, you see its last 100 lines.</p>
+<p><code>/log search WORDS</code> searches all the logs. <code>/log off</code> stops logging a window, until <code>irc</code> quits.</p>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
-<p><code>~/.config/lepton/irc</code>, a line per setting:</p>
+<p><code>~/.config/lepton/irc</code> has a setting on each line:</p>
 <pre><code>nick dan
 realname Dan
 network libera irc.libera.chat 6697
 network home 192.168.1.5 6667 plain
 autoconnect libera
 autojoin libera #elixir #lepton
-sasl libera dan PASSWORD
-highlight lepton elixir
-log on</code></pre>
-<ul>
-<li><code>nick</code>, <code>user</code>, <code>realname</code>: who you are (the nick defaults to your user name; <code>irc -n NICK</code> overrides it).</li>
-<li><code>network NAME HOST [PORT] [tls | plain | insecure] [tor]</code>: a network to <code>/connect</code> to by name (<code>tor</code>: always through <a href="#over-tor">Tor</a>). Without any, <code>libera</code> and <code>oftc</code> are there.</li>
-<li><code>autoconnect NAME...</code>: connected to when <code>irc</code> starts without one.</li>
-<li><code>autojoin NAME #channel...</code>: joined on connecting (and again on reconnecting, with the channels you were in).</li>
-<li><code>sasl NAME ACCOUNT PASSWORD</code>, <code>password NAME PASSWORD</code> (a server password).</li>
-<li><code>cert NAME FILE</code>: log in with a key instead (see <a href="#logging-in-with-a-key">above</a>).</li>
-<li><code>highlight WORD...</code>: words that count as mentions, as your nick does.</li>
-<li><code>log on|off</code>, <code>logdir DIR</code>: logging (on, in <code>~/irclogs</code>, by default).</li>
-</ul>
-<p><code>/network add libera2 irc.libera.chat</code>, <code>/channel add #elixir libera</code> and their <code>remove</code>s change the file for you. It's readable only by you, as it may hold passwords.</p>
+highlight lepton elixir</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>nick</code>, <code>user</code>, <code>realname</code></td><td>who you are</td></tr>
+<tr><td><code>network NAME HOST [PORT] [tls|plain|insecure] [tor]</code></td><td>a network to connect to by name</td></tr>
+<tr><td><code>autoconnect NAME...</code></td><td>connect when <code>irc</code> starts</td></tr>
+<tr><td><code>autojoin NAME #channel...</code></td><td>join these on connecting</td></tr>
+<tr><td><code>highlight WORD...</code></td><td>words that count as mentions</td></tr>
+<tr><td><code>sasl</code>, <code>cert</code>, <code>password</code></td><td><a href="irc-login.html">log in</a></td></tr>
+<tr><td><code>log off</code>, <code>logdir DIR</code></td><td>keep no logs, or keep them elsewhere</td></tr>
+</tbody></table></div>
+<p>Connections use TLS and check the server's certificate. <code>plain</code> turns encryption off, and <code>insecure</code> skips the check.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-irc"><code>irc</code></a></td><td>chat on IRC, as irssi does: networks, channels and private messages in windows (TLS by default)</td><td><code>irc [-n NICK] [--plain] [NETWORK | HOST[:PORT]]... | irc cert NETWORK [--new]</code></td></tr>
+</tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/irc.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/irc.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
-          <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#the-screen">The screen</a></li>
           <li><a href="#keys">Keys</a></li>
           <li><a href="#commands">Commands</a></li>
-          <li><a href="#when-the-connection-drops">When the connection drops</a></li>
           <li><a href="#logs">Logs</a></li>
-          <li><a href="#tls-and-accounts">TLS and accounts</a></li>
-          <li><a href="#logging-in-with-a-key">Logging in with a key</a></li>
-          <li><a href="#over-tor">Over Tor</a></li>
           <li><a href="#settings">Settings</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>
   </div>

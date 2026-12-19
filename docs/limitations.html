@@ -53,8 +53,9 @@
           <summary>Getting started</summary>
           <ul>
           <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
           <li><a href="updating.html">Updating Lepton</a></li>
-          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
           <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
           <li><a href="limitations.html" aria-current="page">Limitations</a></li>
           </ul>
@@ -62,77 +63,127 @@
         <details class="docs-sec">
           <summary>Working in the shell</summary>
           <ul>
-          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="shell.html">The shell (lsh)</a></li>
-          <li><a href="editor.html">The editor (le)</a></li>
-          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
           <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
           <li><a href="git.html">git and GitHub</a></li>
           <li><a href="claude-code.html">Claude Code</a></li>
-          <li><a href="archives.html">Archives and big files</a></li>
-          <li><a href="typst.html">Typst</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>System and services</summary>
           <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
           <li><a href="services.html">Services (svc)</a></li>
           <li><a href="cron.html">Scheduled jobs (cron)</a></li>
-          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
-          <li><a href="packages.html">Packages (lpm)</a></li>
-          <li><a href="security-keys.html">Security keys</a></li>
-          <li><a href="users.html">Users and sudo</a></li>
-          <li><a href="system.html">System</a></li>
           <li><a href="time.html">Time and time zones</a></li>
-          <li><a href="docker.html">Docker</a></li>
-          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
           <li><a href="backups.html">Backups and rollback</a></li>
           <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Networking and the web</summary>
+          <summary>Networking</summary>
           <ul>
-          <li><a href="ssh.html">SSH</a></li>
-          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="networking.html">Networking</a></li>
-          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
-          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
-          <li><a href="torrents.html">Torrents</a></li>
-          <li><a href="irc.html">IRC</a></li>
           <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
           <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
           </ul>
         </details>
         <details class="docs-sec">
-          <summary>Desktop and apps</summary>
+          <summary>Web servers and databases</summary>
           <ul>
-          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
           <li><a href="sound.html">Sound</a></li>
-          <li><a href="media.html">Videos, music and radio</a></li>
-          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
-          <li><a href="apps.html">Firefox and other apps</a></li>
-          <li><a href="camera.html">Camera and microphone</a></li>
-          <li><a href="monero.html">Monero</a></li>
-          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
           <li><a href="printing.html">Printing</a></li>
-          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
           <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
           <li><a href="passwords.html">Passwords</a></li>
-          <li><a href="speech.html">Dictation and speech</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
           <li><a href="wikipedia.html">Wikipedia, offline</a></li>
           </ul>
         </details>
         <details class="docs-sec">
           <summary>Hardware</summary>
           <ul>
-          <li><a href="usb.html">USB, hubs and displays</a></li>
-          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
-          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
           <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
           </ul>
         </details>
         <details class="docs-sec">
@@ -149,39 +200,47 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="limitations">Limitations<a class="anchor" href="#limitations" aria-label="Link to this section">#</a></h1>
-<p>Something here, or anywhere in these pages, doesn't work as described? Check that you're on the latest release first: see <a href="updating.html#something-doesnt-work-update-first">Something doesn't work? Update first</a>.</p>
+<p>Something doesn't work as these pages describe? Check that you're on the latest release first: see <a href="updating.html#something-doesnt-work-update-first">Something doesn't work? Update first</a>.</p>
 <blockquote>
-<p><strong>Don't use Lepton where several people share one machine, or where anyone you don't trust can log in.</strong> Lepton's userland is one Erlang VM running as root. Accounts and <code>sudo</code> are enforced by Lepton's commands, not by the kernel: Elixir you run (<code>elixir</code>, <code>iex</code>, scripts) and native programs run as you, but a flaw in one of Lepton's commands, or in a service that talks to the network, runs as root. Use separate accounts to keep your own files tidy, not to keep people apart. See <a href="users.html">Users and sudo</a>.</p>
+<p><strong>Don't use Lepton where several people share one machine, or where anyone you don't trust can log in.</strong> Accounts and <code>sudo</code> are enforced by Lepton's commands, not by the kernel. A flaw in one of Lepton's commands, or in a service that talks to the network, runs as root. See <a href="users.html#how-far-this-goes">Users and sudo</a>.</p>
 </blockquote>
+<h2 id="programs">Programs<a class="anchor" href="#programs" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>The live ISO keeps everything in RAM. An installed system persists <code>/home</code>, <code>/root</code>, <code>/var/lib/lepton</code>, <code>/var/log</code> and your changes to <code>/etc</code>; changes elsewhere reset at boot.</li>
-<li>Bluetooth in a VM needs a USB adapter (a Mac's built-in Bluetooth stays with macOS; on the Mac itself, with the Asahi kernel, it's Lepton's); headset microphones for the Camera and Firefox only, and not on a Mac's own Bluetooth; no file transfer or phones (see <a href="bluetooth.html">Bluetooth</a>).</li>
-<li><a href="apple-silicon.html">Macs with Apple silicon</a>, on the Mac itself: new and little tried; no external displays through USB-C, no GPU acceleration, installs go to an external drive, and a few native programs may not cope with the Asahi kernel's 16 KB pages.</li>
-<li>Sound: recording only for the Camera's videos (see <a href="camera.html">Camera and microphone</a>) and calls in Firefox; and Lepton's own sounds (<code>beep</code>, <code>play</code>) don't mix with Firefox's (see <a href="sound.html">Sound</a>).</li>
-<li>Touchpads: tap-to-click, two-finger scrolling and dragging with the pad pressed (one finger or two) work; no tap-and-drag, pinch or swipe gestures, and no palm rejection beyond ignoring taps while you type.</li>
-<li>USB display adapters: DisplayLink's USB 2.0 chips and Generic USB Display gadgets only; newer DisplayLink docks need a closed-source driver. A USB-C hub's HDMI port (DisplayPort Alternate Mode) belongs to the Mac, not the VM. See <a href="usb.html">USB, hubs and displays</a>.</li>
-<li>Wi-Fi needs a supported adapter: virtual machines have no wireless hardware (pass a USB adapter through). WPA2 and WPA2/WPA3 networks work; WPA3-only and enterprise (802.1X) networks don't.</li>
-<li><a href="users.html">Users and sudo</a> are enforced by Lepton's commands, not the kernel: Lepton's commands and services run in one Erlang VM as root (see the warning above). <code>elixir</code>, <code>iex</code>, <code>.exs</code> scripts, <code>mix</code> and native programs run as you.</li>
-<li>Services are simple ones only: no dependencies (<code>After=</code>, <code>Requires=</code>), timers, socket activation or resource limits.</li>
-<li>git: <code>git merge</code> and <code>git pull</code> only fast-forward (no merging of diverged branches); <code>git rebase</code> and <code>git pull --rebase</code> move your commits only when they don't change files the other side changed (no <code>-i</code>, no conflict resolution), and there's no <code>cherry-pick</code> or <code>revert</code>. Merge on GitHub (<code>gh pr merge</code>) or see <a href="git.html#when-the-remote-is-ahead-of-you">git: when the remote is ahead of you</a>.</li>
-<li>SSH: keys only (no password logins, in or out), no passphrase-protected keys, no <code>ssh-agent</code>, port forwarding from Lepton's <code>ssh</code>, or <code>scp</code>/<code>sftp</code> commands on Lepton (rsync and sshfs work; from other computers, sftp, scp and sshfs reach Lepton's <code>sshd</code>).</li>
-<li>sshfs: no hard links or device files on the mount; a slow connection can hold up other file operations while it answers.</li>
-<li>Printing: network IPP printers that take PDF (or JPEG); no USB printers, raster-only printers or sharing.</li>
-<li>Proxies carry TCP only: NTP (UDP) goes directly. HTTPS proxies (TLS to the proxy itself) and PAC files aren't supported.</li>
-<li>rsync: protocol 27; no hard links (<code>-H</code>), relative paths (<code>-R</code>), owners and groups, or daemon mode, and Lepton's own transfers aren't compressed.</li>
-<li><code>le</code> is a Spacemacs work-alike, not Emacs: it doesn't <em>evaluate</em> Elisp, so layers and packages aren't loaded. Unsupported bindings are reported.</li>
-<li>Packages that rely on Mix-specific features (compile-time config, application callbacks, NIFs) are not supported.</li>
-<li>Native ELF programs can run through a port (standard input and output only, no terminal). For the ones that start others through a shell (Mix's rebar3, PostgreSQL's <code>initdb</code>), <code>/bin/sh</code> is busybox's; at Lepton's prompt the shell is always <code>lsh</code>.</li>
-<li><a href="claude-code.html">Claude Code</a> runs its commands in Alpine's bash, and Lepton's own commands through <code>lepton COMMAND</code>, without a terminal (but <code>lepton -t</code>, which lends them Claude Code's); it gets a terminal of its own through <code>script</code>.</li>
-<li><a href="virtual-machines.html">Virtual machines</a> are arm64 only, headless (no display), and need nested virtualization (an M3 or later Mac) for full speed.</li>
-<li><code>mix</code> can't build dependencies that compile C code (NIFs with a Makefile, like <code>bcrypt_elixir</code>): Lepton has no C compiler. Use pure-Elixir ones (<code>pbkdf2_elixir</code>), and <code>iex -S mix</code> isn't available.</li>
-<li>The Linux framebuffer console approximates 256-colour themes; a serial console in an xterm-compatible terminal renders them fully.</li>
+<li><strong>git</strong>: <code>git merge</code> and <code>git pull</code> only fast-forward, and <code>git rebase</code> has no conflict resolution. There is no <code>cherry-pick</code> or <code>revert</code>. See <a href="git.html#when-the-remote-is-ahead-of-you">git</a>.</li>
+<li><strong>SSH</strong>: keys only, without a passphrase. No <code>ssh-agent</code> or port forwarding from Lepton. See <a href="ssh.html#not-supported">SSH</a>.</li>
+<li><strong>rsync</strong>: no hard links, owners and groups, or daemon mode.</li>
+<li><strong>The editor</strong> is a Spacemacs work-alike. It doesn't run Emacs Lisp, so layers and packages aren't loaded.</li>
+<li><strong>Elixir packages</strong> that compile C code (such as <code>bcrypt_elixir</code>) can't be built by <code>mix</code>. Use pure-Elixir ones, such as <code>pbkdf2_elixir</code>.</li>
+<li><strong>Services</strong> have no timers, socket activation or resource limits. See <a href="services.html#limits">Services</a>.</li>
+<li><strong>Alpine's graphical apps</strong> often don't run; command-line ones mostly do. See <a href="apps.html">Apps</a>.</li>
 </ul>
-<p>The graphical desktop, <a href="desktop.html">Photon</a>, runs terminal windows and Wayland programs that draw with shared memory; see its guide for what it doesn't do yet. The web browser is <a href="apps.html">Firefox</a>, installed on demand; Lepton's own <code>www</code> is text-only.</p>
+<h2 id="desktop">Desktop<a class="anchor" href="#desktop" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>No HiDPI scaling or touch; Photon draws the windows with the CPU. See <a href="photon.html#what-it-doesnt-do-yet">How the desktop works</a>.</li>
+<li>No Chinese input.</li>
+<li>Printing is to network printers that take PDF or JPEG.</li>
+<li>A microphone works for the Camera, dictation and calls in Firefox only.</li>
+</ul>
+<h2 id="hardware">Hardware<a class="anchor" href="#hardware" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Wi-Fi</strong> in a VM needs a USB adapter. WPA3-only, enterprise (802.1X) and hidden networks don't work.</li>
+<li><strong>Bluetooth</strong> in a VM needs a USB adapter. There is no file transfer.</li>
+<li><strong>Displays</strong>: newer DisplayLink docks need a driver Lepton doesn't have. See <a href="displays.html">Displays</a>.</li>
+<li><strong>Macs with Apple silicon</strong>: new and tried on few Macs. No external displays through USB-C yet. See <a href="apple-silicon-hardware.html">What works on a Mac</a>.</li>
+<li><strong>Virtual machines</strong> inside Lepton are arm64 only, without a display, and need an M3 or later Mac for full speed.</li>
+</ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2a7dfb5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bd86aa6. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/limitations.md">Edit this page on GitHub</a>.</footer>
     </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#desktop">Desktop</a></li>
+          <li><a href="#hardware">Hardware</a></li>
+        </ul>
+      </nav>
   </div>
   <script>
     // The contents list starts collapsed on phones.
