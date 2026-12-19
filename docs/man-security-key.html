@@ -116,6 +116,7 @@
           <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
           <li><a href="apps.html">Firefox and other apps</a></li>
           <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="monero.html">Monero</a></li>
           <li><a href="printing.html">Printing</a></li>
           <li><a href="snes.html">SNES games</a></li>
           <li><a href="images.html">Editing images</a></li>
@@ -153,6 +154,7 @@
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Manage the security keys (a YubiKey, or another FIDO2 key) that log you in. While one of your keys is plugged in, the console's login prompt, <code>sudo</code> and <code>su</code> take a touch of it in place of your password: their prompts say <code>(or touch your security key)</code>, and the key blinks while it waits. The password still works. A key that isn't plugged in, or isn't yours, changes nothing.</p>
 <p>A key must support FIDO2's hmac-secret extension (every YubiKey 5 does). If your home is encrypted (<a href="man-home.html">home(1)</a>), a key added opens it too: the home's key is wrapped with a secret that only that key can make.</p>
+<p>The keys also approve payments in the Monero window (<a href="man-monero.html">monero(1)</a>).</p>
 <p>The vault has keys of its own, which you add with <code>vault key add</code> (<a href="man-vault.html">vault(1)</a>). Firefox uses the keys plugged in for websites, without <code>security-key</code>: they are made the user's whose Firefox started, as are keys plugged in later. When Lepton's own passkeys are there too, the Passwords window asks which to use (Return for Passwords, or touch the key).</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -180,7 +182,7 @@ sudo security-key remove -u bob &quot;Yubico YubiKey&quot;</code></pre>
 <p><a href="man-sudo.html">sudo(1)</a>, <a href="man-su.html">su(1)</a>, <a href="man-passwd.html">passwd(1)</a>, <a href="man-home.html">home(1)</a>, <a href="man-vault.html">vault(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="https://trylepton.app/docs/security-keys.html">https://trylepton.app/docs/security-keys.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@868fc6d. <a href="https://github.com/danieljaouen/lepton/blob/main/man/security-key.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@9109895. <a href="https://github.com/danieljaouen/lepton/blob/main/man/security-key.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

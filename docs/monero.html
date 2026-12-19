@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Monero - Lepton OS docs</title>
+  <meta name="description" content="A Monero (XMR) wallet in a window on the desktop: receive with a QR code, send with your password or a YubiKey's touch, keep the blocks on a drive of your own, and mine with the computer's spare time.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="typst.html">Typst</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          <li><a href="packages.html">Packages (lpm)</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="system.html">System</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking and the web</summary>
+          <ul>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="web.html">Web server and HTTPS (httpd)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Desktop and apps</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop (Photon)</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="media.html">Videos, music and radio</a></li>
+          <li><a href="reader.html">Books and PDFs (the Reader)</a></li>
+          <li><a href="apps.html">Firefox and other apps</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="monero.html" aria-current="page">Monero</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="speech.html">Dictation and speech</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB, hubs and displays</a></li>
+          <li><a href="apple-silicon.html">Macs with Apple silicon</a></li>
+          <li><a href="storage.html">USB drives and SD cards</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose">
+<h1 id="monero">Monero<a class="anchor" href="#monero" aria-label="Link to this section">#</a></h1>
+<p>The Monero window sends, receives and mines <a href="https://www.getmonero.org">Monero</a> (XMR), a digital currency whose amounts and addresses aren't public. Open it from the Start menu or the <strong>Monero</strong> icon on the <a href="desktop.html#the-classic-desktop">classic desktop</a>, or from a terminal window on the desktop:</p>
+<pre><code class="language-sh">monero</code></pre>
+<p>The wallet is Monero's own (<code>monero-wallet-rpc</code>) and the miner is <a href="https://xmrig.com">XMRig</a>, from Alpine's packages. They're an app, installed the first time (<code>sudo app install monero</code>, about 31 MB to download, 78 MB installed): from the Start menu or the icon, a terminal window does it and opens Monero; <code>monero</code> asks first. Both run as you.</p>
+<h2 id="your-wallet">Your wallet<a class="anchor" href="#your-wallet" aria-label="Link to this section">#</a></h2>
+<p>The first time, <strong>Make a new wallet</strong> asks for a name and a password, and then shows <strong>25 words</strong>. Write them on paper, in order:</p>
+<ul>
+<li>the words <em>are</em> the wallet. With them you can restore it on any computer, with any Monero wallet program; without them, a lost computer is lost money. Nobody can recover them for you;</li>
+<li>anyone who sees them can take what's in the wallet, so don't photograph them or save them in a file.</li>
+</ul>
+<p>The window asks for two of them, to be sure you have them. Settings shows them again, for the password.</p>
+<p>The password locks the wallet's file on this computer (<code>~/Monero/wallets</code>). A forgotten password can't be reset, but the 25 words make the wallet again: <strong>Restore from 25 words</strong>. Say when the wallet was made (a date, or a block height), and only the blocks since then are read; without it, all of them since 2014, which takes many hours.</p>
+<p><strong>Lock</strong> (Ctrl+L) closes the wallet, and stops the mining.</p>
+<h2 id="receiving">Receiving<a class="anchor" href="#receiving" aria-label="Link to this section">#</a></h2>
+<p><strong>Receive</strong> shows an address to give to whoever pays you, as text (<strong>Copy</strong>) and as a QR code for a phone. <strong>New address</strong> makes another: give each payer their own, and they can't tell that they pay the same person. All of them lead to the same wallet, and the old ones keep working.</p>
+<p>A payment shows in the list within a minute or so of being sent. It can be sent on after 10 blocks, about 20 minutes.</p>
+<h2 id="sending">Sending<a class="anchor" href="#sending" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>In <strong>Send</strong>, paste the address (Ctrl+V) and type the amount, or choose <strong>Everything</strong>.</li>
+<li><strong>Review</strong> makes the transaction, without sending it, and shows the address, the amount, and the network's fee.</li>
+<li>Check the address against where you got it, then approve the payment with the wallet's password, or <a href="#approving-with-a-yubikey">with a touch of your YubiKey</a>.</li>
+</ol>
+<p>A payment can't be taken back. If the connection fails just as one is sent, the window says that it <em>may</em> have been sent, and doesn't try again by itself: look in the list some minutes later before you do.</p>
+<h3 id="approving-with-a-yubikey">Approving with a YubiKey<a class="anchor" href="#approving-with-a-yubikey" aria-label="Link to this section">#</a></h3>
+<p>A <a href="security-keys.html">security key</a> registered for logging in and <code>sudo</code> (<code>sudo security-key add</code>) approves payments too. Plug it in, and the review says &quot;or touch your security key&quot;: a touch sends that payment. The key is only asked once the review is on the screen, and stops being asked when you cancel.</p>
+<p>The touch takes the place of typing the password again in this window. It doesn't protect the wallet's file: whoever has that and its password, or the 25 words, can spend what's in it without the key.</p>
+<h2 id="mining">Mining<a class="anchor" href="#mining" aria-label="Link to this section">#</a></h2>
+<p><strong>Mine</strong> has the computer work for Monero's network, through a pool that shares what its miners find. Choose a pool and how many cores to use (half of them, to begin with) and press <strong>Start mining</strong>; what you earn is paid to this wallet. The window shows the speed, the shares the pool accepted, and an estimate of what a day brings.</p>
+<p>Don't expect much: a MacBook Pro with an M1 makes about 2,000 hashes a second with 4 cores and 2,900 with all 8, which at December 2026's difficulty is 0.0001 to 0.0002 XMR a day. A pool pays once you have earned its least payment, which can take months or years; its website says how much that is, and often lets you lower it (look your address up there).</p>
+<ul>
+<li>Mining runs at the lowest priority, so that other programs go first, but it does use power and make heat.</li>
+<li>On battery it pauses, until the charger is in (<strong>On battery too</strong> changes that).</li>
+<li>It stops when you close the window or lock the wallet; minimized, it goes on.</li>
+<li>The pool takes a fee (about 1%), and sees the wallet's main address and your IP address. XMRig mines 1% of the time for its authors.</li>
+</ul>
+<p><code>pool.hashvault.pro</code> and <code>pool.supportxmr.com</code> are offered; any other pool can be typed, as <code>host:port</code>. The connection is encrypted, except to port 3333.</p>
+<p>Mine on computers that are yours, or whose owner agreed.</p>
+<h2 id="the-node">The node<a class="anchor" href="#the-node" aria-label="Link to this section">#</a></h2>
+<p>A wallet reads Monero's blocks from a <strong>node</strong>, and sends payments through it. Two public ones are offered in <strong>Node</strong>, and any other can be typed (<code>https://node.example.org:18081</code>). A public node sees your IP address and when you send, but not your keys, your balance or your addresses.</p>
+<h3 id="keeping-the-blocks-yourself">Keeping the blocks yourself<a class="anchor" href="#keeping-the-blocks-yourself" aria-label="Link to this section">#</a></h3>
+<p>The most private node is your own. It checks every block itself, and no other computer is asked about your wallet. It keeps a copy of all the blocks in a folder, such as one on an external drive:</p>
+<ol>
+<li>Plug the drive in. It's mounted under <code>/media</code> (<a href="storage.html">Storage</a>).</li>
+<li>In <strong>Node</strong>, choose the drive (or type a folder), and press <strong>Keep the blocks here</strong>. They go in a folder named <code>monero</code> in it.</li>
+</ol>
+<p>The first copy takes a day or more, depending on the drive and the network; the window shows how far it is, and the public node is used until then. After that, the wallet uses your node alone.</p>
+<ul>
+<li><strong>Pruned</strong> keeps all that a wallet needs, about 100 GB. Every block whole takes up to 300 GB. A pruned copy can't be made whole later.</li>
+<li>The drive must be exFAT or ext4: the blocks are in one file, and FAT32 (how most small USB sticks come) ends a file at 4 GB. An SSD is many times faster than a hard disk here.</li>
+<li>The node runs while the window is open, and goes on where it stopped the next time. <strong>Stop it</strong>, or close the window, and give it a few seconds, before you eject the drive: pulled out while it writes, the copy can be damaged.</li>
+<li>If the drive isn't plugged in when the window opens, the window says so, and uses the public node.</li>
+<li>A folder that has a node's blocks already (<code>~/.bitmonero</code>, say) can be chosen too.</li>
+</ul>
+<p>To use a node on another computer of yours, type its address as a public one.</p>
+<p>The line at the bottom of the window says how far the wallet has read. Until it's up to date, the balance isn't complete.</p>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>~/Monero/wallets</code></td><td>your wallets, encrypted with their passwords</td></tr>
+<tr><td><code>~/.config/lepton/monero.json</code></td><td>the node, the folder of your own, the pool, the cores, and the wallet opened last</td></tr>
+</tbody></table></div>
+<p>Removing the app (<code>sudo app remove monero</code>) leaves both.</p>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@9109895. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/monero.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#your-wallet">Your wallet</a></li>
+          <li><a href="#receiving">Receiving</a></li>
+          <li><a href="#sending">Sending</a></li>
+          <li><a href="#mining">Mining</a></li>
+          <li><a href="#the-node">The node</a></li>
+          <li><a href="#files">Files</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
