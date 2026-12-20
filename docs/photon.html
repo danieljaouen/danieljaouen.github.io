@@ -232,7 +232,8 @@ photon stop                 # quit</code></pre>
 <h2 id="what-it-doesnt-do-yet">What it doesn't do yet<a class="anchor" href="#what-it-doesnt-do-yet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Compose with the GPU, or show programs that draw with EGL. (Firefox can <a href="apple-silicon-hardware.html#the-gpu">use a Mac's GPU</a> for its pages.)</li>
-<li>Transparency, HiDPI scaling and touch.</li>
+<li>Transparency and touch.</li>
+<li>Telling programs to draw finer on a <a href="displays.html#scale">scaled display</a>: they draw at 100%, and Photon scales the picture.</li>
 <li>Pasting the selection with the middle button.</li>
 <li>Arranging displays other than left to right, or changing their resolution.</li>
 </ul>
@@ -240,11 +241,11 @@ photon stop                 # quit</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-photon"><code>photon</code></a></td><td>the graphical desktop (Photon, a Wayland compositor) and its terminal windows</td><td><code>photon [start] | term [COMMAND...] | info | stats | display [extend|mirror] | screenshot FILE.png | stop</code></td></tr>
+<tr><td><a href="commands.html#cmd-photon"><code>photon</code></a></td><td>the graphical desktop (Photon, a Wayland compositor) and its terminal windows</td><td><code>photon [start] | term [COMMAND...] | info | stats | display [extend|mirror|scale PERCENT [N]] | screenshot FILE.png | stop</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@453aa19. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/photon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1b837a5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/photon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

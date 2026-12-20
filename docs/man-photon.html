@@ -203,7 +203,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>photon</code> - the graphical desktop (Photon, a Wayland compositor) and its terminal windows</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>photon [start] | term [COMMAND...] | info | stats | display [extend|mirror] | screenshot FILE.png | stop</code></pre>
+<pre><code>photon [start] | term [COMMAND...] | info | stats | display [extend|mirror|scale PERCENT [N]] | screenshot FILE.png | stop</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Photon is Lepton's graphical desktop: a Wayland compositor that takes over the display and shows windows you move, resize and type into with the mouse and keyboard. Its first window is a terminal running your shell. Run it from the console of a machine with a display; when you quit, the text console comes back.</p>
 <p>For a Windows 95-style desktop with a taskbar and Start menu, run <code>classic</code> instead.</p>
@@ -213,7 +213,8 @@
 <li><code>term [COMMAND...]</code>: open a terminal window (running COMMAND instead of the shell, if given).</li>
 <li><code>info</code>: the display size, window manager, clients and windows.</li>
 <li><code>stats</code>: the last ten seconds of drawing: frames, the time composing and writing them (on average and at most), pixels changed per frame, and how each display is driven.</li>
-<li><code>display extend</code>, <code>display mirror</code>: with two displays, put them side by side or show the same picture on both.</li>
+<li><code>display extend</code>, <code>display mirror</code>: with two displays, put them side by side or show the same picture on both. <code>display</code> alone lists them, with their numbers.</li>
+<li><code>display scale PERCENT [N]</code>: how big things are on display N (from 1; it can be left out with one display), from 50 to 300 percent. At 50, everything is half the size and twice as much fits each way; 100 is normal. Kept across restarts.</li>
 <li><code>screenshot FILE.png</code>: save the screen as a PNG (<code>screenshot</code>(1) does more: a window, a region, a delay).</li>
 <li><code>stop</code>: quit the desktop.</li>
 </ul>
@@ -238,13 +239,23 @@
 <h2 id="environment">ENVIRONMENT<a class="anchor" href="#environment" aria-label="Link to this section">#</a></h2>
 <p>Programs in Photon's windows get <code>WAYLAND_DISPLAY</code> and <code>XDG_RUNTIME_DIR</code>, so Wayland programs such as Firefox can connect.</p>
 <p><code>PHOTON_KMS=0</code>: drive the displays through their framebuffer devices (<code>/dev/fbN</code>) rather than DRM/KMS, as Photon did before 1.69 (for a display that stays dark).</p>
+<h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">photon display
+photon display scale 75 2
+photon display scale 100 2</code></pre>
+<h2 id="files">FILES<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>/var/lib/lepton/displays</code>: the displays' scales.</li>
+</ul>
 <h2 id="displays">DISPLAYS<a class="anchor" href="#displays" aria-label="Link to this section">#</a></h2>
-<p>Each display with a DRM driver (virtio-gpu in a VM, USB display adapters) is driven through KMS: Photon keeps the display's mode, draws into a buffer the display shows, and tells the kernel which rectangles of each frame changed, all at once. Other displays get their rows through <code>/dev/fbN</code>. Quitting gives each display back to the text console. A MacBook Pro's Touch Bar (a display to the Asahi kernel) isn't part of the desktop.</p>
+<p>Each display with a DRM driver (virtio-gpu in a VM, USB display adapters) is driven through KMS: Photon keeps the display's mode, draws into a buffer the display shows, and tells the kernel which rectangles of each frame changed, all at once. Other displays get their rows through <code>/dev/fbN</code>. Quitting gives each display back to the text console.</p>
+<p>Displays side by side can have different sizes: each is used whole, tops aligned, and the pointer stays on what they show. Scaled, 100, 200 and 300 percent are sharp; other scales blend neighbouring pixels, so text is softer. Mirrored displays all show the first one's picture, at the first one's scale.</p>
+<p>A MacBook Pro's Touch Bar (a display to the Asahi kernel) isn't part of the desktop.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-classic.html">classic(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="man-input.html">input(1)</a>, <a href="man-screenshot.html">screenshot(1)</a>, <a href="https://trylepton.app/docs/photon.html">https://trylepton.app/docs/photon.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@453aa19. <a href="https://github.com/danieljaouen/lepton/blob/main/man/photon.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1b837a5. <a href="https://github.com/danieljaouen/lepton/blob/main/man/photon.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
@@ -255,6 +266,8 @@
           <li><a href="#commands">COMMANDS</a></li>
           <li><a href="#keys">KEYS</a></li>
           <li><a href="#environment">ENVIRONMENT</a></li>
+          <li><a href="#examples">EXAMPLES</a></li>
+          <li><a href="#files">FILES</a></li>
           <li><a href="#displays">DISPLAYS</a></li>
           <li><a href="#see-also">SEE ALSO</a></li>
         </ul>

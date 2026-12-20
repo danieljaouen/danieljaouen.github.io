@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>More than one display - Lepton OS docs</title>
-  <meta name="description" content="Give a VM a second display or plug in a USB one, and extend or mirror the desktop.">
+  <meta name="description" content="Give a VM a second display or plug in a USB one, extend or mirror the desktop, and make things bigger or smaller on each.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -203,8 +203,18 @@
 <p>The <a href="desktop.html">desktop</a> uses every display it finds, also ones you plug in while it runs:</p>
 <pre><code class="language-sh">photon display           # the displays, and how they're arranged
 photon display extend    # one desktop across them, side by side (the default)
-photon display mirror    # the same picture on all</code></pre>
+photon display mirror    # the same picture on all
+photon display scale 75 2    # things on display 2 at 75% of their size</code></pre>
 <p>Extended, the first display is at the left, with the taskbar. Drag a window across, or press Alt+Shift+Right to move it to the next one.</p>
+<p>The displays can differ in size. Each is used whole, with their tops aligned.</p>
+<h2 id="make-things-bigger-or-smaller-scale">Make things bigger or smaller <span class="anchor-target" id="scale"></span><a class="anchor" href="#make-things-bigger-or-smaller-scale" aria-label="Link to this section">#</a></h2>
+<p>Displays differ in how fine their pixels are, so a window can look much bigger on one than on the other. Give a display its own scale, from 50% to 300%:</p>
+<pre><code class="language-sh">photon display               # the displays and their numbers
+photon display scale 75 2    # smaller things on display 2, and more of them
+photon display scale 200 1   # everything twice as big on display 1
+photon display scale 100 1   # back to normal</code></pre>
+<p>With one display, leave its number out: <code>photon display scale 150</code>.</p>
+<p>100%, 200% and 300% are sharp. Other scales blend neighbouring pixels, so text looks softer. Lepton remembers each display's scale. Mirrored displays all use the first one's.</p>
 <h2 id="a-second-display-in-utm">A second display in UTM<a class="anchor" href="#a-second-display-in-utm" aria-label="Link to this section">#</a></h2>
 <p>Add a second <strong>Display</strong> in the VM's settings, and set its <strong>Emulated Display Card</strong> to <code>virtio-gpu-pci</code>. UTM then opens a second window.</p>
 <p>Only one display can have the default card, <code>virtio-ramfb</code>. With two, the VM doesn't start: <em>duplicate fw_cfg file name: vgaroms/vgabios-ramfb.bin</em>.</p>
@@ -217,11 +227,12 @@ photon display mirror    # the same picture on all</code></pre>
 <p>When Lepton runs on the Mac itself, displays through USB-C don't work yet: see <a href="apple-silicon-hardware.html#displays">What works on a Mac</a>.</p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@453aa19. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/displays.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@1b837a5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/displays.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#make-things-bigger-or-smaller-scale">Make things bigger or smaller {#scale}</a></li>
           <li><a href="#a-second-display-in-utm">A second display in UTM</a></li>
           <li><a href="#usb-display-adapters">USB display adapters</a></li>
           <li><a href="#hdmi-on-a-usb-c-hub">HDMI on a USB-C hub</a></li>
