@@ -11,8 +11,8 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>Settings: pointer, scrolling and keys - Lepton OS docs</title>
-  <meta name="description" content="Set the pointer's speed, the scrolling direction, Caps Lock as Ctrl, and swap Alt and Cmd.">
+  <title>Settings: pointer, scrolling, keys and displays - Lepton OS docs</title>
+  <meta name="description" content="Set the pointer's speed, the scrolling direction, Caps Lock as Ctrl, how big things are on each display, and swap Alt and Cmd.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -144,7 +144,7 @@
           <li><a href="terminal-windows.html">Terminal windows</a></li>
           <li><a href="opening-files.html">Opening files (open)</a></li>
           <li><a href="screenshots.html">Screenshots and notifications</a></li>
-          <li><a href="settings.html" aria-current="page">Settings: pointer, scrolling and keys</a></li>
+          <li><a href="settings.html" aria-current="page">Settings: pointer, scrolling, keys and displays</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
           <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
           <li><a href="accents.html">Typing accents</a></li>
@@ -199,7 +199,7 @@
     </nav>
     <main id="main" class="docs-main">
       <article class="prose">
-<h1 id="settings-pointer-scrolling-and-keys">Settings: pointer, scrolling and keys<a class="anchor" href="#settings-pointer-scrolling-and-keys" aria-label="Link to this section">#</a></h1>
+<h1 id="settings-pointer-scrolling-keys-and-displays">Settings: pointer, scrolling, keys and displays<a class="anchor" href="#settings-pointer-scrolling-keys-and-displays" aria-label="Link to this section">#</a></h1>
 <p><strong>Settings</strong>, in the Start menu (or <code>settings</code> in a terminal), has these on one screen. Choose with the arrow keys and change with ← and →. The commands do the same. Changes take effect at once and are kept.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Setting</th><th>Command</th></tr></thead>
@@ -211,7 +211,10 @@
 <tr><td>swap Alt and Super</td><td><code>keyboard swap-alt on</code> (or <code>off</code>)</td></tr>
 <tr><td>dark mode</td><td><code>theme dark</code> (or <code>light</code>)</td></tr>
 <tr><td>wallpaper</td><td><code>wallpaper NAME</code></td></tr>
+<tr><td>how big things are on a display</td><td><code>photon display scale 150 1</code></td></tr>
 </tbody></table></div>
+<h2 id="displays-displays">Displays <span class="anchor-target" id="displays"></span><a class="anchor" href="#displays-displays" aria-label="Link to this section">#</a></h2>
+<p><strong>Display scale</strong> sets how big things are, in steps of 25%. With more than one display there is a line for each, such as <strong>Display 2 scale</strong>, with the monitor's name and size. A monitor's line is there only while it's plugged in. See <a href="displays.html#scale">More than one display</a>.</p>
 <h2 id="caps-lock-as-ctrl">Caps Lock as Ctrl<a class="anchor" href="#caps-lock-as-ctrl" aria-label="Link to this section">#</a></h2>
 <p>This works on the desktop and the text console. In UTM or over SSH, the keys come from the Mac, so set it there as well.</p>
 <h2 id="alt-and-cmd">Alt and Cmd<a class="anchor" href="#alt-and-cmd" aria-label="Link to this section">#</a></h2>
@@ -221,17 +224,18 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-settings"><code>settings</code></a></td><td>the mouse's and keyboard's settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped</td><td><code>settings</code></td></tr>
+<tr><td><a href="commands.html#cmd-settings"><code>settings</code></a></td><td>the mouse's, keyboard's and displays' settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped, how big things are</td><td><code>settings</code></td></tr>
 <tr><td><a href="commands.html#cmd-mouse"><code>mouse</code></a></td><td>the mouse and touchpad on the desktop: the pointer's speed; natural or traditional scrolling</td><td><code>mouse [speed [1-10 | +N | -N] | scroll [natural | traditional]]</code></td></tr>
 <tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@1b837a5. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/settings.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@edd3c3f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/settings.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
         <ul>
+          <li><a href="#displays-displays">Displays {#displays}</a></li>
           <li><a href="#caps-lock-as-ctrl">Caps Lock as Ctrl</a></li>
           <li><a href="#alt-and-cmd">Alt and Cmd</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>

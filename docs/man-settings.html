@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>settings(1) - Lepton OS docs</title>
-  <meta name="description" content="the mouse's and keyboard's settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped">
+  <meta name="description" content="the mouse's, keyboard's and displays' settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped, how big things are">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -144,7 +144,7 @@
           <li><a href="terminal-windows.html">Terminal windows</a></li>
           <li><a href="opening-files.html">Opening files (open)</a></li>
           <li><a href="screenshots.html">Screenshots and notifications</a></li>
-          <li><a href="settings.html">Settings: pointer, scrolling and keys</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling, keys and displays</a></li>
           <li><a href="keyboard.html">Languages and keyboards</a></li>
           <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
           <li><a href="accents.html">Typing accents</a></li>
@@ -201,11 +201,11 @@
       <article class="prose">
 <h1 id="settings1">settings(1)<a class="anchor" href="#settings1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
-<p><code>settings</code> - the mouse's and keyboard's settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped</p>
+<p><code>settings</code> - the mouse's, keyboard's and displays' settings on one screen (the Start menu's Settings): pointer speed, scrolling, Caps Lock as Ctrl, Alt and Cmd swapped, how big things are</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
 <pre><code>settings</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
-<p>The mouse's and keyboard's settings on one screen: the desktop's Start menu opens it as <strong>Settings</strong>. It shows:</p>
+<p>The mouse's, keyboard's and displays' settings on one screen: the desktop's Start menu opens it as <strong>Settings</strong>. It shows:</p>
 <ul>
 <li><strong>Mouse speed</strong>: how fast the pointer moves, 1 to 10 (5 the default), for the mouse and the touchpad; on a display wider than 1280 pixels it also moves as much faster (<code>mouse speed</code>).</li>
 <li><strong>Scrolling</strong>: natural, as on a Mac, or traditional (<code>mouse scroll</code>).</li>
@@ -213,23 +213,24 @@
 <li><strong>Swap Alt and Cmd</strong>: Super (a Mac's Cmd) as Alt, and Alt as Super (<code>keyboard swap-alt</code>).</li>
 <li><strong>Dark mode</strong>: the classic desktop's taskbar, menus and window frames dark (<code>theme</code>).</li>
 <li><strong>Wallpaper</strong>: the classic desktop's background, one of the built-in colours and gradients (<code>wallpaper</code>; a picture: <code>wallpaper FILE</code>, or right-click the desktop).</li>
+<li><strong>Display scale</strong>: how big things are on the display, from 50% to 300% in steps of 25% (<code>photon display scale</code>), with the display's name and size. With more than one display there is a line for each (<strong>Display 1 scale</strong>, <strong>Display 2 scale</strong>). A monitor's line comes when it is plugged in and goes when it is unplugged. Mirrored displays have one line, the first display's, and without a running desktop there is none.</li>
 </ul>
 <p>Each change takes effect at once, on the desktop (and, for Caps Lock and the Alt keys, the text console), and is kept across reboots.</p>
 <h2 id="keys">KEYS<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Up and Down (or <code>j</code> and <code>k</code>, Ctrl+N and Ctrl+P): choose a setting.</li>
-<li>Left and Right (or <code>h</code> and <code>l</code>, <code>-</code> and <code>+</code>): the speed a step slower or faster; the wallpaper the one before or after; the others switch.</li>
-<li>Enter or Space: the speed a step faster; the others switch.</li>
-<li>A click: on a setting switches it; on the speed bar, sets the speed there.</li>
+<li>Left and Right (or <code>h</code> and <code>l</code>, <code>-</code> and <code>+</code>): the speed a step slower or faster; the wallpaper the one before or after; a display's scale a step down or up; the others switch.</li>
+<li>Enter or Space: the speed a step faster; a scale a step up; the others switch.</li>
+<li>A click: on a setting switches it; on the speed bar, sets the speed there; on a scale's ◀ or ▶, a step down or up.</li>
 <li><code>q</code> or Esc: done.</li>
 </ul>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">settings                    # the settings screen</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
-<p><a href="man-mouse.html">mouse(1)</a>, <a href="man-keyboard.html">keyboard(1)</a>, <a href="man-theme.html">theme(1)</a>, <a href="man-wallpaper.html">wallpaper(1)</a>, <a href="man-classic.html">classic(1)</a></p>
+<p><a href="man-mouse.html">mouse(1)</a>, <a href="man-keyboard.html">keyboard(1)</a>, <a href="man-theme.html">theme(1)</a>, <a href="man-wallpaper.html">wallpaper(1)</a>, <a href="man-classic.html">classic(1)</a>, <a href="man-photon.html">photon(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@1b837a5. <a href="https://github.com/danieljaouen/lepton/blob/main/man/settings.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@edd3c3f. <a href="https://github.com/danieljaouen/lepton/blob/main/man/settings.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
