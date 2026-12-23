@@ -225,6 +225,7 @@ sudo le /etc/hosts</code></pre>
 <li>Changing services, packages, apps and Wi-Fi. Looking at them doesn't.</li>
 <li>Writing outside your home, <code>/tmp</code>, <code>/var/tmp</code> and the files and folders that are yours (<code>sudo chown -R www-data /srv/site</code> lets <code>sudo -u www-data mkdir -p /srv/site/test</code> work).</li>
 </ul>
+<p>What you write goes where links lead: a link in your home to <code>/etc</code> doesn't let you write in <code>/etc</code>. A link itself is yours to remove or replace.</p>
 <h2 id="managing-accounts">Managing accounts<a class="anchor" href="#managing-accounts" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">passwd                      # change your password
 sudo useradd --sudo bob     # add an account; --sudo lets it use sudo
@@ -254,7 +255,7 @@ su - bob                    # become another user, with their password</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@2e3b32b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@ec3d088. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
