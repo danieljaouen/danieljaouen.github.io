@@ -222,6 +222,7 @@ sudo httpd -p 80 -s 443 -r -x http://127.0.0.1:4000   # in front of an app</code
 <h2 id="serving-files">Serving files<a class="anchor" href="#serving-files" aria-label="Link to this section">#</a></h2>
 <p>A folder's <code>index.html</code> is its page. <code>/sub/page/</code> also finds <code>sub/page.html</code>, so addresses don't need <code>.html</code>.</p>
 <p>These are never served: anything outside the folder, hidden files (<code>.git</code>, <code>.env</code>), except <code>/.well-known/</code>, and lists of a folder's files.</p>
+<p>An escaped slash, <code>%2F</code>, in an address is a slash: <code>/docs%2Fpage/</code> is <code>/docs/page/</code>, for files and for an app behind httpd (the query is passed on as it came).</p>
 <h2 id="keeping-it-running">Keeping it running<a class="anchor" href="#keeping-it-running" aria-label="Link to this section">#</a></h2>
 <p>As a <a href="services.html">service</a>, <code>httpd</code> starts at boot. The one that comes with Lepton serves <code>/root/public</code> on port 8080. <span class="anchor-target" id="httpd"></span> To serve your own sites, edit its command to use a config file:</p>
 <pre><code class="language-sh">sudo svc edit httpd            # ExecStart=httpd -f /etc/lepton/httpd.toml
@@ -263,7 +264,7 @@ root = &quot;/srv/www&quot;</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@edd3c3f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2e3b32b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/web.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>

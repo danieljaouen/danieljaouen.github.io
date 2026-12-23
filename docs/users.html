@@ -200,7 +200,7 @@
     <main id="main" class="docs-main">
       <article class="prose">
 <h1 id="users-and-sudo">Users and sudo<a class="anchor" href="#users-and-sudo" aria-label="Link to this section">#</a></h1>
-<p>An installed Lepton has an account of your own, made by <code>lepton-install</code>. You log in to your home, <code>/home/NAME</code>. Your files are yours to change; the rest of the system needs root. The live ISO has no accounts, and logs in <code>root</code> by itself.</p>
+<p>An installed Lepton has an account of your own, made by <code>lepton-install</code>. You log in to your home, <code>/home/NAME</code>. Your files are yours to change, and so are folders you own elsewhere (made yours with <code>sudo chown</code>); the rest of the system needs root. The live ISO has no accounts, and logs in <code>root</code> by itself.</p>
 <h2 id="sudo">sudo<a class="anchor" href="#sudo" aria-label="Link to this section">#</a></h2>
 <p>Commands that change the system run as root through <code>sudo</code>, which asks for <strong>your</strong> password and remembers it for 5 minutes on that terminal:</p>
 <pre><code class="language-sh">sudo poweroff
@@ -223,7 +223,7 @@ sudo le /etc/hosts</code></pre>
 <ul>
 <li>Changing the system: <code>poweroff</code>, <code>mount</code>, <code>useradd</code>, <code>hostname NAME</code> and the like.</li>
 <li>Changing services, packages, apps and Wi-Fi. Looking at them doesn't.</li>
-<li>Writing outside your home, <code>/tmp</code> and <code>/var/tmp</code>.</li>
+<li>Writing outside your home, <code>/tmp</code>, <code>/var/tmp</code> and the files and folders that are yours (<code>sudo chown -R www-data /srv/site</code> lets <code>sudo -u www-data mkdir -p /srv/site/test</code> work).</li>
 </ul>
 <h2 id="managing-accounts">Managing accounts<a class="anchor" href="#managing-accounts" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">passwd                      # change your password
@@ -254,7 +254,7 @@ su - bob                    # become another user, with their password</code></p
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@edd3c3f. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@2e3b32b. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/users.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page">
         <p class="docs-toc-title">On this page</p>
