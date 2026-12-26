@@ -204,7 +204,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>firewall</code> - turn away connections from other machines but to the ports you allow (off until you turn it on)</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>firewall [status] | allow PORT[/udp]... | deny PORT[/udp]... | rules | server</code></pre>
+<pre><code>firewall [status] | allow PORT[/udp]... | deny PORT[/udp]... | watch | rules | server</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Lepton's firewall: while it is on, other machines can connect only to the ports you allow, <code>22/tcp</code> (SSH) at first. Everything else they send is dropped, unanswered, as if nothing were there. It is <strong>off</strong> until you turn it on, as the <code>firewall</code> service:</p>
 <pre><code class="language-sh">sudo svc enable --now firewall    # on now and at every boot
@@ -224,6 +224,7 @@ sudo svc disable --now firewall   # off, and kept off</code></pre>
 <li><code>firewall</code>, <code>firewall status</code>: whether it is on, the ports allowed, and the ports programs listen on for other machines, with whether they are let in. Exits 3 when it is off.</li>
 <li><code>allow PORT...</code>: allow these ports too, at once if it is on. A PORT is a number (<code>80</code>, TCP), a range (<code>6881-6889</code>), and <code>/udp</code> for UDP (<code>51413/udp</code>; <code>/tcp</code> may be written too). Root only.</li>
 <li><code>deny PORT...</code>: stop allowing them. Connections already open stay open; new ones are turned away. Root only.</li>
+<li><code>watch</code>: show what the firewall turns away as it comes, a line a packet (at most 20 a second), until Ctrl-C: the protocol, where it came from (address and port), the port it was for, and the interface. While it runs, the firewall logs those packets to the kernel's log (<code>dmesg</code>, prefixed <code>lepton-firewall:</code>); it stops when no one watches. Root only.</li>
 <li><code>rules</code>: the rules, as <code>nft list ruleset</code> would show them.</li>
 <li><code>server</code>: turn it on and keep it on until stopped: what the <code>firewall</code> service runs. Root only.</li>
 </ul>
@@ -241,12 +242,13 @@ sudo svc enable --now firewall
 sudo firewall allow 80 443
 sudo firewall allow 6881-6889 51820/udp
 sudo firewall deny 80
+sudo firewall watch
 firewall rules</code></pre>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-svc.html">svc(1)</a>, <a href="man-ss.html">ss(1)</a>, <a href="man-sshd.html">sshd(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="https://trylepton.app/docs/firewall.html">https://trylepton.app/docs/firewall.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@da1d214. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firewall.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6ca8919. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firewall.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>

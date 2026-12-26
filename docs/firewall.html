@@ -206,6 +206,7 @@
 sudo svc enable --now firewall    # turn it on, now and at every boot
 sudo firewall allow 80 443        # let other machines reach a web server too
 sudo firewall deny 80             # ... and no longer
+sudo firewall watch               # what it turns away, as it comes
 sudo svc disable --now firewall   # turn it off</code></pre>
 <h2 id="do-you-need-one">Do you need one?<a class="anchor" href="#do-you-need-one" aria-label="Link to this section">#</a></h2>
 <p>A program can listen on two kinds of address:</p>
@@ -240,6 +241,13 @@ sudo firewall allow 51820/udp                  # a WireGuard server
 sudo firewall deny 22                          # no more SSH from other machines
 firewall rules                                 # the rules, as nft shows them</code></pre>
 <p>A change takes effect at once, with no moment when the firewall is off. It is kept in <code>/var/lib/lepton/firewall/allowed</code>, one port per line, so it persists after a restart on an installed system. Connections already open stay open after a <code>deny</code>.</p>
+<h2 id="seeing-what-is-turned-away">Seeing what is turned away<a class="anchor" href="#seeing-what-is-turned-away" aria-label="Link to this section">#</a></h2>
+<p>If something stops working while the firewall is on, watch what it turns away while you try again:</p>
+<pre><code class="language-sh">sudo firewall watch</code></pre>
+<pre><code>What the firewall turns away, as it comes (at most 20 packets a second); Ctrl-C to stop:
+20:41:03  TCP from 203.0.113.9 port 51234 to port 8080 (wlan0)
+20:41:05  UDP from 192.168.1.40 port 40000 to port 51413 (wlan0)</code></pre>
+<p>Each line is a packet: where it came from, the port on this machine it was for, and the network interface. To let such packets in, allow the port (<code>sudo firewall allow 8080</code>). On the internet, strangers' scans show up too: they are what a firewall is for. The firewall logs only while you watch, so the system log doesn't fill up.</p>
 <h2 id="what-always-comes-in">What always comes in<a class="anchor" href="#what-always-comes-in" aria-label="Link to this section">#</a></h2>
 <p>Some traffic is always let in, as every desktop firewall lets it in:</p>
 <ul>
@@ -257,11 +265,11 @@ firewall rules                                 # the rules, as nft shows them</c
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-firewall"><code>firewall</code></a></td><td>turn away connections from other machines but to the ports you allow (off until you turn it on)</td><td><code>firewall [status] | allow PORT[/udp]... | deny PORT[/udp]... | rules | server</code></td></tr>
+<tr><td><a href="commands.html#cmd-firewall"><code>firewall</code></a></td><td>turn away connections from other machines but to the ports you allow (off until you turn it on)</td><td><code>firewall [status] | allow PORT[/udp]... | deny PORT[/udp]... | watch | rules | server</code></td></tr>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@da1d214. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/firewall.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6ca8919. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/firewall.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
@@ -269,6 +277,7 @@ firewall rules                                 # the rules, as nft shows them</c
           <li><a href="#do-you-need-one">Do you need one?</a></li>
           <li><a href="#turning-it-on">Turning it on</a></li>
           <li><a href="#allowing-ports">Allowing ports</a></li>
+          <li><a href="#seeing-what-is-turned-away">Seeing what is turned away</a></li>
           <li><a href="#what-always-comes-in">What always comes in</a></li>
           <li><a href="#docker">Docker</a></li>
           <li><a href="#how-it-works">How it works</a></li>
