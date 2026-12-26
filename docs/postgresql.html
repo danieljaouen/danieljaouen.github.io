@@ -114,6 +114,7 @@
           <li><a href="wifi.html">Wi-Fi</a></li>
           <li><a href="ssh.html">SSH</a></li>
           <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="firewall.html">Firewall</a></li>
           <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
@@ -220,7 +221,7 @@ createdb myapp_dev
 pg_dump myapp_dev &gt; myapp.sql</code></pre>
 <p>PostgreSQL's other tools are there too.</p>
 <h2 id="connecting-your-app">Connecting your app<a class="anchor" href="#connecting-your-app" aria-label="Link to this section">#</a></h2>
-<p>PostgreSQL listens on <code>localhost:5432</code>, for this machine only. The <code>postgres</code> role's password is <code>postgres</code>, as a new <a href="phoenix.html">Phoenix</a> app expects. In the shell, no password is asked.</p>
+<p>PostgreSQL listens on <code>localhost:5432</code>, for this machine only (<code>127.0.0.1</code> and <code>[::1]</code>, IPv6's <code>127.0.0.1</code>). The <code>postgres</code> role's password is <code>postgres</code>, as a new <a href="phoenix.html">Phoenix</a> app expects. In the shell, no password is asked.</p>
 <p>For anything beyond development, change it, and give each app a role of its own:</p>
 <pre><code class="language-sh">psql -c &quot;ALTER USER postgres PASSWORD 'a long secret'&quot;
 psql -c &quot;CREATE ROLE myapp LOGIN PASSWORD 'another secret' CREATEDB&quot;</code></pre>
@@ -239,7 +240,7 @@ sudo app remove postgresql</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f9e6a70. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/postgresql.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d0b45c8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/postgresql.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>

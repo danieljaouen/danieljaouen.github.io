@@ -114,6 +114,7 @@
           <li><a href="wifi.html">Wi-Fi</a></li>
           <li><a href="ssh.html">SSH</a></li>
           <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="firewall.html">Firewall</a></li>
           <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
@@ -228,7 +229,7 @@ torrent add -d ~/Photos trip.torrent</code></pre>
 <p><code>create</code> makes a <code>.torrent</code> file and prints its magnet link. Adding it, with <code>-d</code> set to the folder the files are in, shares them.</p>
 <h2 id="who-sees-your-address">Who sees your address<a class="anchor" href="#who-sees-your-address" aria-label="Link to this section">#</a></h2>
 <p>Trackers and other people downloading the same files see your address. A <a href="vpn.html">VPN</a> hides it from all of them. A <a href="proxy.html">proxy</a> hides it only in part: UDP trackers and the DHT, BitTorrent's shared directory, are reached directly.</p>
-<p>Others can connect to you on port 6881. Behind a router they can't, but downloading works the same.</p>
+<p>Others can connect to you on port 6881. Behind a router they can't, nor while the <a href="firewall.html">firewall</a> is on unless you allow the ports (<code>sudo firewall allow 6881-6889</code>), but downloading works the same.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -237,7 +238,7 @@ torrent add -d ~/Photos trip.torrent</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f9e6a70. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/torrents.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d0b45c8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/torrents.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>

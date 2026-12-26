@@ -114,6 +114,7 @@
           <li><a href="wifi.html">Wi-Fi</a></li>
           <li><a href="ssh.html">SSH</a></li>
           <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="firewall.html">Firewall</a></li>
           <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
@@ -208,6 +209,7 @@ docker run -d -p 8080:80 nginx       # a web server, on port 8080 here
 docker compose up -d                 # a Compose project, in its folder
 docker build -t myapp .</code></pre>
 <p>Images need an <code>arm64</code> build. The official ones, and most others, have one.</p>
+<p>A port that <code>-p</code> publishes is open to other machines even while the <a href="firewall.html">firewall</a> is on: Docker forwards it to the container, which the firewall doesn't filter. To publish it to this machine only, give the loopback address: <code>-p 127.0.0.1:8080:80</code>.</p>
 <p>Root and the members of the <code>sudo</code> group may use Docker. It gives them root's rights, which they have already.</p>
 <h2 id="containers-that-start-at-boot">Containers that start at boot<a class="anchor" href="#containers-that-start-at-boot" aria-label="Link to this section">#</a></h2>
 <p>The simplest way is Docker's own restart policy:</p>
@@ -238,7 +240,7 @@ docker system prune                  # free what nothing uses</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f9e6a70. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/docker.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d0b45c8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/docker.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>

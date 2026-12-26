@@ -114,6 +114,7 @@
           <li><a href="wifi.html">Wi-Fi</a></li>
           <li><a href="ssh.html">SSH</a></li>
           <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="firewall.html">Firewall</a></li>
           <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
@@ -264,6 +265,7 @@ WantedBy=multi-user.target   # in a shipped unit: on by default</code></pre>
 <tr><td><code>ntpd</code></td><td><a href="time.html">the clock and time zone</a></td><td>yes</td></tr>
 <tr><td><code>cups</code></td><td><a href="printing.html">printing</a></td><td>yes</td></tr>
 <tr><td><code>sshd</code></td><td><a href="ssh-server.html">the SSH server</a></td><td>no</td></tr>
+<tr><td><code>firewall</code></td><td><a href="firewall.html">the firewall</a>: other machines reach only the ports allowed</td><td>no</td></tr>
 <tr><td><code>httpd</code></td><td><a href="web.html">the web server</a>, on <code>/root/public</code> and port 8080</td><td>no</td></tr>
 <tr><td><code>postgresql</code></td><td><a href="postgresql.html">PostgreSQL</a>, once set up</td><td>no</td></tr>
 <tr><td><code>hello</code></td><td>says hello every two seconds, to try things with</td><td>no</td></tr>
@@ -280,7 +282,7 @@ WantedBy=multi-user.target   # in a shipped unit: on by default</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f9e6a70. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d0b45c8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/services.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>

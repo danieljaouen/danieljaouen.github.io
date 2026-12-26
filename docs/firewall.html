@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Firewall - Lepton OS docs</title>
+  <meta name="description" content="Let other machines connect only to the ports you choose, SSH at first, with Lepton's firewall.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+      <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="false">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec" open>
+          <summary>Networking</summary>
+          <ul>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="firewall.html" aria-current="page">Firewall</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling, keys and displays</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose" lang="en">
+<h1 id="firewall">Firewall<a class="anchor" href="#firewall" aria-label="Link to this section">#</a></h1>
+<p>While the firewall is on, other machines can connect only to the ports you allow: port 22, SSH, at first. Anything else they send is dropped without an answer, as if nothing were there. Your own connections out (the web, <code>ssh</code>, <code>git</code>, updates) work as before. The firewall is off until you turn it on.</p>
+<pre><code class="language-sh">firewall                          # on or off, the ports allowed, what listens
+sudo svc enable --now firewall    # turn it on, now and at every boot
+sudo firewall allow 80 443        # let other machines reach a web server too
+sudo firewall deny 80             # ... and no longer
+sudo svc disable --now firewall   # turn it off</code></pre>
+<h2 id="do-you-need-one">Do you need one?<a class="anchor" href="#do-you-need-one" aria-label="Link to this section">#</a></h2>
+<p>A program can listen on two kinds of address:</p>
+<ul>
+<li><strong>Loopback</strong> (<code>127.0.0.1</code>, <code>::1</code>, the name <code>localhost</code>): only this machine can connect. <code>[::1]</code> is IPv6's <code>127.0.0.1</code>. PostgreSQL, CUPS, Tor and a Phoenix app in development listen there, so other machines can't reach them, with or without a firewall.</li>
+<li><strong>Every address</strong> (<code>0.0.0.0</code>, and IPv6's <code>::</code>): any machine that can reach this one can connect. Lepton's SSH server and <code>httpd</code> listen this way.</li>
+</ul>
+<p><code>firewall</code> lists the programs that listen on every address. The same list comes from <code>sudo ss -tulnp</code>, in its Local Address column.</p>
+<p>How exposed those programs are depends on the network:</p>
+<ul>
+<li><strong>Behind a home router</strong>, other machines on the internet reach only the ports you forward on the router. IPv6 has no such translation, though: unless the router turns incoming IPv6 away, which most do, every port that listens on <code>::</code> can be reached.</li>
+<li><strong>On a server with a public address</strong> (a VPS, a cloud machine), every port that listens on every address can be reached from anywhere. Lepton's firewall, or your provider's, then lets in only what you choose.</li>
+</ul>
+<p>The firewall also keeps you safe from a program you start that listens on every address without you meaning it to.</p>
+<h2 id="turning-it-on">Turning it on<a class="anchor" href="#turning-it-on" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">sudo svc enable --now firewall
+firewall</code></pre>
+<pre><code>Firewall: on. Other machines can connect only to the ports allowed.
+  service:  firewall, active, starts at boot
+  allowed:  22/tcp
+  always:   answers to this machine's own connections, itself (loopback), ICMP (ping), DHCP, mDNS answers
+Listening for other machines:
+  22/tcp      sshd        let in
+  80/tcp      httpd       turned away (sudo firewall allow 80 lets them in)</code></pre>
+<p>Before you turn it on, <code>firewall</code> shows the same list. It says which ports would be turned away, so you can allow them first. SSH sessions that are open stay open when it comes on.</p>
+<h2 id="allowing-ports">Allowing ports<a class="anchor" href="#allowing-ports" aria-label="Link to this section">#</a></h2>
+<p>A port is a number, which means TCP, or a range. Add <code>/udp</code> for UDP:</p>
+<pre><code class="language-sh">sudo firewall allow 80 443                     # a web server (httpd -p 80 -s 443)
+sudo firewall allow 2222                       # sshd on another port
+sudo firewall allow 6881-6889                  # torrents: other people connecting to you
+sudo firewall allow 51820/udp                  # a WireGuard server
+sudo firewall deny 22                          # no more SSH from other machines
+firewall rules                                 # the rules, as nft shows them</code></pre>
+<p>A change takes effect at once, with no moment when the firewall is off. It is kept in <code>/var/lib/lepton/firewall/allowed</code>, one port per line, so it persists after a restart on an installed system. Connections already open stay open after a <code>deny</code>.</p>
+<h2 id="what-always-comes-in">What always comes in<a class="anchor" href="#what-always-comes-in" aria-label="Link to this section">#</a></h2>
+<p>Some traffic is always let in, as every desktop firewall lets it in:</p>
+<ul>
+<li>answers to this machine's own connections: web pages, DNS, NTP, a <a href="vpn.html">VPN</a>, <code>ssh</code> to other machines;</li>
+<li>this machine's connections to itself (loopback);</li>
+<li>ICMP and ICMPv6 (ping; IPv6 needs ICMPv6 to find its router and neighbours);</li>
+<li>the DHCP server's answers, which give this machine its address;</li>
+<li>mDNS answers from your own network, with which <a href="printing.html">printing</a> finds printers. Only answers that no router has passed on are let in.</li>
+</ul>
+<h2 id="docker">Docker<a class="anchor" href="#docker" aria-label="Link to this section">#</a></h2>
+<p>The firewall filters what comes to this machine. Docker's containers sit behind it, and Docker forwards the ports it publishes to them, so <code>docker run -p 8080:80</code> stays open to other machines while the firewall is on, as with other Linux firewalls. To publish a port to this machine only, give the loopback address: <code>docker run -p 127.0.0.1:8080:80 nginx</code>. See <a href="docker.html">Docker</a>.</p>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
+<p>The rules are an nftables table, <code>inet lepton</code>, for IPv4 and IPv6. Lepton writes it to the kernel itself, as <code>nft</code> would, in one transaction. Its <code>input</code> chain drops what no rule accepts. The table belongs to the <code>firewall</code> service: when the service stops, however it stops, the kernel removes the table, and the firewall is off.</p>
+<h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><a href="commands.html#cmd-firewall"><code>firewall</code></a></td><td>turn away connections from other machines but to the ports you allow (off until you turn it on)</td><td><code>firewall [status] | allow PORT[/udp]... | deny PORT[/udp]... | rules | server</code></td></tr>
+</tbody></table></div>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@d0b45c8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/firewall.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="On this page" lang="en">
+        <p class="docs-toc-title">On this page</p>
+        <ul>
+          <li><a href="#do-you-need-one">Do you need one?</a></li>
+          <li><a href="#turning-it-on">Turning it on</a></li>
+          <li><a href="#allowing-ports">Allowing ports</a></li>
+          <li><a href="#what-always-comes-in">What always comes in</a></li>
+          <li><a href="#docker">Docker</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#commands-on-this-page">Commands on this page</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

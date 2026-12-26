@@ -114,6 +114,7 @@
           <li><a href="wifi.html">Wi-Fi</a></li>
           <li><a href="ssh.html">SSH</a></li>
           <li><a href="ssh-server.html" aria-current="page">Logging in to Lepton over SSH</a></li>
+          <li><a href="firewall.html">Firewall</a></li>
           <li><a href="rsync.html">Syncing files (rsync)</a></li>
           <li><a href="proxy.html">Proxies</a></li>
           <li><a href="vpn.html">VPN</a></li>
@@ -213,7 +214,7 @@ svc logs sshd                  # the address to use, and the host key's fingerpr
 <p>The first time, compare the fingerprint with the one in the log.</p>
 </li>
 </ol>
-<p>To use another port, run <code>sudo svc edit sshd</code> and change the command to <code>sshd -p 2222</code>. To turn it off, <code>sudo svc disable --now sshd</code>.</p>
+<p>To use another port, run <code>sudo svc edit sshd</code> and change the command to <code>sshd -p 2222</code>. If the <a href="firewall.html">firewall</a> is on, allow that port too: <code>sudo firewall allow 2222</code>. It allows port 22 from the start. To turn it off, <code>sudo svc disable --now sshd</code>.</p>
 <h2 id="in-utm">In UTM<a class="anchor" href="#in-utm" aria-label="Link to this section">#</a></h2>
 <p>The Mac itself can reach a VM on the <strong>Shared Network</strong>. For other computers, choose <strong>Bridged</strong> networking.</p>
 <h2 id="copying-files">Copying files<a class="anchor" href="#copying-files" aria-label="Link to this section">#</a></h2>
@@ -238,7 +239,7 @@ svc logs sshd                  # the address to use, and the host key's fingerpr
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@f9e6a70. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh-server.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@d0b45c8. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/ssh-server.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
