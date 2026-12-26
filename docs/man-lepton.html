@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/docs.css">
-  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+      <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body class="docs">
   <a class="skip" href="#main">Skip to content</a>
@@ -198,7 +198,7 @@
       </details>
     </nav>
     <main id="main" class="docs-main">
-      <article class="prose">
+      <article class="prose" lang="en">
 <h1 id="lepton1">lepton(1)<a class="anchor" href="#lepton1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>lepton</code> - run a Lepton command line; from native programs (Claude Code's bash), /usr/bin/lepton does the same through Lepton's bridge</p>
@@ -208,7 +208,7 @@
 <p>Run a Lepton command line. At Lepton's prompt it simply runs it; its use is from native programs. Lepton's own commands (<code>svc</code>, <code>app</code>, <code>vm</code>, Lepton's <code>git</code>, ...) are functions in Lepton's Erlang VM, not files, so a native program, such as Claude Code's bash, can't run them as it runs a program. There, <code>lepton</code> is <code>/usr/bin/lepton</code>, which sends the command line to Lepton over a socket only you can open (<code>/run/lepton/bridge/UID/socket</code>); Lepton runs it in <code>lsh</code> as you, and <code>lepton</code> prints its output and exits with its status.</p>
 <p>The command gets no terminal, so programs that need one (<code>le</code>, <code>vm console</code>) don't work this way, except with <code>-t</code>: run from a program on one of Lepton's terminals (Claude Code, for one), the command runs on that Lepton terminal itself, borrowed until it ends. That is how Claude Code's <code>$EDITOR</code>, <code>le</code>, opens Lepton's editor (Ctrl-G in its prompt): Claude Code has a <code>le</code> script on its path that runs <code>lepton -t le FILE</code>.</p>
 <p>The command reads <code>lepton</code>'s standard input, so <code>lepton</code> works in a pipeline (<code>git log | lepton grep fix</code>), unless that input is a terminal: then it gets none, so <code>lepton</code> doesn't take your typing (<code>-i</code> sends it anyway). It gets <code>lepton</code>'s environment variables too (<code>GH_TOKEN=... lepton git push</code>), except those that describe the native side: <code>PATH</code>, <code>HOME</code>, <code>USER</code>, <code>LOGNAME</code>, <code>SHELL</code>, <code>PWD</code>, <code>TERM</code> and the like stay Lepton's own.</p>
-<p>If whatever reads <code>lepton</code>'s output stops early (<code>lepton git log | head</code>), <code>lepton</code> stops quietly, with status 141 as for SIGPIPE, and the command with it.</p>
+<p>If whatever reads <code>lepton</code>'s output stops early (<code>lepton git log | head</code>), <code>lepton</code> stops quietly, with status 141 as for SIGPIPE, and the command with it. When <code>lepton</code> itself is stopped (Ctrl-C, killed), the command is hung up as a closed terminal's are, and so is everything it started: a server run with <code>lepton httpd</code> stops too.</p>
 <h2 id="options">OPTIONS<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>-c LINE</code>: run LINE as a command line (pipes, <code>;</code>, <code>&amp;&amp;</code>).</li>
@@ -233,9 +233,9 @@ lepton -t le notes.org</code></pre>
 <p><a href="man-claude.html">claude(1)</a>, <a href="man-lsh.html">lsh(1)</a>, <a href="https://trylepton.app/docs/claude-code.html">https://trylepton.app/docs/claude-code.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a4aa2a7. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@25983a7. <a href="https://github.com/danieljaouen/lepton/blob/main/man/lepton.md">Edit this page on GitHub</a>.</footer>
     </main>
-      <nav class="docs-toc" aria-label="On this page">
+      <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#name">NAME</a></li>

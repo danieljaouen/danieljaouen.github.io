@@ -19,7 +19,44 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/docs.css">
-  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="alternate" hreflang="en" href="https://trylepton.app/docs/tutorial.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://trylepton.app/docs/tutorial-zh-hans.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://trylepton.app/docs/tutorial-zh-hant.html">
+  <link rel="alternate" hreflang="ja" href="https://trylepton.app/docs/tutorial-ja.html">
+  <link rel="alternate" hreflang="ko" href="https://trylepton.app/docs/tutorial-ko.html">
+  <link rel="alternate" hreflang="th" href="https://trylepton.app/docs/tutorial-th.html">
+  <link rel="alternate" hreflang="vi" href="https://trylepton.app/docs/tutorial-vi.html">
+  <link rel="alternate" hreflang="hi" href="https://trylepton.app/docs/tutorial-hi.html">
+  <link rel="alternate" hreflang="bn" href="https://trylepton.app/docs/tutorial-bn.html">
+  <link rel="alternate" hreflang="ta" href="https://trylepton.app/docs/tutorial-ta.html">
+  <link rel="alternate" hreflang="km" href="https://trylepton.app/docs/tutorial-km.html">
+  <link rel="alternate" hreflang="lo" href="https://trylepton.app/docs/tutorial-lo.html">
+  <link rel="alternate" hreflang="my" href="https://trylepton.app/docs/tutorial-my.html">
+  <link rel="alternate" hreflang="ar" href="https://trylepton.app/docs/tutorial-ar.html">
+  <link rel="alternate" hreflang="ps" href="https://trylepton.app/docs/tutorial-ps.html">
+  <link rel="alternate" hreflang="he" href="https://trylepton.app/docs/tutorial-he.html">
+  <link rel="alternate" hreflang="ru" href="https://trylepton.app/docs/tutorial-ru.html">
+  <link rel="alternate" hreflang="uk" href="https://trylepton.app/docs/tutorial-uk.html">
+  <style>
+    .tutorial-langs { position: relative; float: inline-end; margin: 4px 0 12px 16px; font-size: 0.92rem; }
+    .tutorial-langs summary { cursor: pointer; list-style: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
+    .tutorial-langs summary::-webkit-details-marker { display: none; }
+    .tutorial-langs[open] summary, .tutorial-langs summary:hover { color: var(--text); }
+    .tutorial-langs ul { position: absolute; inset-inline-end: 0; z-index: 5; margin: 6px 0 0; padding: 6px; list-style: none; columns: 2; column-gap: 4px; min-width: 300px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+    .tutorial-langs li { break-inside: avoid; }
+    .tutorial-langs a { display: block; padding: 5px 10px; border-radius: 6px; text-decoration: none; color: var(--text); }
+    .tutorial-langs a[dir="rtl"] { text-align: right; }
+    .tutorial-langs a[aria-current] { color: var(--accent, #66d9ef); font-weight: 600; }
+    /* Right to left (Arabic, Pashto, Hebrew): the text; commands stay left to right. */
+    .prose[dir="rtl"] pre, .prose[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+    .prose[dir="rtl"] pre { text-align: left; }
+    .docs-toc[dir="rtl"] ul { border-left: 0; border-right: 1px solid var(--border); }
+    .docs-toc[dir="rtl"] a { padding: 4px 12px 4px 0; }
+    /* Scripts whose marks stack above and below the line need more room. */
+    .prose:is(:lang(my), :lang(km), :lang(lo), :lang(th), :lang(hi), :lang(bn), :lang(ta)) { line-height: 1.9; }
+    .prose:is(:lang(ja), :lang(zh), :lang(ko)) { line-height: 1.8; }
+  </style>
+      <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body class="docs">
   <a class="skip" href="#main">Skip to content</a>
@@ -198,7 +235,30 @@
       </details>
     </nav>
     <main id="main" class="docs-main">
-      <article class="prose">
+      <article class="prose" lang="en">
+        <details class="tutorial-langs">
+          <summary><span aria-hidden="true">&#127760;</span> <span lang="en">English</span></summary>
+          <ul>
+              <li><a href="tutorial.html" lang="en" hreflang="en" aria-current="page">English</a></li>
+              <li><a href="tutorial-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+              <li><a href="tutorial-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><a href="tutorial-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+              <li><a href="tutorial-ko.html" lang="ko" hreflang="ko">한국어</a></li>
+              <li><a href="tutorial-th.html" lang="th" hreflang="th">ไทย</a></li>
+              <li><a href="tutorial-vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+              <li><a href="tutorial-hi.html" lang="hi" hreflang="hi">हिंदी</a></li>
+              <li><a href="tutorial-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+              <li><a href="tutorial-ta.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+              <li><a href="tutorial-km.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+              <li><a href="tutorial-lo.html" lang="lo" hreflang="lo">ລາວ</a></li>
+              <li><a href="tutorial-my.html" lang="my" hreflang="my">မြန်မာ</a></li>
+              <li><a href="tutorial-ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+              <li><a href="tutorial-ps.html" lang="ps" hreflang="ps" dir="rtl">پښتو</a></li>
+              <li><a href="tutorial-he.html" lang="he" hreflang="he" dir="rtl">עברית</a></li>
+              <li><a href="tutorial-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+              <li><a href="tutorial-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+          </ul>
+        </details>
 <h1 id="tutorial">Tutorial<a class="anchor" href="#tutorial" aria-label="Link to this section">#</a></h1>
 <p>This tour takes you through Lepton one step at a time, from downloading it to USB drives, sound, Bluetooth, upgrading to a new release, Firefox and, as the last step, the desktop. Each lesson has commands to try. Type them as they are, then follow the link to the full guide.</p>
 <p>Lines starting with <code>#</code> in the examples are comments: you don't type them. Inside Lepton, <code>help</code> lists every command and <code>man COMMAND</code> shows its manual page (they're <a href="man.html">on the site</a> too). There's also a shorter tour you can take inside the OS itself: <code>lepton-tutorial</code> (<a href="lepton-tutorial.html">its lessons</a>).</p>
@@ -377,9 +437,9 @@ keys tmux</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a4aa2a7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tutorial.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@25983a7. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tutorial.md">Edit this page on GitHub</a>.</footer>
     </main>
-      <nav class="docs-toc" aria-label="On this page">
+      <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#1-run-lepton">1. Run Lepton</a></li>

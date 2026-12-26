@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/docs.css">
-  <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+      <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body class="docs">
   <a class="skip" href="#main">Skip to content</a>
@@ -198,7 +198,7 @@
       </details>
     </nav>
     <main id="main" class="docs-main">
-      <article class="prose">
+      <article class="prose" lang="en">
 <h1 id="help1">help(1)<a class="anchor" href="#help1" aria-label="Link to this section">#</a></h1>
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>help</code> - list available commands</p>
@@ -206,14 +206,15 @@
 <pre><code>help [COMMAND]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>With no argument, list every command with a one-line summary, then the shell's builtin commands. With COMMAND, print that command's summary and synopsis.</p>
+<p><code>COMMAND --help</code> prints the same, and doesn't run the command: <code>httpd --help</code> doesn't start a server. Commands that run another program pass <code>--help</code> on to it (<code>elixir</code>, <code>mix</code>, <code>magick</code>, <code>docker</code>, <code>psql</code>), as do those with a help of their own (<code>fzf</code>, <code>vm</code>) and those for which it is just text (<code>echo --help</code> prints <code>--help</code>).</p>
 <p>For a command's full manual, use <code>man COMMAND</code>. The guides are at <a href="https://trylepton.app/docs/">https://trylepton.app/docs/</a>.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-man.html">man(1)</a>, <a href="man-lepton-tutorial.html">lepton-tutorial(1)</a>, <a href="man-keys.html">keys(1)</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@a4aa2a7. <a href="https://github.com/danieljaouen/lepton/blob/main/man/help.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@25983a7. <a href="https://github.com/danieljaouen/lepton/blob/main/man/help.md">Edit this page on GitHub</a>.</footer>
     </main>
-      <nav class="docs-toc" aria-label="On this page">
+      <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#name">NAME</a></li>
