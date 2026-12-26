@@ -247,7 +247,7 @@ firewall rules                                 # the rules, as nft shows them</c
 <pre><code>What the firewall turns away, as it comes (at most 20 packets a second); Ctrl-C to stop:
 20:41:03  TCP from 203.0.113.9 port 51234 to port 8080 (wlan0)
 20:41:05  UDP from 192.168.1.40 port 40000 to port 51413 (wlan0)</code></pre>
-<p>Each line is a packet: where it came from, the port on this machine it was for, and the network interface. To let such packets in, allow the port (<code>sudo firewall allow 8080</code>). On the internet, strangers' scans show up too: they are what a firewall is for. The firewall logs only while you watch, so the system log doesn't fill up.</p>
+<p>Each line is a packet: where it came from, the port on this machine it was for, and the network interface. To let such packets in, allow the port (<code>sudo firewall allow 8080</code>). Other computers' broadcasts to the whole network show up too, and are harmless to turn away: Dropbox's LAN Sync on port 17500, for one. On the internet, so do strangers' scans: they are what a firewall is for. The firewall logs only while you watch, so the system log doesn't fill up.</p>
 <h2 id="what-always-comes-in">What always comes in<a class="anchor" href="#what-always-comes-in" aria-label="Link to this section">#</a></h2>
 <p>Some traffic is always let in, as every desktop firewall lets it in:</p>
 <ul>
@@ -261,6 +261,7 @@ firewall rules                                 # the rules, as nft shows them</c
 <p>The firewall filters what comes to this machine. Docker's containers sit behind it, and Docker forwards the ports it publishes to them, so <code>docker run -p 8080:80</code> stays open to other machines while the firewall is on, as with other Linux firewalls. To publish a port to this machine only, give the loopback address: <code>docker run -p 127.0.0.1:8080:80 nginx</code>. See <a href="docker.html">Docker</a>.</p>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
 <p>The rules are an nftables table, <code>inet lepton</code>, for IPv4 and IPv6. Lepton writes it to the kernel itself, as <code>nft</code> would, in one transaction. Its <code>input</code> chain drops what no rule accepts. The table belongs to the <code>firewall</code> service: when the service stops, however it stops, the kernel removes the table, and the firewall is off.</p>
+<p>The kernel keeps track of connections from boot, whether the firewall is on or not, so that a firewall turned on later knows the connections already open and lets in what comes back on them.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -269,7 +270,7 @@ firewall rules                                 # the rules, as nft shows them</c
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6ca8919. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/firewall.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@0357370. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/firewall.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>

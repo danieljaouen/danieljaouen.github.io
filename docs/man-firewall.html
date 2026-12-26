@@ -234,7 +234,7 @@ sudo svc disable --now firewall   # off, and kept off</code></pre>
 <li><code>/etc/lepton/services/firewall.service</code>: the service.</li>
 </ul>
 <h2 id="notes">NOTES<a class="anchor" href="#notes" aria-label="Link to this section">#</a></h2>
-<p>The rules are one nftables table, <code>inet lepton</code> (IPv4 and IPv6), whose <code>input</code> chain drops what no rule accepts. Lepton writes it to the kernel over netlink, as <code>nft</code> does, in one transaction: a change of ports never leaves the firewall half made. The table belongs to the <code>firewall server</code> process: when the service stops, however it stops, the kernel removes it, and the firewall is off.</p>
+<p>The rules are one nftables table, <code>inet lepton</code> (IPv4 and IPv6), whose <code>input</code> chain drops what no rule accepts. Lepton writes it to the kernel over netlink, as <code>nft</code> does, in one transaction: a change of ports never leaves the firewall half made. The table belongs to the <code>firewall server</code> process: when the service stops, however it stops, the kernel removes it, and the firewall is off. Connections are tracked from boot (a table of their own, <code>inet lepton-track</code>, that decides nothing), so the firewall, once on, knows those already open.</p>
 <p>A port that a program listens on is not opened by itself: allow it (<code>sudo firewall allow 80 443</code> for a web server on the usual ports).</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">firewall
@@ -248,7 +248,7 @@ firewall rules</code></pre>
 <p><a href="man-svc.html">svc(1)</a>, <a href="man-ss.html">ss(1)</a>, <a href="man-sshd.html">sshd(1)</a>, <a href="man-httpd.html">httpd(1)</a>, <a href="https://trylepton.app/docs/firewall.html">https://trylepton.app/docs/firewall.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6ca8919. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firewall.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@0357370. <a href="https://github.com/danieljaouen/lepton/blob/main/man/firewall.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
