@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXNK6NF7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <title>Opetusohjelma - Lepton OS docs</title>
+  <meta name="description" content="Opastettu kierros Leptonissa ensimmäisestä käynnistyksestä komentotulkkiin, editoriin, USB-laitteisiin, ääneen, Bluetoothiin, päivityksiin, Firefoxiin ja lopuksi työpöytään.">
+  <meta name="theme-color" content="#1b1d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="alternate" hreflang="en" href="https://trylepton.app/docs/tutorial.html">
+  <link rel="alternate" hreflang="es" href="https://trylepton.app/docs/tutorial-es.html">
+  <link rel="alternate" hreflang="fr" href="https://trylepton.app/docs/tutorial-fr.html">
+  <link rel="alternate" hreflang="de" href="https://trylepton.app/docs/tutorial-de.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://trylepton.app/docs/tutorial-pt-br.html">
+  <link rel="alternate" hreflang="it" href="https://trylepton.app/docs/tutorial-it.html">
+  <link rel="alternate" hreflang="nl" href="https://trylepton.app/docs/tutorial-nl.html">
+  <link rel="alternate" hreflang="sv" href="https://trylepton.app/docs/tutorial-sv.html">
+  <link rel="alternate" hreflang="fi" href="https://trylepton.app/docs/tutorial-fi.html">
+  <link rel="alternate" hreflang="pl" href="https://trylepton.app/docs/tutorial-pl.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://trylepton.app/docs/tutorial-zh-hans.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://trylepton.app/docs/tutorial-zh-hant.html">
+  <link rel="alternate" hreflang="ja" href="https://trylepton.app/docs/tutorial-ja.html">
+  <link rel="alternate" hreflang="ko" href="https://trylepton.app/docs/tutorial-ko.html">
+  <link rel="alternate" hreflang="th" href="https://trylepton.app/docs/tutorial-th.html">
+  <link rel="alternate" hreflang="vi" href="https://trylepton.app/docs/tutorial-vi.html">
+  <link rel="alternate" hreflang="fil" href="https://trylepton.app/docs/tutorial-fil.html">
+  <link rel="alternate" hreflang="ms" href="https://trylepton.app/docs/tutorial-ms.html">
+  <link rel="alternate" hreflang="hi" href="https://trylepton.app/docs/tutorial-hi.html">
+  <link rel="alternate" hreflang="bn" href="https://trylepton.app/docs/tutorial-bn.html">
+  <link rel="alternate" hreflang="ta" href="https://trylepton.app/docs/tutorial-ta.html">
+  <link rel="alternate" hreflang="km" href="https://trylepton.app/docs/tutorial-km.html">
+  <link rel="alternate" hreflang="lo" href="https://trylepton.app/docs/tutorial-lo.html">
+  <link rel="alternate" hreflang="my" href="https://trylepton.app/docs/tutorial-my.html">
+  <link rel="alternate" hreflang="ar" href="https://trylepton.app/docs/tutorial-ar.html">
+  <link rel="alternate" hreflang="ps" href="https://trylepton.app/docs/tutorial-ps.html">
+  <link rel="alternate" hreflang="he" href="https://trylepton.app/docs/tutorial-he.html">
+  <link rel="alternate" hreflang="ru" href="https://trylepton.app/docs/tutorial-ru.html">
+  <link rel="alternate" hreflang="uk" href="https://trylepton.app/docs/tutorial-uk.html">
+  <style>
+    .tutorial-langs { position: relative; float: inline-end; margin: 4px 0 12px 16px; font-size: 0.92rem; }
+    .tutorial-langs summary { cursor: pointer; list-style: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
+    .tutorial-langs summary::-webkit-details-marker { display: none; }
+    .tutorial-langs[open] summary, .tutorial-langs summary:hover { color: var(--text); }
+    .tutorial-langs ul { position: absolute; inset-inline-end: 0; z-index: 5; margin: 6px 0 0; padding: 6px; list-style: none; columns: 2; column-gap: 4px; min-width: 300px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+    .tutorial-langs li { break-inside: avoid; }
+    .tutorial-langs a { display: block; padding: 5px 10px; border-radius: 6px; text-decoration: none; color: var(--text); }
+    .tutorial-langs a[dir="rtl"] { text-align: right; }
+    .tutorial-langs a[aria-current] { color: var(--accent, #66d9ef); font-weight: 600; }
+    /* Right to left (Arabic, Pashto, Hebrew): the text; commands stay left to right. */
+    .prose[dir="rtl"] pre, .prose[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+    .prose[dir="rtl"] pre { text-align: left; }
+    .docs-toc[dir="rtl"] ul { border-left: 0; border-right: 1px solid var(--border); }
+    .docs-toc[dir="rtl"] a { padding: 4px 12px 4px 0; }
+    /* Scripts whose marks stack above and below the line need more room. */
+    .prose:is(:lang(my), :lang(km), :lang(lo), :lang(th), :lang(hi), :lang(bn), :lang(ta)) { line-height: 1.9; }
+    .prose:is(:lang(ja), :lang(zh), :lang(ko)) { line-height: 1.8; }
+  </style>
+      <script>try { var t = localStorage.getItem("lepton-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="docs">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Lepton OS home"><span class="logo" aria-hidden="true">L</span> Lepton&nbsp;OS</a>
+      <nav aria-label="Site">
+        <ul class="nav-links">
+          <li><a href="tutorial.html" aria-current="page">Tutorial</a></li>
+          <li><a href="index.html" aria-current="false">Docs</a></li>
+          <li><a href="../#download">Download</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/danieljaouen/lepton">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs-grid">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-nav-all" open>
+        <summary>Contents</summary>
+        <p class="docs-nav-title"><a href="index.html">Documentation</a></p>
+        <ul>
+          <li><a href="tutorial.html" aria-current="page">Tutorial</a></li>
+        </ul>
+        <details class="docs-sec">
+          <summary>Getting started</summary>
+          <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="install.html">Installing in detail</a></li>
+          <li><a href="updating.html">Updating Lepton</a></li>
+          <li><a href="disk-encryption.html">Encrypting the disk</a></li>
+          <li><a href="dotfiles.html">Your dotfiles, applied</a></li>
+          <li><a href="limitations.html">Limitations</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Working in the shell</summary>
+          <ul>
+          <li><a href="shell.html">The shell (lsh)</a></li>
+          <li><a href="expansion.html">History expansion and patterns</a></li>
+          <li><a href="scripting.html">Shell scripting</a></li>
+          <li><a href="tmux.html">The multiplexer (tmux)</a></li>
+          <li><a href="fzf.html">Fuzzy finding (fzf)</a></li>
+          <li><a href="archives.html">Archives and big files</a></li>
+          <li><a href="clipboard.html">The clipboard</a></li>
+          <li><a href="help.html">Finding help</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Editing and development</summary>
+          <ul>
+          <li><a href="editor.html">The editor (le)</a></li>
+          <li><a href="editing.html">Editing in le</a></li>
+          <li><a href="editor-modes.html">Folders, git, Org and other files</a></li>
+          <li><a href="git.html">git and GitHub</a></li>
+          <li><a href="claude-code.html">Claude Code</a></li>
+          <li><a href="elixir.html">Elixir and Erlang</a></li>
+          <li><a href="packages.html">Elixir packages (lpm)</a></li>
+          <li><a href="typst.html">Typst documents</a></li>
+          <li><a href="rust.html">Rust and C</a></li>
+          <li><a href="building.html">Building Lepton on Lepton</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>System and services</summary>
+          <ul>
+          <li><a href="system.html">Processes, memory and power</a></li>
+          <li><a href="persistence.html">What is kept, and /etc</a></li>
+          <li><a href="logs.html">Logs</a></li>
+          <li><a href="users.html">Users and sudo</a></li>
+          <li><a href="home-encryption.html">Encrypted homes</a></li>
+          <li><a href="security-keys.html">Security keys</a></li>
+          <li><a href="services.html">Services (svc)</a></li>
+          <li><a href="cron.html">Scheduled jobs (cron)</a></li>
+          <li><a href="time.html">Time and time zones</a></li>
+          <li><a href="backups.html">Backups and rollback</a></li>
+          <li><a href="gpg.html">Encryption and signatures (gpg)</a></li>
+          <li><a href="docker.html">Docker</a></li>
+          <li><a href="virtual-machines.html">Virtual machines (vm)</a></li>
+          <li><a href="chroot.html">Other Linux systems (chroot)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Networking</summary>
+          <ul>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="wifi.html">Wi-Fi</a></li>
+          <li><a href="ssh.html">SSH</a></li>
+          <li><a href="ssh-server.html">Logging in to Lepton over SSH</a></li>
+          <li><a href="rsync.html">Syncing files (rsync)</a></li>
+          <li><a href="proxy.html">Proxies</a></li>
+          <li><a href="vpn.html">VPN</a></li>
+          <li><a href="tor.html">Tor</a></li>
+          <li><a href="irc.html">IRC</a></li>
+          <li><a href="irc-login.html">IRC accounts and Tor</a></li>
+          <li><a href="torrents.html">Torrents</a></li>
+          <li><a href="mail.html">Sending mail</a></li>
+          <li><a href="nmap.html">nmap and Wireshark</a></li>
+          <li><a href="post-quantum.html">Post-quantum encryption</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Web servers and databases</summary>
+          <ul>
+          <li><a href="web.html">The web server (httpd)</a></li>
+          <li><a href="certificates.html">HTTPS certificates (cert)</a></li>
+          <li><a href="web-apps.html">A web app behind httpd</a></li>
+          <li><a href="web-limits.html">Limits, rate limits and bans</a></li>
+          <li><a href="phoenix.html">Hosting a Phoenix application</a></li>
+          <li><a href="postgresql.html">Databases (PostgreSQL)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>The desktop</summary>
+          <ul>
+          <li><a href="desktop.html">The desktop</a></li>
+          <li><a href="terminal-windows.html">Terminal windows</a></li>
+          <li><a href="opening-files.html">Opening files (open)</a></li>
+          <li><a href="screenshots.html">Screenshots and notifications</a></li>
+          <li><a href="settings.html">Settings: pointer, scrolling, keys and displays</a></li>
+          <li><a href="keyboard.html">Languages and keyboards</a></li>
+          <li><a href="korean-japanese.html">Typing Korean and Japanese</a></li>
+          <li><a href="accents.html">Typing accents</a></li>
+          <li><a href="sound.html">Sound</a></li>
+          <li><a href="speech.html">Dictation</a></li>
+          <li><a href="say.html">Reading aloud</a></li>
+          <li><a href="printing.html">Printing</a></li>
+          <li><a href="photon.html">How the desktop works (Photon)</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Apps</summary>
+          <ul>
+          <li><a href="firefox.html">Firefox</a></li>
+          <li><a href="video-calls.html">Video calls</a></li>
+          <li><a href="apps.html">Apps and Alpine packages</a></li>
+          <li><a href="media.html">Videos and music</a></li>
+          <li><a href="radio.html">Internet radio</a></li>
+          <li><a href="reader.html">Books and PDFs (Reader)</a></li>
+          <li><a href="photo.html">Pictures and QR codes (Photo)</a></li>
+          <li><a href="images.html">Editing images</a></li>
+          <li><a href="camera.html">Camera and microphone</a></li>
+          <li><a href="passwords.html">Passwords</a></li>
+          <li><a href="passkeys.html">Passkeys</a></li>
+          <li><a href="monero.html">Monero</a></li>
+          <li><a href="snes.html">SNES games</a></li>
+          <li><a href="wikipedia.html">Wikipedia, offline</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Hardware</summary>
+          <ul>
+          <li><a href="usb.html">USB devices</a></li>
+          <li><a href="displays.html">More than one display</a></li>
+          <li><a href="storage.html">Drives and SD cards</a></li>
+          <li><a href="burn.html">Writing an ISO to a USB drive</a></li>
+          <li><a href="bluetooth.html">Bluetooth</a></li>
+          <li><a href="apple-silicon.html">Installing on a Mac</a></li>
+          <li><a href="apple-silicon-hardware.html">What works on a Mac</a></li>
+          </ul>
+        </details>
+        <details class="docs-sec">
+          <summary>Reference</summary>
+          <ul>
+          <li><a href="commands.html">Command reference</a></li>
+          <li><a href="man.html">Manual pages</a></li>
+          <li><a href="keybindings.html">Key bindings</a></li>
+          <li><a href="lepton-tutorial.html">lepton-tutorial</a></li>
+          </ul>
+        </details>
+      </details>
+    </nav>
+    <main id="main" class="docs-main">
+      <article class="prose" lang="fi">
+        <details class="tutorial-langs">
+          <summary><span aria-hidden="true">&#127760;</span> <span lang="fi">Suomi</span></summary>
+          <ul>
+              <li><a href="tutorial.html" lang="en" hreflang="en">English</a></li>
+              <li><a href="tutorial-es.html" lang="es" hreflang="es">Español</a></li>
+              <li><a href="tutorial-fr.html" lang="fr" hreflang="fr">Français</a></li>
+              <li><a href="tutorial-de.html" lang="de" hreflang="de">Deutsch</a></li>
+              <li><a href="tutorial-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+              <li><a href="tutorial-it.html" lang="it" hreflang="it">Italiano</a></li>
+              <li><a href="tutorial-nl.html" lang="nl" hreflang="nl">Nederlands</a></li>
+              <li><a href="tutorial-sv.html" lang="sv" hreflang="sv">Svenska</a></li>
+              <li><a href="tutorial-fi.html" lang="fi" hreflang="fi" aria-current="page">Suomi</a></li>
+              <li><a href="tutorial-pl.html" lang="pl" hreflang="pl">Polski</a></li>
+              <li><a href="tutorial-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+              <li><a href="tutorial-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><a href="tutorial-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+              <li><a href="tutorial-ko.html" lang="ko" hreflang="ko">한국어</a></li>
+              <li><a href="tutorial-th.html" lang="th" hreflang="th">ไทย</a></li>
+              <li><a href="tutorial-vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+              <li><a href="tutorial-fil.html" lang="fil" hreflang="fil">Filipino</a></li>
+              <li><a href="tutorial-ms.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+              <li><a href="tutorial-hi.html" lang="hi" hreflang="hi">हिंदी</a></li>
+              <li><a href="tutorial-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+              <li><a href="tutorial-ta.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+              <li><a href="tutorial-km.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+              <li><a href="tutorial-lo.html" lang="lo" hreflang="lo">ລາວ</a></li>
+              <li><a href="tutorial-my.html" lang="my" hreflang="my">မြန်မာ</a></li>
+              <li><a href="tutorial-ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+              <li><a href="tutorial-ps.html" lang="ps" hreflang="ps" dir="rtl">پښتو</a></li>
+              <li><a href="tutorial-he.html" lang="he" hreflang="he" dir="rtl">עברית</a></li>
+              <li><a href="tutorial-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+              <li><a href="tutorial-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+          </ul>
+        </details>
+<h1 id="tutorial">Opetusohjelma<a class="anchor" href="#tutorial" aria-label="Link to this section">#</a></h1>
+<p>Tämä kierros vie sinut Leptonin läpi askel kerrallaan: lataamisesta USB-asemiin, ääneen, Bluetoothiin, uuteen versioon päivittämiseen, Firefoxiin ja viimeisenä vaiheena työpöytään. Jokaisessa oppitunnissa on komentoja kokeiltavaksi. Kirjoita ne sellaisinaan ja seuraa sitten linkkiä koko oppaaseen.</p>
+<p>Esimerkkien rivit, jotka alkavat merkillä <code>#</code>, ovat kommentteja: niitä ei kirjoiteta. Leptonissa <code>help</code> listaa kaikki komennot ja <code>man COMMAND</code> näyttää komennon ohjesivun (ne ovat myös <a href="man.html">sivustolla</a>). Itse käyttöjärjestelmässä voit käydä läpi myös lyhyemmän kierroksen: <code>lepton-tutorial</code> (<a href="lepton-tutorial.html">sen oppitunnit</a>).</p>
+<h2 id="1-run-lepton">1. Käynnistä Lepton<a class="anchor" href="#1-run-lepton" aria-label="Link to this section">#</a></h2>
+<p>Lepton toimii virtuaalikoneessa Macillasi (se on tehty Apple silicon -koneille ja muille 64-bittisille ARM-koneille).</p>
+<ol>
+<li>Lataa ISO <a href="../#download">etusivulta</a>.</li>
+<li>Luo <a href="https://mac.getutm.app/">UTM:ssä</a> uusi virtuaalikone: <strong>Virtualize → Linux</strong>, valitse ISO käynnistyslevykuvaksi ja anna sille vähintään 2 GB muistia (Firefoxia varten 4 GB).</li>
+<li>Käynnistä se. Muutaman sekunnin kuluttua näet kehotteen, ja olet kirjautuneena käyttäjänä <code>root</code>.</li>
+</ol>
+<pre><code class="language-sh">neofetch            # mitä järjestelmää käytät
+uname -a
+ls /</code></pre>
+<p>Tämä on <strong>live-järjestelmä</strong>: se toimii kokonaan muistissa, joten kaikki tekemäsi katoaa, kun se pysähtyy. Seuraavassa oppitunnissa teet siitä pysyvän.</p>
+<p>Lisää: <a href="getting-started.html">Aloittaminen</a>.</p>
+<h2 id="2-install-it-on-a-disk">2. Asenna se levylle<a class="anchor" href="#2-install-it-on-a-disk" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Pysäytä virtuaalikone ja lisää levy: <strong>Drives → New → VirtIO</strong>, vähintään 4 GB.</li>
+<li>Käynnistä virtuaalikone ja suorita:<pre><code class="language-sh">lepton-install</code></pre>
+<p>Vahvista levy ja luo sitten tilisi: käyttäjänimi ja salasana. (Jos levyllä on muita järjestelmiä, ne säilyvät: Lepton tarjoaa sen sijaan tyhjää osiota tai vapaata tilaa.)</p>
+</li>
+<li>Suorita <code>poweroff</code>, poista ISO (<strong>CD/DVD → Clear</strong>) ja käynnistä virtuaalikone uudelleen.</li>
+<li>Kirjaudu sisään käyttäjänimelläsi ja salasanallasi.</li>
+</ol>
+<p>Levyllä on nyt kaksi osiota: <code>LEPTON-OS</code>, joka on itse Lepton, ja <code>LEPTON-DATA</code>, jossa ovat kotihakemistosi, sovelluksesi ja asetuksesi. Uusi versio korvaa vain ensimmäisen (oppitunti 17).</p>
+<p>Lisää: <a href="getting-started.html#install-to-a-disk">Asennus levylle</a>.</p>
+<h2 id="3-the-shell">3. Komentotulkki<a class="anchor" href="#3-the-shell" aria-label="Link to this section">#</a></h2>
+<p>Olet Leptonin komentotulkissa <code>lsh</code>. Se toimii kuten zsh tai bash: siinä on rivinmuokkaus, historia, täydennys ja starship-kehote.</p>
+<pre><code class="language-sh">echo &quot;Hello from $USER&quot;
+for i in 1 2 3; do echo &quot;round $i&quot;; done
+ls -la | grep conf          # putket
+sleep 30 &amp;                  # taustatyö
+jobs
+history | tail</code></pre>
+<p>Paina <strong>Tab</strong> täydentääksesi komentoja ja tiedostonimiä, <strong>↑</strong> selataksesi historiaa ja <strong>C-r</strong> hakeaksesi siitä (kuten fzf:ssä: kirjoita komennon osia, ja Enter tuo komennon takaisin). Aliaksesi tulevat tiedostostasi <code>~/.zshrc</code>.</p>
+<p>Lisää: <a href="shell.html">Komentotulkki</a>.</p>
+<h2 id="4-files-and-the-editor">4. Tiedostot ja editori<a class="anchor" href="#4-files-and-the-editor" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">mkdir -p ~/notes &amp;&amp; cd ~/notes
+echo &quot;first line&quot; &gt; todo.txt
+cat todo.txt
+le todo.txt                 # editori</code></pre>
+<p><code>le</code> on Spacemacs-tyylinen editori: aloitat normaalitilassa. Paina <code>o</code> avataksesi uuden rivin alapuolelle, kirjoita jotain, paina <strong>Esc</strong> ja sitten <code>:wq</code> tallentaaksesi ja lopettaaksesi (tai <strong>SPC f s</strong> pelkkään tallentamiseen). Myös <code>vi</code>, <code>vim</code> ja <code>emacs</code> käynnistävät sen.</p>
+<pre><code class="language-sh">grep -n line todo.txt
+wc -l todo.txt
+cp todo.txt done.txt &amp;&amp; ls</code></pre>
+<p>Lisää: <a href="editor.html">Editori</a>.</p>
+<h2 id="5-more-of-the-editor">5. Lisää editorista<a class="anchor" href="#5-more-of-the-editor" aria-label="Link to this section">#</a></h2>
+<p><code>le</code> tekee sen, mitä Vim tekee, ja muutaman asian, joita Spacemacs tekee:</p>
+<ul>
+<li><strong>Makrot</strong>: <code>qa</code> aloittaa nauhoituksen, <code>q</code> lopettaa sen, <code>@a</code> toistaa (<code>100@a</code> pysähtyy itsestään viimeiselle riville). Ne tallentuvat: ne ovat käytössä myös seuraavassa <code>le</code>-istunnossa.</li>
+<li><strong>Visual block</strong>: <code>C-v</code> valitsee sarakkeita; <code>I</code> tai <code>A</code> kirjoittaa kaikille riveille kerralla, ja <code>d</code>, <code>y</code>, <code>p</code> leikkaavat ja liittävät lohkoja.</li>
+<li><strong>Rekisterit</strong>: <code>&quot;ayy</code> kopioi rekisteriin a, <code>&quot;ap</code> liittää sen.</li>
+<li><strong>Merkit</strong>: <code>ma</code> merkitsee kohdan, <code>'a</code> palaa siihen.</li>
+<li><strong>Korvaa kaikkialla</strong>: <code>:%s/old/new/g</code> tiedostossa; <code>SPC p R</code> koko projektissa, ja se kysyy jokaisen osuman kohdalla (<code>y</code>, <code>n</code>, <code>!</code> kaikille); <code>SPC f S</code> tallentaa kaikki muuttuneet tiedostot.</li>
+<li><strong>Hiiri ja liittäminen</strong>: napsauta siirtyäksesi, vedä valitaksesi, rulla vierittää; Ctrl+Shift+V liittää täsmälleen sen, minkä kopioit.</li>
+</ul>
+<pre><code class="language-sh">printf 'apple one\nbanana two\ncherry three\n' &gt; ~/fruit.txt
+le ~/fruit.txt              # kokeile sitten: gg C-v jj I# Esc</code></pre>
+<p>Lisää: <a href="editing.html">Muokkaaminen le-editorilla</a>.</p>
+<h2 id="6-tmux">6. tmux<a class="anchor" href="#6-tmux" aria-label="Link to this section">#</a></h2>
+<p><code>tmux</code> jakaa näyttösi ikkunoihin ja ruutuihin, ja se käyttää tiedostoasi <code>~/.tmux.conf</code>. Etuliite on <strong>C-t</strong>.</p>
+<pre><code class="language-sh">tmux</code></pre>
+<p>Kokeile sitten <strong>C-t c</strong> (uusi ikkuna: se kysyy nimeä), <strong>C-t n</strong> (seuraava ikkuna), <strong>C-t v</strong> ja <strong>C-t s</strong> (jaa ruutu rinnakkain tai päällekkäin) ja <strong>C-t d</strong> irrottautuaksesi. <code>tmux attach</code> tuo sen takaisin.</p>
+<p>Lisää: <a href="tmux.html">tmux</a>.</p>
+<h2 id="7-the-network-and-wi-fi">7. Verkko ja Wi-Fi<a class="anchor" href="#7-the-network-and-wi-fi" aria-label="Link to this section">#</a></h2>
+<p>Virtuaalikoneen verkko toimii itsestään.</p>
+<pre><code class="language-sh">ip addr
+ping -c 3 example.com
+curl -s https://example.com | head
+www example.com             # tekstipohjainen verkkoselain</code></pre>
+<p>Kun virtuaalikoneelle on välitetty USB-liitäntäinen Wi-Fi-sovitin (UTM:n valikko <strong>USB</strong>):</p>
+<pre><code class="language-sh">wifi scan
+sudo wifi connect MyNetwork     # kysyy salalausetta
+wifi</code></pre>
+<p>Lisää: <a href="networking.html">Verkkoyhteydet</a>, <a href="wifi.html">Wi-Fi</a>.</p>
+<h2 id="8-git-github-and-ssh">8. git, GitHub ja SSH<a class="anchor" href="#8-git-github-and-ssh" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-sh">ssh-keygen                      # avaimesi, ~/.ssh/id_ed25519
+gh auth login                   # GitHubin käyttöoikeustunnus
+gh ssh-key add                  # lähetä avaimesi
+git clone git@github.com:you/your-repo.git
+cd your-repo
+echo &quot;hi&quot; &gt;&gt; README.md
+git add README.md &amp;&amp; git commit -m &quot;Hello from Lepton&quot; &amp;&amp; git push</code></pre>
+<p><code>ssh you@server</code> kirjautuu omille koneillesi samalla avaimella.</p>
+<p>Lisää: <a href="git.html">git ja GitHub</a>, <a href="ssh.html">SSH</a>.</p>
+<h2 id="9-elixir-and-packages">9. Elixir ja paketit<a class="anchor" href="#9-elixir-and-packages" aria-label="Link to this section">#</a></h2>
+<p>Leptonin komennot on kirjoitettu Elixirillä, ja voit kirjoittaa omiasi.</p>
+<pre><code class="language-sh">iex                                           # Elixir vuorovaikutteisesti (poistu: C-d tai exit)
+elixir -e 'IO.puts Enum.sum(1..100)'
+lpm search json
+sudo lpm install jason
+elixir -e 'IO.puts Jason.encode!(%{hello: &quot;lepton&quot;})'</code></pre>
+<p>Lisää: <a href="elixir.html">Elixir</a>, <a href="packages.html">Paketit</a>.</p>
+<h2 id="10-services">10. Palvelut<a class="anchor" href="#10-services" aria-label="Link to this section">#</a></h2>
+<p><code>svc</code> pitää ohjelmat käynnissä taustalla ja käynnistää ne, kun kone käynnistyy.</p>
+<pre><code class="language-sh">sudo svc new clock 'while true; do date; sleep 60; done'
+sudo svc enable --now clock
+svc
+svc logs clock -f               # C-c lopettaa seuraamisen
+sudo svc stop clock</code></pre>
+<p>Lisää: <a href="services.html">Palvelut</a>.</p>
+<h2 id="11-users-and-sudo">11. Käyttäjät ja sudo<a class="anchor" href="#11-users-and-sudo" aria-label="Link to this section">#</a></h2>
+<p>Tililläsi voit suorittaa ylläpitokomentoja komennolla <code>sudo</code>, joka kysyy salasanaasi.</p>
+<pre><code class="language-sh">whoami
+id
+sudo useradd --sudo -c &quot;Sam Smith&quot; sam     # toinen tili, joka saa käyttää komentoa sudo
+sudo passwd sam</code></pre>
+<p>Lisää: <a href="users.html">Käyttäjät ja sudo</a>.</p>
+<h2 id="12-usb-devices-drives-and-sd-cards">12. USB-laitteet, asemat ja SD-kortit<a class="anchor" href="#12-usb-devices-drives-and-sd-cards" aria-label="Link to this section">#</a></h2>
+<p>Liitä laitteet Maciin ja välitä ne virtuaalikoneelle UTM:n valikosta <strong>USB</strong>. Keskittimet, näppäimistöt ja hiiret toimivat heti, kun ne ilmestyvät.</p>
+<pre><code class="language-sh">usb                         # USB-laitteet keskittimien ja porttien puuna
+input                       # näppäimistöt, hiiret, piirtopöydät</code></pre>
+<p>USB-muistitikku tai SD-kortti liitetään hakemistoon <code>/media</code> sekunnissa tai kahdessa, ja se saa kuvakkeen työpöydälle (oppitunti 19):</p>
+<pre><code class="language-sh">lsblk
+ls /media
+cp ~/notes/todo.txt /media/MYSTICK/
+eject /media/MYSTICK        # irrota se sitten</code></pre>
+<p>Lisää: <a href="usb.html">USB-laitteet</a>, <a href="storage.html">Asemat ja SD-kortit</a>.</p>
+<h2 id="13-more-displays">13. Lisää näyttöjä<a class="anchor" href="#13-more-displays" aria-label="Link to this section">#</a></h2>
+<p>Anna virtuaalikoneelle toinen näyttö (UTM: lisää <strong>Display</strong>, jonka kortti on <code>virtio-gpu-pci</code>, ei <code>virtio-ramfb</code>; katso <a href="displays.html">näytöt</a>). Työpöytä levittäytyy molempiin. Siellä pääteikkunassa <code>photon display</code> listaa näytöt, <code>photon display mirror</code> näyttää saman kuvan molemmissa ja <code>photon display extend</code> tekee niistä taas yhden työpöydän. <strong>Alt+Shift+Right</strong> siirtää ikkunan seuraavaan näyttöön. Jos kaikki näyttää jossakin näytössä liian suurelta, <code>photon display scale 75 2</code> pienentää näytön 2 sisältöä, ja <code>photon display scale 100 2</code> palauttaa sen ennalleen.</p>
+<p>Lisää: <a href="displays.html">Useampi kuin yksi näyttö</a>.</p>
+<h2 id="14-sound">14. Ääni<a class="anchor" href="#14-sound" aria-label="Link to this section">#</a></h2>
+<p>Anna virtuaalikoneelle äänilaite (UTM: <strong>Sound</strong>) ja kokeile sitten:</p>
+<pre><code class="language-sh">sound test                  # kolme säveltä
+volume                      # Volume: 50% on HDA Intel
+volume 70
+volume mute
+volume unmute
+beep 440 500</code></pre>
+<p>Työpöydällä äänenvoimakkuusnäppäimet toimivat, ja tehtäväpalkin kaiutinkuvake avaa äänenvoimakkuuden säätimen.</p>
+<p>Lisää: <a href="sound.html">Ääni</a>.</p>
+<h2 id="15-bluetooth">15. Bluetooth<a class="anchor" href="#15-bluetooth" aria-label="Link to this section">#</a></h2>
+<p>Kun virtuaalikoneelle on välitetty USB-liitäntäinen Bluetooth-sovitin, aseta näppäimistö, hiiri tai kuulokkeet paritustilaan ja suorita sitten:</p>
+<pre><code class="language-sh">bluetooth scan
+sudo bluetooth pair &quot;MX Keys&quot;   # nimellä tai osoitteella
+bluetooth</code></pre>
+<p>Ensimmäisellä kerralla tämä asentaa Bluetooth-tuen (noin 8 MB). Näppäimistöä paritettaessa näytölle tulee numero: kirjoita se Bluetooth-näppäimistöllä ja paina Enter. Paritetuista kuulokkeista tulee laite, josta ääni kuuluu.</p>
+<p>Työpöydällä tehtäväpalkin Bluetooth-riimu tekee samat asiat.</p>
+<p>Lisää: <a href="bluetooth.html">Bluetooth</a>.</p>
+<h2 id="16-your-dotfiles">16. Omat asetustiedostosi<a class="anchor" href="#16-your-dotfiles" aria-label="Link to this section">#</a></h2>
+<p>Lepton lukee oikeita asetustiedostoja: tiedostosi <code>~/.zshrc</code>, <code>~/.spacemacs</code> ja <code>~/.tmux.conf</code>, starship-kehotteesi ja tiedoston <code>~/.gitconfig</code>.</p>
+<pre><code class="language-sh">keys                        # kaikki ladatut pikanäppäimet
+keys tmux</code></pre>
+<p>Lisää: <a href="dotfiles.html">Asetustiedostosi käytössä</a>.</p>
+<h2 id="17-upgrade-to-a-new-release">17. Päivitä uuteen versioon<a class="anchor" href="#17-upgrade-to-a-new-release" aria-label="Link to this section">#</a></h2>
+<p>Kun uusi versio julkaistaan:</p>
+<ol>
+<li>Lataa uusi ISO ja valitse se virtuaalikoneen <strong>CD/DVD</strong>-asemaan.</li>
+<li>Käynnistä virtuaalikone, kirjaudu sisään ja suorita <code>sudo lepton-install</code>. Se löytää Leptonisi ja päivittää sen.</li>
+<li>Suorita <code>sudo poweroff</code>, poista ISO ja käynnistä virtuaalikone.</li>
+</ol>
+<p>Vain <code>LEPTON-OS</code> korvataan: tiedostosi, sovelluksesi, tilisi ja asetuksesi säilyvät. Voit myös päivittää Leptonin sen sisältä ladatulla ISO-tiedostolla: <code>sudo lepton-install --iso lepton.iso</code> ja sitten <code>sudo reboot</code>.</p>
+<p>Lisää: <a href="updating.html">Leptonin päivittäminen</a>.</p>
+<h2 id="18-firefox">18. Firefox<a class="anchor" href="#18-firefox" aria-label="Link to this section">#</a></h2>
+<p>Firefox toimii työpöydällä. Asenna se nyt (noin 277 MB), niin se on valmiina, kun pääset sinne:</p>
+<pre><code class="language-sh">sudo app install firefox</code></pre>
+<p>Anna virtuaalikoneelle sitä varten 4 GB muistia. Se toistaa myös videota ja ääntä.</p>
+<p>Lisää: <a href="firefox.html">Firefox</a>, <a href="apps.html">muut sovellukset</a>.</p>
+<h2 id="19-the-desktop">19. Työpöytä<a class="anchor" href="#19-the-desktop" aria-label="Link to this section">#</a></h2>
+<p>Viimeinen vaihe: Leptonin graafinen työpöytä, jossa on tehtäväpalkki, kuvakkeet ja Start-valikko. Kun olet siellä:</p>
+<ul>
+<li>Kaksoisnapsauta työpöydän kuvaketta <strong>Terminal</strong> tai paina <strong>Alt+Return</strong>. Kaikki tämän kierroksen komennot toimivat sen ikkunoissa.</li>
+<li>Kaksoisnapsauta kuvaketta <strong>Firefox</strong> tai suorita pääteikkunassa <code>firefox https://trylepton.app</code>.</li>
+<li>Vedä ikkunoita niiden otsikkopalkista; <strong>Alt+Tab</strong> vaihtaa niiden välillä.</li>
+<li><strong>Start</strong> (tai <strong>C-Esc</strong>) sisältää sovellukset. Tehtäväpalkissa kellon vieressä on äänenvoimakkuus sekä Wi-Fi ja Bluetooth, kun niille on laitteisto.</li>
+<li><strong>Print</strong> tallentaa kuvakaappauksen kansioon <code>~/Pictures</code> (Macin näppäimistöllä <strong>Super+Shift+3</strong>), ja samoin tekee <code>screenshot</code> pääteikkunassa.</li>
+<li>Start-valikon <strong>Exit Desktop</strong> palaa konsoliin (samoin <strong>C-Alt-Backspace</strong>); siellä <code>sudo poweroff</code> sammuttaa Leptonin.</li>
+</ul>
+<p><a href="desktop.html">Työpöytä</a> sisältää koko oppaan sekä yksinkertaisemman ulkoasun, <code>photon</code>. Käynnistä nyt työpöytä virtuaalikoneen ikkunasta (ei SSH-istunnosta):</p>
+<pre><code class="language-sh">classic</code></pre>
+<h2 id="where-next">Mihin seuraavaksi<a class="anchor" href="#where-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="commands.html">Komennot</a>: kaikki komennot ja niiden valitsimet.</li>
+<li><a href="keybindings.html">Pikanäppäimet</a>: editorin, tmuxin ja komentotulkin.</li>
+<li><a href="limitations.html">Rajoitukset</a>: mitä Lepton ei vielä tee.</li>
+</ul>
+
+      </article>
+      <footer class="docs-foot">Documents lepton@e8731a1. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/tutorial/fi.md">Edit this page on GitHub</a>.</footer>
+    </main>
+      <nav class="docs-toc" aria-label="Tällä sivulla" lang="fi">
+        <p class="docs-toc-title">Tällä sivulla</p>
+        <ul>
+          <li><a href="#1-run-lepton">1. Käynnistä Lepton</a></li>
+          <li><a href="#2-install-it-on-a-disk">2. Asenna se levylle</a></li>
+          <li><a href="#3-the-shell">3. Komentotulkki</a></li>
+          <li><a href="#4-files-and-the-editor">4. Tiedostot ja editori</a></li>
+          <li><a href="#5-more-of-the-editor">5. Lisää editorista</a></li>
+          <li><a href="#6-tmux">6. tmux</a></li>
+          <li><a href="#7-the-network-and-wi-fi">7. Verkko ja Wi-Fi</a></li>
+          <li><a href="#8-git-github-and-ssh">8. git, GitHub ja SSH</a></li>
+          <li><a href="#9-elixir-and-packages">9. Elixir ja paketit</a></li>
+          <li><a href="#10-services">10. Palvelut</a></li>
+          <li><a href="#11-users-and-sudo">11. Käyttäjät ja sudo</a></li>
+          <li><a href="#12-usb-devices-drives-and-sd-cards">12. USB-laitteet, asemat ja SD-kortit</a></li>
+          <li><a href="#13-more-displays">13. Lisää näyttöjä</a></li>
+          <li><a href="#14-sound">14. Ääni</a></li>
+          <li><a href="#15-bluetooth">15. Bluetooth</a></li>
+          <li><a href="#16-your-dotfiles">16. Omat asetustiedostosi</a></li>
+          <li><a href="#17-upgrade-to-a-new-release">17. Päivitä uuteen versioon</a></li>
+          <li><a href="#18-firefox">18. Firefox</a></li>
+          <li><a href="#19-the-desktop">19. Työpöytä</a></li>
+          <li><a href="#where-next">Mihin seuraavaksi</a></li>
+        </ul>
+      </nav>
+  </div>
+  <script>
+    // The contents list starts collapsed on phones.
+    if (matchMedia("(max-width: 820px)").matches) document.querySelector(".docs-nav-all").open = false;
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lepton-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
