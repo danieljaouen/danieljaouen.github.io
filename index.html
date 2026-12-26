@@ -285,7 +285,7 @@ format = <span class="s">"at [$path]($style)[$read_only]($read_only_style) "</sp
               <span>TTYs &amp; line discipline · VT emulator · netlink + DHCP · init</span>
             </div>
             <div class="layer l-otp"><strong>Erlang/OTP 29</strong><span>ERTS, kernel, stdlib, ssl, crypto, inets</span></div>
-            <div class="layer l-linux"><strong>Linux 6.18</strong><span>Alpine virt kernel · glibc · GRUB (UEFI)</span></div>
+            <div class="layer l-linux"><strong data-linux>Linux 7.3</strong><span>Alpine linux-lts kernel (Asahi's on Apple silicon Macs) · glibc · GRUB (UEFI)</span></div>
             <div class="layer l-hw"><strong>ARM64 VM</strong><span>UTM · QEMU · Apple Silicon</span></div>
           </div>
 
@@ -344,7 +344,7 @@ format = <span class="s">"at [$path]($style)[$read_only]($read_only_style) "</sp
         <dl class="iso-facts">
           <div><dt>File</dt><dd><code>lepton.iso</code> &middot; <span data-iso-size>184.7&nbsp;MB</span></dd></div>
           <div><dt>Architecture</dt><dd>aarch64 (ARM64), UEFI</dd></div>
-          <div><dt>Contents</dt><dd>Linux 6.18 &middot; Erlang/OTP 29.1.3 &middot; Elixir 1.20.5</dd></div>
+          <div><dt>Contents</dt><dd data-iso-contents>Linux 7.3 &middot; Erlang/OTP 29.2 &middot; Elixir 1.20.5</dd></div>
           <div><dt>SHA-256</dt><dd><code class="hash" data-iso-sha256>309b2623028ac5126b7501c148e82ba049ac5e374d09f24edfaecec24e70ee38</code></dd></div>
         </dl>
         <div class="copy-block verify"><pre><code>curl -LO https://github.com/danieljaouen/lepton.iso/releases/latest/download/lepton.iso
