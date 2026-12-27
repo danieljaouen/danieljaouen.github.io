@@ -242,19 +242,26 @@ app info htop                    # what it is, its commands, its size
 sudo app install htop
 htop
 echo '{&quot;a&quot;: 1}' | jq .a          # in pipes too</code></pre>
-<p>Most command-line programs work: <code>htop</code>, <code>jq</code>, <code>ripgrep</code>, <code>python3</code>, <code>nodejs</code>, <code>vim</code>, <code>yt-dlp</code>. Graphical ones often don't.</p>
+<p>Most command-line programs work: <code>htop</code>, <code>jq</code>, <code>ripgrep</code>, <code>python3</code>, <code>nodejs</code>, <code>vim</code>, <code>yt-dlp</code>. Graphical ones sometimes don't; <a href="#gimp">GIMP</a> and Wireshark do.</p>
 <ul>
 <li>A package never replaces one of Lepton's commands. To run its own <code>ls</code>, say, use <code>app run PACKAGE ls</code>.</li>
 <li><code>man NAME</code> shows the program's own manual page.</li>
 <li>Its settings go in <code>/etc</code>, and your changes to them are <a href="persistence.html">kept</a>.</li>
 <li>A server has to be started by hand, or as a <a href="services.html">service</a>: Alpine's setup scripts aren't run.</li>
 </ul>
+<h2 id="graphical-programs-gimp-gimp">Graphical programs: GIMP <span class="anchor-target" id="gimp"></span><a class="anchor" href="#graphical-programs-gimp-gimp" aria-label="Link to this section">#</a></h2>
+<p><a href="https://www.gimp.org">GIMP</a>, the image editor, has an icon on the desktop and in the Start menu: the first click installs it (about 110 MB to download), the next ones open it. Or:</p>
+<pre><code class="language-sh">sudo app install gimp
+app open gimp              # its window, and the prompt is yours again
+app open gimp photo.jpg    # with a picture</code></pre>
+<p><code>app open</code> opens any graphical package's window that way, and what the program prints goes to <code>~/.cache/lepton/NAME.log</code>. Typed at the prompt, <code>gimp</code> runs in the terminal, as other packages' commands do, until you close it.</p>
+<p>A GTK program gets what Alpine's setup scripts would have done for it, as Firefox does: its settings' schemas, its image loaders and input methods. Its images are decoded by Alpine 3.23's gdk-pixbuf and librsvg: newer ones hand that to helper programs in a sandbox, which Lepton doesn't run.</p>
 <p>Some have pages here: <a href="rust.html">Rust and C</a>, <a href="nmap.html">nmap and Wireshark</a>, <a href="wikipedia.html">Wikipedia</a>.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-app"><code>app</code></a></td><td>native Linux apps (from Alpine's packages): search, install any package, list, update, remove</td><td><code>app [list] | search WORDS | info NAME | install NAME | reinstall NAME | update [NAME] | update-all | remove NAME | run NAME COMMAND [ARGS]</code></td></tr>
+<tr><td><a href="commands.html#cmd-app"><code>app</code></a></td><td>native Linux apps (from Alpine's packages): search, install any package, list, update, remove</td><td><code>app [list] | search WORDS | info NAME | install NAME | reinstall NAME | update [NAME] | update-all | remove NAME | run NAME COMMAND [ARGS] | open NAME [FILE...]</code></td></tr>
 </tbody></table></div>
 <h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -264,13 +271,14 @@ echo '{&quot;a&quot;: 1}' | jq .a          # in pipes too</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ea1e863. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6c9bc27. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/apps.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#leptons-apps">Lepton's apps</a></li>
           <li><a href="#any-alpine-package">Any Alpine package</a></li>
+          <li><a href="#graphical-programs-gimp-gimp">Graphical programs: GIMP {#gimp}</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
           <li><a href="#see-also">See also</a></li>
         </ul>

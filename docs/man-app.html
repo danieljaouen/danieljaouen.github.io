@@ -204,7 +204,7 @@
 <h2 id="name">NAME<a class="anchor" href="#name" aria-label="Link to this section">#</a></h2>
 <p><code>app</code> - native Linux apps (from Alpine's packages): search, install any package, list, update, remove</p>
 <h2 id="synopsis">SYNOPSIS<a class="anchor" href="#synopsis" aria-label="Link to this section">#</a></h2>
-<pre><code>app [list] | search WORDS | info NAME | install NAME | reinstall NAME | update [NAME] | update-all | remove NAME | run NAME COMMAND [ARGS]</code></pre>
+<pre><code>app [list] | search WORDS | info NAME | install NAME | reinstall NAME | update [NAME] | update-all | remove NAME | run NAME COMMAND [ARGS] | open NAME [FILE...]</code></pre>
 <h2 id="description">DESCRIPTION<a class="anchor" href="#description" aria-label="Link to this section">#</a></h2>
 <p>Install, update and remove native Linux apps, built from Alpine Linux's packages: <code>firefox</code>, <code>typst</code>, <code>ffmpeg</code> (for <code>play</code> and <code>radio</code>), <code>snes</code> (for <code>snes</code>), <code>imagemagick</code> (for <code>magick</code>), <code>compressors</code> (xz and zstd, for <code>tar</code>), <code>bluetooth</code>, <code>postgresql</code>, <code>qemu</code> and others (<code>app</code> lists them); and any of Alpine's packages (about 28,000), found with <code>app search</code>, whose commands then work at the prompt. Apps live on the data partition of an installed system. Listing, searching and <code>info</code> are for everyone; installing, updating and removing take <code>sudo</code>.</p>
 <h2 id="commands">COMMANDS<a class="anchor" href="#commands" aria-label="Link to this section">#</a></h2>
@@ -212,8 +212,9 @@
 <li><code>app</code>, <code>app list</code>: the apps, with whether and which version is installed.</li>
 <li><code>search [-a] [-n N] WORDS</code>: Alpine's packages whose name or description has every word, the closest first (25; <code>-n N</code> more); documentation, headers and other subpackages only with <code>-a</code>.</li>
 <li><code>info NAME</code>: a package's description, home page, license, commands, and what it needs (how many packages, how big).</li>
-<li><code>install NAME</code>: download and install an app: one of Lepton's, or any Alpine package and what it depends on. A package's commands (and those of the packages built with it, as <code>yt-dlp-core</code>'s for <code>yt-dlp</code>) become Lepton commands (not over Lepton's own of the same name); scripts run with the app's own interpreter. Not every program works on Lepton, graphical (GUI) apps especially: it says so. A graphical (Qt or GTK) package gets fonts with it; <code>nmap</code> comes with its scripting engine, <code>wireshark</code> with <code>tshark</code>.</li>
+<li><code>install NAME</code>: download and install an app: one of Lepton's, or any Alpine package and what it depends on. A package's commands (and those of the packages built with it, as <code>yt-dlp-core</code>'s for <code>yt-dlp</code>) become Lepton commands (not over Lepton's own of the same name); scripts run with the app's own interpreter. Not every program works on Lepton, graphical (GUI) apps especially: it says so. A graphical (Qt or GTK) package gets fonts with it, a GTK one GTK's setup (settings' schemas, image loaders, input methods) and Alpine 3.23's gdk-pixbuf and librsvg; <code>nmap</code> comes with its scripting engine, <code>wireshark</code> with <code>tshark</code>. A package whose download is cut short is downloaded again.</li>
 <li><code>run NAME COMMAND [ARGS]</code>: run a package's command, also one named like a Lepton command.</li>
+<li><code>open NAME [FILE...]</code>: open a graphical app's window on the desktop (a package's program of its name: <code>gimp</code>), with files, and return at once; what it prints goes to <code>~/.cache/lepton/NAME.log</code>. The desktop's icons open apps that way.</li>
 <li><code>update [NAME]</code>: update an app (all installed apps with no NAME) to the latest packages.</li>
 <li><code>update-all</code>: update every installed app, one after another, then say which were updated (from which version to which), which were up to date and which failed.</li>
 <li><code>reinstall NAME</code>: download and set up all of an app's packages again, for an app that is broken or won't start. Close the app first. Your settings (Firefox's profile, in your home) are kept.</li>
@@ -230,6 +231,8 @@ sudo app install nmap
 sudo nmap -sS -sV 192.168.1.0/24
 sudo app install wireshark
 sudo wireshark
+sudo app install gimp
+app open gimp photo.jpg
 sudo app update
 sudo app update-all
 sudo app reinstall firefox</code></pre>
@@ -237,7 +240,7 @@ sudo app reinstall firefox</code></pre>
 <p><a href="man-firefox.html">firefox(1)</a>, <a href="man-typst.html">typst(1)</a>, <a href="man-play.html">play(1)</a>, <a href="man-snes.html">snes(1)</a>, <a href="man-magick.html">magick(1)</a>, <a href="man-bluetooth.html">bluetooth(1)</a>, <a href="man-lpm.html">lpm(1)</a>, <a href="https://trylepton.app/docs/apps.html">https://trylepton.app/docs/apps.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@ea1e863. <a href="https://github.com/danieljaouen/lepton/blob/main/man/app.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@6c9bc27. <a href="https://github.com/danieljaouen/lepton/blob/main/man/app.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
