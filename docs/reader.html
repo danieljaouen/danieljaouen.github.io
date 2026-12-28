@@ -227,6 +227,13 @@ open paper.pdf            # open sends books and PDFs here too</code></pre>
 </tbody></table></div>
 <p>The toolbar has the same as buttons. A click on a link goes there; web addresses open in <a href="firefox.html">Firefox</a>.</p>
 <p>Your places are kept in <code>~/.config/lepton/reader.json</code>.</p>
+<h2 id="books-with-drm-readium-lcp-lcp">Books with DRM (Readium LCP) <span class="anchor-target" id="lcp"></span><a class="anchor" href="#books-with-drm-readium-lcp-lcp" aria-label="Link to this section">#</a></h2>
+<p>Some shops and libraries protect their books with Readium LCP, a DRM. Only reading apps that EDRLab, the group behind LCP, has certified get the keys to open them, so the Reader can't. It tells you so, rather than failing with an error from MuPDF, for:</p>
+<ul>
+<li>an LCP book: an EPUB, or a PDF (<code>.lcpdf</code>), with its license inside;</li>
+<li>a license on its own (<code>.lcpl</code>), which libraries often lend instead of the book. <code>reader loan.lcpl</code> also says where the book downloads from.</li>
+</ul>
+<p>Read those books in <a href="https://thorium.edrlab.org/">Thorium Reader</a> (on a Mac or PC), or in the shop's or library's own app. Many shops also sell books without DRM, and those open here as they are.</p>
 <h2 id="commands-on-this-page">Commands on this page<a class="anchor" href="#commands-on-this-page" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
@@ -235,13 +242,14 @@ open paper.pdf            # open sends books and PDFs here too</code></pre>
 </tbody></table></div>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bc83220. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/reader.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e326253. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/reader.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
         <ul>
           <li><a href="#the-library">The library</a></li>
           <li><a href="#reading">Reading</a></li>
+          <li><a href="#books-with-drm-readium-lcp-lcp">Books with DRM (Readium LCP) {#lcp}</a></li>
           <li><a href="#commands-on-this-page">Commands on this page</a></li>
         </ul>
       </nav>

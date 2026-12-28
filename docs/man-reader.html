@@ -210,6 +210,7 @@
 <p>Each FILE opens in a window of its own. A book is laid out for the window, a page at a time; a PDF's pages are shown as big as fit. Each opens where you left it.</p>
 <p>In a book: Right and Left (or a click on the right or left of the page) turn the page; Space and Backspace go a screen on or back; Home and End go to the first and last page; <code>t</code> or Tab shows the contents; <code>/</code> finds words (Return: the next page with them, Up: the previous; <code>n</code> and <code>N</code> again); <code>g</code> goes to a page; <code>+</code> and <code>-</code> change the text size (a PDF's zoom; <code>w</code> fits its width); <code>d</code> turns dark pages on and off; Esc goes back to the library; Ctrl+W closes the window. A click on a link follows it (a web address opens in Firefox).</p>
 <p>MuPDF lays out and draws the pages. It is the <code>mupdf</code> app: <code>reader</code> offers to install it the first time (<code>sudo app install mupdf</code>). It runs as you, so only books you can read open. The Reader needs the desktop (<code>photon</code> or <code>classic</code>); the classic desktop's Start menu and its <strong>Reader</strong> icon open it too, and so does <code>open</code> for books and PDFs.</p>
+<p>Books protected with Readium LCP (DRM) don't open: only reading apps that EDRLab certifies can decrypt them. For an LCP book (an EPUB, or a <code>.lcpdf</code> PDF, with <code>META-INF/license.lcpl</code> or <code>license.lcpl</code> inside) or a license alone (<code>.lcpl</code>), <code>reader</code> says so, with who issued it and, for a license, where the book downloads from. In the library such a book says so when opened. Read them in Thorium Reader or the shop's or library's app.</p>
 <h2 id="examples">EXAMPLES<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">reader
 reader ~/books/novel.epub
@@ -220,12 +221,12 @@ reader paper.pdf slides.pdf</code></pre>
 <li><code>~/.cache/lepton/reader</code>: the books' titles, authors and covers.</li>
 </ul>
 <h2 id="exit-status">EXIT STATUS<a class="anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
-<p>0 if the windows opened. 1 if a FILE doesn't exist, the desktop isn't running, or MuPDF isn't installed. 2 for an option it doesn't know.</p>
+<p>0 if the windows opened. 1 if a FILE doesn't exist or is protected with Readium LCP, the desktop isn't running, or MuPDF isn't installed. 2 for an option it doesn't know.</p>
 <h2 id="see-also">SEE ALSO<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <p><a href="man-open.html">open(1)</a>, <a href="man-app.html">app(1)</a>, <a href="man-firefox.html">firefox(1)</a>, <a href="https://trylepton.app/docs/reader.html">https://trylepton.app/docs/reader.html</a></p>
 
       </article>
-      <footer class="docs-foot">Documents lepton@bc83220. <a href="https://github.com/danieljaouen/lepton/blob/main/man/reader.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@e326253. <a href="https://github.com/danieljaouen/lepton/blob/main/man/reader.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
