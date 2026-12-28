@@ -12,7 +12,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <title>Languages and keyboards - Lepton OS docs</title>
-  <meta name="description" content="Type Hebrew, Arabic, Russian, Ukrainian, Thai, Hindi and other languages, and switch between keyboards.">
+  <meta name="description" content="Type Greek, Hebrew, Arabic, Russian, Ukrainian, Thai, Hindi and other languages, and switch between keyboards.">
   <meta name="theme-color" content="#1b1d1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2366d9ef'/%3E%3Cpath d='M22 14v32h20' stroke='%231b1d1e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -218,12 +218,14 @@ keyboard                # yours, with a * at the one in use</code></pre>
 <tr><td><code>bn</code></td><td>Bengali</td><td><code>uk</code></td><td>Ukrainian</td></tr>
 <tr><td><code>ta</code></td><td>Tamil (InScript)</td><td><code>km</code></td><td>Khmer</td></tr>
 <tr><td><code>lo</code></td><td>Lao</td><td><code>my</code></td><td>Burmese</td></tr>
+<tr><td><code>el</code></td><td><a href="#greek">Greek</a></td><td></td><td></td></tr>
 </tbody></table></div>
 <p>They are the standard layouts of Linux desktops. You can have up to three besides English, Korean and Japanese. Shortcuts such as Ctrl+C stay where they are on a US keyboard, and so do the commands in <a href="editor.html#other-keyboard-layouts"><code>le</code></a>.</p>
 <h2 id="where-the-letters-are">Where the letters are<a class="anchor" href="#where-the-letters-are" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Hebrew</strong>: the standard Israeli layout (<code>t</code> is א, <code>c</code> is ב).</li>
 <li><strong>Russian and Ukrainian</strong>: ЙЦУКЕН, as on Windows. Russian ё is left of <code>1</code>. In Ukrainian, і is on <code>s</code>, ї on <code>]</code>, є on <code>'</code> and ґ on <code>\</code>.</li>
+<li><strong>Greek</strong> <span class="anchor-target" id="greek"></span>: the standard Greek layout (<code>a</code> is α, <code>w</code> is ς, <code>q</code> is ;, the Greek question mark). The key right of <code>l</code> (<code>;</code> on a US keyboard) is the tonos: press it, then the vowel (<code>; a</code> → ά, <code>; A</code> → Ά). With Shift it is the dialytika (<code>: i</code> → ϊ); both, in either order, then ι or υ give ΐ and ΰ. The key again, or Space, types the mark itself. In <a href="editor.html#other-keyboard-layouts"><code>le</code></a>'s normal and visual mode the key is <code>;</code> and <code>:</code>, as on a US keyboard.</li>
 <li><strong>Pashto</strong>: Afghanistan's standard layout. Letters of one shape share a key, the second with Shift: <code>a</code> ش and <code>A</code> ښ, <code>j</code> ت and <code>J</code> ټ, <code>n</code> د and <code>N</code> ډ, <code>k</code> ن and <code>K</code> ڼ, <code>o</code> خ and <code>O</code> ځ, <code>p</code> ح and <code>P</code> څ. Others: <code>m</code> ړ, <code>.</code> ږ, <code>'</code> ګ, <code>x</code> ې, <code>z</code> ۍ. <code>B</code> types the zero-width non-joiner.</li>
 </ul>
 <h2 id="right-to-left">Right to left<a class="anchor" href="#right-to-left" aria-label="Link to this section">#</a></h2>
@@ -232,7 +234,7 @@ keyboard                # yours, with a * at the one in use</code></pre>
 <h2 id="not-yet">Not yet<a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Chinese input.</li>
-<li>Characters typed with AltGr, and dead keys of a layout.</li>
+<li>Characters typed with AltGr.</li>
 <li>Layouts on the text console, outside the desktop.</li>
 <li>Full shaping of Indian, Burmese and Khmer scripts in terminal windows. Firefox has it.</li>
 </ul>
@@ -240,7 +242,7 @@ keyboard                # yours, with a * at the one in use</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
+<tr><td><a href="commands.html#cmd-keyboard"><code>keyboard</code></a></td><td>input sources on the desktop: keyboard layouts (Thai, Hindi, Arabic, Pashto, Hebrew, Russian, Ukrainian, Greek, ...), Korean and Japanese; accents (Alt+e e: é); Caps Lock as Ctrl; Alt and Super (Cmd) swapped</td><td><code>keyboard [list] | use ID | next | add ID... | remove ID... | set ID... | accents [on | off] | caps [ctrl | lock] | swap-alt [on | off]</code></td></tr>
 </tbody></table></div>
 <h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -248,7 +250,7 @@ keyboard                # yours, with a * at the one in use</code></pre>
 </ul>
 
       </article>
-      <footer class="docs-foot">Documents lepton@6c9bc27. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
+      <footer class="docs-foot">Documents lepton@bc83220. <a href="https://github.com/danieljaouen/lepton/blob/main/docs/keyboard.md">Edit this page on GitHub</a>.</footer>
     </main>
       <nav class="docs-toc" aria-label="On this page" lang="en">
         <p class="docs-toc-title">On this page</p>
